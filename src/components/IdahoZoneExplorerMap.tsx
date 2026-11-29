@@ -1,4 +1,5 @@
 'use client';
+import { IdahoConditionsAge } from './IdahoConditionsAge';
 import {useEffect,useState} from 'react';
 import maplibregl from 'maplibre-gl';
 import grids from '../../data/id-fire-grid.json';
@@ -79,7 +80,7 @@ export function IdahoZoneExplorerMap({zone,units,returnHunt,nr,savedUnits,signed
  const visible=selected?Object.keys(colors).map(Number).filter(n=>n<8&&(n&selected)===n&&(!options.matchAll||n===selected)):options.fire!=='none'?[8]:[];
  return <StateProvider code="ID">
   <details id="terrain-overlap" open={open} onToggle={e=>setOpen(e.currentTarget.open)} style={{margin:'16px 0'}}>
-   <summary className="explore-summary"><b>Explore terrain, wildfire and conditions</b></summary>
+   <summary className="explore-summary"><b>Explore terrain, wildfire and conditions</b></summary><IdahoConditionsAge />
    <p className="small muted">Choose layers and terrain conditions across the {zone} zone. Public-managed terrain cells are shown for each mapped unit.</p>
    <div style={{display:'flex',gap:8,flexWrap:'wrap',margin:'10px 0'}}><button type="button" className="btn small" onClick={save}>Save view</button>{saved&&<button type="button" className="btn small" onClick={restore}>Restore saved view</button>}<button type="button" className="btn small" onClick={share}>Share view</button></div>
    <p className="small muted">Save one view per zone on this device, or share its terrain settings. Map position and snowpack or drought settings are not saved.</p>

@@ -2,7 +2,7 @@
 // straight from production, in the same shape as data/id/trophy-shadow-2026-11-16.json, which was
 // assembled from the public /api/export CSVs in Chrome. Rows go through the same read-time Idaho
 // corrections as the export (withIdahoVerifiedArea). Output: SNAPSHOT_META, SNAPSHOT_HUNTS (chunks),
-// SNAPSHOT_UNITS lines; reassemble with scripts/id-trophy-snapshot-join.mjs.
+// SNAPSHOT_UNITS, SNAPSHOT_GENERAL, SNAPSHOT_NRDRAW lines; reassemble with scripts/id-trophy-snapshot-join.mjs.
 import { PrismaClient, type HuntSummary } from '@prisma/client';
 import { withIdahoVerifiedArea } from '../src/lib/idahoHuntCorrections';
 import { idahoV2Excluded } from '../src/lib/trophyHunt';
