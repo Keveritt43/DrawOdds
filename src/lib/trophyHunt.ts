@@ -33,9 +33,17 @@ function idahoGeneralTier(hunt:{id?:string;species:string;tagSeasons?:unknown;ta
     reason:`${head} on demand (${demand}), reported antler context, named sources, county records and modest season timing; provisional.${share} Demand and harvest context do not measure genetics.`};
 }
 
+/** The controlled table is built on one draw year. It also serves the next year's rows (same hunt
+ * number and units, checked below) until it is rebuilt, saying so in the reason; older or newer years
+ * get no table tier. Without this, the 2027 draw results would silently drop every controlled hunt
+ * back to the earlier model. tests/idaho-trophy-table-age.test.ts fails once a rebuild is overdue. */
+export function idahoTableYearOk(year:number|null|undefined):boolean{
+  return year===idV2.drawYear||year===idV2.drawYear+1;
+}
+
 export function idahoV2Tier(hunt:{id?:string;nrTag?:boolean|null;state:string;species:string;type?:string|null;antlerClass?:string|null;takeMethod?:string|null;tagSeasons?:unknown;huntNumber?:number|null;tagCode?:string|null;oddsLastYear?:number|null;units?:string[];openDate?:Date|string|null;closeDate?:Date|string|null}) {
   if(hunt.state.toUpperCase()==='ID'&&hunt.type?.toUpperCase()==='GENERAL')return idahoGeneralTier(hunt);
-  if(hunt.state.toUpperCase()!=='ID'||hunt.oddsLastYear!==idV2.drawYear||hunt.type?.toUpperCase()!=='CONTROLLED'||
+  if(hunt.state.toUpperCase()!=='ID'||!idahoTableYearOk(hunt.oddsLastYear)||hunt.type?.toUpperCase()!=='CONTROLLED'||
       !['ANTLERED','EITHER'].includes(hunt.antlerClass?.toUpperCase()??''))return null;
   const rules=seasonRules(hunt.tagSeasons,hunt.species);
   const seasons=sortedSeasons(hunt.tagSeasons).filter(s=>!/^(?:[AB] tag · )?(?:antlerless|cow|doe)/i.test(s.sex));
@@ -52,7 +60,7 @@ export function idahoV2Tier(hunt:{id?:string;nrTag?:boolean|null;state:string;sp
     ? row.animalSourceHunt===code ? `The sample-adjusted antler share is ${row.animalSharePct}% from this hunt's own harvest.` : `The sample-adjusted antler share is ${row.animalSharePct}% from hunt ${row.animalSourceHunt} in the same unit, because this hunt has no harvest of its own yet; it can differ from this hunt.`
     : 'Comparable antler-share evidence was unavailable and received a neutral input.';
   return {score:row.tier as TrophyScore,tier:ID_V2_TIER[row.tier],
-    reason:`Ranks ${row.rank} of ${row.of} Idaho controlled ${hunt.species.toLowerCase()} hunts on demand${typeof row.applications==='number'?` (${row.applications.toLocaleString('en-US')} applications last draw)`:''}, reported antler context, named sources, county records and modest season timing; tag quota and draw odds are not used; provisional.${row.orderedAbove?` Ranked above hunt ${row.orderedAbove}, the same units and weapon earlier in the season.`:''} ${animalContext} Demand and harvest context do not measure genetics.`};
+    reason:`${hunt.oddsLastYear===idV2.drawYear?'':`Ranked on the ${idV2.drawYear} draw; the ${hunt.oddsLastYear} draw is not ranked yet. `}Ranks ${row.rank} of ${row.of} Idaho controlled ${hunt.species.toLowerCase()} hunts on demand${typeof row.applications==='number'?` (${row.applications.toLocaleString('en-US')} applications in ${idV2.drawYear})`:''}, reported antler context, named sources, county records and modest season timing; tag quota and draw odds are not used; provisional.${row.orderedAbove?` Ranked above hunt ${row.orderedAbove}, the same units and weapon earlier in the season.`:''} ${animalContext} Demand and harvest context do not measure genetics.`};
 }
 
 /** Hunt-specific trophy exceptions below are pinned to the draw year they were reviewed

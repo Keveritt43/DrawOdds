@@ -65,7 +65,9 @@ test('Idaho no-quota tiers match Unit 54 hunts and exclude quota from the result
   assert.match(trophyForUnit(h,'40').reason,/Ranks \d+ of 109 Idaho controlled deer hunts/);
   assert.equal(trophyHuntEvidence(h,80).provisional,true);
   assert.match(trophyHuntEvidence(h,80).reason,/sample-adjusted antler share/);
-  assert.equal(idahoV2Tier({...h,oddsLastYear:2027}),null,'a new draw year falls back until the table is regenerated');
+  // Nov 29: the next draw year keeps the table tier and says it is unranked; two years on falls back.
+  assert.match(idahoV2Tier({...h,oddsLastYear:2027})!.reason,/^Ranked on the 2026 draw; the 2027 draw is not ranked yet\./);
+  assert.equal(idahoV2Tier({...h,oddsLastYear:2028}),null);
   assert.equal(idahoV2Tier({...h,species:'ELK'}),null);
   assert.equal(idahoV2Tier({...h,state:'CO'}),null);
 });
