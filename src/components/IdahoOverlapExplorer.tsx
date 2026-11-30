@@ -111,7 +111,7 @@ export function IdahoOverlapExplorer({unit,sharedMap,open,onOpenChange,state='ID
  const selected=(options.remote?1:0)|(options.high?2:0)|(options.steep?4:0);
  const visibleCategories=selected ? Object.keys(terrainColors).map(Number).filter(n=>n<8 && (n&selected)===n && (!options.matchAll || n===selected)) : options.fire!=='none'?[8]:[];
  return <details id="terrain-overlap" open={open} onToggle={e=>onOpenChange(e.currentTarget.open)} style={{margin:'16px 0'}}>
-  <summary className="explore-summary"><b>Explore terrain, wildfire and conditions</b></summary><IdahoConditionsAge />
+  <summary className="explore-summary"><b>Explore terrain, wildfire and conditions</b></summary><IdahoConditionsAge droughtDate={meta.droughtDate} snapshot={meta.snapshot} includeAccessSites={state==='ID'} />
   <p className="small muted">Choose map layers and terrain conditions for Unit {unit}. Dates and sources appear beside each layer. NOAA snowpack is a separate current-service layer.</p>
   {state==='CO'&&<p className="small muted">Colorado terrain uses CPW unit boundaries, BLM surface management, USGS elevation and mapped USGS, BLM and Forest Service routes. Mapped routes may be missing, private, closed or seasonal; public management does not establish hunting access. Terrain is an approximate 100-meter snapshot, not a measure of hunting pressure.</p>}
   <div style={{display:'flex',gap:8,flexWrap:'wrap',margin:'10px 0'}}><button type="button" className="btn small" onClick={saveView}>Save view</button>{saved && <button type="button" className="btn small" onClick={loadView}>Restore saved view</button>}<button type="button" className="btn small" onClick={shareView}>Share view</button></div>

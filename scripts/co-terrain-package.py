@@ -29,6 +29,9 @@ for unit in sorted(expected,key=int):
  if weatherdata['drought']['type']!='FeatureCollection' or any(f['properties']['level'] not in range(5) for f in weatherdata['drought']['features']):raise ValueError((unit,'drought'))
  snow=weatherdata.get('snow');station=weatherdata.get('station')
  if bool(snow)!=bool(station) or (snow and snow['distance']>35):raise ValueError((unit,'station'))
+ if snow and snow.get('current'):
+  current=snow['current']
+  if not ('2026-11-16'<=current['date']<='2026-11-23') or not isinstance(current['swe'],(int,float)) or current['swe']<0:raise ValueError((unit,'station observation'))
  if not 0<=estimate['remoteHighAcres']<=min(estimate['remoteAcres'],estimate['highAcres'])<=estimate['publicAcres']:raise ValueError((unit,'terrain totals'))
  ownership=landdata['units'][unit]['ownership'];eligible={'BLM','BOR','USFS_NG','STA','USFS_LU','USFS','BLM_LU'}
  baseline=landdata['units'][unit]['acres']*sum(ownership.get(k,0) for k in eligible)/100
@@ -36,7 +39,7 @@ for unit in sorted(expected,key=int):
  data[unit]={'corners':meta['corners'],'width':meta['width'],'height':meta['height'],'pngSha256':meta['maskSha256']}
  estimatesources={name:hashlib.sha256((pilot/f'{unit}-{name}.json').read_bytes()).hexdigest() for name in estimate['routes']}
  estimatesources['elevation']=hashlib.sha256((pilot/f'{unit}-elev.tif').read_bytes()).hexdigest()
- summaries[unit]={**estimate,'inputs':estimatesources}
+ summaries[unit]={**estimate,'inputs':estimatesources,'maskSha256':meta['maskSha256'],'fireSha256':meta['fireSha256'],'weatherSha256':hashlib.sha256(weather.read_bytes()).hexdigest()}
 if set(fire_provenance)!=set(map(str,range(2010,2027))):raise ValueError('incomplete wildfire years')
 target=pathlib.Path('public/colorado-fire');target.mkdir(parents=True,exist_ok=True)
 visual=pathlib.Path('public/colorado-visual');visual.mkdir(parents=True,exist_ok=True)
