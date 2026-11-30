@@ -53,7 +53,7 @@ export async function CoUnitPage({ name }: { name: string }) {
         {herds.ELK ? ` · Elk herd ${herds.ELK}` : ''}
       </p>
       <CoLand units={[name]} />
-      <ColoradoUnitExplorerMap unit={name} nr={nr} savedUnits={[...fav.units]} signedIn={fav.signedIn} />
+      {!/^[SG]/.test(name) && <ColoradoUnitExplorerMap unit={name} nr={nr} savedUnits={[...fav.units]} signedIn={fav.signedIn} />}
       <CoUnitReports units={[name]} hunts={hunts.map(withCoHarvestCoverage)} points={pts} />
       {!/^[SG]/.test(name) && <CoUnitSeasonHunters units={[name]} />}
       <h2>Hunt Licenses</h2>
