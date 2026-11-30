@@ -2,6 +2,7 @@ import { withCoHarvestCoverage } from '@/lib/coHarvestCoverage';
 import { coSpecial } from '@/lib/coSpecial';
 import { specialPersonalOdds, specialOddsBasis } from '@/lib/coSpecialPoints';
 import { CoLand } from "@/components/CoLand";
+import { ColoradoUnitExplorerMap } from '@/components/ColoradoUnitExplorerMap';
 import { CoUnitSeasonHunters } from "@/components/CoUnitSeasonHunters";
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -52,6 +53,7 @@ export async function CoUnitPage({ name }: { name: string }) {
         {herds.ELK ? ` · Elk herd ${herds.ELK}` : ''}
       </p>
       <CoLand units={[name]} />
+      <ColoradoUnitExplorerMap unit={name} nr={nr} savedUnits={[...fav.units]} signedIn={fav.signedIn} />
       <CoUnitReports units={[name]} hunts={hunts.map(withCoHarvestCoverage)} points={pts} />
       {!/^[SG]/.test(name) && <CoUnitSeasonHunters units={[name]} />}
       <h2>Hunt Licenses</h2>

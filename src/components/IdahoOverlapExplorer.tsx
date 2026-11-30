@@ -6,16 +6,18 @@ import 'maplibre-gl/dist/maplibre-gl.css';
 import grids from '../../data/id-fire-grid.json';
 import { idConditionsUnit } from '@/lib/idConditions';
 import { onStyleReady } from '@/lib/basemap';
-import { FIRE_PERIODS, type IdahoFirePeriod } from '@/lib/idFire';
+import { FIRE_PERIODS, firePeriodsFor, type IdahoFirePeriod } from '@/lib/idFire';
 import { idTerrainCategory, type OverlapOptions } from '@/lib/idFireMask';
 import { FIRE_BANDS } from './IdahoConditionsCharts';
 import { readExplorerView, writeExplorerView, type ExplorerView } from '@/lib/idExplorerView';
+import { explorerGrid } from '@/lib/explorerGrid';
 import visualMeta from '../../data/id-visual-meta.json';
+import coMeta from '../../data/co-terrain-meta.json';
 
-type Grid={corners:number[][];width:number;height:number;pngSha256:string};
+export type ExplorerGrid={corners:number[][];width:number;height:number;pngSha256:string};
 type Pixels={data:Uint8ClampedArray;width:number;height:number};
-type Weather={drought:GeoJSON.FeatureCollection;station:{longitude:number;latitude:number}|null};
-const gridByUnit=grids as Record<string,Grid>;
+type Weather={drought:GeoJSON.FeatureCollection;station:{longitude:number;latitude:number}|null;snow?:{station:string;distance:number;current:{date:string;swe:number;percent:number|null}|null}|null};
+const gridByUnit=grids as Record<string,ExplorerGrid>;
 const EMPTY:GeoJSON.FeatureCollection={type:'FeatureCollection',features:[]};
 const snowLegend=[['0.04–0.20','#80a5c0'],['0.20–0.39','#5f7eb5'],['0.39–0.98','#4448ab'],['0.98–2','#462ca7'],['2–3.9','#501490'],['3.9–5.9','#8722a4'],['5.9–9.8','#9b3394'],['9.8–20','#bd589a'],['20–30','#bd7290'],['30–39','#c38e96'],['39–79','#b39e99']];
 const droughtLegend=[['D0 · Abnormally dry','#ffff00'],['D1 · Moderate','#fcd37f'],['D2 · Severe','#ffaa00'],['D3 · Extreme','#e60000'],['D4 · Exceptional','#730000']];
@@ -23,8 +25,8 @@ const terrainColors:Record<number,string>={1:'#35d5f0',2:'#bc85ff',3:'#397fff',4
 const terrainLabels:Record<number,string>={1:'Remote',2:'Above 9,000 ft',3:'Remote + above 9,000 ft',4:'Steep',5:'Remote + steep',6:'Above 9,000 ft + steep',7:'All three conditions',8:'Selected fire period'};
 
 /** One unit at a time. Fire, drought and a real station are independent dated overlays. */
-export function IdahoOverlapExplorer({unit,sharedMap,open,onOpenChange}:{unit:string;sharedMap:maplibregl.Map|null;open:boolean;onOpenChange:(open:boolean)=>void}) {
- const grid=gridByUnit[unit],map=useRef<maplibregl.Map|null>(null);
+export function IdahoOverlapExplorer({unit,sharedMap,open,onOpenChange,state='ID',gridOverride}:{unit:string;sharedMap:maplibregl.Map|null;open:boolean;onOpenChange:(open:boolean)=>void;state?:'ID'|'CO';gridOverride?:ExplorerGrid}) {
+ const grid=explorerGrid(state,unit,gridByUnit,gridOverride),map=useRef<maplibregl.Map|null>(null);
  const [ready,setReady]=useState(false),[pixels,setPixels]=useState<Pixels|null>(null),[weather,setWeather]=useState<Weather|null>(null),[error,setError]=useState(''),[matched,setMatched]=useState<number|null>(null);
  const [showFire,setShowFire]=useState(true),[showDrought,setShowDrought]=useState(false),[showSnow,setShowSnow]=useState(false),[showSnowpack,setShowSnowpack]=useState(false);
  const [snowTime,setSnowTime]=useState<string|null>(null),[snowError,setSnowError]=useState(false);
@@ -32,12 +34,17 @@ export function IdahoOverlapExplorer({unit,sharedMap,open,onOpenChange}:{unit:st
  const [saved,setSaved]=useState(false),[message,setMessage]=useState(''),[shareLink,setShareLink]=useState('');
  const applyView=(v:ExplorerView)=>{setShowFire(v.fire);setShowDrought(v.drought);setShowSnowpack(v.snowpack);setShowSnow(v.station);setOptions(v.terrain);};
  const view:ExplorerView={fire:showFire,drought:showDrought,snowpack:showSnowpack,station:showSnow,terrain:options};
- useEffect(()=>{const v=readExplorerView(window.location.search);if(v){applyView(v);onOpenChange(true);}else if(window.location.hash==='#terrain-overlap')onOpenChange(true);try{setSaved(!!localStorage.getItem('id-explorer:'+unit));}catch{setSaved(false);}},[unit,onOpenChange]);
- const saveView=()=>{try{localStorage.setItem('id-explorer:'+unit,writeExplorerView(view));setSaved(true);setMessage('View saved on this device.');}catch{setMessage('Could not save on this device.');}};
- const loadView=()=>{try{const v=readExplorerView(localStorage.getItem('id-explorer:'+unit)??'');if(!v)throw Error();applyView(v);setMessage('Saved view restored.');}catch{setMessage('Saved view is unavailable.');}};
+ useEffect(()=>{const v=readExplorerView(window.location.search);if(v){applyView(v);onOpenChange(true);}else if(window.location.hash==='#terrain-overlap')onOpenChange(true);try{setSaved(!!localStorage.getItem(`${state.toLowerCase()}-explorer:`+unit));}catch{setSaved(false);}},[unit,state,onOpenChange]);
+ const saveView=()=>{try{localStorage.setItem(`${state.toLowerCase()}-explorer:`+unit,writeExplorerView(view));setSaved(true);setMessage('View saved on this device.');}catch{setMessage('Could not save on this device.');}};
+ const loadView=()=>{try{const v=readExplorerView(localStorage.getItem(`${state.toLowerCase()}-explorer:`+unit)??'');if(!v)throw Error();applyView(v);setMessage('Saved view restored.');}catch{setMessage('Saved view is unavailable.');}};
  const shareView=async()=>{const u=new URL(window.location.href);const current=new URLSearchParams(writeExplorerView(view));for(const [key,value] of current)u.searchParams.set(key,value);u.hash='terrain-overlap';const link=u.toString();setShareLink(link);try{await navigator.clipboard.writeText(link);setMessage('Link copied.');}catch{setMessage('Copy the link below to share this view.');}};
  const hasTerrain=options.remote||options.high||options.steep||options.fire!=='none';
- const snow=idConditionsUnit(unit)?.snow;
+ const snow=state==='ID'?idConditionsUnit(unit)?.snow:weather?.snow;
+ const prefix=state==='CO'?'colorado':'idaho';
+ const meta=state==='CO'?coMeta:visualMeta;
+ const year=Number(meta.snapshot.slice(0,4));
+ const periods=state==='CO'?firePeriodsFor(year):FIRE_PERIODS;
+ const bands=state==='CO'?[{id:'4',label:`${year} · snapshot year`,color:'#db302f'},{id:'3',label:`${year-4}–${year-1} · 1–4 years`,color:'#f18b1c'},{id:'2',label:`${year-10}–${year-5} · 5–10 years`,color:'#2ca759'},{id:'1',label:`2010–${year-11} · 11+ years`,color:'#edcc38'}]:FIRE_BANDS;
  useEffect(()=>{
   if(!open||!grid||!sharedMap)return;
   setMatched(null);setError('');let cancelled=false;
@@ -52,7 +59,7 @@ export function IdahoOverlapExplorer({unit,sharedMap,open,onOpenChange}:{unit:st
    m.addSource('drought',{type:'geojson',data:EMPTY});
    m.addLayer({id:'drought-fill',type:'fill',source:'drought',layout:{visibility:'none'},paint:{'fill-color':['match',['get','level'],0,'#ffff00',1,'#fcd37f',2,'#ffaa00',3,'#e60000',4,'#730000','#999'],'fill-opacity':0.38}},'units-line');
    m.addLayer({id:'drought-outline',type:'line',source:'drought',layout:{visibility:'none'},paint:{'line-color':['match',['get','level'],0,'#c7a900',1,'#df9d2a',2,'#e87900',3,'#c10000',4,'#730000','#999'],'line-width':1.2,'line-opacity':0.8}},'units-line');
-   m.addSource('wildfire',{type:'image',url:`/idaho-visual/${encodeURIComponent(unit)}.png`,coordinates:grid.corners as [[number,number],[number,number],[number,number],[number,number]]});
+   m.addSource('wildfire',{type:'image',url:`/${prefix}-visual/${encodeURIComponent(unit)}.png`,coordinates:grid.corners as [[number,number],[number,number],[number,number],[number,number]]});
    m.addLayer({id:'wildfire-fill',type:'raster',source:'wildfire',paint:{'raster-opacity':0.85,'raster-fade-duration':0}},'units-line');
    m.addSource('snow-station',{type:'geojson',data:EMPTY});
    m.addLayer({id:'snow-station-circle',type:'circle',source:'snow-station',layout:{visibility:'none'},paint:{'circle-radius':8,'circle-color':['case',['==',['get','percent'],-1],'#777',['<',['get','percent'],80],'#ef7d25',['<=',['get','percent'],120],'#7bbbe0','#1461a5'],'circle-stroke-color':'#fff','circle-stroke-width':2}});
@@ -60,10 +67,10 @@ export function IdahoOverlapExplorer({unit,sharedMap,open,onOpenChange}:{unit:st
    setReady(true);
   });
   const img=new Image();img.onload=()=>{if(cancelled)return;try {const c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;const ctx=c.getContext('2d',{willReadFrequently:true});if(!ctx)throw Error('Canvas unavailable');ctx.drawImage(img,0,0);setPixels({data:ctx.getImageData(0,0,c.width,c.height).data,width:c.width,height:c.height});} catch {setError('Could not read this unit’s terrain data.');}};
-  img.onerror=()=>{if(!cancelled)setError('Could not load this unit’s terrain data.');};img.src=`/idaho-fire/${encodeURIComponent(unit)}.png`;
-  void fetch(`/idaho-visual/${encodeURIComponent(unit)}.json`).then(r=>{if(!r.ok)throw Error('Map data unavailable');return r.json() as Promise<Weather>;}).then(data=>{if(!cancelled)setWeather(data);}).catch(()=>{if(!cancelled)setError('Drought and snow station map data are unavailable.');});
+  img.onerror=()=>{if(!cancelled)setError('Could not load this unit’s terrain data.');};img.src=`/${prefix}-fire/${encodeURIComponent(unit)}.png`;
+  void fetch(`/${prefix}-visual/${encodeURIComponent(unit)}.json`).then(r=>{if(!r.ok)throw Error('Map data unavailable');return r.json() as Promise<Weather>;}).then(data=>{if(!cancelled)setWeather(data);}).catch(()=>{if(!cancelled)setError('Drought and snow station map data are unavailable.');});
   return ()=>{cancelled=true;setReady(false);setPixels(null);setWeather(null);map.current=null;m.off('error',onError);for(const id of ['qualifying','snow-station-label','snow-station-circle','wildfire-fill','drought-outline','drought-fill','noaa-snow-layer'])if(m.getLayer(id))m.removeLayer(id);for(const id of ['qualifying','snow-station','wildfire','drought','noaa-snow'])if(m.getSource(id))m.removeSource(id);};
- },[open,unit,grid,sharedMap]);
+ },[open,unit,grid,sharedMap,prefix]);
  useEffect(()=>{
   const m=map.current;if(!ready||!m)return;
   m.setLayoutProperty('wildfire-fill','visibility',showFire?'visible':'none');
@@ -106,29 +113,30 @@ export function IdahoOverlapExplorer({unit,sharedMap,open,onOpenChange}:{unit:st
  return <details id="terrain-overlap" open={open} onToggle={e=>onOpenChange(e.currentTarget.open)} style={{margin:'16px 0'}}>
   <summary className="explore-summary"><b>Explore terrain, wildfire and conditions</b></summary><IdahoConditionsAge />
   <p className="small muted">Choose map layers and terrain conditions for Unit {unit}. Dates and sources appear beside each layer. NOAA snowpack is a separate current-service layer.</p>
+  {state==='CO'&&<p className="small muted">Colorado terrain uses CPW unit boundaries, BLM surface management, USGS elevation and mapped USGS, BLM and Forest Service routes. Mapped routes may be missing, private, closed or seasonal; public management does not establish hunting access. Terrain is an approximate 100-meter snapshot, not a measure of hunting pressure.</p>}
   <div style={{display:'flex',gap:8,flexWrap:'wrap',margin:'10px 0'}}><button type="button" className="btn small" onClick={saveView}>Save view</button>{saved && <button type="button" className="btn small" onClick={loadView}>Restore saved view</button>}<button type="button" className="btn small" onClick={shareView}>Share view</button></div>
   <p className="small muted">Save one view per unit on this device, or share a link to its layer and terrain settings. Map position is not saved.</p>
   {message && <p className="small" role="status">{message}</p>}{shareLink && <label className="small">Share link <input readOnly value={shareLink} onFocus={e=>e.currentTarget.select()} style={{width:'100%'}} /></label>}
   <b>Map layers</b><div className="checks2" style={{display:'flex',flexWrap:'wrap',gap:12,margin:'8px 0'}}>
-   <label><input type="checkbox" checked={showFire} onChange={e=>setShowFire(e.target.checked)}/> Wildfire age · mapped {visualMeta.fireCoverage} (snapshot {visualMeta.snapshot})</label>
-   <label><input type="checkbox" checked={showDrought} onChange={e=>setShowDrought(e.target.checked)}/> Drought categories · {visualMeta.droughtDate}</label>
+   <label><input type="checkbox" checked={showFire} onChange={e=>setShowFire(e.target.checked)}/> Wildfire age · mapped {meta.fireCoverage} (snapshot {meta.snapshot})</label>
+   <label><input type="checkbox" checked={showDrought} onChange={e=>setShowDrought(e.target.checked)}/> Drought categories · {meta.droughtDate}</label>
    <label><input type="checkbox" checked={showSnowpack} onChange={e=>setShowSnowpack(e.target.checked)}/> Snowpack (NOAA model)</label>
    <label><input type="checkbox" checked={showSnow} onChange={e=>setShowSnow(e.target.checked)}/> Nearby snow station · {snow?.current?.date ?? 'no recent reading'}</label>
   </div>
-  {showFire && <div className="small" aria-label="Wildfire age legend" style={{display:'flex',flexWrap:'wrap',gap:10,margin:'8px 0'}}>{FIRE_BANDS.map(b=><span key={b.id}><span aria-hidden="true" style={{display:'inline-block',background:b.color,width:12,height:12,marginRight:4}}/>{b.label}</span>)}</div>}
+  {showFire && <div className="small" aria-label="Wildfire age legend" style={{display:'flex',flexWrap:'wrap',gap:10,margin:'8px 0'}}>{bands.map(b=><span key={b.id}><span aria-hidden="true" style={{display:'inline-block',background:b.color,width:12,height:12,marginRight:4}}/>{b.label}</span>)}</div>}
   {showDrought && <div className="small" aria-label="Drought category legend" style={{display:'flex',flexWrap:'wrap',gap:10,margin:'8px 0'}}>{droughtLegend.map(([label,color])=><span key={label}><span aria-hidden="true" style={{display:'inline-block',background:color,width:12,height:12,marginRight:4}}/>{label}</span>)}</div>}
   {showSnowpack && <><p className="small muted">NOAA modeled snow water equivalent, inches of water in the snow, approximately 1-km resolution. {snowError ? 'The NOAA layer or its timestamp is unavailable; check NOAA before relying on this layer.' : snowTime ? `Model valid: ${snowTime}.` : 'Checking model timestamp…'} The layer is supplied by NOAA and can be delayed or unavailable; 0–0.04 in is transparent; transparent areas may have little snow or no data. Wildfire and drought are drawn above it.</p><div className="small" aria-label="Modeled snow water equivalent legend in inches" style={{display:'flex',flexWrap:'wrap',gap:10,margin:'8px 0'}}>{snowLegend.map(([label,color])=><span key={label}><span aria-hidden="true" style={{display:'inline-block',background:color,width:12,height:12,marginRight:4}}/>{label} in</span>)}</div></>}
-  {showSnow && <p className="small muted">{snow ? `${snow.station} · ${snow.current ? `${snow.current.date}: ${snow.current.swe} in snow water equivalent${snow.current.percent===null?' (median unavailable)':` · ${snow.current.percent}% of the same-date 1991–2020 median`}`:'no recent reading'}. The dot is a station, not snow cover across the unit. Orange is below 80% of median, light blue is 80–120%, dark blue is above 120%, and gray means the median is unavailable.`:'No active Idaho snow station within 35 miles of the unit center.'}</p>}
+  {showSnow && <p className="small muted">{state==='CO'&&!weather?'Station information is loading or unavailable.':snow ? `${snow.station} · ${snow.current ? `${snow.current.date}: ${snow.current.swe} in snow water equivalent${snow.current.percent===null?' (median unavailable)':` · ${snow.current.percent}% of the same-date 1991–2020 median`}`:'no recent reading'}. The dot is a station, not snow cover across the unit. Orange is below 80% of median, light blue is 80–120%, dark blue is above 120%, and gray means the median is unavailable.`:`No active ${state==='CO'?'Colorado':'Idaho'} snow station within 35 miles of the unit center.`}</p>}
   <b>Find overlapping terrain</b><div className="checks2" style={{display:'flex',flexWrap:'wrap',gap:12,margin:'8px 0'}}>
    <label><input type="checkbox" checked={options.remote} onChange={e=>setOptions({...options,remote:e.target.checked})}/> More than 1 mile from mapped roads and motorized trails</label>
    <label><input type="checkbox" checked={options.high} onChange={e=>setOptions({...options,high:e.target.checked})}/> Above 9,000 feet</label>
    <label><input type="checkbox" checked={options.steep} onChange={e=>setOptions({...options,steep:e.target.checked})}/> Slope 20° or steeper</label>
   </div>
   {selected!==0 && <label style={{display:'block',margin:'8px 0'}}><input type="checkbox" checked={!!options.matchAll} onChange={e=>setOptions({...options,matchAll:e.target.checked})}/> Show only areas matching every selected terrain condition</label>}
-  <label style={{display:'block'}}>Within a mapped wildfire perimeter <select value={options.fire} onChange={e=>setOptions({...options,fire:e.target.value as IdahoFirePeriod|'none'})}><option value="none">Any fire history</option>{(Object.entries(FIRE_PERIODS) as [IdahoFirePeriod,string][]).map(([k,label])=><option key={k} value={k}>{label}</option>)}</select></label>
+  <label style={{display:'block'}}>Within a mapped wildfire perimeter <select value={options.fire} onChange={e=>setOptions({...options,fire:e.target.value as IdahoFirePeriod|'none'})}><option value="none">Any fire history</option>{(Object.entries(periods) as [IdahoFirePeriod,string][]).map(([k,label])=><option key={k} value={k}>{label}</option>)}</select></label>
   {hasTerrain && <><div className="small" aria-label="Terrain conditions legend" style={{display:'flex',flexWrap:'wrap',gap:10,margin:'8px 0'}}>{visibleCategories.map(id=><span key={id}><span aria-hidden="true" style={{display:'inline-block',background:terrainColors[id],width:12,height:12,marginRight:4}}/>{terrainLabels[id]}</span>)}</div><p className="small muted">Colors show selected conditions on public-managed cells; combined labels show where conditions overlap. {options.matchAll?'Only areas meeting every selected terrain condition are shown.':'Areas meeting any selected terrain condition are shown.'} {options.fire!=='none'?'The selected fire period restricts the displayed terrain. ':''}Terrain colors are translucent and can blend with fire, drought or snow colors underneath.</p></>}
   {error && <p role="alert">{error}</p>}
   {open && hasTerrain && matched===0 && <p className="small muted">No mapped areas meet these settings in this unit.</p>}
-  <p className="small muted">Fire age colors show the most recent mapped perimeter in each 100-m cell, not habitat productivity. Fire records cover {visualMeta.fireCoverage} and are incomplete; perimeters can include unburned and private land. Drought shows {visualMeta.droughtDate} categories; its colors can be covered by wildfire. The <a href="https://mapservices.weather.noaa.gov/raster/rest/services/snow/NOHRSC_Snow_Analysis/MapServer">NOAA snow layer</a> is modeled water in snow, not measured snow depth; the station is a separate point observation. Routes and public management do not establish legal access. Check current maps, closures and regulations.</p>
+  <p className="small muted">Fire age colors show the most recent mapped perimeter in each 100-m cell, not habitat productivity. Fire records cover {meta.fireCoverage} and are incomplete; perimeters can include unburned and private land. Drought shows {meta.droughtDate} categories; its colors can be covered by wildfire. The <a href="https://mapservices.weather.noaa.gov/raster/rest/services/snow/NOHRSC_Snow_Analysis/MapServer">NOAA snow layer</a> is modeled water in snow, not measured snow depth; the station is a separate point observation. Routes and public management do not establish legal access. Check current maps, closures and regulations.</p>
  </details>;
 }
