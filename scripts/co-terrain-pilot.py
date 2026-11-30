@@ -1,0 +1,168 @@
+"""Build a review-only Colorado GMU terrain pilot; no database or sync operations.
+
+Inputs are cached CPW GMUs and Colorado BLM SMA GeoJSON from build-co-land.py.
+Source routes are checked against ArcGIS object IDs before use. Outputs are
+intermediate, not a production-ready or complete wildfire/terrain package.
+"""
+import concurrent.futures, hashlib, json, math, pathlib, sys, time
+sys.path.insert(0, str(pathlib.Path('out/geodeps').resolve()))
+import numpy as np, rasterio, requests
+from pyproj import Transformer
+from rasterio.features import rasterize
+from shapely.geometry import shape, mapping
+from shapely import STRtree, make_valid, union_all
+
+if len(sys.argv) < 3:
+    raise SystemExit('Usage: co-terrain-pilot.py <cached-co-land-directory> <GMU> [GMU ...]')
+inputs = pathlib.Path(sys.argv[1])
+root = pathlib.Path('out/co-terrain-pilot'); root.mkdir(parents=True, exist_ok=True)
+session = requests.Session()
+to_wgs84=Transformer.from_crs(5070,4326,always_xy=True)
+
+def get(url, params, raw=False, attempts=4):
+    for attempt in range(attempts):
+        try:
+            response = session.get(url, params=params, timeout=180)
+            response.raise_for_status()
+            if raw: return response.content
+            value = response.json()
+            if 'error' in value: raise ValueError(value['error'])
+            return value
+        except Exception as error:
+            print('retry', url, str(error), flush=True)
+            if attempt == attempts-1: raise
+            time.sleep(2 * (attempt + 1))
+
+landfiles = sorted(inputs.glob('sma-*.json'))
+if not landfiles: raise ValueError('Colorado land source cache missing')
+land = [f for p in landfiles for f in json.loads(p.read_text(encoding='utf8'))['features'] if f.get('geometry')]
+polys = [make_valid(shape(f['geometry'])) for f in land]
+tree = STRtree(polys)
+units = json.loads((inputs/'gmu.json').read_text(encoding='utf8'))['features']
+# Exclude military, national parks, refuges and unknowns: public management is
+# not proof of access. Review against the Idaho source categories before release.
+public = {'BLM','BOR','USFS_NG','STA','USFS_LU','USFS','BLM_LU'}
+sources = [
+ ('usgs3','https://carto-wfs.nationalmap.gov/arcgis/rest/services/transportation/MapServer/3','1=1'),
+ ('usgs4','https://carto-wfs.nationalmap.gov/arcgis/rest/services/transportation/MapServer/4','1=1'),
+ ('usgs5','https://carto-wfs.nationalmap.gov/arcgis/rest/services/transportation/MapServer/5','1=1'),
+ ('usgs7','https://carto-wfs.nationalmap.gov/arcgis/rest/services/transportation/MapServer/7','1=1'),
+ ('blm','https://services1.arcgis.com/KbxwQRRfWyEYLgp4/arcgis/rest/services/BLM_Natl_GTLF_Public_Motorized_Roads/FeatureServer/3','1=1'),
+ ('blmtrail','https://services1.arcgis.com/KbxwQRRfWyEYLgp4/arcgis/rest/services/BLM_Natl_GTLF_Public_Motorized_Trails/FeatureServer/4','1=1'),
+ ('fsroad','https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_MVUM_02/MapServer/4','1=1'),
+ ('fstrail','https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_MVUM_02/MapServer/2',"symbol IN ('5','6','7','8','9','10','11','12','16','1')"),
+]
+
+def routes(name, url, where, bounds, unit):
+    path = root/f'{unit}-{name}.json'
+    if path.exists():
+        cached=json.loads(path.read_text(encoding='utf8'))
+        if cached['source']!=url or cached['where']!=where or cached['ids']!=len(cached['features']) or any(not f.get('geometry') for f in cached['features']):raise ValueError((unit,name,'invalid cached routes'))
+        return cached['features']
+    def ids_for(b,depth=0):
+        x1,y1,x2,y2=b
+        def split():
+            if x2-x1>=y2-y1:
+                mid=(x1+x2)/2;return [(x1,y1,mid,y2),(mid,y1,x2,y2)]
+            mid=(y1+y2)/2;return [(x1,y1,x2,mid),(x1,mid,x2,y2)]
+        # The national local-roads service times out on large envelopes. Query
+        # smaller, overlapping edges and deduplicate the complete source ID set.
+        if name=='usgs7' and max(x2-x1,y2-y1)>25000 and depth<8:
+            parts=split();return ids_for(parts[0],depth+1)|ids_for(parts[1],depth+1)
+        # Source services index WGS84 more reliably than projected envelopes;
+        # densified transformed bounds enclose the entire 5070 query rectangle.
+        geographic=to_wgs84.transform_bounds(*b,densify_pts=21)
+        spatial = {'f':'json','where':where,'geometry':','.join(map(str,geographic)),
+          'geometryType':'esriGeometryEnvelope','inSR':4326,'spatialRel':'esriSpatialRelIntersects','returnIdsOnly':'true'}
+        try:
+            found=get(url+'/query',spatial,attempts=1).get('objectIds') or []
+            if len(found)!=len(set(found)): raise ValueError((unit,name,'duplicate IDs'))
+            return set(found)
+        except requests.RequestException:
+            if depth>=5:raise
+            parts=split()
+            return ids_for(parts[0],depth+1)|ids_for(parts[1],depth+1)
+    ids = sorted(ids_for(bounds))
+    features=[]
+    batchroot=root/'batches';batchroot.mkdir(exist_ok=True)
+    def fetch_chunk(chunk):
+        digest=hashlib.sha256(','.join(map(str,chunk)).encode()).hexdigest()[:16]
+        batch=batchroot/f'{unit}-{name}-{digest}.json'
+        if batch.exists():part=json.loads(batch.read_text(encoding='utf8'))
+        else:
+            try:part=get(url+'/query',{'f':'geojson','objectIds':','.join(map(str,chunk)),
+              'outFields':'objectid','outSR':5070,'returnGeometry':'true','maxAllowableOffset':10},attempts=2)
+            except requests.RequestException:
+                if len(chunk)==1:raise
+                mid=len(chunk)//2;return fetch_chunk(chunk[:mid])+fetch_chunk(chunk[mid:])
+            batch.write_text(json.dumps(part),encoding='utf8')
+        return part.get('features',[])
+    for start in range(0,len(ids),500):features += fetch_chunk(ids[start:start+500])
+    def ident(f):
+        p=f.get('properties') or {}
+        return p.get('objectid',p.get('OBJECTID',p.get('ObjectId',f.get('id'))))
+    found=[ident(f) for f in features]
+    if len(found)!=len(set(found)) or set(found)!=set(ids) or any(not f.get('geometry') for f in features): raise ValueError((unit,name,'source IDs differ or geometry missing'))
+    path.write_text(json.dumps({'source':url,'where':where,'ids':len(ids),'features':features}),encoding='utf8')
+    return features
+
+def run(unit):
+    resultfile=root/f'{unit}-result.json'
+    if resultfile.exists() and (root/f'{unit}-elev.tif').exists():
+        old=json.loads(resultfile.read_text(encoding='utf8'))
+        def intact(name,url,where):
+            p=root/f'{unit}-{name}.json'
+            if name not in old['routes'] or not p.exists():return False
+            cache=json.loads(p.read_text(encoding='utf8'))
+            return cache['source']==url and cache['where']==where and cache['ids']==len(cache['features'])==old['routes'][name] and all(f.get('geometry') for f in cache['features'])
+        if all(intact(name,url,where) for name,url,where in sources):
+            print(unit,'reviewed inputs cached',flush=True);return
+    matches=[f for f in units if str(f['properties']['GMUID'])==unit]
+    if len(matches)!=1: raise ValueError((unit,'unit identity',len(matches)))
+    geometry=make_valid(shape(matches[0]['geometry']))
+    hits=tree.query(geometry,predicate='intersects')
+    known=union_all([polys[i].intersection(geometry) for i in hits])
+    coverage=known.area/geometry.area
+    if not .98<=coverage<=1.01: raise ValueError((unit,'land coverage',coverage))
+    pub=union_all([polys[i].intersection(geometry) for i in hits if land[i]['properties'].get('adm_code') in public])
+    minx,miny,maxx,maxy=geometry.bounds
+    bounds=(minx-1609.344,miny-1609.344,maxx+1609.344,maxy+1609.344)
+    lines=[];counts={}
+    for name,url,where in sources:
+        observations=routes(name,url,where,bounds,unit);counts[name]=len(observations)
+        lines.extend(shape(f['geometry']) for f in observations if f.get('geometry'))
+        print(unit,name,counts[name],flush=True)
+    if not lines: raise ValueError((unit,'no routes'))
+    width=math.ceil((maxx-minx)/100);height=math.ceil((maxy-miny)/100)
+    if max(width,height)>4000: raise ValueError((unit,'grid too large'))
+    tif=root/f'{unit}-elev.tif'
+    if not tif.exists():
+        result=get('https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage',
+          {'f':'json','bbox':','.join(map(str,geometry.bounds)),'bboxSR':5070,'imageSR':5070,
+           'size':f'{width},{height}','format':'tiff','pixelType':'F32','interpolation':'RSP_BilinearInterpolation','noData':'-9999'})
+        tif.write_bytes(get(result['href'],{},raw=True))
+    with rasterio.open(tif) as ds:
+        elev=ds.read(1,masked=True);transform=ds.transform
+        mask=(rasterize([(mapping(pub),1)],out_shape=elev.shape,transform=transform,dtype='uint8').astype(bool) if not pub.is_empty else np.zeros(elev.shape,dtype=bool))
+        near=rasterize(((mapping(line.buffer(1609.344)),1) for line in lines),out_shape=elev.shape,transform=transform,dtype='uint8').astype(bool)
+        valid=mask & ~np.ma.getmaskarray(elev) & np.isfinite(elev.data) & (elev.data>-1000)
+        if mask.sum() and valid.sum()/mask.sum()<.99: raise ValueError((unit,'elevation coverage'))
+        cell=abs(transform.a*transform.e)/4046.8564224
+        result={'unit':unit,'landCoverage':coverage,'publicAcres':round(valid.sum()*cell),
+          'remoteAcres':round((valid & ~near).sum()*cell),'highAcres':round((valid & (elev.data>=2743.2)).sum()*cell),
+          'remoteHighAcres':round((valid & ~near & (elev.data>=2743.2)).sum()*cell),'routes':counts}
+    resultfile.write_text(json.dumps(result,indent=2),encoding='utf8')
+    print('PILOT',json.dumps(result),flush=True)
+
+if __name__=='__main__':
+    requested = [str(f['properties']['GMUID']) for f in units] if sys.argv[2:]==['--all'] else sys.argv[2:]
+    failures={}
+    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+        jobs={pool.submit(run,unit):unit for unit in requested}
+        for job in concurrent.futures.as_completed(jobs):
+            try: job.result()
+            except Exception as error:
+                failures[jobs[job]]=str(error);print('FAILED',jobs[job],str(error),flush=True)
+    if failures:
+        (root/'failures.json').write_text(json.dumps(failures,indent=2),encoding='utf8')
+        raise SystemExit(f'{len(failures)} units failed; review and retry')

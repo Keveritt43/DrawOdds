@@ -1,0 +1,1 @@
+{"drought":{"type":"FeatureCollection","features":[{"type":"Feature","properties":{"level":0},"geometry":{"type":"Polygon","coordinates":[[[-103.6883668103266,38.76902311241733],[-103.70012876781547,38.75816002509456],[-103.70026483596982,38.83167347463013],[-103.6883668103266,38.76902311241733]]]}}]},"station":null,"snow":null}
