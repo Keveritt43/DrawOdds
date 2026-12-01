@@ -1,4 +1,5 @@
 'use client';
+import { wyAreaBelongsToSpecies } from '@/lib/wyMapSpecies';
 import { CO_METHODS, CO_SEASONS, matchesCoMapFilters } from '@/lib/coMapFilters';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -110,7 +111,7 @@ const SCALE_NOTE: Record<string, string> = { odds: ' Fixed scale: under 2%, 2-5,
 
 /** `bare`: just the unit on the map (unit pages), no shading or key. `unitSet`: Montana's deer/elk and antelope
  *  districts are different ground stored side by side ("261" and "A320"); draw only the set the page is about. */
-export function UnitMap({ nr, focus, focusUnits, returnHunt, height = '100%', savedUnits = [], signedIn = false, draw = 'DEP', bare = false, migrations = [], coPointsKey = '', unitSet, onMapReady, exploring = false }: { coPointsKey?: string; nr: boolean; focus?: string; focusUnits?: string[]; returnHunt?: string | null; height?: string; savedUnits?: string[]; signedIn?: boolean; draw?: 'DEP' | 'MSG'; bare?: boolean; migrations?: StudyLite[]; unitSet?: 'deer-elk' | 'antelope'; onMapReady?: (map:MlMap|null)=>void; exploring?:boolean }) {
+export function UnitMap({ nr, focus, focusUnits, returnHunt, height = '100%', savedUnits = [], signedIn = false, draw = 'DEP', bare = false, migrations = [], coPointsKey = '', unitSet, onMapReady, exploring = false, wySpeciesPrefix }: { wySpeciesPrefix?: 'A'|'D'|'E'; coPointsKey?: string; nr: boolean; focus?: string; focusUnits?: string[]; returnHunt?: string | null; height?: string; savedUnits?: string[]; signedIn?: boolean; draw?: 'DEP' | 'MSG'; bare?: boolean; migrations?: StudyLite[]; unitSet?: 'deer-elk' | 'antelope'; onMapReady?: (map:MlMap|null)=>void; exploring?:boolean }) {
   const focusKey = (focusUnits ?? []).join(',');
   const [mapObj, setMapObj] = useState<MlMap | null>(null);
   useEffect(()=>{onMapReady?.(mapObj);return ()=>onMapReady?.(null);},[mapObj,onMapReady]);
@@ -265,6 +266,10 @@ export function UnitMap({ nr, focus, focusUnits, returnHunt, height = '100%', sa
           missing: miss,
           labels,
         } = await loadUnits(st.code,coPointsKey).then((d) => {
+          if (st.code === 'WY' && wySpeciesPrefix) {
+            const keepWy = (n: unknown) => wyAreaBelongsToSpecies(n,wySpeciesPrefix);
+            return { ...d, fc: { ...d.fc, features: d.fc.features.filter(f => keepWy(f.properties.name)) }, labels: { ...d.labels, features: d.labels.features.filter(f => keepWy(f.properties.name)).map(f => ({...f, properties: {...f.properties, name: f.properties.name.slice(1)}})) } };
+          }
           if (!unitSet) return d;
           const keep = (n: unknown) => (unitSet === 'antelope') === /^A\d/.test(String(n));
           const fc0 = { ...d.fc, features: d.fc.features.filter((f) => keep(f.properties.name)) };
@@ -338,7 +343,7 @@ export function UnitMap({ nr, focus, focusUnits, returnHunt, height = '100%', sa
       m.remove();
       map.current = null;
     };
-  }, [focus, focusKey]);
+  }, [focus, focusKey, wySpeciesPrefix]);
 
   useEffect(() => {
     if (st.code !== 'CO' || bare || !mapObj) return;

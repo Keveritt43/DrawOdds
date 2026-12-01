@@ -11,6 +11,7 @@ import { int, pct as pct0 } from '@/lib/format';
 import { CHANCE_LABEL, chanceOf } from '@/lib/coOdds';
 import { unitKey } from '@/lib/states';
 import { WyWildernessNote } from '@/components/WyWildernessNote';
+import { WyomingAreaExplorerMap } from '@/components/WyomingAreaExplorerMap';
 import { wyAreaLabel, wyPool, wyTableOdds, WY_POOL_SHORT, WY_UNIT_SPECIES, type WyOddsTable } from '@/lib/wyHunt';
 import { withoutUnvalidatedWyDeerMetrics } from '@/lib/wyDeerMetrics';
 
@@ -47,6 +48,8 @@ export async function WyUnitPage({ name }: { name: string }) {
         <p className="small">{own.filter((o) => o.pct >= 0.5).map((o) => `${OWNER[o.manager] ?? o.manager} ${Math.round(o.pct)}%`).join(' · ')}
           <span className="muted"> · BLM Wyoming surface management; public ownership is not permission to cross private land.</span></p>
       )}
+      <h2>Explore this hunt area</h2>
+      <WyomingAreaExplorerMap area={name} nr={nr} savedUnits={Array.from(fav.units)} signedIn={fav.signedIn} />
       <h2>{hunts.length} {spLabel[0].toUpperCase() + spLabel.slice(1)} License{hunts.length === 1 ? '' : 's'}</h2>
       {!pts.set && nr && <p className="small"><Link href="/account#hunting-preferences">Set your Wyoming points</Link> for odds at your points.</p>}
       <div className="htable-wrap"><table><thead><tr><th aria-label="Save" /><th>License</th><th>Limitations</th><th className="num">Quota</th><th className="num">Your odds ({nr ? `${WY_POOL_SHORT[pool]}, ${p} pts` : 'resident'})</th><th className="num">Hunter success</th></tr></thead>
