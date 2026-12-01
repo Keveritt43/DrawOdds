@@ -26,3 +26,9 @@ test('New Mexico never borrows another state’s terrain grid',()=>{
  assert.equal(explorerGrid('NM','1',idaho,nm),nm);
  assert.equal(explorerGrid('NM','1',idaho,undefined),undefined);
 });
+
+test('Arizona never borrows another state’s terrain grid',()=>{
+ const idaho={'1':{name:'Idaho'}};const arizona={name:'Arizona'};
+ assert.equal(explorerGrid('AZ','1',idaho,arizona),arizona);
+ assert.equal(explorerGrid('AZ','1',idaho,undefined),undefined);
+});

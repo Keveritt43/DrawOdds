@@ -12,8 +12,7 @@ import type { CoScored } from '@/lib/coScores';
 import { AzHuntCard } from '@/components/AzHuntCard';
 import { azPo, AZ_LICENSES } from '@/lib/azHunt';
 import { LandBar } from '@/components/LandBar';
-import { UnitMap } from '@/components/UnitMap';
-import { StateProvider } from '@/components/StateContext';
+import { ArizonaUnitExplorerMap } from '@/components/ArizonaUnitExplorerMap';
 import { SuccessChart, HarvestChart } from '@/components/Charts';
 import type { YearPoint } from '@/lib/history';
 
@@ -79,11 +78,7 @@ export async function AzUnitPage({ name, sp = {} }: { name: string; sp?: SP }) {
         <LandBar shares={own_} />
         <p className="small muted" style={{ marginBottom: 0 }}>Surface manager from BLM&apos;s Surface Management Agency map, measured over this unit. Public ownership is not permission to cross private land; military land is public but closed or open only by permit; state trust land counts as state land.</p>
       </div>
-      <div className="card" style={{ padding: 0, overflow: 'hidden', minHeight: 480 }}>
-        <StateProvider code="AZ">
-          <UnitMap nr={nr} focus={name} height="480px" bare savedUnits={[...fav.units]} signedIn={fav.signedIn} />
-        </StateProvider>
-      </div>
+      <ArizonaUnitExplorerMap unit={name} nr={nr} savedUnits={[...fav.units]} signedIn={fav.signedIn} />
 
       {(deerTrend.length > 1 || elkTrend.length > 1) && <>
         <h2>Hunter Success, Hunts On This Unit Alone</h2>
