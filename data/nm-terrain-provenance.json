@@ -1,0 +1,2804 @@
+{
+  "built": "2026-11-30",
+  "drought": "2026-11-24",
+  "units": 70,
+  "fire": {
+    "2010": {
+      "count": 101,
+      "sha256": "b2e751705b2ea6e5cbc131206432aca1af9c33624be971ebb25d92a3b84c6a7e",
+      "where": "FIRE_YEAR_INT=2010 AND FEATURE_CA LIKE 'Wildfire%'"
+    },
+    "2011": {
+      "count": 244,
+      "sha256": "57814949092b9962304fe98bb24f00bacfb8bf3188d73b637bf1d77c3da3739d",
+      "where": "FIRE_YEAR_INT=2011 AND FEATURE_CA LIKE 'Wildfire%'"
+    },
+    "2012": {
+      "count": 45,
+      "sha256": "d0e8601c4d8b8cea999297d95567d9e7b2f625bef56f140eb106e4f82f4caa37",
+      "where": "FIRE_YEAR_INT=2012 AND FEATURE_CA LIKE 'Wildfire%'"
+    },
+    "2013": {
+      "count": 35,
+      "sha256": "af1e77c03dac4b7c1eb2ef7438191db2f4201c1be04f3525c152c83693f133db",
+      "where": "FIRE_YEAR_INT=2013 AND FEATURE_CA LIKE 'Wildfire%'"
+    },
+    "2014": {
+      "count": 33,
+      "sha256": "789d2a8ac9f8eaac07bd31fb46581493ca79a7ff778516fb5c77a2225083daf2",
+      "where": "FIRE_YEAR_INT=2014 AND FEATURE_CA LIKE 'Wildfire%'"
+    },
+    "2015": {
+      "count": 43,
+      "sha256": "4a22f34c07f8cf0dc7ce9bf3850a056b2dd40775b324b5a3de217791f3405701",
+      "where": "FIRE_YEAR_INT=2015 AND FEATURE_CA LIKE 'Wildfire%'"
+    },
+    "2016": {
+      "count": 96,
+      "sha256": "26669915539667ec6683809ebce8dd6fc84bb8fcb82b5291af44a12c41a57007",
+      "where": "FIRE_YEAR_INT=2016 AND FEATURE_CA LIKE 'Wildfire%'"
+    },
+    "2017": {
+      "count": 64,
+      "sha256": "5c5610809a3e83aa06b1761b48d58ad166c4eab3d911304341113a6180c217dc",
+      "where": "FIRE_YEAR_INT=2017 AND FEATURE_CA LIKE 'Wildfire%'"
+    },
+    "2018": {
+      "count": 83,
+      "sha256": "c7236676e98d1977c8737dee78a7f624067e56790de3517c25ae0ccbd041f83a",
+      "where": "FIRE_YEAR_INT=2018 AND FEATURE_CA LIKE 'Wildfire%'"
+    },
+    "2019": {
+      "count": 66,
+      "sha256": "c4116b842e67b209197bc008fae10d6883256493898cc21435c7e96bf0207b18",
+      "where": "FIRE_YEAR_INT=2019 AND FEATURE_CA LIKE 'Wildfire%'"
+    },
+    "2020": {
+      "count": 78,
+      "sha256": "f82980af9433939430da46ff9fcf3828f4ec1e46e0cbfe9f304e806e373db2b9",
+      "where": "attr_IncidentTypeCategory='WF' AND poly_FeatureCategory IN ('Wildfire Final Fire Perimeter','Wildfire Daily Fire Perimeter') AND attr_FireDiscoveryDateTime >= DATE '2020-01-01 00:00:00' AND attr_FireDiscoveryDateTime < DATE '2021-01-01 00:00:00'"
+    },
+    "2021": {
+      "count": 49,
+      "sha256": "e01008f4901ab7f85c3aafc3496b8aa21bcc7bfa28ee687d93be610818a6bba3",
+      "where": "attr_IncidentTypeCategory='WF' AND poly_FeatureCategory IN ('Wildfire Final Fire Perimeter','Wildfire Daily Fire Perimeter') AND attr_FireDiscoveryDateTime >= DATE '2021-01-01 00:00:00' AND attr_FireDiscoveryDateTime < DATE '2022-01-01 00:00:00'"
+    },
+    "2022": {
+      "count": 134,
+      "sha256": "9ea1b14afa31c47f9e495b134926592ff2f074765ab5a1d0950805caa7278e12",
+      "where": "attr_IncidentTypeCategory='WF' AND poly_FeatureCategory IN ('Wildfire Final Fire Perimeter','Wildfire Daily Fire Perimeter') AND attr_FireDiscoveryDateTime >= DATE '2022-01-01 00:00:00' AND attr_FireDiscoveryDateTime < DATE '2023-01-01 00:00:00'"
+    },
+    "2023": {
+      "count": 142,
+      "sha256": "cab67765f3bf5fc4e50617a9470d14387cedad94a70444eb2872f95c8daec4d1",
+      "where": "attr_IncidentTypeCategory='WF' AND poly_FeatureCategory IN ('Wildfire Final Fire Perimeter','Wildfire Daily Fire Perimeter') AND attr_FireDiscoveryDateTime >= DATE '2023-01-01 00:00:00' AND attr_FireDiscoveryDateTime < DATE '2024-01-01 00:00:00'"
+    },
+    "2024": {
+      "count": 49,
+      "sha256": "472fe9177e1676719bf14a89e3729e8164bc0d05b9ba352227d46aface3d29d2",
+      "where": "attr_IncidentTypeCategory='WF' AND poly_FeatureCategory IN ('Wildfire Final Fire Perimeter','Wildfire Daily Fire Perimeter') AND attr_FireDiscoveryDateTime >= DATE '2024-01-01 00:00:00' AND attr_FireDiscoveryDateTime < DATE '2025-01-01 00:00:00'"
+    },
+    "2025": {
+      "count": 67,
+      "sha256": "24a33ed91fc0cea6924e1740356421a99824f4d1e35e5bc1a5d27be561654da1",
+      "where": "attr_IncidentTypeCategory='WF' AND poly_FeatureCategory IN ('Wildfire Final Fire Perimeter','Wildfire Daily Fire Perimeter') AND attr_FireDiscoveryDateTime >= DATE '2025-01-01 00:00:00' AND attr_FireDiscoveryDateTime < DATE '2026-01-01 00:00:00'"
+    },
+    "2026": {
+      "count": 129,
+      "sha256": "0795426e864e104fb7f41926d7490a48bdff76c9b326fdd442949c49455760df",
+      "where": "attr_IncidentTypeCategory='WF' AND poly_FeatureCategory IN ('Wildfire Final Fire Perimeter','Wildfire Daily Fire Perimeter') AND attr_FireDiscoveryDateTime >= DATE '2026-01-01 00:00:00' AND attr_FireDiscoveryDateTime < DATE '2027-01-01 00:00:00'"
+    }
+  },
+  "weather": {
+    "drought.zip": "25103fd99406ec1575b8d6896599b15fc9eecbed035d383fd8a1bd937cf47e84",
+    "snow.json": "b06a39a1f4b44164b608f42484f5bb55206b290bd80eeea7fa08936c7399cafe",
+    "stations.json": "27d971bac853eb19ecb357038570e70aba5436f234c2a9fa9917993dc1ccc5fd"
+  },
+  "landAndBoundaryInputs": {
+    "nm-gis-5070.json": "cca5330df34151958e50aedee4642d1c045f6ac3b045a8a314bc7f08c1fac6cc",
+    "gmu-areas-5070.json": "66d62e102dac33e2ccc758202c0e3460d64fa3a7a7e80ee24875a9f6bf44b205",
+    "transportation-2026-02.zip": "e9010677c8b71dd056f0c3c78abce656bd2df75b35e914bb94df5e2266bf2d2d"
+  },
+  "sources": {
+    "boundaries": "https://wildlife.dgf.nm.gov/hunting/maps/",
+    "land": "https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1",
+    "elevation": "USGS 3DEP dynamic image service or staged 1-arc-second DEM (https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/)",
+    "routes": "USGS National Transportation Dataset New Mexico statewide archive (February 2026), BLM National Ground Transportation, and USFS Motor Vehicle Use Maps"
+  },
+  "summaries": {
+    "1": {
+      "unit": "1",
+      "elevationSource": "USGS staged 1-arc-second DEM",
+      "ownershipVersion": 4,
+      "landCoverage": 0.9999816811505217,
+      "excludedParkAcres": 0,
+      "publicAcres": 992,
+      "remoteAcres": 5,
+      "highAcres": 0,
+      "remoteHighAcres": 0,
+      "routes": {
+        "usgsArchive": 38509,
+        "blm": 27,
+        "blmtrail": 0,
+        "fsroad": 0,
+        "fstrail": 0
+      },
+      "inputs": {
+        "usgsArchive": "c69b732ab83b1f0ef1700ebb8968327922813a823a7de7df3dc8f692e77c81e5",
+        "blm": "0864d04f62f8fbfc9c814fef3f70fa4d4d791e9b021ad3a5d550608ce5b9110c",
+        "blmtrail": "d1ab40ebe7af6df4cbe9704617a40b2525cfb75c64e11d7cb9bbd9ba3df6ca6e",
+        "fsroad": "707ac9772feea6cb65b5a3cbadb0f6846c6130a6c8d21f2dd295112f401688cd",
+        "fstrail": "1bb4b9ba8d8f03b49528d800ea51bf037d9b8d48c827a8f3284a176e78effb95",
+        "elevation": "ef92bbeda32428979e75ca4023c42ab6e3b0e6bcb41afa4f1999361f37b57262",
+        "elevationTiles": [
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n36w109/USGS_1_n36w109.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n36w110/USGS_1_n36w110.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n37w109/USGS_1_n37w109.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n37w110/USGS_1_n37w110.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n38w109/USGS_1_n38w109.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n38w110/USGS_1_n38w110.tif"
+        ]
+      },
+      "maskSha256": "abe05a85928b5b9c615f4034a5ffd5d7bc6888b7501d0c8765898cd7b19d012f",
+      "fireSha256": "f5239674d380fa07c90f664d7e2f9806c62b8ae7e7b01049ea83bea56a3e9168",
+      "weatherSha256": "f0578582737af311d8c592e6a9fd87eb01a65d550bb0a7e0cd168df84ec7ab1a"
+    },
+    "10": {
+      "unit": "10",
+      "elevationSource": "USGS staged 1-arc-second DEM",
+      "ownershipVersion": 4,
+      "landCoverage": 0.9998691220335002,
+      "excludedParkAcres": 0,
+      "publicAcres": 449301,
+      "remoteAcres": 7959,
+      "highAcres": 701,
+      "remoteHighAcres": 5,
+      "routes": {
+        "usgs3": 195,
+        "usgs4": 169,
+        "usgs5": 1490,
+        "usgs7": 28432,
+        "blm": 1,
+        "blmtrail": 0,
+        "fsroad": 137,
+        "fstrail": 32
+      },
+      "inputs": {
+        "usgs3": "9faf3eec4606a24bf6d92ac979bc7f59e4b11e7390e762b51d0d07e71f7a4b2d",
+        "usgs4": "1ed77dd4df824809bf8480088d443f0d34d2f6203ccd8285f16366ad27de4842",
+        "usgs5": "969f6f8fbeda411aad9c6f84cfe47b387d085ec781275be0e8ba0b8a96b68c1a",
+        "usgs7": "3aee821e6b0f9cf3188b0006cb17f10d04ddfd9dd312facdf1806c538cadd5b6",
+        "blm": "c96dc08e8b6d53b4898021dc8e08eb4cbf06a666de74ed11216e4328d369e3c1",
+        "blmtrail": "d1ab40ebe7af6df4cbe9704617a40b2525cfb75c64e11d7cb9bbd9ba3df6ca6e",
+        "fsroad": "cd338c3aef2bae1fd8a0997eab3c2556d32c1aa7d9273d8acf4aa0c36d42031e",
+        "fstrail": "a5fd6a737bd541e7e521e936a266c1e280a7bcb3138f922f72f624a3fb99255f",
+        "elevation": "01af03f57b5c854f4a0ab372cc21c44859dcd9c6fcf2daf93352595de0e87a83",
+        "elevationTiles": [
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n35w108/USGS_1_n35w108.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n35w109/USGS_1_n35w109.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n35w110/USGS_1_n35w110.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n36w108/USGS_1_n36w108.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n36w109/USGS_1_n36w109.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n36w110/USGS_1_n36w110.tif"
+        ]
+      },
+      "maskSha256": "4231accff94d019e4deb42d66a021e6d10e6a5c7dc5e8514852378e81cda8e66",
+      "fireSha256": "e90c452a25555ac755d89013848cf3ab94ca1586bf7dacf7e690db6951689544",
+      "weatherSha256": "e5727864a406f16f52a58fd3e3cfe56db760440b088cdfa9cad63a0bbca9a1f2"
+    },
+    "11": {
+      "unit": "11",
+      "elevationSource": "USGS staged 1-arc-second DEM",
+      "ownershipVersion": 4,
+      "landCoverage": 0.9998253331982718,
+      "excludedParkAcres": 0,
+      "publicAcres": 153,
+      "remoteAcres": 2,
+      "highAcres": 0,
+      "remoteHighAcres": 0,
+      "routes": {
+        "usgs3": 16,
+        "usgs4": 0,
+        "usgs5": 240,
+        "usgs7": 5244,
+        "blm": 1,
+        "blmtrail": 0,
+        "fsroad": 0,
+        "fstrail": 1
+      },
+      "inputs": {
+        "usgs3": "0953389699d8062c97c6ebfa42388b5bb63e2cc899b7bb96b14fdadf5e2d771b",
+        "usgs4": "e357be614aeed46ff92959ff6f87434f4db924131fb1790c0c7c5c972cf636ff",
+        "usgs5": "ecc8c6bfd2c66153e16a40764c239639fb0aceef6e8df9f933e59565b953e3df",
+        "usgs7": "164d3c9c620cdcee177eb46d092bef7f93906fba3f679659cb58e3cf98c986b9",
+        "blm": "c96dc08e8b6d53b4898021dc8e08eb4cbf06a666de74ed11216e4328d369e3c1",
+        "blmtrail": "d1ab40ebe7af6df4cbe9704617a40b2525cfb75c64e11d7cb9bbd9ba3df6ca6e",
+        "fsroad": "707ac9772feea6cb65b5a3cbadb0f6846c6130a6c8d21f2dd295112f401688cd",
+        "fstrail": "8011a442976a4bebf31abc4fe31c5e56df6be32b90a39baf831aa029c80c6877",
+        "elevation": "7a1ea43164f278ebd52651ab87f18255c43fcc851ffea9476c41e65ced35c657",
+        "elevationTiles": [
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n35w109/USGS_1_n35w109.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n35w110/USGS_1_n35w110.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n36w109/USGS_1_n36w109.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n36w110/USGS_1_n36w110.tif"
+        ]
+      },
+      "maskSha256": "936c61de9ddc483cff478ef776f4ff001510b8d9e7552cd9b950138f86f3e449",
+      "fireSha256": "146adac4055a5b6149955a991f8b4c8e905854e725da7454a180fc2211d387cb",
+      "weatherSha256": "a86607cd2813a6b8bc2ac4ea1dc7dbbae34565ca20040a993dfa6c3bb646c64f"
+    },
+    "12": {
+      "unit": "12",
+      "elevationSource": "USGS staged 1-arc-second DEM",
+      "ownershipVersion": 4,
+      "landCoverage": 0.9998089544378254,
+      "excludedParkAcres": 0,
+      "publicAcres": 642873,
+      "remoteAcres": 86463,
+      "highAcres": 0,
+      "remoteHighAcres": 0,
+      "routes": {
+        "usgs3": 2,
+        "usgs4": 86,
+        "usgs5": 485,
+        "usgs7": 11175,
+        "blm": 15,
+        "blmtrail": 0,
+        "fsroad": 145,
+        "fstrail": 14
+      },
+      "inputs": {
+        "usgs3": "9f2cc8000bb8d43941dea5145c5ef104737b824a8349587db5649772df365ba2",
+        "usgs4": "08806db13ea4ea5487157fd9314a603106b4727c5cb8552994d520b8680dc222",
+        "usgs5": "7f2b0b2536cd76b03d6ff3747fc92883ac750e6aa4a894986655541b0e76f724",
+        "usgs7": "b7e72c195e2e90030692481206cdc5c8ca611e990033d53a25a18c77014648fc",
+        "blm": "a393208a6bcfb6f6c7307595f11a96e9a059d7959c5a84236619dd3288c92fa5",
+        "blmtrail": "d1ab40ebe7af6df4cbe9704617a40b2525cfb75c64e11d7cb9bbd9ba3df6ca6e",
+        "fsroad": "455b4ca53995e4567058740040f47b544c3bb897883c98096d5bb2d5085f64b4",
+        "fstrail": "f986f7087ae54aca333c31dc6a03c7a7ba8d82043744362e0714fd8ac529c975",
+        "elevation": "2d5f983e8b25fb6253c1c47a0108156f6c1bfa1f4f533f58a1c40625d8658a2e",
+        "elevationTiles": [
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n35w108/USGS_1_n35w108.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n35w109/USGS_1_n35w109.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n35w110/USGS_1_n35w110.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n36w108/USGS_1_n36w108.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n36w109/USGS_1_n36w109.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n36w110/USGS_1_n36w110.tif"
+        ]
+      },
+      "maskSha256": "6245cde271b8dc6015cb38a7bb529304036bbd2f17d64e9f60e3e334b6369c8f",
+      "fireSha256": "486fa868fbf5dfe141fc6371788dd67bb5494463a42dd4897c84440455fc7e56",
+      "weatherSha256": "4ed0a149e9e31f68bd0ad719bf40601817559585865317223f07ea30cc9d221d"
+    },
+    "13": {
+      "unit": "13",
+      "elevationSource": "USGS staged 1-arc-second DEM",
+      "ownershipVersion": 4,
+      "landCoverage": 0.9998997830435785,
+      "excludedParkAcres": 0,
+      "publicAcres": 1097696,
+      "remoteAcres": 216515,
+      "highAcres": 3407,
+      "remoteHighAcres": 941,
+      "routes": {
+        "usgs3": 602,
+        "usgs4": 565,
+        "usgs5": 2385,
+        "usgs7": 23677,
+        "blm": 16,
+        "blmtrail": 0,
+        "fsroad": 320,
+        "fstrail": 31
+      },
+      "inputs": {
+        "usgs3": "636cb737e5e525830cc698b5e12feb732ccb7c10bbf4dfbb8f94929630dd4cc9",
+        "usgs4": "d7b09b8db624d7e7138b9b9e57a3231066a46a65a422f0b0b76250df98ec5e24",
+        "usgs5": "59ef879269b3e7c0e6bf2388f51d48679ad05adcab88d548c06f1f7c48d768ef",
+        "usgs7": "64d793a5ee0f6c4e9c2a3d3204743f2ee871e2d532c4e384845d635716a80d35",
+        "blm": "554b0a15f02796c022d598dd08db7fe19005de4e8b41dc19d6a51be874843758",
+        "blmtrail": "d1ab40ebe7af6df4cbe9704617a40b2525cfb75c64e11d7cb9bbd9ba3df6ca6e",
+        "fsroad": "2a54b4299f7eb535eb19619554d8e5a83f5b8cd0a46295ed6f3d88f4ba9d4910",
+        "fstrail": "222354797cb67be635ba0a6e9b7cd6fe240e9c85be4c587d982480eb34327326",
+        "elevation": "f359fc0c2733388c90b4733ac11411e026d450003f6aa161f9b4809d16a60fcc",
+        "elevationTiles": [
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n34w107/USGS_1_n34w107.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n34w108/USGS_1_n34w108.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n34w109/USGS_1_n34w109.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n35w107/USGS_1_n35w107.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n35w108/USGS_1_n35w108.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n35w109/USGS_1_n35w109.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n36w107/USGS_1_n36w107.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n36w108/USGS_1_n36w108.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n36w109/USGS_1_n36w109.tif"
+        ]
+      },
+      "maskSha256": "87fd97b1acd2a77202645929c34eb41495f4374ddbb945cb2a5decabf51921ba",
+      "fireSha256": "caf2ca49239b68ab396c06064c5c66ab1a2a7ae597556bc619b97cfb2e352ec6",
+      "weatherSha256": "ba3b807c0d540eb31a03a5d5f16850eda011913b252f95f6427133fc7db7c47f"
+    },
+    "14": {
+      "unit": "14",
+      "elevationSource": "USGS staged 1-arc-second DEM",
+      "ownershipVersion": 4,
+      "landCoverage": 0.999964225205445,
+      "excludedParkAcres": 0,
+      "publicAcres": 180793,
+      "remoteAcres": 30737,
+      "highAcres": 5263,
+      "remoteHighAcres": 3704,
+      "routes": {
+        "usgs3": 626,
+        "usgs4": 367,
+        "usgs5": 2311,
+        "usgs7": 45033,
+        "blm": 0,
+        "blmtrail": 0,
+        "fsroad": 89,
+        "fstrail": 52
+      },
+      "inputs": {
+        "usgs3": "4833a0f85dea9f67ab7edbaf5d263aa159cd936c51e330f425f718ddf624522a",
+        "usgs4": "a4d33276711e69fb1778c82b5457bfd2388125a7d66aa3443204813bf76a1ba2",
+        "usgs5": "c056a6de8926d8cca2f2d9ba951c9e74eb243ddc1d52415a944e4784afc71988",
+        "usgs7": "60a871a61365c3b654bda3119dbac72aec6b3ef6a73a4d5c6a232fd3bb2ac030",
+        "blm": "48817c53bf7bab3741980f67f16ce5b4407f6abd0135eaef924c585c46044fe6",
+        "blmtrail": "d1ab40ebe7af6df4cbe9704617a40b2525cfb75c64e11d7cb9bbd9ba3df6ca6e",
+        "fsroad": "e6e3cabd72ad6754a925128a157d3b32011d7e0c90cdb42253d593b874e8a356",
+        "fstrail": "6751402fc349985fe25d47406b3166798127569350682fa9d18e32e4ecf3bfd0",
+        "elevation": "4aeba88bd8bcd4b1dee9236be9d0bb22639f0ec7e62a4898f59defb0d02e886a",
+        "elevationTiles": [
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n35w106/USGS_1_n35w106.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n35w107/USGS_1_n35w107.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n36w106/USGS_1_n36w106.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n36w107/USGS_1_n36w107.tif"
+        ]
+      },
+      "maskSha256": "e5450fb24366d5c84ab4474d50cbb34f7c16e8f5031514db68325fca52712e8a",
+      "fireSha256": "45f12153a36e7f6bf1f10891a39884fd3956286be743c135a1c2fb8374f6f31e",
+      "weatherSha256": "cd323048e8084856ec37a940f0222e92089a1acff7adc6618ee9f68bb2a82939"
+    },
+    "15": {
+      "unit": "15",
+      "elevationSource": "USGS staged 1-arc-second DEM",
+      "ownershipVersion": 4,
+      "landCoverage": 0.9998220122942971,
+      "excludedParkAcres": 0,
+      "publicAcres": 810927,
+      "remoteAcres": 22823,
+      "highAcres": 8371,
+      "remoteHighAcres": 254,
+      "routes": {
+        "usgs3": 0,
+        "usgs4": 237,
+        "usgs5": 233,
+        "usgs7": 10584,
+        "blm": 19,
+        "blmtrail": 0,
+        "fsroad": 1078,
+        "fstrail": 11
+      },
+      "inputs": {
+        "usgs3": "434c20316806c65c84ba093e26fc27171643859b506a2e45e5a9781d973d6c2a",
+        "usgs4": "a07145adc19790a7770880d1166165b8d7ca0a4c174836aa210e191503294fb9",
+        "usgs5": "a43670e78839060f33859d47f00f4ea4b6ef3d0e418ca94457df12a5ead6def0",
+        "usgs7": "f55596495c014bd7817cc6fee8104d153be463840bf326eaa453414ffe9a1631",
+        "blm": "3ab831f1eef4541d1fffbcb2e78f5b7fdca461feb5f1ee0d966c5274a6cfa1af",
+        "blmtrail": "d1ab40ebe7af6df4cbe9704617a40b2525cfb75c64e11d7cb9bbd9ba3df6ca6e",
+        "fsroad": "c02ff5cdcc728ba88c3d054513bc94574f2629b9af26ce71934b45d201489c9b",
+        "fstrail": "9019808804925b6fa2df3469d89f89ff430a13590f7707c252a3c054d62a139f",
+        "elevation": "a3b03af08c10d6ee074b18146aa1b207c402a5df55352fa2f20dd8047d33cf17",
+        "elevationTiles": [
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n34w108/USGS_1_n34w108.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n34w109/USGS_1_n34w109.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n34w110/USGS_1_n34w110.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n35w108/USGS_1_n35w108.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n35w109/USGS_1_n35w109.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n35w110/USGS_1_n35w110.tif"
+        ]
+      },
+      "maskSha256": "05b02a0b335ddb0d5ac8c29835ac97dae77e68bb2c7558ab2258f309f9923007",
+      "fireSha256": "9524984157eb63fedc9a4280cf195fda225899c72da636a7facf6ec7320703d0",
+      "weatherSha256": "0e99774b56ca545c78727cc72a56d678875461b90f4de3898e913336fb6fad01"
+    },
+    "16A": {
+      "unit": "16A",
+      "elevationSource": "USGS staged 1-arc-second DEM",
+      "ownershipVersion": 4,
+      "landCoverage": 0.9999680531344766,
+      "excludedParkAcres": 0,
+      "publicAcres": 399810,
+      "remoteAcres": 34886,
+      "highAcres": 10841,
+      "remoteHighAcres": 239,
+      "routes": {
+        "usgs3": 0,
+        "usgs4": 156,
+        "usgs5": 115,
+        "usgs7": 4915,
+        "blm": 6,
+        "blmtrail": 0,
+        "fsroad": 879,
+        "fstrail": 13
+      },
+      "inputs": {
+        "usgs3": "434c20316806c65c84ba093e26fc27171643859b506a2e45e5a9781d973d6c2a",
+        "usgs4": "0e8271303f6aa2591bfd35ff5dcf78fb68af959c9ea38eedee0c06a5e008ef44",
+        "usgs5": "78a1ba39073fef9af2d18bdb5995e25bc23f0a1fcc72944d784260352cc91d8e",
+        "usgs7": "5a2f8edfbf915b90253305a8d9343f1dc660cc46594f1566ef20c27030db1855",
+        "blm": "d53b7e200d2d738193bfb38302ff766951cd31ee356ab577975bec027a286fb9",
+        "blmtrail": "d1ab40ebe7af6df4cbe9704617a40b2525cfb75c64e11d7cb9bbd9ba3df6ca6e",
+        "fsroad": "093e5f5995c258a173072036da8be38c2f7c2404210f158b972971059f4fe8d5",
+        "fstrail": "8a6cdfab279b8d427e17bbaa967134dbdbabaeb508cbcd888c041b6a7a9ca989",
+        "elevation": "ea0d593fc1155a3285ffb68fe98f7375259ecb170b4b5e1b5f06ca85669a3755",
+        "elevationTiles": [
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n34w109/USGS_1_n34w109.tif"
+        ]
+      },
+      "maskSha256": "f21361c600c2310dc1d7077a4df5cf91f10f2c12d3202c0107a9668daff6e36d",
+      "fireSha256": "5fc7e6b52e0d0ef18b95d376c037f04dcfc2861d1aee0034af27b55aefa2b00a",
+      "weatherSha256": "1ad4033402b96c2693960ce2190fff526753e65eca884878855036d300313814"
+    },
+    "16B": {
+      "unit": "16B",
+      "elevationSource": "USGS staged 1-arc-second DEM",
+      "ownershipVersion": 4,
+      "landCoverage": 0.9999980840158703,
+      "excludedParkAcres": 0,
+      "publicAcres": 600549,
+      "remoteAcres": 472365,
+      "highAcres": 28515,
+      "remoteHighAcres": 26467,
+      "routes": {
+        "usgs3": 0,
+        "usgs4": 32,
+        "usgs5": 199,
+        "usgs7": 3321,
+        "blm": 0,
+        "blmtrail": 0,
+        "fsroad": 647,
+        "fstrail": 30
+      },
+      "inputs": {
+        "usgs3": "434c20316806c65c84ba093e26fc27171643859b506a2e45e5a9781d973d6c2a",
+        "usgs4": "a9ed500dfc191edacc1f7f7cbdb550ef1375f06a2862d239bf272ead794d89cc",
+        "usgs5": "2f304935e6eefb097fac0a8fd0c3989aa976793f9df807f5fe69171d9ccdcd3d",
+        "usgs7": "9395864f3b447d102bd576034576945521609404698b01700251a898d4b6f60c",
+        "blm": "48817c53bf7bab3741980f67f16ce5b4407f6abd0135eaef924c585c46044fe6",
+        "blmtrail": "d1ab40ebe7af6df4cbe9704617a40b2525cfb75c64e11d7cb9bbd9ba3df6ca6e",
+        "fsroad": "d941fa70011d166db3f6c70211cd77257e68213dbe2b19576e65f753e73eb3d8",
+        "fstrail": "bb338a088ad6c7356a4ff73279ce754226c12c11cf9518977235f2cb869ad6c2",
+        "elevation": "728e0171e61299c5eebf0e66cceb7aabc3540e66ca10308410785ac0ae76e770",
+        "elevationTiles": [
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n33w108/USGS_1_n33w108.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n33w109/USGS_1_n33w109.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n34w108/USGS_1_n34w108.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n34w109/USGS_1_n34w109.tif"
+        ]
+      },
+      "maskSha256": "ed7cf48ffef68564a43b329c247d0a95a97416c0bdd4a6d43c20f542bb64be22",
+      "fireSha256": "9430a660a56863ee83fde3ab91ba9d302b1a190cdda7219a8ab7392854d05065",
+      "weatherSha256": "de1a595eaf634a7951588b15f7bdf9e84a318e2d88e718a27fa4a7535e545b2e"
+    },
+    "16C": {
+      "unit": "16C",
+      "elevationSource": "USGS staged 1-arc-second DEM",
+      "ownershipVersion": 4,
+      "landCoverage": 0.9999651231705562,
+      "excludedParkAcres": 0,
+      "publicAcres": 255557,
+      "remoteAcres": 35182,
+      "highAcres": 227,
+      "remoteHighAcres": 227,
+      "routes": {
+        "usgs3": 0,
+        "usgs4": 0,
+        "usgs5": 87,
+        "usgs7": 2244,
+        "blm": 6,
+        "blmtrail": 0,
+        "fsroad": 297,
+        "fstrail": 2
+      },
+      "inputs": {
+        "usgs3": "434c20316806c65c84ba093e26fc27171643859b506a2e45e5a9781d973d6c2a",
+        "usgs4": "e357be614aeed46ff92959ff6f87434f4db924131fb1790c0c7c5c972cf636ff",
+        "usgs5": "db6e6cafd1d0557004a72476936fe08204ee298c1d1b8bf7a738bb609f6ce085",
+        "usgs7": "62d2b003248ce2d3f730d294c6022cd93b0f62c31f120da19de698efa79282fb",
+        "blm": "d53b7e200d2d738193bfb38302ff766951cd31ee356ab577975bec027a286fb9",
+        "blmtrail": "d1ab40ebe7af6df4cbe9704617a40b2525cfb75c64e11d7cb9bbd9ba3df6ca6e",
+        "fsroad": "7cd9dfa87658c77844b2821744f6368e6d474ae6ba35e74c489d62900ad55fab",
+        "fstrail": "9db810fa1666f425e0721488d4773e02ec4297e0cad90d88c93356ab825a7454",
+        "elevation": "99b8f504621a8a1189690dece2dd12b98df282110805d81b6089f7651459de5b",
+        "elevationTiles": [
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n34w108/USGS_1_n34w108.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n34w109/USGS_1_n34w109.tif"
+        ]
+      },
+      "maskSha256": "363dbfa3a2f57502c8833d64c39b3e6c5e275489055f6b6e500241692a795a12",
+      "fireSha256": "7acb3d6c437fa2e80a226adfd14feefe840d9a2a0f322b90a5ffc230d77b808f",
+      "weatherSha256": "c7f01e8544ddf6dca742192218505e40a5bf2f2135664ebe2e466d59237cefd3"
+    },
+    "16D": {
+      "unit": "16D",
+      "elevationSource": "USGS staged 1-arc-second DEM",
+      "ownershipVersion": 4,
+      "landCoverage": 0.9998933773540889,
+      "excludedParkAcres": 0,
+      "publicAcres": 266042,
+      "remoteAcres": 29142,
+      "highAcres": 4190,
+      "remoteHighAcres": 172,
+      "routes": {
+        "usgs3": 0,
+        "usgs4": 0,
+        "usgs5": 143,
+        "usgs7": 3532,
+        "blm": 8,
+        "blmtrail": 0,
+        "fsroad": 749,
+        "fstrail": 11
+      },
+      "inputs": {
+        "usgs3": "434c20316806c65c84ba093e26fc27171643859b506a2e45e5a9781d973d6c2a",
+        "usgs4": "e357be614aeed46ff92959ff6f87434f4db924131fb1790c0c7c5c972cf636ff",
+        "usgs5": "3dc09a29b3ca3c08924b107a94eddcfc2a8c7cca8628929017b27725ff2b2e02",
+        "usgs7": "2c4d938ba4800eb2d5b55cea2436c4284d9ec53e65afc4368550155b7fc0770c",
+        "blm": "daeb31af039d72a83c3b1dd87348e5e977f5a995d9db31e1bef80c0c07df4117",
+        "blmtrail": "d1ab40ebe7af6df4cbe9704617a40b2525cfb75c64e11d7cb9bbd9ba3df6ca6e",
+        "fsroad": "eebcdea3258b24318d2f12b36d902b3d4b9b49069418007e8f0f6644b53ca65f",
+        "fstrail": "8d3d213da85370bff2fecd8a6a3252d8ba0a83ee90501641b0e1261b3a117ee8",
+        "elevation": "065e6a857d31ebd954bae31f9cc2b6c3e644cb5f508e4fbf8cb8cd58d082daf0",
+        "elevationTiles": [
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n34w109/USGS_1_n34w109.tif"
+        ]
+      },
+      "maskSha256": "649c9015261c85ff37f97466030fd50dc67896530d7280115da30e06304807da",
+      "fireSha256": "5866bc4a9eb2ffcbad80cc0049841f876cf9b2664b8f26de0be11ecc5f2a4a9a",
+      "weatherSha256": "f52c39118a5fc414f2a263f260bd1bbfd9e030dc208adbff73b8088450142073"
+    },
+    "16E": {
+      "unit": "16E",
+      "elevationSource": "USGS staged 1-arc-second DEM",
+      "ownershipVersion": 4,
+      "landCoverage": 0.9999402099172687,
+      "excludedParkAcres": 0,
+      "publicAcres": 385188,
+      "remoteAcres": 86064,
+      "highAcres": 805,
+      "remoteHighAcres": 0,
+      "routes": {
+        "usgs3": 0,
+        "usgs4": 55,
+        "usgs5": 138,
+        "usgs7": 4508,
+        "blm": 11,
+        "blmtrail": 0,
+        "fsroad": 413,
+        "fstrail": 0
+      },
+      "inputs": {
+        "usgs3": "434c20316806c65c84ba093e26fc27171643859b506a2e45e5a9781d973d6c2a",
+        "usgs4": "e0a029a5a09e1be3c123657b9d5906679ef59db1e1bf98e6752846e0b9244e8f",
+        "usgs5": "12980a032404e5951c9daf4ed16994b280061cf604cffee0e6aed56a57e04c0a",
+        "usgs7": "6dac229e64e49b34233c3afe531fb607a09c07fb37bb72558c62f84f086273ab",
+        "blm": "b4d5230808a85b4f132af608665682b2e3fd9e6a9d7da9c47ae23879e5095c2f",
+        "blmtrail": "d1ab40ebe7af6df4cbe9704617a40b2525cfb75c64e11d7cb9bbd9ba3df6ca6e",
+        "fsroad": "59527b7dd328c418dad2d37de667453cae147cebcef5e3bc230ac3e44dd0fad5",
+        "fstrail": "1bb4b9ba8d8f03b49528d800ea51bf037d9b8d48c827a8f3284a176e78effb95",
+        "elevation": "b3b6211a3e9081938b6a1f20baa507c0ae3d5bb2d73b70d2a35636a4e8da64a4",
+        "elevationTiles": [
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n34w108/USGS_1_n34w108.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n34w109/USGS_1_n34w109.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n35w108/USGS_1_n35w108.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n35w109/USGS_1_n35w109.tif"
+        ]
+      },
+      "maskSha256": "4656019b5a4639f1c3f3be9ac41ecdc3d6201627edea1fe4db1487bd8a13083e",
+      "fireSha256": "41acb9e704c3a3326dec1b668cd9a657f62aac35d21ae3fa355cf27ea0356fac",
+      "weatherSha256": "21f8f63e183442aed430f4dba43a407a18e737dd75b22faf256ac3e2aaa61e5a"
+    },
+    "17": {
+      "unit": "17",
+      "elevationSource": "USGS staged 1-arc-second DEM",
+      "ownershipVersion": 4,
+      "landCoverage": 0.9998701296520646,
+      "excludedParkAcres": 0,
+      "publicAcres": 772200,
+      "remoteAcres": 138711,
+      "highAcres": 27385,
+      "remoteHighAcres": 11245,
+      "routes": {
+        "usgs3": 188,
+        "usgs4": 345,
+        "usgs5": 429,
+        "usgs7": 6973,
+        "blm": 10,
+        "blmtrail": 0,
+        "fsroad": 235,
+        "fstrail": 2
+      },
+      "inputs": {
+        "usgs3": "34ec1b0090b37e68db7ee96c735f88198a998bb5d2cd196681a52a33e3bb7982",
+        "usgs4": "a421c579d681a89beaabe10f57465190da0d408595e2c89522c59f2342f44fe3",
+        "usgs5": "4dc59ef9aaac3ee47810349b1cbd031a47d7a3114d52731405c708406109d28b",
+        "usgs7": "5f138c39549d4ef5da608ff220ede584edbc3b7eef30ed13668a996dc6dbb5ac",
+        "blm": "ea9c63726bb26ec9148e1786b2d7d04fbcaf12dc2065e9c241a29821fc832ffc",
+        "blmtrail": "d1ab40ebe7af6df4cbe9704617a40b2525cfb75c64e11d7cb9bbd9ba3df6ca6e",
+        "fsroad": "5f183e83f23c84f2db776f6951fcf889c6b839254d27c2a14fab81c83347791d",
+        "fstrail": "9db810fa1666f425e0721488d4773e02ec4297e0cad90d88c93356ab825a7454",
+        "elevation": "ca836f40e3ddb269aba29560cacbf91df2e19370fa5629f6e43493fe207d8e56",
+        "elevationTiles": [
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n34w107/USGS_1_n34w107.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n34w108/USGS_1_n34w108.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n35w107/USGS_1_n35w107.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n35w108/USGS_1_n35w108.tif"
+        ]
+      },
+      "maskSha256": "76548f9b22a0729c8c150e697d18b0f21607d071f79d8e9f379fc81e2fa879ed",
+      "fireSha256": "36ef1027ae9d455bd2eb32760d8593fde671d471653dc56c8aff04f9b3bab40f",
+      "weatherSha256": "4ed0a149e9e31f68bd0ad719bf40601817559585865317223f07ea30cc9d221d"
+    },
+    "18": {
+      "unit": "18",
+      "elevationSource": "USGS staged 1-arc-second DEM",
+      "ownershipVersion": 4,
+      "landCoverage": 0.9999495162775864,
+      "excludedParkAcres": 0,
+      "publicAcres": 891096,
+      "remoteAcres": 76876,
+      "highAcres": 0,
+      "remoteHighAcres": 0,
+      "routes": {
+        "usgs3": 164,
+        "usgs4": 487,
+        "usgs5": 491,
+        "usgs7": 11807,
+        "blm": 18,
+        "blmtrail": 0,
+        "fsroad": 97,
+        "fstrail": 1
+      },
+      "inputs": {
+        "usgs3": "a44420a0b522676d9c6e7fc55ccee7c441807d93b01a60801a77494dec286271",
+        "usgs4": "968694b05b1abe137e3b949f3cb927a71f5a7228d6a5f41052c378c0cdcbcc4d",
+        "usgs5": "b549a77eb0c7317035fc0366372f2eda08f07ef1b6f7a0636e9cd8a79839fcae",
+        "usgs7": "faaf86192571c774d0b0784b76a64e72408eaaf46e081980c2ae3603757dcebc",
+        "blm": "fb4c2b256e3eb3771ed31242dd3bfe0df96ac3768d1d068c2d51b5e43e19cb2d",
+        "blmtrail": "d1ab40ebe7af6df4cbe9704617a40b2525cfb75c64e11d7cb9bbd9ba3df6ca6e",
+        "fsroad": "a94fd7682fa47b6f8458a7afb5d4a3a3e8128547b0bea93ee66aa4afca783ce3",
+        "fstrail": "175f586e2ef6e1b1e11a9bee48d517510efd85db5ffdeb60ac51ee171c656a73",
+        "elevation": "20c8a6fd0be1866370e0b1c808e9ca0ca2574622442e267b60cb12cf46b00348",
+        "elevationTiles": [
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n34w106/USGS_1_n34w106.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n34w107/USGS_1_n34w107.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n35w106/USGS_1_n35w106.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n35w107/USGS_1_n35w107.tif"
+        ]
+      },
+      "maskSha256": "e115882211081382b7dc36a90541232a91dac4990cfbad2e7100ee8510c631e6",
+      "fireSha256": "000d2d4c5d14161aba3cf0bff7a88d6822ef9b77820a42b6a7cc059669479657",
+      "weatherSha256": "b8fa5850dd6f1d2941d4ae08e4a6533e4849f63244c332d63dc477074352c392"
+    },
+    "19": {
+      "unit": "19",
+      "elevationSource": "USGS staged 1-arc-second DEM",
+      "ownershipVersion": 4,
+      "landCoverage": 0.9999768087936541,
+      "excludedParkAcres": 0,
+      "publicAcres": 125374,
+      "remoteAcres": 22531,
+      "highAcres": 0,
+      "remoteHighAcres": 0,
+      "routes": {
+        "usgs3": 194,
+        "usgs4": 1047,
+        "usgs5": 1205,
+        "usgs7": 28571,
+        "blm": 29,
+        "blmtrail": 0,
+        "fsroad": 16,
+        "fstrail": 5
+      },
+      "inputs": {
+        "usgs3": "43a1960f1530dc4b60a22b3371dfc2d143f86cb1ebbbebb8e8da1cd0f7ff9596",
+        "usgs4": "3dd2885361ea7e9041ba84b8ac9e1ec16cc869b3d60859ec277f943292b54257",
+        "usgs5": "66af4ed5b45a84e74233cce1b64e2d8fd341e705b22e8305b0510c1bea489517",
+        "usgs7": "0b89acaa3c92d580730a6a3cddb230d2e6f2a626e379600e44c6d760f610486e",
+        "blm": "ba4cdcb283f92ba1bccc7a8a9f9730a0b8237b9460714ef27272474cf600bf5a",
+        "blmtrail": "d1ab40ebe7af6df4cbe9704617a40b2525cfb75c64e11d7cb9bbd9ba3df6ca6e",
+        "fsroad": "8378bd7ab7c27040d3604c910ef3d96cadd909a1c7d846da4b39687a77d25a0d",
+        "fstrail": "7820ebfb0c34a1e3d2a23bb69fbf64e8975abb37d018b94c2b63604301e143c7",
+        "elevation": "c6ce91fbc375a37a182d21a9749ec2c05baeb5d45bd16301a5b0e5fa526e51f7",
+        "elevationTiles": [
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n32w106/USGS_1_n32w106.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n32w107/USGS_1_n32w107.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n33w106/USGS_1_n33w106.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n33w107/USGS_1_n33w107.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n34w106/USGS_1_n34w106.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n34w107/USGS_1_n34w107.tif"
+        ]
+      },
+      "maskSha256": "e16654bdeef6dc2f7c751f76ebbca17dc8aac0eb3f181c3941e1ed041e5023b3",
+      "fireSha256": "ba4577f9fc79fa8e4666bf0163f0b17c3acd83b349e8019a91dfc3b53c8ebc5d",
+      "weatherSha256": "4ed0a149e9e31f68bd0ad719bf40601817559585865317223f07ea30cc9d221d"
+    },
+    "20": {
+      "unit": "20",
+      "elevationSource": "USGS staged 1-arc-second DEM",
+      "ownershipVersion": 4,
+      "landCoverage": 0.9999096870138316,
+      "excludedParkAcres": 0,
+      "publicAcres": 974920,
+      "remoteAcres": 139739,
+      "highAcres": 0,
+      "remoteHighAcres": 0,
+      "routes": {
+        "usgs3": 362,
+        "usgs4": 586,
+        "usgs5": 972,
+        "usgs7": 17001,
+        "blm": 27,
+        "blmtrail": 0,
+        "fsroad": 99,
+        "fstrail": 0
+      },
+      "inputs": {
+        "usgs3": "4c023c1bf4f4c77c5cb16c4047298fbc174db2398463d37aad2ffe22efd4cc87",
+        "usgs4": "b6fff51f7eaaaf33d484e7a9233e17b6f2a1bfb969d6dfc75a28c70510d899c7",
+        "usgs5": "3ab0a2a68e98759fe92a986e34fe3c68308bfa1fb6027580c7ecc62ec4543776",
+        "usgs7": "93ab658905f54381a74bc5366dc2495a84b46fe9540e041f5f5e855aa4143130",
+        "blm": "3cf4b572904f2887526e2e907adf0100391c8be34582d330ec9f119a904db837",
+        "blmtrail": "d1ab40ebe7af6df4cbe9704617a40b2525cfb75c64e11d7cb9bbd9ba3df6ca6e",
+        "fsroad": "3e76c91f828ae3ce87e7ddd38adeffa30699d7c0a8b6495ed82979029d4bf46b",
+        "fstrail": "1bb4b9ba8d8f03b49528d800ea51bf037d9b8d48c827a8f3284a176e78effb95",
+        "elevation": "89c94f0f55db4678dde1cbeac8a4159ecc542bf9d40b0fd432b13752a6b5b3af",
+        "elevationTiles": [
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n33w107/USGS_1_n33w107.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n33w108/USGS_1_n33w108.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n34w107/USGS_1_n34w107.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n34w108/USGS_1_n34w108.tif"
+        ]
+      },
+      "maskSha256": "62361a1a58d025c625b5f9b64a29d5b118e3ea08c7c388af7dd329d51a3af3d5",
+      "fireSha256": "bb35919aca9ac4d61884db25bcd6dc0070c9986fc8144ac767d7f54a98ae4969",
+      "weatherSha256": "4ed0a149e9e31f68bd0ad719bf40601817559585865317223f07ea30cc9d221d"
+    },
+    "21A": {
+      "unit": "21A",
+      "elevationSource": "USGS staged 1-arc-second DEM",
+      "ownershipVersion": 4,
+      "landCoverage": 0.9999388483358941,
+      "excludedParkAcres": 0,
+      "publicAcres": 292661,
+      "remoteAcres": 111343,
+      "highAcres": 7206,
+      "remoteHighAcres": 6336,
+      "routes": {
+        "usgs3": 0,
+        "usgs4": 0,
+        "usgs5": 146,
+        "usgs7": 2231,
+        "blm": 0,
+        "blmtrail": 0,
+        "fsroad": 246,
+        "fstrail": 8
+      },
+      "inputs": {
+        "usgs3": "434c20316806c65c84ba093e26fc27171643859b506a2e45e5a9781d973d6c2a",
+        "usgs4": "e357be614aeed46ff92959ff6f87434f4db924131fb1790c0c7c5c972cf636ff",
+        "usgs5": "2899d950af0fee814d2f394300f8e4910666dc3522c1857853c6b116a4cf1591",
+        "usgs7": "a57cc8034ed6fc9cd8224a67dccb6add095636794a4d399dade3fa0d7bd42709",
+        "blm": "48817c53bf7bab3741980f67f16ce5b4407f6abd0135eaef924c585c46044fe6",
+        "blmtrail": "d1ab40ebe7af6df4cbe9704617a40b2525cfb75c64e11d7cb9bbd9ba3df6ca6e",
+        "fsroad": "912294c099493bb1f329a9e3393ef9c3dac8938c60fda3229e6009abd5b48284",
+        "fstrail": "2da1db7ffaef9f063b0fb8913d517c7db0f462dc8b89ad95de74d69bbb292f9f",
+        "elevation": "67559fb3becee53d2322dd5996119cb154053a0609b2e576c8d8705c36597dd4",
+        "elevationTiles": [
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n33w108/USGS_1_n33w108.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n34w108/USGS_1_n34w108.tif"
+        ]
+      },
+      "maskSha256": "4cf774e688368a180b0d9b1001ee7975ea48866c4eacd8ab0f43f754fee4cc13",
+      "fireSha256": "d320ae47ddbdc16e0da85d702f38936664f31e6fec72178363fad61b50274161",
+      "weatherSha256": "97798205cde2d29ca2583e9c1ca40c9e950b12a9f91b8c5511ee5c0fd1ddb53a"
+    },
+    "21B": {
+      "unit": "21B",
+      "elevationSource": "USGS staged 1-arc-second DEM",
+      "ownershipVersion": 4,
+      "landCoverage": 0.9998713907122004,
+      "excludedParkAcres": 0,
+      "publicAcres": 1011570,
+      "remoteAcres": 162604,
+      "highAcres": 0,
+      "remoteHighAcres": 0,
+      "routes": {
+        "usgs3": 531,
+        "usgs4": 613,
+        "usgs5": 1787,
+        "usgs7": 28395,
+        "blm": 37,
+        "blmtrail": 0,
+        "fsroad": 416,
+        "fstrail": 11
+      },
+      "inputs": {
+        "usgs3": "22557ac24e5270224fde4d3a61f38eb1eb327fa645bf2ccd695d38e8f73bbb9b",
+        "usgs4": "8621621e1be6f2eb526733ec6d2862c6a1c9a3098d62d745ae81bc06f3568230",
+        "usgs5": "855cb2f018f456141e36ba41b8e0e9eaebdd77e0b98c3225e31c6e301af6f0cf",
+        "usgs7": "2dd771f02e03267bc1f93d7e2e44f80d6ee362fe34c0b9964a5ed045694e0dc1",
+        "blm": "95ca3bd8bcd7b4a9e1614ab6f2d9bf4f8ba12d23e1656354419fe9a81fc24f5b",
+        "blmtrail": "d1ab40ebe7af6df4cbe9704617a40b2525cfb75c64e11d7cb9bbd9ba3df6ca6e",
+        "fsroad": "86e46f08c7513659f3df53935b4fe815ad7119ef9c0f24d30056593c4f951f21",
+        "fstrail": "b9ac6bcc7cb16c01f1116cc672c34d77472a8194f5c2fade0eea0cd8150eb819",
+        "elevation": "b16276c9e7ecdab25e2b47961b4178c3d7fe39c5bac255e3280b7b1169326175",
+        "elevationTiles": [
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n33w107/USGS_1_n33w107.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n33w108/USGS_1_n33w108.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n34w107/USGS_1_n34w107.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n34w108/USGS_1_n34w108.tif"
+        ]
+      },
+      "maskSha256": "0738f1951aab62ef20c8006871fd3c14a63ee7d9dfbcedca94465cce6d50e561",
+      "fireSha256": "ab79704ce9663ee834b70f8f995188bd3bb1fb817a7dbeb954cb1d13c32d8db1",
+      "weatherSha256": "28027dbf0adf1c91c0003edf3fd805c77b591c6a11e5ffc45465bba3ff248f76"
+    },
+    "22": {
+      "unit": "22",
+      "elevationSource": "USGS staged 1-arc-second DEM",
+      "ownershipVersion": 4,
+      "landCoverage": 0.9999554007583055,
+      "excludedParkAcres": 0,
+      "publicAcres": 173803,
+      "remoteAcres": 97882,
+      "highAcres": 14331,
+      "remoteHighAcres": 13151,
+      "routes": {
+        "usgs3": 0,
+        "usgs4": 108,
+        "usgs5": 62,
+        "usgs7": 2080,
+        "blm": 0,
+        "blmtrail": 0,
+        "fsroad": 231,
+        "fstrail": 10
+      },
+      "inputs": {
+        "usgs3": "434c20316806c65c84ba093e26fc27171643859b506a2e45e5a9781d973d6c2a",
+        "usgs4": "7de377eef90491dbd5221e8e9ed9512ea3e3767095fa89f97b1823539feca8f2",
+        "usgs5": "bc70dfe8468edb82cb4f9b11c1f66b8e662c93d509e699ed3ad884f9375cee56",
+        "usgs7": "e3d2080d6bf9cb6e3b32dce1a194c583417d0372af4374e0b321b682bbedb7fa",
+        "blm": "48817c53bf7bab3741980f67f16ce5b4407f6abd0135eaef924c585c46044fe6",
+        "blmtrail": "d1ab40ebe7af6df4cbe9704617a40b2525cfb75c64e11d7cb9bbd9ba3df6ca6e",
+        "fsroad": "974640ab001c0ba710e3b49a6874f5e6b62e077d04f314f04c40e9fe60abb91d",
+        "fstrail": "3247d035579723c8f9960e54093cc01f79c8898c925c609722b0901c6e5dacf7",
+        "elevation": "40540f9762e41854d7c9190e4e1d68c697e5efb55d69cc7eb5d3ca06eee238a1",
+        "elevationTiles": [
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n33w109/USGS_1_n33w109.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n34w109/USGS_1_n34w109.tif"
+        ]
+      },
+      "maskSha256": "80f63b2a24d12221688a45ea36f04a9a7c73fb2f21d2e4ca57aa5c676a80b75c",
+      "fireSha256": "2401844dabb4d53d7b8030f7f951b2c94cb9d932db6d7910ab1ef44fddd3e45c",
+      "weatherSha256": "43081211504c5fea5be65afb85bed431c3e0e8172ef2b155f39a96522d9747e3"
+    },
+    "23": {
+      "unit": "23",
+      "elevationSource": "USGS staged 1-arc-second DEM",
+      "ownershipVersion": 4,
+      "landCoverage": 0.999765191605501,
+      "excludedParkAcres": 0,
+      "publicAcres": 1183021,
+      "remoteAcres": 154064,
+      "highAcres": 0,
+      "remoteHighAcres": 0,
+      "routes": {
+        "usgs3": 209,
+        "usgs4": 932,
+        "usgs5": 1160,
+        "usgs7": 26965,
+        "blm": 63,
+        "blmtrail": 0,
+        "fsroad": 2120,
+        "fstrail": 86
+      },
+      "inputs": {
+        "usgs3": "eaa2112bab6a6a6db0e63d04a652be56da5acb97b08063bc68e125af7ab223fa",
+        "usgs4": "a48da75b8c79d780aa59376ebabb8dedc3c46a0db919ed888acca85d3014a1ba",
+        "usgs5": "feb9065f4144f4dc1a698ab9df9772bac1fde6cc7c9213dc16815bf15d8f36d9",
+        "usgs7": "dff3af8607d84b86b13c1f1062958dd7734a240147c532db688cf35459338658",
+        "blm": "60f554c46066b757addfb8c455134440055ff3dd1e3ac3b94adaa49dd3a4151c",
+        "blmtrail": "d1ab40ebe7af6df4cbe9704617a40b2525cfb75c64e11d7cb9bbd9ba3df6ca6e",
+        "fsroad": "c03aec9fb904e005fb600c65a464996b5fa62153321e648eac1893fd45f32b25",
+        "fstrail": "5ab3398012556cac6e716d09d5e48d5133f73a970a456d4f56111f29a73e6979",
+        "elevation": "dfdf6206b16c07fcab61ee7a81919710b4f13a34b7cbce2743720c9a20187f0d",
+        "elevationTiles": [
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n33w108/USGS_1_n33w108.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n33w109/USGS_1_n33w109.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n33w110/USGS_1_n33w110.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n34w108/USGS_1_n34w108.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n34w109/USGS_1_n34w109.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n34w110/USGS_1_n34w110.tif"
+        ]
+      },
+      "maskSha256": "0a51f06b11cbe8eed35234b123234ca0554a645292badbbe10e75325aa080a8f",
+      "fireSha256": "c4692a0884532111875ad8a1801b0cca940b5798d3bc57a9b74ac00516b3d0d1",
+      "weatherSha256": "41895063df812250548457d81c7d662b568e29a70915e535597f953c6e479b98"
+    },
+    "24": {
+      "unit": "24",
+      "elevationSource": "USGS staged 1-arc-second DEM",
+      "ownershipVersion": 4,
+      "landCoverage": 0.9999116704289062,
+      "excludedParkAcres": 0,
+      "publicAcres": 610604,
+      "remoteAcres": 134165,
+      "highAcres": 1648,
+      "remoteHighAcres": 920,
+      "routes": {
+        "usgs3": 168,
+        "usgs4": 360,
+        "usgs5": 706,
+        "usgs7": 13294,
+        "blm": 25,
+        "blmtrail": 0,
+        "fsroad": 499,
+        "fstrail": 61
+      },
+      "inputs": {
+        "usgs3": "a84bc9b2adffd6fc8a0ec792c203c32f677d51bc88206028a1bad09ca6937838",
+        "usgs4": "00dfc9bdee1dca6949ac57b58fd000d86ed3e2030f0614ba5d2c4eb6c56d3a44",
+        "usgs5": "924cd0bffb061696e414141b798f7dd92690eac659ae444730e1ab2ae191cb5f",
+        "usgs7": "784325313be37c66704cb3f5da60f287f9d39e8f8aa02bb7e409693491dcd110",
+        "blm": "520195734c043c81a206ac13089720ad35dd2403d16454f07dc22d1b6df8d697",
+        "blmtrail": "d1ab40ebe7af6df4cbe9704617a40b2525cfb75c64e11d7cb9bbd9ba3df6ca6e",
+        "fsroad": "a3bd6c21c951fc9c7f14260fc3d36a8f24fa30db292550c8b8de526cc1637c51",
+        "fstrail": "0187814f343c5687414c8b93d8281a1a53178fada2911d99cf59dab73bde0f53",
+        "elevation": "1967e34e6b7282d37b7e59069e32e164b39f039925b1dcf3695847bd2b988376",
+        "elevationTiles": [
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n33w108/USGS_1_n33w108.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n33w109/USGS_1_n33w109.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n34w108/USGS_1_n34w108.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n34w109/USGS_1_n34w109.tif"
+        ]
+      },
+      "maskSha256": "18e74de25758a10fbf9f449f88cf08241a870205dbeaa4b80951fd912d556b50",
+      "fireSha256": "5ff5295d103ad898639a7c026e6380435da64a238ac276d1dabf8a8658b62858",
+      "weatherSha256": "6655f22db3ffed8cb74d0aedee0c250fa8cc012f5a6501df4636631b17478aab"
+    },
+    "25": {
+      "unit": "25",
+      "elevationSource": "USGS staged 1-arc-second DEM",
+      "ownershipVersion": 4,
+      "landCoverage": 0.9998338832668762,
+      "excludedParkAcres": 0,
+      "publicAcres": 1437245,
+      "remoteAcres": 359315,
+      "highAcres": 0,
+      "remoteHighAcres": 0,
+      "routes": {
+        "usgs3": 414,
+        "usgs4": 712,
+        "usgs5": 2173,
+        "usgs7": 41755,
+        "blm": 55,
+        "blmtrail": 0,
+        "fsroad": 0,
+        "fstrail": 0
+      },
+      "inputs": {
+        "usgs3": "b1d6613e0cd4a07e5349989d8a4e6114efda0cfbd47c830b52873e343da96878",
+        "usgs4": "7dab2b670b0a0ec07ad8f47203c9bd89fe914bd84493d7a753a529b2575d2604",
+        "usgs5": "23bf4b1e7654f850c78c885fe04363d3aeb61962f5941c8b7eb07dc6bb0b9a74",
+        "usgs7": "f68d122bf66981819e36ef32590cdcca14cbfe7daaa2788b095dfa11f55fb30a",
+        "blm": "7a3410e46f6caf237b883f4486d7ab2e4906dfdb5ef57901fe9b8cd3c6ff12f4",
+        "blmtrail": "d1ab40ebe7af6df4cbe9704617a40b2525cfb75c64e11d7cb9bbd9ba3df6ca6e",
+        "fsroad": "707ac9772feea6cb65b5a3cbadb0f6846c6130a6c8d21f2dd295112f401688cd",
+        "fstrail": "1bb4b9ba8d8f03b49528d800ea51bf037d9b8d48c827a8f3284a176e78effb95",
+        "elevation": "8906aa8fd6e4f81351f116fbee4931236edc4deca3b828d64cf7f986ce5e40d3",
+        "elevationTiles": [
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n32w107/USGS_1_n32w107.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n32w108/USGS_1_n32w108.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n32w109/USGS_1_n32w109.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n33w107/USGS_1_n33w107.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n33w108/USGS_1_n33w108.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n33w109/USGS_1_n33w109.tif"
+        ]
+      },
+      "maskSha256": "d741680501b4a8aac58b9d62e7b17ac1e619ada17cba2d05e7935f689c5bb6a2",
+      "fireSha256": "265940cd3192990285bc464b22fa4113896e7bd8eba2c858c055c812ea76a935",
+      "weatherSha256": "e3e2926b5685eece8d0dfea71d1d31b2b858a890d2ffd1a5bdabee7c019a8469"
+    },
+    "26": {
+      "unit": "26",
+      "elevationSource": "USGS staged 1-arc-second DEM",
+      "ownershipVersion": 4,
+      "landCoverage": 0.9997834154176186,
+      "excludedParkAcres": 0,
+      "publicAcres": 758975,
+      "remoteAcres": 114763,
+      "highAcres": 0,
+      "remoteHighAcres": 0,
+      "routes": {
+        "usgs3": 100,
+        "usgs4": 104,
+        "usgs5": 274,
+        "usgs7": 4984,
+        "blm": 77,
+        "blmtrail": 0,
+        "fsroad": 39,
+        "fstrail": 1
+      },
+      "inputs": {
+        "usgs3": "84729f1cd5721c8d01f03fa227e516f6a9f73de57b9f649969abdfd440933397",
+        "usgs4": "bf9a2c9540e1de02c2de72d706e6d97c6c6c251e072df3988fca732f42f2addb",
+        "usgs5": "10919ba27d718b374ce3fea9f702dbc58906a06f33fc9b6fe9f96aa6ed5a1b5f",
+        "usgs7": "5066acba1b5929d6c38bc4865d8f732369d1affb9501dd3c49ed6fefc4265874",
+        "blm": "e118429fc02e35b2cbc5e04b1a1e9803e997e8b948792656ff9b544fab7dd844",
+        "blmtrail": "d1ab40ebe7af6df4cbe9704617a40b2525cfb75c64e11d7cb9bbd9ba3df6ca6e",
+        "fsroad": "aff667c1383a7a4bf4298a116ed197c5427bbf9630a28b2f9e4d0a5bb939a74c",
+        "fstrail": "a9e387099300d0fcc695ce543d4f8a370966ae5b3f0d9cfb8bce8b98459b5ab5",
+        "elevation": "b883eea4da9f1d1d80c38f9d85b2f3d46098e552936302272e0aaaccb3bc7c5c",
+        "elevationTiles": [
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n32w109/USGS_1_n32w109.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n32w110/USGS_1_n32w110.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n33w109/USGS_1_n33w109.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n33w110/USGS_1_n33w110.tif"
+        ]
+      },
+      "maskSha256": "2cc2047c8e5f2ea5426f09759debd7be27849afe9f0983a74811897c78db3998",
+      "fireSha256": "b4fc12d5479567a5cb6d5face3438d85c96cbbc455c66bf3b138e331ccad0c8f",
+      "weatherSha256": "fdb95d95392b8ea74fe8c3c17f507d83930cfa297e4c6e204615aac971a0a0bf"
+    },
+    "27": {
+      "unit": "27",
+      "elevationSource": "USGS staged 1-arc-second DEM",
+      "ownershipVersion": 4,
+      "landCoverage": 0.9997737662690727,
+      "excludedParkAcres": 0,
+      "publicAcres": 447118,
+      "remoteAcres": 89822,
+      "highAcres": 0,
+      "remoteHighAcres": 0,
+      "routes": {
+        "usgs3": 94,
+        "usgs4": 132,
+        "usgs5": 269,
+        "usgs7": 4629,
+        "blm": 46,
+        "blmtrail": 0,
+        "fsroad": 123,
+        "fstrail": 2
+      },
+      "inputs": {
+        "usgs3": "f2e8fc43c5f01396dfe45d1575fc9e9157fb6d9800cc060c51185a13fd3e2c7d",
+        "usgs4": "67607697f65b605c0601db1b5d2f3298f572d34fd07f3846affd7582df01eebe",
+        "usgs5": "6817b6e030381580b7245d903bba4cdf39122eaf18d2596f1b5534bae96fc81a",
+        "usgs7": "ebc2813a572f4b7e7060e6455bfa08db81209f401e6a02bea3c6e93e56d2a08a",
+        "blm": "47788fc1e76f8df1b1fb6583d9df4c3a80f7a1a6514052eae2f147bdedb4bc9e",
+        "blmtrail": "d1ab40ebe7af6df4cbe9704617a40b2525cfb75c64e11d7cb9bbd9ba3df6ca6e",
+        "fsroad": "e90a82e9527b31f91191d81403be1a31d298ed5c2051e812965d398deadf54e2",
+        "fstrail": "8a21a15752c7cf2b25433ffbcdc5e63b19925127fbf0e4bbe096e71198c68f55",
+        "elevation": "28c7b4fb3fa37886c2ee8ed0c3f9a6034164f77415fde383fee8776c2729803a",
+        "elevationTiles": [
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n32w109/USGS_1_n32w109.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n32w110/USGS_1_n32w110.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n33w109/USGS_1_n33w109.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n33w110/USGS_1_n33w110.tif"
+        ]
+      },
+      "maskSha256": "6a4045718ca14b805ae6630eb8de74e674f249bdf3714a071f809d52518e5e63",
+      "fireSha256": "3dcfc946d4fc522ea48ee5115b32d47ddff76f3908b2ff044a7a9d633fa4172e",
+      "weatherSha256": "a04424be943b18b274d64b4536a49c55569ba42367c8ecb1fbf6b3173910b681"
+    },
+    "28": {
+      "unit": "28",
+      "elevationSource": "USGS staged 1-arc-second DEM",
+      "ownershipVersion": 4,
+      "landCoverage": 0.9999830044807314,
+      "excludedParkAcres": 0,
+      "publicAcres": 607221,
+      "remoteAcres": 66865,
+      "highAcres": 0,
+      "remoteHighAcres": 0,
+      "routes": {
+        "usgs3": 0,
+        "usgs4": 118,
+        "usgs5": 40,
+        "usgs7": 4801,
+        "blm": 18,
+        "blmtrail": 0,
+        "fsroad": 41,
+        "fstrail": 10
+      },
+      "inputs": {
+        "usgs3": "434c20316806c65c84ba093e26fc27171643859b506a2e45e5a9781d973d6c2a",
+        "usgs4": "c23c020fb0914c16038019db20be4b84c7f172d23bd85d108b6da0ed3735d14d",
+        "usgs5": "74858e02eeb58ff1cd16512a40024da70e36faf5cde3a46b36d5b34ac8090aff",
+        "usgs7": "730adf5a33d5bf261b3db69458da1046662a6a0f12784d1319327f35a9e54776",
+        "blm": "b37d985b5608046be2472397827866aad74af814b7dfa4fa9bf15d881cbc912b",
+        "blmtrail": "d1ab40ebe7af6df4cbe9704617a40b2525cfb75c64e11d7cb9bbd9ba3df6ca6e",
+        "fsroad": "cbe61270e1d5878f41e24bef6da73bd8edd976acb04d9d5d4cec70a39d76a84c",
+        "fstrail": "703bb69492a5ecef43803d19b5a6b33ee17474be7bea4c57f3bd6aa8e704b138",
+        "elevation": "d8a0c2f57952a42d52ec4369c173c2c9e2a58432528435519c148a0385c5d17b",
+        "elevationTiles": [
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n32w106/USGS_1_n32w106.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n32w107/USGS_1_n32w107.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n33w106/USGS_1_n33w106.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n33w107/USGS_1_n33w107.tif"
+        ]
+      },
+      "maskSha256": "e071b9b3b1b8a9eef35ef7f926c51e6d5476ac702e3c23a6ac5ac5ba84a19e49",
+      "fireSha256": "4fd549fd352151196029fa1ec7901b2aab0d6a298d88709eedcf10702ba882db",
+      "weatherSha256": "68d33333eea1646628affc96b616305aac82ea93e143a72be43a532ed04d1337"
+    },
+    "29": {
+      "unit": "29",
+      "elevationSource": "USGS staged 1-arc-second DEM",
+      "ownershipVersion": 4,
+      "landCoverage": 0.9999537426887584,
+      "excludedParkAcres": 0,
+      "publicAcres": 635036,
+      "remoteAcres": 137228,
+      "highAcres": 0,
+      "remoteHighAcres": 0,
+      "routes": {
+        "usgs3": 0,
+        "usgs4": 6,
+        "usgs5": 15,
+        "usgs7": 2369,
+        "blm": 44,
+        "blmtrail": 0,
+        "fsroad": 44,
+        "fstrail": 4
+      },
+      "inputs": {
+        "usgs3": "434c20316806c65c84ba093e26fc27171643859b506a2e45e5a9781d973d6c2a",
+        "usgs4": "596981d0567826edd99b5e4a2610e14203114f2f407e0796996ae7053476836a",
+        "usgs5": "7be45db0d545e2c73ec8f85a9cdf2ff7bb7d9ba51de8f3f905facf39691b5c60",
+        "usgs7": "256177e1b54ef53751382fb02f5d6be820f65a3dad54edb398bed3eb771c8220",
+        "blm": "c04c75ed72662737f83f59dcad02dbceab693a0e3e5a296d9681860c7cf1017c",
+        "blmtrail": "d1ab40ebe7af6df4cbe9704617a40b2525cfb75c64e11d7cb9bbd9ba3df6ca6e",
+        "fsroad": "4a9fccabb8806f7d12c0fcb3220a75b16f7b8c37d0c732d2ec020ec5741f137c",
+        "fstrail": "cbd9b652d2be752e1d17ca88ea79ce3262eb0c33d1e3af612af29261facabf7e",
+        "elevation": "12b166382f9eab37252fa45b7561b81706f0a2e8873eb1e9df819cbbc309f79a",
+        "elevationTiles": [
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n32w106/USGS_1_n32w106.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n32w107/USGS_1_n32w107.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n33w106/USGS_1_n33w106.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n33w107/USGS_1_n33w107.tif"
+        ]
+      },
+      "maskSha256": "47dc96225148c197b6a485e7344b10c4255687a2ec9a5d04a14b36c83c95108a",
+      "fireSha256": "2538280c6a78f2ff849d68b628af50c0e0f98d2805985c19deb64adac7be6c00",
+      "weatherSha256": "dea0837c4a75281229cbd1a8c876a2c2f669f78aff791271d89e863bd33534e0"
+    },
+    "2A": {
+      "unit": "2A",
+      "elevationSource": "USGS staged 1-arc-second DEM",
+      "ownershipVersion": 4,
+      "landCoverage": 0.9998543340984241,
+      "excludedParkAcres": 0,
+      "publicAcres": 330265,
+      "remoteAcres": 2959,
+      "highAcres": 0,
+      "remoteHighAcres": 0,
+      "routes": {
+        "usgsArchive": 22407,
+        "blm": 68,
+        "blmtrail": 0,
+        "fsroad": 0,
+        "fstrail": 0
+      },
+      "inputs": {
+        "usgsArchive": "5d98907b731b54dfc612b2d386f6598fff149ee41344437fa3d67571c894c69d",
+        "blm": "58a28d5d2a5205b6e65a89bb80160e02b29ce8b6551bfce1f8d36de886c07eb0",
+        "blmtrail": "d1ab40ebe7af6df4cbe9704617a40b2525cfb75c64e11d7cb9bbd9ba3df6ca6e",
+        "fsroad": "707ac9772feea6cb65b5a3cbadb0f6846c6130a6c8d21f2dd295112f401688cd",
+        "fstrail": "1bb4b9ba8d8f03b49528d800ea51bf037d9b8d48c827a8f3284a176e78effb95",
+        "elevation": "b5fe9198e75e4b99579cb718e84e5ef46c5a63bcebe00bb5cef6a0dc9bb94955",
+        "elevationTiles": [
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n37w108/USGS_1_n37w108.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n37w109/USGS_1_n37w109.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n38w108/USGS_1_n38w108.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n38w109/USGS_1_n38w109.tif"
+        ]
+      },
+      "maskSha256": "9dbbc56f536a5ab77385a1b4f4e3a2a4ec8c8665ea55aa10293709095dd7b70d",
+      "fireSha256": "7c340ee4fe990d7d027d5b6ba303bb2e7f13886819444f427800c0ec68e555ef",
+      "weatherSha256": "4ed0a149e9e31f68bd0ad719bf40601817559585865317223f07ea30cc9d221d"
+    },
+    "2B": {
+      "unit": "2B",
+      "elevationSource": "USGS staged 1-arc-second DEM",
+      "ownershipVersion": 4,
+      "landCoverage": 0.9999006995134647,
+      "excludedParkAcres": 0,
+      "publicAcres": 405085,
+      "remoteAcres": 1722,
+      "highAcres": 0,
+      "remoteHighAcres": 0,
+      "routes": {
+        "usgsArchive": 12198,
+        "blm": 62,
+        "blmtrail": 0,
+        "fsroad": 172,
+        "fstrail": 0
+      },
+      "inputs": {
+        "usgsArchive": "2847e68910bab4ace32d3e0cfe4e7246e74e9a37d8fb39c48118ac181cc25505",
+        "blm": "b7fc8c2743e9f55975aa84fc94a26ec3cb9cbe688f805ddf206a61cc2c194bd6",
+        "blmtrail": "d1ab40ebe7af6df4cbe9704617a40b2525cfb75c64e11d7cb9bbd9ba3df6ca6e",
+        "fsroad": "d2b1fa8cffb0456eabf5c1c6345719558169f4aedb0e8b1805c0b17296ceb9ae",
+        "fstrail": "1bb4b9ba8d8f03b49528d800ea51bf037d9b8d48c827a8f3284a176e78effb95",
+        "elevation": "79d1b18c8da4d15676eb3b8fdeb5679c0168513be63a92c830ee16638d1da91d",
+        "elevationTiles": [
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n37w108/USGS_1_n37w108.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n38w108/USGS_1_n38w108.tif"
+        ]
+      },
+      "maskSha256": "495427ecb300f8bd8217f4a1737ebed29ebd101fe6f3af3a9806e168c8df3341",
+      "fireSha256": "f632ab2e439f2194cd1c4e003e03dc28994191b8c1b8ed31079d293e6999fd99",
+      "weatherSha256": "625c997ad25978b4fabab39fcf6018fd5f61f5d149e1134d24a20fcc279ced1a"
+    },
+    "2C": {
+      "unit": "2C",
+      "elevationSource": "USGS staged 1-arc-second DEM",
+      "ownershipVersion": 4,
+      "landCoverage": 0.9999277268503807,
+      "excludedParkAcres": 0,
+      "publicAcres": 463480,
+      "remoteAcres": 540,
+      "highAcres": 0,
+      "remoteHighAcres": 0,
+      "routes": {
+        "usgsArchive": 18792,
+        "blm": 62,
+        "blmtrail": 0,
+        "fsroad": 127,
+        "fstrail": 0
+      },
+      "inputs": {
+        "usgsArchive": "7de2e42210db59f4ad6ed755d0ae5c8b5169f92cfd1b637681e47f477e562ff8",
+        "blm": "9a467c45989e6f3c44afe60e41154a2df8d4311f5c2778b3f01afce54da6ee8d",
+        "blmtrail": "d1ab40ebe7af6df4cbe9704617a40b2525cfb75c64e11d7cb9bbd9ba3df6ca6e",
+        "fsroad": "a5e19a8483f5154957369313ba36b2a989dedd9a543b867e012c0d67cf62c303",
+        "fstrail": "1bb4b9ba8d8f03b49528d800ea51bf037d9b8d48c827a8f3284a176e78effb95",
+        "elevation": "06981b6f0e8638a7b9f5998d1f381224f2cfc489301ff5e7d6dd39aa8ca02d66",
+        "elevationTiles": [
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n37w108/USGS_1_n37w108.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n37w109/USGS_1_n37w109.tif"
+        ]
+      },
+      "maskSha256": "27efdd12d40b531bca123fbfbb4d16d4330f645c8ad004fd043959c07cb0d0a7",
+      "fireSha256": "f8947914d463e7aff362c4b9483f4189e42d73de5c515adeaa7b88dd87ee3508",
+      "weatherSha256": "b6a54bce05fa89f45f0af0847759f334d8d50521bc60a94273a3244c6ca957ed"
+    },
+    "3": {
+      "unit": "3",
+      "elevationSource": "USGS staged 1-arc-second DEM",
+      "ownershipVersion": 4,
+      "landCoverage": 0.9999478143089295,
+      "excludedParkAcres": 0,
+      "publicAcres": 2114,
+      "remoteAcres": 2,
+      "highAcres": 0,
+      "remoteHighAcres": 0,
+      "routes": {
+        "usgs3": 0,
+        "usgs4": 453,
+        "usgs5": 811,
+        "usgs7": 22009,
+        "blm": 83,
+        "blmtrail": 0,
+        "fsroad": 962,
+        "fstrail": 29
+      },
+      "inputs": {
+        "usgs3": "434c20316806c65c84ba093e26fc27171643859b506a2e45e5a9781d973d6c2a",
+        "usgs4": "aee1ec682b9df618a2413d094bf51ce9b653d321c31f2dfbfa3f80788f2816b5",
+        "usgs5": "6623e1f7525cb72029c7380488cbcd28a013a60d39f754e8fd6093ed57bb2457",
+        "usgs7": "b876647626d9965c29dd6ade752a9dbca1046cd3f5ad08ff397ef3689efa4317",
+        "blm": "d373d10fd608597fb19ba48b57e148b9dca835aaa47d41948bd05798bb467906",
+        "blmtrail": "d1ab40ebe7af6df4cbe9704617a40b2525cfb75c64e11d7cb9bbd9ba3df6ca6e",
+        "fsroad": "10d92f992f3e4ccc1040e87ae197a6c2cc0f456473f2630f44977825122bd571",
+        "fstrail": "449904393dd7dfb21e63a04cb23cf7703296aa4cdc23886e34b1d5405ed576a2",
+        "elevation": "40720071c345dcb635d151147f6361c3e16712090246c1b98611270b55f7e0c1",
+        "elevationTiles": [
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n37w107/USGS_1_n37w107.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n37w108/USGS_1_n37w108.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n38w107/USGS_1_n38w107.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n38w108/USGS_1_n38w108.tif"
+        ]
+      },
+      "maskSha256": "0880b7a8ab0e3e0ee1747dec4cd1b3869399f4a01a6d1278e2bc4f394e0988be",
+      "fireSha256": "5f53454ba623f79fd434363505c17f8ba810f7bcb1bddb8191a59606483a74e6",
+      "weatherSha256": "7214984063f1d346462f182ee036e9ad61e4973737d8a8945386939c4ee86607"
+    },
+    "30": {
+      "unit": "30",
+      "elevationSource": "USGS staged 1-arc-second DEM",
+      "ownershipVersion": 4,
+      "landCoverage": 0.9999075272961881,
+      "excludedParkAcres": 0,
+      "publicAcres": 1422102,
+      "remoteAcres": 105842,
+      "highAcres": 0,
+      "remoteHighAcres": 0,
+      "routes": {
+        "usgs3": 0,
+        "usgs4": 739,
+        "usgs5": 447,
+        "usgs7": 24982,
+        "blm": 46,
+        "blmtrail": 0,
+        "fsroad": 186,
+        "fstrail": 0
+      },
+      "inputs": {
+        "usgs3": "434c20316806c65c84ba093e26fc27171643859b506a2e45e5a9781d973d6c2a",
+        "usgs4": "337072ceea6c833e2b161370a6abd6b873a2a8eb721a59dd33056da109a0249d",
+        "usgs5": "d87b53500eb1be4edd0e713007ebea902f3f23bce7f8c87f83b39230d78800ae",
+        "usgs7": "342ca7104de01e8d2ef928d7ba0c31dc4a1139a798c1f7ad0b7cfb3e83f2a222",
+        "blm": "084bd2389ca634c99bb8258554b4c38f3c450249e0059895be8b92faf0cc3ae2",
+        "blmtrail": "d1ab40ebe7af6df4cbe9704617a40b2525cfb75c64e11d7cb9bbd9ba3df6ca6e",
+        "fsroad": "9b9e7940bfc2a22694ae3ae8d8d87f21fdc7b8b497f636ac31d9cc17bf78b9db",
+        "fstrail": "1bb4b9ba8d8f03b49528d800ea51bf037d9b8d48c827a8f3284a176e78effb95",
+        "elevation": "e07caa0eadfd020a3b7470bfc3fd6bdc2e87a69d8de3de283234c6a8b0dbafab",
+        "elevationTiles": [
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n32w105/USGS_1_n32w105.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n32w106/USGS_1_n32w106.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n33w105/USGS_1_n33w105.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n33w106/USGS_1_n33w106.tif"
+        ]
+      },
+      "maskSha256": "4243ceba8a1fb3bf26b7bfa88e9f1446c21215bcb0441419760bb5f55b1c3431",
+      "fireSha256": "99e4e001dcf1447f3b207370a3bf438f7e7cb0ee2eb4ca88527540c8ad5e9e36",
+      "weatherSha256": "6735b49a7489d5197b08ed213ae03dbb0236598e991b9d64890073d13391e4d7"
+    },
+    "31": {
+      "unit": "31",
+      "elevationSource": "USGS staged 1-arc-second DEM",
+      "ownershipVersion": 4,
+      "landCoverage": 0.9999625383189018,
+      "excludedParkAcres": 0,
+      "publicAcres": 2584670,
+      "remoteAcres": 64054,
+      "highAcres": 0,
+      "remoteHighAcres": 0,
+      "routes": {
+        "usgsArchive": 110780,
+        "blm": 51,
+        "blmtrail": 0,
+        "fsroad": 78,
+        "fstrail": 0
+      },
+      "inputs": {
+        "usgsArchive": "f94983804607e04bfe423b4e1c5214a229f6b6d49969cbf017195e3cb911ad00",
+        "blm": "fa3251dbab30ae4d4ed700283b24a4cbb5db98c46c514facb3329b1672db0508",
+        "blmtrail": "d1ab40ebe7af6df4cbe9704617a40b2525cfb75c64e11d7cb9bbd9ba3df6ca6e",
+        "fsroad": "3b7772106b1afd3d3159dafa91191b3f0d7c99562145d4f3f74b2b8d8752f298",
+        "fstrail": "1bb4b9ba8d8f03b49528d800ea51bf037d9b8d48c827a8f3284a176e78effb95",
+        "elevation": "bc9831d742633a5e425b4831e93460e828dc855c34aea038d5bc24f89acdd1c5",
+        "elevationTiles": [
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n32w103/USGS_1_n32w103.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n32w104/USGS_1_n32w104.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n32w105/USGS_1_n32w105.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n33w103/USGS_1_n33w103.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n33w104/USGS_1_n33w104.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n33w105/USGS_1_n33w105.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n34w103/USGS_1_n34w103.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n34w104/USGS_1_n34w104.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n34w105/USGS_1_n34w105.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n35w103/USGS_1_n35w103.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n35w104/USGS_1_n35w104.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n35w105/USGS_1_n35w105.tif"
+        ]
+      },
+      "maskSha256": "0a37c16312dcdb25bd302391d66f5dcd9aff5a1cc342ecbe836c44a66ed1c61b",
+      "fireSha256": "79fd82e2fa27ad3733b375360dcd394bbf4f3124186ac85f3322dbeab3adff38",
+      "weatherSha256": "4a6380bf6766792f4e0d1e9a6cf6bf848d34d7f9e79692c1f6358168ed4bda05"
+    },
+    "32": {
+      "unit": "32",
+      "elevationSource": "USGS staged 1-arc-second DEM",
+      "ownershipVersion": 4,
+      "landCoverage": 0.9999382043961512,
+      "excludedParkAcres": 0,
+      "publicAcres": 1274915,
+      "remoteAcres": 71013,
+      "highAcres": 0,
+      "remoteHighAcres": 0,
+      "routes": {
+        "usgs3": 0,
+        "usgs4": 1503,
+        "usgs5": 1100,
+        "usgs7": 39983,
+        "blm": 33,
+        "blmtrail": 0,
+        "fsroad": 81,
+        "fstrail": 0
+      },
+      "inputs": {
+        "usgs3": "434c20316806c65c84ba093e26fc27171643859b506a2e45e5a9781d973d6c2a",
+        "usgs4": "833a807ca0f5021f252e310cbc0d2eb01551c8df3a758a74b8a01e9a92b2d25e",
+        "usgs5": "9406e4ba862069728e12b65719d8859e1458120f842efaa99c50fe96c2b5bea6",
+        "usgs7": "5f61ccd3195b2dfb9773c9bfa491e6729632e2fc6b384cee1b329e29a145eaee",
+        "blm": "968933b6457992b43c1954724e7c49854669af992cafafc9737cb705f400188d",
+        "blmtrail": "d1ab40ebe7af6df4cbe9704617a40b2525cfb75c64e11d7cb9bbd9ba3df6ca6e",
+        "fsroad": "057af15b41ca0914bfcbcda89d3d93102ef16e124d8e005ba34b041c572e0216",
+        "fstrail": "1bb4b9ba8d8f03b49528d800ea51bf037d9b8d48c827a8f3284a176e78effb95",
+        "elevation": "aa7118030bc0e4de5e29a629e22c0c275aadb44eae30190ec536bd8c584f05f1",
+        "elevationTiles": [
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n33w104/USGS_1_n33w104.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n33w105/USGS_1_n33w105.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n33w106/USGS_1_n33w106.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n34w104/USGS_1_n34w104.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n34w105/USGS_1_n34w105.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n34w106/USGS_1_n34w106.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n35w104/USGS_1_n35w104.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n35w105/USGS_1_n35w105.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n35w106/USGS_1_n35w106.tif"
+        ]
+      },
+      "maskSha256": "fa480794192f82deea5169293cf293090abf7adace663de1d7968797d4e600d7",
+      "fireSha256": "b6c62128629561273e74085b22bf61725545db11a5acda00cc39b90b25b91f14",
+      "weatherSha256": "2e7cba84f37d0b9986af3437df3196f12b61bf967efb2a2d8a1fc12b53606ce3"
+    },
+    "33": {
+      "unit": "33",
+      "elevationSource": "USGS staged 1-arc-second DEM",
+      "ownershipVersion": 4,
+      "landCoverage": 0.999883511734906,
+      "excludedParkAcres": 0,
+      "publicAcres": 840961,
+      "remoteAcres": 14494,
+      "highAcres": 0,
+      "remoteHighAcres": 0,
+      "routes": {
+        "usgs3": 0,
+        "usgs4": 823,
+        "usgs5": 613,
+        "usgs7": 25247,
+        "blm": 19,
+        "blmtrail": 0,
+        "fsroad": 0,
+        "fstrail": 0
+      },
+      "inputs": {
+        "usgs3": "434c20316806c65c84ba093e26fc27171643859b506a2e45e5a9781d973d6c2a",
+        "usgs4": "fb1304f3520c6a600eafbc209147d7b0a4dc45d0f74d0b846c8092cb6db953bf",
+        "usgs5": "4d14d56ac58d098d9252a76119239c8b844c0664d074b3ac8e6d455973f0750c",
+        "usgs7": "17156e70a33d8821bedda18b2d986b052abab780852985b6c867649ebf667045",
+        "blm": "f4b91f0e1833b3bd5a7df9536e709663e22922a011109bc03aa8547f10e494c3",
+        "blmtrail": "d1ab40ebe7af6df4cbe9704617a40b2525cfb75c64e11d7cb9bbd9ba3df6ca6e",
+        "fsroad": "707ac9772feea6cb65b5a3cbadb0f6846c6130a6c8d21f2dd295112f401688cd",
+        "fstrail": "1bb4b9ba8d8f03b49528d800ea51bf037d9b8d48c827a8f3284a176e78effb95",
+        "elevation": "843db17f34a0fa6eab4660ba8c69bc093e32686c771c90aea35619514451e97d",
+        "elevationTiles": [
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n33w104/USGS_1_n33w104.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n33w105/USGS_1_n33w105.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n34w104/USGS_1_n34w104.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n34w105/USGS_1_n34w105.tif"
+        ]
+      },
+      "maskSha256": "99bfdb9eba694bf95d83cf00135e186dfb9de83e609984842a0833be749d30b6",
+      "fireSha256": "c3cfc496d70416aeae431593d3f90d799b20f6ce4df4d8956024fb1701a6224e",
+      "weatherSha256": "4ed0a149e9e31f68bd0ad719bf40601817559585865317223f07ea30cc9d221d"
+    },
+    "34": {
+      "unit": "34",
+      "elevationSource": "USGS staged 1-arc-second DEM",
+      "ownershipVersion": 4,
+      "landCoverage": 0.9998748797925905,
+      "excludedParkAcres": 0,
+      "publicAcres": 733230,
+      "remoteAcres": 71947,
+      "highAcres": 33433,
+      "remoteHighAcres": 0,
+      "routes": {
+        "usgs3": 0,
+        "usgs4": 618,
+        "usgs5": 297,
+        "usgs7": 12563,
+        "blm": 20,
+        "blmtrail": 0,
+        "fsroad": 215,
+        "fstrail": 55
+      },
+      "inputs": {
+        "usgs3": "434c20316806c65c84ba093e26fc27171643859b506a2e45e5a9781d973d6c2a",
+        "usgs4": "c6fc42a2a9069140ddec004135d30ff5d0129dbc92b3e6721711631bd7bce412",
+        "usgs5": "676cd3541a234e47d9b854be78b986505f7097907f907f48a38aaf3f48edcd68",
+        "usgs7": "c13fb1caba5363127795af0d402be7caaefb24534e87f593f24527fca474b6eb",
+        "blm": "eee59f695da17564d4a71b3eefd662bd7c43619b9ab260a8bb683011fbdf7b08",
+        "blmtrail": "d1ab40ebe7af6df4cbe9704617a40b2525cfb75c64e11d7cb9bbd9ba3df6ca6e",
+        "fsroad": "21f050633f7bf44f60e288278c28dd3fedd69b66c3fa1883beea265c3030eb87",
+        "fstrail": "c6a6df0d639c59c01c006c133ba4020f9296485d2919518668a5b64edf1f6c46",
+        "elevation": "e1cbedebdfb84545c4f523146db58fd851b98be0e2ffeefb72f0e0b1e15ed487",
+        "elevationTiles": [
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n33w106/USGS_1_n33w106.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n33w107/USGS_1_n33w107.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n34w106/USGS_1_n34w106.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n34w107/USGS_1_n34w107.tif"
+        ]
+      },
+      "maskSha256": "9b4ee6b8bcc208978affea53d20f30dd477820ed0ef874c58ccaa4aaea1cbe1b",
+      "fireSha256": "435a2c47af5ea6112be0e3a0e1fa1643ef52ba1a2a54580fde17eb3688037c77",
+      "weatherSha256": "4c0b0c05a7c8ce43030a35a191edf388a66dd512ffdd3511db42c75cec05609c"
+    },
+    "35": {
+      "unit": "35",
+      "elevationSource": "USGS staged 1-arc-second DEM",
+      "ownershipVersion": 4,
+      "landCoverage": 0.9999777812369637,
+      "excludedParkAcres": 0,
+      "publicAcres": 91,
+      "remoteAcres": 5,
+      "highAcres": 0,
+      "remoteHighAcres": 0,
+      "routes": {
+        "usgsArchive": 8719,
+        "blm": 2,
+        "blmtrail": 0,
+        "fsroad": 107,
+        "fstrail": 11
+      },
+      "inputs": {
+        "usgsArchive": "11183e64f14fe3e762bd98ab59e82733a28ae8fc05cfbf2c43764bc1ef802fdd",
+        "blm": "6ed2a12955abc9c7b371fa5773ef89e29b05f6436e44247edbd87d31cf272286",
+        "blmtrail": "d1ab40ebe7af6df4cbe9704617a40b2525cfb75c64e11d7cb9bbd9ba3df6ca6e",
+        "fsroad": "cc1929329f88dddf0eaf5b64024f152213eff6a5a7526b992d2dd71b05d6797b",
+        "fstrail": "d4373512c2ccd3348f6337f74b14589bdf02d5326bf167ae2af48445bb77ccc1",
+        "elevation": "87a2cf2d298fdc4399feeecf765caa6f086fccbe5fc83cf7e7f6ca9697fc2617",
+        "elevationTiles": [
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n33w106/USGS_1_n33w106.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n34w106/USGS_1_n34w106.tif"
+        ]
+      },
+      "maskSha256": "df5544b4466e63de278ddf62207ea34b2bb63fc2f63e5ca70cefaad9f197fe2b",
+      "fireSha256": "ff03ed211d4aa3cf071439ffe9bbdb7fa0d1a57d0b512380e32fd5fc7339cee2",
+      "weatherSha256": "e19667203082bc1316247e52318380a92bb2e35fbe41d7e59f486d2b4098e14d"
+    },
+    "36": {
+      "unit": "36",
+      "elevationSource": "USGS staged 1-arc-second DEM",
+      "ownershipVersion": 4,
+      "landCoverage": 0.999862068282034,
+      "excludedParkAcres": 0,
+      "publicAcres": 337346,
+      "remoteAcres": 64021,
+      "highAcres": 11580,
+      "remoteHighAcres": 5415,
+      "routes": {
+        "usgsArchive": 12081,
+        "blm": 6,
+        "blmtrail": 0,
+        "fsroad": 174,
+        "fstrail": 3
+      },
+      "inputs": {
+        "usgsArchive": "0d33d5c89467179f62c7d20a9a9ab09ab481a50aff248fe7f12a23e53703bb3b",
+        "blm": "f0afb735c595682a979634b6ad15deb0e7918b219d80600a663d7d6951b9c65e",
+        "blmtrail": "d1ab40ebe7af6df4cbe9704617a40b2525cfb75c64e11d7cb9bbd9ba3df6ca6e",
+        "fsroad": "1596785f67b19d5528e839cc79160fc9c6a630662fc197f7f4afa0f573539a3d",
+        "fstrail": "c53858a8b8971d025344fd8dc4cadee06fea32c02622feb91ef44e6fd36b704b",
+        "elevation": "604c5fb4aa76ae8159e871332deaf027d71254e3901b41f704948f028295cedb",
+        "elevationTiles": [
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n34w106/USGS_1_n34w106.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n34w107/USGS_1_n34w107.tif"
+        ]
+      },
+      "maskSha256": "7005a342d74a872ad0c0c8efe37e8facfb101adce41cdeab8b387ba03051a803",
+      "fireSha256": "5df97fd656c1d027504345d02675bd6e749a315bd03d2b23fede18e64412606b",
+      "weatherSha256": "a6cbce27f3bb236c06563bef8004744e5db9090c88e34af0b824c88a9dd98ba6"
+    },
+    "37": {
+      "unit": "37",
+      "elevationSource": "USGS staged 1-arc-second DEM",
+      "ownershipVersion": 4,
+      "landCoverage": 0.9999353940812776,
+      "excludedParkAcres": 0,
+      "publicAcres": 409256,
+      "remoteAcres": 53424,
+      "highAcres": 7564,
+      "remoteHighAcres": 2656,
+      "routes": {
+        "usgs3": 0,
+        "usgs4": 321,
+        "usgs5": 359,
+        "usgs7": 11786,
+        "blm": 10,
+        "blmtrail": 0,
+        "fsroad": 252,
+        "fstrail": 3
+      },
+      "inputs": {
+        "usgs3": "434c20316806c65c84ba093e26fc27171643859b506a2e45e5a9781d973d6c2a",
+        "usgs4": "1c70e45b54f66d012c6eb68e88be77bc669804c694ce7c94e1193f27060b71b6",
+        "usgs5": "ba4ed915c44d811dcf68d1774b3e158caa4376901d5c3cafffb19cfc32ea5f65",
+        "usgs7": "6676ebf50d1e90d25add1c569f590a2a8551be9f601219c85de03b7263bbb23e",
+        "blm": "a3c5c63565cdb8261d8fe1076a2fee18c059630646fb5a6754b0295fdb70f237",
+        "blmtrail": "d1ab40ebe7af6df4cbe9704617a40b2525cfb75c64e11d7cb9bbd9ba3df6ca6e",
+        "fsroad": "7b0a35ac7e9be399e35ee9f9e4f7413aa91e30fa18e679a827144c758855ca79",
+        "fstrail": "6fcdd3f660279ae7b392390f2c2c8b8fe6abfbb4f988c140cd30fcc577ba4d73",
+        "elevation": "c2eedf245dda14ce08bd6db49c5a867ad4b65827440db9ec491b3487edaabe2a",
+        "elevationTiles": [
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n34w105/USGS_1_n34w105.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n34w106/USGS_1_n34w106.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n35w105/USGS_1_n35w105.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n35w106/USGS_1_n35w106.tif"
+        ]
+      },
+      "maskSha256": "1df25c2cb69470a4d589d321c948ddb8dcee5d9c360d7af4fa06d7ea5123cb21",
+      "fireSha256": "d9c5f0d032e13eb7c254fcd8bc068dc461ad3a35b5f9fb6d42c2108c456c8b2e",
+      "weatherSha256": "e87a7be9ae78fbe24e1964536a88b8500695c0a190ef4c1989dc46918b261765"
+    },
+    "38": {
+      "unit": "38",
+      "elevationSource": "USGS staged 1-arc-second DEM",
+      "ownershipVersion": 4,
+      "landCoverage": 0.9999544037629708,
+      "excludedParkAcres": 0,
+      "publicAcres": 665521,
+      "remoteAcres": 47309,
+      "highAcres": 0,
+      "remoteHighAcres": 0,
+      "routes": {
+        "usgsArchive": 11222,
+        "blm": 23,
+        "blmtrail": 0,
+        "fsroad": 135,
+        "fstrail": 1
+      },
+      "inputs": {
+        "usgsArchive": "34f0ca02ec9dff2340eefb4e3029085dbbef04927352bf9d79a43bb6c4a15cf5",
+        "blm": "d9122a420f8030c9dc36f3f1d3c3df850cfdb18daf67ca2321d648102990fec8",
+        "blmtrail": "d1ab40ebe7af6df4cbe9704617a40b2525cfb75c64e11d7cb9bbd9ba3df6ca6e",
+        "fsroad": "57231aba74b2a32a62e6556074960a4345ea2d899f0e8dfa8b63436ea822dd72",
+        "fstrail": "6b5ba62669c87483c8628f1a59a03b77c1b850a273f2023a97085b375976809d",
+        "elevation": "09211fbb739f3e3aa4b5f613f1aee04d95450a024793dfda261ccda22e546a24",
+        "elevationTiles": [
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n34w105/USGS_1_n34w105.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n34w106/USGS_1_n34w106.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n34w107/USGS_1_n34w107.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n35w105/USGS_1_n35w105.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n35w106/USGS_1_n35w106.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n35w107/USGS_1_n35w107.tif"
+        ]
+      },
+      "maskSha256": "0da31d5e0062e3a0b9074ad73e50ccde230b98fc54e71aaa64e74671d996b92f",
+      "fireSha256": "e931f874be4cd5faeded8089a9a8cbc1a4a5a39bb8d67dc18ff20ee6ace25c55",
+      "weatherSha256": "2b1f11ac5c13ee40177147967d4a3127ff27180ec612f1e9e61db0d83ef5110f"
+    },
+    "39": {
+      "unit": "39",
+      "elevationSource": "USGS staged 1-arc-second DEM",
+      "ownershipVersion": 4,
+      "landCoverage": 0.9999760506694063,
+      "excludedParkAcres": 0,
+      "publicAcres": 306959,
+      "remoteAcres": 52817,
+      "highAcres": 0,
+      "remoteHighAcres": 0,
+      "routes": {
+        "usgsArchive": 14078,
+        "blm": 2,
+        "blmtrail": 0,
+        "fsroad": 28,
+        "fstrail": 0
+      },
+      "inputs": {
+        "usgsArchive": "bf4ffe085cdd21e245ee0a1ec170a36bf4e91ac548d7da00aaeb300aff67e938",
+        "blm": "7e80e941aedb1fa5d9b26ec3a88ca670daaa81866ea285e9140c3f36e93999cd",
+        "blmtrail": "d1ab40ebe7af6df4cbe9704617a40b2525cfb75c64e11d7cb9bbd9ba3df6ca6e",
+        "fsroad": "436c0fb2b010073a48b73721cebe6e9408efaa98e7fd829bddfd220fc1e2dc62",
+        "fstrail": "1bb4b9ba8d8f03b49528d800ea51bf037d9b8d48c827a8f3284a176e78effb95",
+        "elevation": "0262665139c24d57129d72fc43af9cbbfd568bbf860eb8fdce6149e04a912f21",
+        "elevationTiles": [
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n35w105/USGS_1_n35w105.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n35w106/USGS_1_n35w106.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n35w107/USGS_1_n35w107.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n36w105/USGS_1_n36w105.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n36w106/USGS_1_n36w106.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n36w107/USGS_1_n36w107.tif"
+        ]
+      },
+      "maskSha256": "4721388d300752c1f85053040839b4575fad172ce7d50e010e1d194d8e07f91c",
+      "fireSha256": "399628a983f8b5fcec5a22433921e9d8287ad3336cca0fac01b38d3123510f76",
+      "weatherSha256": "4ad153c53298f745cad26c260cce4f607875947d2faf0b3f62fda7275edff791"
+    },
+    "4": {
+      "unit": "4",
+      "elevationSource": "USGS staged 1-arc-second DEM",
+      "ownershipVersion": 4,
+      "landCoverage": 0.999982250020636,
+      "excludedParkAcres": 0,
+      "publicAcres": 66642,
+      "remoteAcres": 3727,
+      "highAcres": 1669,
+      "remoteHighAcres": 67,
+      "routes": {
+        "usgsArchive": 7872,
+        "blm": 18,
+        "blmtrail": 0,
+        "fsroad": 162,
+        "fstrail": 2
+      },
+      "inputs": {
+        "usgsArchive": "3149569ed83769d3c1c891e9f5d8eeb5ceead5ee90c8288b47609901d9d179e4",
+        "blm": "39cb2a2e9cfeaf53a98537effa523651706a1954818bd2646903341667c32d61",
+        "blmtrail": "d1ab40ebe7af6df4cbe9704617a40b2525cfb75c64e11d7cb9bbd9ba3df6ca6e",
+        "fsroad": "83293c8a1081b69ecc2bfa1b888b0d6ecaed98e8c012e2b1c251b9de1caff4e1",
+        "fstrail": "6326c906449e06398b7716ffc1b82e5e04369b7b0d9ea4b6086d59b432d0e2ac",
+        "elevation": "04ce314fe63d6571586619e9e6545fd3cf13395aad93075d50d7f844f39cff18",
+        "elevationTiles": [
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n37w107/USGS_1_n37w107.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n38w107/USGS_1_n38w107.tif"
+        ]
+      },
+      "maskSha256": "e8e4976f96d2a1aac0535ff1aea623f3d775f80954f477a4450ffb6024a9573e",
+      "fireSha256": "6f8478b5b25df2d05567766835f3e81ffb070b6a96dc7937377cfb978c336153",
+      "weatherSha256": "b6ca3fc3653b4ed8240213f2ca8573de96d1fe0f32396c72dc17284521842476"
+    },
+    "40": {
+      "unit": "40",
+      "elevationSource": "USGS staged 1-arc-second DEM",
+      "ownershipVersion": 4,
+      "landCoverage": 0.9999587470397745,
+      "excludedParkAcres": 0,
+      "publicAcres": 251161,
+      "remoteAcres": 21179,
+      "highAcres": 0,
+      "remoteHighAcres": 0,
+      "routes": {
+        "usgsArchive": 19463,
+        "blm": 0,
+        "blmtrail": 0,
+        "fsroad": 0,
+        "fstrail": 0
+      },
+      "inputs": {
+        "usgsArchive": "9b28693c0cd16bc713c819837061fff53ee81d243a379ae8c3bbae23cf2197a4",
+        "blm": "48817c53bf7bab3741980f67f16ce5b4407f6abd0135eaef924c585c46044fe6",
+        "blmtrail": "d1ab40ebe7af6df4cbe9704617a40b2525cfb75c64e11d7cb9bbd9ba3df6ca6e",
+        "fsroad": "707ac9772feea6cb65b5a3cbadb0f6846c6130a6c8d21f2dd295112f401688cd",
+        "fstrail": "1bb4b9ba8d8f03b49528d800ea51bf037d9b8d48c827a8f3284a176e78effb95",
+        "elevation": "1fcf346734cd29d6bea1c6cfa7c664d98e0c8a9b585954abc4f2dd04186fe4de",
+        "elevationTiles": [
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n35w103/USGS_1_n35w103.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n35w104/USGS_1_n35w104.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n35w105/USGS_1_n35w105.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n36w103/USGS_1_n36w103.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n36w104/USGS_1_n36w104.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n36w105/USGS_1_n36w105.tif"
+        ]
+      },
+      "maskSha256": "4e57a4dce5a3e482476194b91374330412ddc55d9c076dd3c651acf5820a854f",
+      "fireSha256": "95c488828e824b63df7dbd9ac0d6cd3f181fd6f12da4e1c935e35340480b2783",
+      "weatherSha256": "48560a42f64415f29570f0e0086b42ea2433ec1b07927e9045f93ea540a61d43"
+    },
+    "41": {
+      "unit": "41",
+      "elevationSource": "USGS staged 1-arc-second DEM",
+      "ownershipVersion": 4,
+      "landCoverage": 0.9999692644035248,
+      "excludedParkAcres": 0,
+      "publicAcres": 240466,
+      "remoteAcres": 21122,
+      "highAcres": 0,
+      "remoteHighAcres": 0,
+      "routes": {
+        "usgsArchive": 9931,
+        "blm": 0,
+        "blmtrail": 0,
+        "fsroad": 0,
+        "fstrail": 0
+      },
+      "inputs": {
+        "usgsArchive": "8177cfbc51d909a079d23ddbda45f836eb17e8d222823b9f7424cc032c9f037d",
+        "blm": "48817c53bf7bab3741980f67f16ce5b4407f6abd0135eaef924c585c46044fe6",
+        "blmtrail": "d1ab40ebe7af6df4cbe9704617a40b2525cfb75c64e11d7cb9bbd9ba3df6ca6e",
+        "fsroad": "707ac9772feea6cb65b5a3cbadb0f6846c6130a6c8d21f2dd295112f401688cd",
+        "fstrail": "1bb4b9ba8d8f03b49528d800ea51bf037d9b8d48c827a8f3284a176e78effb95",
+        "elevation": "0179dbd60fd7e68ef3d6e708e10bfae7327f1af5572cf1943d64b4eb2c6cbd23",
+        "elevationTiles": [
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n36w103/USGS_1_n36w103.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n36w104/USGS_1_n36w104.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n37w103/USGS_1_n37w103.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n37w104/USGS_1_n37w104.tif"
+        ]
+      },
+      "maskSha256": "395b49dd9cd43061297cea89bca8e400366f592b9001c6236f129f649f13416b",
+      "fireSha256": "cd436a3f9e4578b8328c0b87aa5f58d25bab4e6c27adbef5a0277af86f66669a",
+      "weatherSha256": "3ec7de21de8c889367cf4c7b08309f548d9b67559afcd93677202cf9fbce4cfd"
+    },
+    "42": {
+      "unit": "42",
+      "elevationSource": "USGS staged 1-arc-second DEM",
+      "ownershipVersion": 4,
+      "landCoverage": 0.9999922106866966,
+      "excludedParkAcres": 0,
+      "publicAcres": 237870,
+      "remoteAcres": 30081,
+      "highAcres": 0,
+      "remoteHighAcres": 0,
+      "routes": {
+        "usgsArchive": 22770,
+        "blm": 1,
+        "blmtrail": 0,
+        "fsroad": 15,
+        "fstrail": 0
+      },
+      "inputs": {
+        "usgsArchive": "21b8919f52902ade541f3ffea962dd20ff7051b2c31bcf9a942f513089d6c230",
+        "blm": "408cd250c9edf86c2c49489a51be9a65ec1a977689039ddb490cf9a96be3e923",
+        "blmtrail": "d1ab40ebe7af6df4cbe9704617a40b2525cfb75c64e11d7cb9bbd9ba3df6ca6e",
+        "fsroad": "7b89944bf481bade67f310b6111a5749afeb11d9ef19cf937d20eb34531aa6ae",
+        "fstrail": "1bb4b9ba8d8f03b49528d800ea51bf037d9b8d48c827a8f3284a176e78effb95",
+        "elevation": "0ebc9a05a5980dbccc7c71430f30ac6e31ee63fa3b040417329fecf8409e779f",
+        "elevationTiles": [
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n35w104/USGS_1_n35w104.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n35w105/USGS_1_n35w105.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n35w106/USGS_1_n35w106.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n36w104/USGS_1_n36w104.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n36w105/USGS_1_n36w105.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n36w106/USGS_1_n36w106.tif"
+        ]
+      },
+      "maskSha256": "4d14ce45324ee55b0747d5d795b5f88ff5f376116753f9687ede75730ed8b4fc",
+      "fireSha256": "a40d75990037bc05fa033e15660005782d07a6883c32a4657d47e128dcfdc596",
+      "weatherSha256": "6a586b2b308fe3cec6b6ad8437410d72338bba63d58930338f5741632f6a2054"
+    },
+    "43": {
+      "unit": "43",
+      "elevationSource": "USGS staged 1-arc-second DEM",
+      "ownershipVersion": 4,
+      "landCoverage": 0.9999457564423836,
+      "excludedParkAcres": 0,
+      "publicAcres": 322042,
+      "remoteAcres": 11785,
+      "highAcres": 0,
+      "remoteHighAcres": 0,
+      "routes": {
+        "usgsArchive": 33241,
+        "blm": 2,
+        "blmtrail": 0,
+        "fsroad": 249,
+        "fstrail": 3
+      },
+      "inputs": {
+        "usgsArchive": "d36a73a39d404315065388d6a2ee9268b47374667f5fad1bab929486f2b06bf7",
+        "blm": "db7274acca1405b0a74a0ec29cdddcaad87fa0ea4f13e7ceb76983dc3c9cf8b6",
+        "blmtrail": "d1ab40ebe7af6df4cbe9704617a40b2525cfb75c64e11d7cb9bbd9ba3df6ca6e",
+        "fsroad": "557262a023cdbf52342f5980695b1be75b326e8b9844732a81540ccd0864c5c5",
+        "fstrail": "f265b41ba62263f941a3cfbcb75e18fe987e95ab9db323fffc2cff39d5c28ae3",
+        "elevation": "7516a8da8ff55699d5d40dc3ad180a455a2f7563d0133a19fb6e212215fcb70c",
+        "elevationTiles": [
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n35w105/USGS_1_n35w105.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n35w106/USGS_1_n35w106.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n35w107/USGS_1_n35w107.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n36w105/USGS_1_n36w105.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n36w106/USGS_1_n36w106.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n36w107/USGS_1_n36w107.tif"
+        ]
+      },
+      "maskSha256": "c38d23f9ea6e286265b439ad1f3133f2d684e05b340761454e5834d2d76c86e7",
+      "fireSha256": "bbebeccd5f23c0d4359e16052ad9527b45ce5338f2b30e3be68a5b2e8972d164",
+      "weatherSha256": "52281d64d10b0ffb827a20460e0ac1169107f09fd209331a0bd0bbc95dd89914"
+    },
+    "45": {
+      "unit": "45",
+      "elevationSource": "USGS staged 1-arc-second DEM",
+      "ownershipVersion": 4,
+      "landCoverage": 0.999897675823325,
+      "excludedParkAcres": 0,
+      "publicAcres": 725981,
+      "remoteAcres": 281166,
+      "highAcres": 326534,
+      "remoteHighAcres": 213949,
+      "routes": {
+        "usgsArchive": 31734,
+        "blm": 14,
+        "blmtrail": 0,
+        "fsroad": 431,
+        "fstrail": 17
+      },
+      "inputs": {
+        "usgsArchive": "e2dcbfdd65c873046735f6824b836320426edd5727773981d16a52b7b7f19be3",
+        "blm": "7c0a1f65820acad44d0473fa66f0b84920e89a376273941d1e55ac6c75bebf60",
+        "blmtrail": "d1ab40ebe7af6df4cbe9704617a40b2525cfb75c64e11d7cb9bbd9ba3df6ca6e",
+        "fsroad": "24fe89fa85c3d1cef8e21c39ae36efa35bf3cd6f4a24de51531dbee8fd851bf9",
+        "fstrail": "d8b69fc1c31dd78d138ea0d8b9a56be2647fac523254b569345ddabc98ffd49a",
+        "elevation": "be4d018f214995845f550e30e02b32a3d577e95075236073667a9f3783c5ee92",
+        "elevationTiles": [
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n36w106/USGS_1_n36w106.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n36w107/USGS_1_n36w107.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n37w106/USGS_1_n37w106.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n37w107/USGS_1_n37w107.tif"
+        ]
+      },
+      "maskSha256": "ae3a58e8ad4f628c4e5d28243d675f22e0a8f1112557c9f28d159a83ff14c95d",
+      "fireSha256": "8783b33ef9ef53aa38c09bc4e92dd6d3bde0e5f92bfa476b031ba6e7951624eb",
+      "weatherSha256": "d8d083603a281bce73c594809df77789e1645f63d01723f32636ee3f206273ae"
+    },
+    "46": {
+      "unit": "46",
+      "elevationSource": "USGS staged 1-arc-second DEM",
+      "ownershipVersion": 4,
+      "landCoverage": 0.9999952153377906,
+      "excludedParkAcres": 0,
+      "publicAcres": 2056,
+      "remoteAcres": 2,
+      "highAcres": 321,
+      "remoteHighAcres": 2,
+      "routes": {
+        "usgsArchive": 15656,
+        "blm": 1,
+        "blmtrail": 0,
+        "fsroad": 162,
+        "fstrail": 15
+      },
+      "inputs": {
+        "usgsArchive": "21bb96406f6b7a7950693978d564f18399728461e78824b4d0aba15ff1339f0b",
+        "blm": "408cd250c9edf86c2c49489a51be9a65ec1a977689039ddb490cf9a96be3e923",
+        "blmtrail": "d1ab40ebe7af6df4cbe9704617a40b2525cfb75c64e11d7cb9bbd9ba3df6ca6e",
+        "fsroad": "bd508072d910a5cbcd0af76b5f9ac27c2e92feef9891f59b6e2d04a9c52e5614",
+        "fstrail": "e0711257fa293756cdb09fdf798b63cda5ae6c1d9ea8ee2134128147af20a890",
+        "elevation": "94ce69995be3e36008fa646762e63eacb8167123b1da48e604d0006ebe111377",
+        "elevationTiles": [
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n36w105/USGS_1_n36w105.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n36w106/USGS_1_n36w106.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n37w105/USGS_1_n37w105.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n37w106/USGS_1_n37w106.tif"
+        ]
+      },
+      "maskSha256": "f53e905884f9419e31b187c385d487494d03d9120a52a4b9989de425143bc7e8",
+      "fireSha256": "728f7bc8415e23b3b30f14307757b04a180f3390d69a95013cc8f223f31f512a",
+      "weatherSha256": "6a1b4b1f807ad9f71877e16e2ef878605bfbe29120df3b34c1dd1e5603a30c03"
+    },
+    "47": {
+      "unit": "47",
+      "elevationSource": "USGS staged 1-arc-second DEM",
+      "ownershipVersion": 4,
+      "landCoverage": 0.9999547408356807,
+      "excludedParkAcres": 0,
+      "publicAcres": 182715,
+      "remoteAcres": 11076,
+      "highAcres": 0,
+      "remoteHighAcres": 0,
+      "routes": {
+        "usgsArchive": 8405,
+        "blm": 0,
+        "blmtrail": 0,
+        "fsroad": 70,
+        "fstrail": 0
+      },
+      "inputs": {
+        "usgsArchive": "8ad90d6eb98029211120cceb4ab731f3b65a32bb63ced79c0e73c7932b2e386c",
+        "blm": "48817c53bf7bab3741980f67f16ce5b4407f6abd0135eaef924c585c46044fe6",
+        "blmtrail": "d1ab40ebe7af6df4cbe9704617a40b2525cfb75c64e11d7cb9bbd9ba3df6ca6e",
+        "fsroad": "e47af83633fbfd80e1c61a9e5b032666a72a3f087cfdc31a2ec97755c59481e9",
+        "fstrail": "1bb4b9ba8d8f03b49528d800ea51bf037d9b8d48c827a8f3284a176e78effb95",
+        "elevation": "cea3f78b6621c858d67c37ff534b28d3be78271593854a2ac4159f1caf52e87a",
+        "elevationTiles": [
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n36w104/USGS_1_n36w104.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n36w105/USGS_1_n36w105.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n36w106/USGS_1_n36w106.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n37w104/USGS_1_n37w104.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n37w105/USGS_1_n37w105.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n37w106/USGS_1_n37w106.tif"
+        ]
+      },
+      "maskSha256": "17104efa0055ac0be944af16bf2b934cdfc64f641389175c11f172425a6b4342",
+      "fireSha256": "abbfbf89df1d3aacc6f19b3b6cb3a4b53bcc1525872ed0dc6180ae2edded334d",
+      "weatherSha256": "907e8cf3f00275ab7d7f3721c8f95c6771ffc678e4300589c7c9c9048dca0a39"
+    },
+    "48": {
+      "unit": "48",
+      "elevationSource": "USGS staged 1-arc-second DEM",
+      "ownershipVersion": 4,
+      "landCoverage": 0.9999855181054204,
+      "excludedParkAcres": 0,
+      "publicAcres": 70450,
+      "remoteAcres": 4163,
+      "highAcres": 18599,
+      "remoteHighAcres": 182,
+      "routes": {
+        "usgsArchive": 4539,
+        "blm": 0,
+        "blmtrail": 0,
+        "fsroad": 2,
+        "fstrail": 0
+      },
+      "inputs": {
+        "usgsArchive": "3c2e93e5e8df3abf9c51bc75e0d2f0a02eca96a812d2212780c3ea957686ecf2",
+        "blm": "48817c53bf7bab3741980f67f16ce5b4407f6abd0135eaef924c585c46044fe6",
+        "blmtrail": "d1ab40ebe7af6df4cbe9704617a40b2525cfb75c64e11d7cb9bbd9ba3df6ca6e",
+        "fsroad": "f7ce69ec741e06e727e3c1fa54910ed0b27d11590a3b8321cdf9b53dce62dbfe",
+        "fstrail": "1bb4b9ba8d8f03b49528d800ea51bf037d9b8d48c827a8f3284a176e78effb95",
+        "elevation": "d6a8f03020d1ecb7248d975c3628daa7244b4b954d7df7d4a4e4fd78aab56e57",
+        "elevationTiles": [
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n36w105/USGS_1_n36w105.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n36w106/USGS_1_n36w106.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n37w105/USGS_1_n37w105.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n37w106/USGS_1_n37w106.tif"
+        ]
+      },
+      "maskSha256": "c399e50e966780c10bf2d5dd3c1080ead6c5dd8ffca4e206b4326cc389ad1f8c",
+      "fireSha256": "3b343f26179cd8d9b2c7c9b0b7a25c64faeeeac15ad41480f363337238b91bce",
+      "weatherSha256": "6315666b17734baa0e2ea4614e28df4e35ae04aa8c65073bdbdf0bf45d0e0743"
+    },
+    "49": {
+      "unit": "49",
+      "elevationSource": "USGS staged 1-arc-second DEM",
+      "ownershipVersion": 4,
+      "landCoverage": 0.9999461591349545,
+      "excludedParkAcres": 0,
+      "publicAcres": 217153,
+      "remoteAcres": 6761,
+      "highAcres": 123884,
+      "remoteHighAcres": 2270,
+      "routes": {
+        "usgsArchive": 13259,
+        "blm": 10,
+        "blmtrail": 0,
+        "fsroad": 222,
+        "fstrail": 15
+      },
+      "inputs": {
+        "usgsArchive": "3fbcfd2d0c6c7b0c7e658e6e53ece954e83d27301b2c0bfb67ab41f805e363cf",
+        "blm": "a11c3a690d1d6d158093d7452c1ba1789958cb209f060e153c32cc5332817b30",
+        "blmtrail": "d1ab40ebe7af6df4cbe9704617a40b2525cfb75c64e11d7cb9bbd9ba3df6ca6e",
+        "fsroad": "5a52b57ff80b9a42b462f2e095b53b29a246c5c61680fb0f3a6eed4edefaeb75",
+        "fstrail": "766c4e104066b453724bdde408dfb532012b6c1db53e2c2182f79fb6598a5af2",
+        "elevation": "c9bbaddfb7480e633654588366a5cefac6324759711b70f19fc8b6e8cd733ead",
+        "elevationTiles": [
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n37w106/USGS_1_n37w106.tif"
+        ]
+      },
+      "maskSha256": "7d9d6b403fcac7b39cb705a45aad815ff153a8d52cbd092bed0a7d0dd798e3ef",
+      "fireSha256": "4ab16493547797c114b915372401027910404742ed45e886a8a9a41db802b8cb",
+      "weatherSha256": "84cd87b3ac89a34fb6acd914972fcfe474e1a12c155502becbe1002077407b21"
+    },
+    "50": {
+      "unit": "50",
+      "elevationSource": "USGS staged 1-arc-second DEM",
+      "ownershipVersion": 4,
+      "landCoverage": 0.9998830796526257,
+      "excludedParkAcres": 0,
+      "publicAcres": 401556,
+      "remoteAcres": 51900,
+      "highAcres": 1478,
+      "remoteHighAcres": 1478,
+      "routes": {
+        "usgsArchive": 29829,
+        "blm": 96,
+        "blmtrail": 0,
+        "fsroad": 691,
+        "fstrail": 8
+      },
+      "inputs": {
+        "usgsArchive": "b2d435e1ee8155cfba548284b7474fc64380ab3e99d1a5c2e983166e8cd74b51",
+        "blm": "3a84dca90e95951b7a170a291469f1b8cdefd50d763e1c09830365ec6b53b196",
+        "blmtrail": "d1ab40ebe7af6df4cbe9704617a40b2525cfb75c64e11d7cb9bbd9ba3df6ca6e",
+        "fsroad": "75786fb3c1f57dd0b1a6958d787511a9c4b8600ef7fcb340fed6ae06f88c9d8e",
+        "fstrail": "4d25c7d4e6823677d0ff6ce67dabcf7f22b53ee5f7d294e2b6c93aacb5de5ad7",
+        "elevation": "7f7808d0217ef58b653d248b366d587e091df3e819793868854f9278d0710257",
+        "elevationTiles": [
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n36w106/USGS_1_n36w106.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n36w107/USGS_1_n36w107.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n37w106/USGS_1_n37w106.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n37w107/USGS_1_n37w107.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n38w106/USGS_1_n38w106.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n38w107/USGS_1_n38w107.tif"
+        ]
+      },
+      "maskSha256": "00edee9d15b948f9c684b67433e04678f0fa7a2a312e8a80e68e87ad9c9efe1a",
+      "fireSha256": "5d2a0c3803dc2e412288a6a1c7d67fff7664931ded992b443ca6d24d37a492a6",
+      "weatherSha256": "da31e872c9138bc8c83aa16ea18e156c0fdd6c2aba47463eb89dfd7d0e6c2f21"
+    },
+    "51A": {
+      "unit": "51A",
+      "elevationSource": "USGS staged 1-arc-second DEM",
+      "ownershipVersion": 4,
+      "landCoverage": 0.9999263072776214,
+      "excludedParkAcres": 0,
+      "publicAcres": 439803,
+      "remoteAcres": 3310,
+      "highAcres": 89745,
+      "remoteHighAcres": 123,
+      "routes": {
+        "usgsArchive": 12313,
+        "blm": 4,
+        "blmtrail": 0,
+        "fsroad": 552,
+        "fstrail": 1
+      },
+      "inputs": {
+        "usgsArchive": "a7ea8567ad06ca7114b6fa93df46254f4aebfd2aece585033e3a7e37225c97d0",
+        "blm": "34b2ff6ac160f55267844405f3e861b66011f05732c2362aa73b990b11510e5f",
+        "blmtrail": "d1ab40ebe7af6df4cbe9704617a40b2525cfb75c64e11d7cb9bbd9ba3df6ca6e",
+        "fsroad": "f00db6d7ffc32fb4e7a9c8dad4865f725fdbb34bed1768c1e7f848c1c0c58f91",
+        "fstrail": "e746853425b1b29ca54ece364fb8d605741a5149f9a054ff6d9795a18b7934cd",
+        "elevation": "e674673e60b57cf67112c9b9a1549a719db7591e37f7b09d0ddf669961e52089",
+        "elevationTiles": [
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n37w106/USGS_1_n37w106.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n37w107/USGS_1_n37w107.tif"
+        ]
+      },
+      "maskSha256": "dfb05ae0bacce63776e1f63943ffcb595028788ab396f1ca1e0b1796cdd97755",
+      "fireSha256": "5324f4a10728e044b5c0166b515bb17592c6d476825aa262743599234ab5f131",
+      "weatherSha256": "15a17b278af13235f8889adfb9fa1a3b8d31766bfcc77e58f8d4ad79e5188ec2"
+    },
+    "51B": {
+      "unit": "51B",
+      "elevationSource": "USGS staged 1-arc-second DEM",
+      "ownershipVersion": 4,
+      "landCoverage": 0.9998991589645482,
+      "excludedParkAcres": 0,
+      "publicAcres": 83104,
+      "remoteAcres": 99,
+      "highAcres": 0,
+      "remoteHighAcres": 0,
+      "routes": {
+        "usgsArchive": 2872,
+        "blm": 3,
+        "blmtrail": 0,
+        "fsroad": 209,
+        "fstrail": 5
+      },
+      "inputs": {
+        "usgsArchive": "234204e201c37d52b4ba30f638b29aa85410f2d0e51f5e056d9e48902a8d710d",
+        "blm": "e4a27dcc535ef4e9c16f31e39810a1a037d1a0378275707cb7f2855b719a66c4",
+        "blmtrail": "d1ab40ebe7af6df4cbe9704617a40b2525cfb75c64e11d7cb9bbd9ba3df6ca6e",
+        "fsroad": "cdbcb4ec1e34269a8c86cc0c762a637bea03786029fa93bd02c69cb677af072d",
+        "fstrail": "ca5335fe10d305d9a17964a8cebac7632869b46a3e0c6ca4e2d11204c129da9f",
+        "elevation": "b0f9a8a48f2e71673e4be734502761ca4dea81053465842c8eba17d72035b8a9",
+        "elevationTiles": [
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n37w107/USGS_1_n37w107.tif"
+        ]
+      },
+      "maskSha256": "6ae91d4a2439fc6acbaa9d70167c9675fb6f71e79a9312326c7882e676e72965",
+      "fireSha256": "af60b3813a47b83ab57cf6661650f43e0da4b7e8dbf38f963f3e9238361f8bf2",
+      "weatherSha256": "3d475f6b656f0571280c122a833bfdf326ab2342b745ef337d2482ce7588dcb1"
+    },
+    "52": {
+      "unit": "52",
+      "elevationSource": "USGS staged 1-arc-second DEM",
+      "ownershipVersion": 4,
+      "landCoverage": 0.9999194336017954,
+      "excludedParkAcres": 0,
+      "publicAcres": 247694,
+      "remoteAcres": 39032,
+      "highAcres": 155592,
+      "remoteHighAcres": 32435,
+      "routes": {
+        "usgsArchive": 2941,
+        "blm": 40,
+        "blmtrail": 0,
+        "fsroad": 143,
+        "fstrail": 0
+      },
+      "inputs": {
+        "usgsArchive": "94e1d8bb62232afde063548f666d06710165ddb5b381578229721d13301d0e1c",
+        "blm": "082e2c3e91744f0c199980320e8c1d1b39a96a5683041fc5131aa649afb3c641",
+        "blmtrail": "d1ab40ebe7af6df4cbe9704617a40b2525cfb75c64e11d7cb9bbd9ba3df6ca6e",
+        "fsroad": "cad4c62842a74feeb5d9cba34fa4c89847f346d0a5ff1b94cc47cebf198a0e03",
+        "fstrail": "1bb4b9ba8d8f03b49528d800ea51bf037d9b8d48c827a8f3284a176e78effb95",
+        "elevation": "028c1323f1140b056121d9283306f4bb0ac284bfb406893b458c0c5346ed33fb",
+        "elevationTiles": [
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n37w106/USGS_1_n37w106.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n37w107/USGS_1_n37w107.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n38w106/USGS_1_n38w106.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n38w107/USGS_1_n38w107.tif"
+        ]
+      },
+      "maskSha256": "f904be21c1bb00bd2a0bbe503856ea7598f4cfdf11ccd8927669265fd0bacbda",
+      "fireSha256": "bde2367d6409dca8c73c95faa4a7a383d8ec7bb036a3ee2883e3a56e0199981a",
+      "weatherSha256": "263657e3d2f05b0a325b10e80f756bb328cfcf6e22dfb7c6e8d80bacdb0c08ca"
+    },
+    "53": {
+      "unit": "53",
+      "elevationSource": "USGS staged 1-arc-second DEM",
+      "ownershipVersion": 4,
+      "landCoverage": 0.9999186397514305,
+      "excludedParkAcres": 0,
+      "publicAcres": 208377,
+      "remoteAcres": 61131,
+      "highAcres": 121615,
+      "remoteHighAcres": 44955,
+      "routes": {
+        "usgsArchive": 15591,
+        "blm": 39,
+        "blmtrail": 0,
+        "fsroad": 160,
+        "fstrail": 9
+      },
+      "inputs": {
+        "usgsArchive": "36828d034165dedb39734a73379b4bfb9d0624e0992c908c6105d61c6744a103",
+        "blm": "fcb9fcc9d3e4034d00dccdc9e2ae6fa0c0ea6f0968bc924d7cc117c8d95209b5",
+        "blmtrail": "d1ab40ebe7af6df4cbe9704617a40b2525cfb75c64e11d7cb9bbd9ba3df6ca6e",
+        "fsroad": "2ee8db3238add80c82ed6df4fab87d7477b2fcebf87531c5ac7065c384827eb3",
+        "fstrail": "889e4fca411ee35dc09951fce840a0d41f5b7559f8d1d1c9fcc388a11f236bfb",
+        "elevation": "de01b1b105ffa9a810cea54a8013f1ed6f4ddfb001ef00091a97e1967da66005",
+        "elevationTiles": [
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n37w106/USGS_1_n37w106.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n38w106/USGS_1_n38w106.tif"
+        ]
+      },
+      "maskSha256": "acbcc6b54cfd5e3ca9f6a09153ddbfc97f9943b6f951fb68e0a2d9fd7ee1b9fd",
+      "fireSha256": "7335d1ce5c5a6ecb5f059026407a0b6c9686c6c76658360704cd3cb26de99424",
+      "weatherSha256": "20d27e3a6275d7d62d5fabaddff2f595bf49b216c8fbf2cda4fc89ed2ccae79c"
+    },
+    "54": {
+      "unit": "54",
+      "elevationSource": "USGS staged 1-arc-second DEM",
+      "ownershipVersion": 4,
+      "landCoverage": 1.000000000000001,
+      "excludedParkAcres": 0,
+      "publicAcres": 23319,
+      "remoteAcres": 4493,
+      "highAcres": 13377,
+      "remoteHighAcres": 4069,
+      "routes": {
+        "usgsArchive": 4850,
+        "blm": 0,
+        "blmtrail": 0,
+        "fsroad": 4,
+        "fstrail": 1
+      },
+      "inputs": {
+        "usgsArchive": "b669cd87436ae50af46ca90c56602ef1666d1d3a357a0372594b0a68d612daa0",
+        "blm": "48817c53bf7bab3741980f67f16ce5b4407f6abd0135eaef924c585c46044fe6",
+        "blmtrail": "d1ab40ebe7af6df4cbe9704617a40b2525cfb75c64e11d7cb9bbd9ba3df6ca6e",
+        "fsroad": "2c8775a7ddaabde48fe5bcb3515047c8e1991f1b77579ab8f2bf430845e3045a",
+        "fstrail": "9adbf4ea17b2cb5419b91feb55c6bdfee4c3408e6a459f4c9ec6eff04affff50",
+        "elevation": "f07f115304345adce39fc5de5faf582a2d8cc46e31630191478d3e66dc864a78",
+        "elevationTiles": [
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n37w105/USGS_1_n37w105.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n37w106/USGS_1_n37w106.tif"
+        ]
+      },
+      "maskSha256": "7b02f538b41bec1a92ac2e3114a4c4f55211da88bd789a5830b2c779562c16ac",
+      "fireSha256": "fad8335479d094f6336b62bbf6cb70853763f275b9989235175cc1eb2be3a78c",
+      "weatherSha256": "5c4fdbaeb9c64b4205c34e9741cb50a662edcf727063a6bb1ed4c883e386ace4"
+    },
+    "55A": {
+      "unit": "55A",
+      "elevationSource": "USGS staged 1-arc-second DEM",
+      "ownershipVersion": 4,
+      "landCoverage": 0.9998992470976766,
+      "excludedParkAcres": 0,
+      "publicAcres": 132926,
+      "remoteAcres": 25631,
+      "highAcres": 76405,
+      "remoteHighAcres": 17988,
+      "routes": {
+        "usgsArchive": 13128,
+        "blm": 0,
+        "blmtrail": 0,
+        "fsroad": 87,
+        "fstrail": 8
+      },
+      "inputs": {
+        "usgsArchive": "418cfbb045b83221992e8ec356a9964b8b8b31a17c68d7dfcfd85d20e935013c",
+        "blm": "48817c53bf7bab3741980f67f16ce5b4407f6abd0135eaef924c585c46044fe6",
+        "blmtrail": "d1ab40ebe7af6df4cbe9704617a40b2525cfb75c64e11d7cb9bbd9ba3df6ca6e",
+        "fsroad": "0567b3bb4f1d4b5bd7a06ac32a7559a2f366e1f2c2dde532f3173d08a2c4176c",
+        "fstrail": "4053b15143e60684b2f4bd74555c95fd0f0651d20ac52a54335dde0fca3bf70e",
+        "elevation": "e9a67ead4d30efb0b8b90f3c99d85da80b5e7c5ad3847e364ae671786ff36337",
+        "elevationTiles": [
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n37w105/USGS_1_n37w105.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n37w106/USGS_1_n37w106.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n38w105/USGS_1_n38w105.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n38w106/USGS_1_n38w106.tif"
+        ]
+      },
+      "maskSha256": "912c4e90aa3cc689ddb4b549c078ac51984e7168949d788fdc3841a22bb4d7b3",
+      "fireSha256": "4a1c7854b2afffbc5f9b68ff598a467cc246a8e8f88530c4f79c376408edaa3d",
+      "weatherSha256": "440ac6d47c8db6b4fcf27a41df74ef0e05cfd579b2b726eda3b164521c2e3fd9"
+    },
+    "55B": {
+      "unit": "55B",
+      "elevationSource": "USGS staged 1-arc-second DEM",
+      "ownershipVersion": 4,
+      "landCoverage": 0.9999782384479857,
+      "excludedParkAcres": 0,
+      "publicAcres": 2244,
+      "remoteAcres": 0,
+      "highAcres": 0,
+      "remoteHighAcres": 0,
+      "routes": {
+        "usgsArchive": 2938,
+        "blm": 0,
+        "blmtrail": 0,
+        "fsroad": 1,
+        "fstrail": 0
+      },
+      "inputs": {
+        "usgsArchive": "acebc046d563b9ce38e41cbd2198f8082c2671cea10c59b33ea28bf2701be1e1",
+        "blm": "48817c53bf7bab3741980f67f16ce5b4407f6abd0135eaef924c585c46044fe6",
+        "blmtrail": "d1ab40ebe7af6df4cbe9704617a40b2525cfb75c64e11d7cb9bbd9ba3df6ca6e",
+        "fsroad": "494a04b1e2870b0818bbd004bfa810d0eb22407601cb1af573056ad41d031979",
+        "fstrail": "1bb4b9ba8d8f03b49528d800ea51bf037d9b8d48c827a8f3284a176e78effb95",
+        "elevation": "060721e59fd08802a2b06227d50bf1cff72f23c4739c047ace26d106285218c5",
+        "elevationTiles": [
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n37w105/USGS_1_n37w105.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n37w106/USGS_1_n37w106.tif"
+        ]
+      },
+      "maskSha256": "80a24ebef8747e7eea6b9e0d47cc1df8bf74f97ee83696dc6af520658cc13d1f",
+      "fireSha256": "b1833019e45c475beac8a630c82714b710727ab787d68767d60a10d5c0509560",
+      "weatherSha256": "de571e83bfad2f30e828e091d36cef5e62158478e18b2e6b39eb07a125d97252"
+    },
+    "56": {
+      "unit": "56",
+      "elevationSource": "USGS staged 1-arc-second DEM",
+      "ownershipVersion": 4,
+      "landCoverage": 0.9999949525111328,
+      "excludedParkAcres": 0,
+      "publicAcres": 247131,
+      "remoteAcres": 8885,
+      "highAcres": 0,
+      "remoteHighAcres": 0,
+      "routes": {
+        "usgsArchive": 12073,
+        "blm": 0,
+        "blmtrail": 0,
+        "fsroad": 19,
+        "fstrail": 0
+      },
+      "inputs": {
+        "usgsArchive": "a3171439ce7f5a4aa6c9b5ca303e64af322a3ffc4944983ed8d3d0b9d981398d",
+        "blm": "48817c53bf7bab3741980f67f16ce5b4407f6abd0135eaef924c585c46044fe6",
+        "blmtrail": "d1ab40ebe7af6df4cbe9704617a40b2525cfb75c64e11d7cb9bbd9ba3df6ca6e",
+        "fsroad": "402b417164eecc2ff307e17187cb08b2baf6018f210d05d51d9fcc62ab1c7808",
+        "fstrail": "1bb4b9ba8d8f03b49528d800ea51bf037d9b8d48c827a8f3284a176e78effb95",
+        "elevation": "5064a61b8380c93a953caab71ae8f73783bd47ce022d4a25679baad4badf1c32",
+        "elevationTiles": [
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n37w104/USGS_1_n37w104.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n37w105/USGS_1_n37w105.tif"
+        ]
+      },
+      "maskSha256": "ef5be2ce27620a55f59c6c2f44c5dfbb981dd2503e714d33f04b7d93b946c2fa",
+      "fireSha256": "29c23a8a29d6357e1098fe6526af98bb502859a0ccc246ca664e83dd7adf5ea7",
+      "weatherSha256": "62cf7a8d2ebe4702fe6905e86e86e71054b0664d80c02df526afb2fdf56111b7"
+    },
+    "57": {
+      "unit": "57",
+      "elevationSource": "USGS staged 1-arc-second DEM",
+      "ownershipVersion": 4,
+      "landCoverage": 0.9998173350327211,
+      "excludedParkAcres": 0,
+      "publicAcres": 42623,
+      "remoteAcres": 4888,
+      "highAcres": 0,
+      "remoteHighAcres": 0,
+      "routes": {
+        "usgsArchive": 3257,
+        "blm": 0,
+        "blmtrail": 0,
+        "fsroad": 0,
+        "fstrail": 0
+      },
+      "inputs": {
+        "usgsArchive": "12a620172e3357ecd862c00da709d10a9e4ad39f1c29d303a3cb16f4c2e4204c",
+        "blm": "48817c53bf7bab3741980f67f16ce5b4407f6abd0135eaef924c585c46044fe6",
+        "blmtrail": "d1ab40ebe7af6df4cbe9704617a40b2525cfb75c64e11d7cb9bbd9ba3df6ca6e",
+        "fsroad": "707ac9772feea6cb65b5a3cbadb0f6846c6130a6c8d21f2dd295112f401688cd",
+        "fstrail": "1bb4b9ba8d8f03b49528d800ea51bf037d9b8d48c827a8f3284a176e78effb95",
+        "elevation": "dc0af544fa1715baaf3fd7c52b902457bd904610da6db91e9b27a0ac26974cf3",
+        "elevationTiles": [
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n37w104/USGS_1_n37w104.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n37w105/USGS_1_n37w105.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n38w104/USGS_1_n38w104.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n38w105/USGS_1_n38w105.tif"
+        ]
+      },
+      "maskSha256": "f04fc20b8bf1b0a21a478d2490d7b14750cb6d9bf9c565682268ab476e684b48",
+      "fireSha256": "45183d6a064d2463beb5954bf5d1c0780bfd03f2172d94b891548ec6d1c1e35d",
+      "weatherSha256": "6a181c97ef645c5eec27f670ed4f41a0e2b5888df98f219a5e16a937443efe00"
+    },
+    "58": {
+      "unit": "58",
+      "elevationSource": "USGS staged 1-arc-second DEM",
+      "ownershipVersion": 4,
+      "landCoverage": 0.9999169421387483,
+      "excludedParkAcres": 0,
+      "publicAcres": 203819,
+      "remoteAcres": 8176,
+      "highAcres": 0,
+      "remoteHighAcres": 0,
+      "routes": {
+        "usgsArchive": 6000,
+        "blm": 0,
+        "blmtrail": 0,
+        "fsroad": 46,
+        "fstrail": 0
+      },
+      "inputs": {
+        "usgsArchive": "5494d17f05aedb7ef0f566090ba46cd8813460b45d1b729612957542a4fad437",
+        "blm": "48817c53bf7bab3741980f67f16ce5b4407f6abd0135eaef924c585c46044fe6",
+        "blmtrail": "d1ab40ebe7af6df4cbe9704617a40b2525cfb75c64e11d7cb9bbd9ba3df6ca6e",
+        "fsroad": "df6ec63831fd473c0055dcee7593684e6326a31606f7a38e5eaae826d37bd5dd",
+        "fstrail": "1bb4b9ba8d8f03b49528d800ea51bf037d9b8d48c827a8f3284a176e78effb95",
+        "elevation": "f66ea8525e95c10bd62f399cd67adc61a638ebb04dc043743a468aea22f472e4",
+        "elevationTiles": [
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n37w103/USGS_1_n37w103.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n37w104/USGS_1_n37w104.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n37w105/USGS_1_n37w105.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n38w103/USGS_1_n38w103.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n38w104/USGS_1_n38w104.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n38w105/USGS_1_n38w105.tif"
+        ]
+      },
+      "maskSha256": "b753a71a5318c8b817c6a1cbee8b263e5243051c4f235c2e560655948c8ce13c",
+      "fireSha256": "2ca336c66a6ff8252f9770326579070ef5cc7e3d94767df1a9db6822eb6a78a0",
+      "weatherSha256": "5d780496f04ca2cc754b06cf5bf43b4609ddbfeb1e0bb60d72e787e914d0cf06"
+    },
+    "59": {
+      "unit": "59",
+      "elevationSource": "USGS staged 1-arc-second DEM",
+      "ownershipVersion": 4,
+      "landCoverage": 0.9999760349446525,
+      "excludedParkAcres": 0,
+      "publicAcres": 296761,
+      "remoteAcres": 9839,
+      "highAcres": 0,
+      "remoteHighAcres": 0,
+      "routes": {
+        "usgsArchive": 10523,
+        "blm": 0,
+        "blmtrail": 0,
+        "fsroad": 89,
+        "fstrail": 0
+      },
+      "inputs": {
+        "usgsArchive": "d10606f99c52597cac1a772576eae999f24be9004d8cf4168d9cf3bd1852cd0c",
+        "blm": "48817c53bf7bab3741980f67f16ce5b4407f6abd0135eaef924c585c46044fe6",
+        "blmtrail": "d1ab40ebe7af6df4cbe9704617a40b2525cfb75c64e11d7cb9bbd9ba3df6ca6e",
+        "fsroad": "c3e5629a58887f6d9b9b7c4a253d3b102bad671c73fdbb729d4a4757656411bd",
+        "fstrail": "1bb4b9ba8d8f03b49528d800ea51bf037d9b8d48c827a8f3284a176e78effb95",
+        "elevation": "efd1208028adf7375318a53cf75f07189230fcff1ba2466415cbd3fecfcfe71e",
+        "elevationTiles": [
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n36w103/USGS_1_n36w103.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n36w104/USGS_1_n36w104.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n36w105/USGS_1_n36w105.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n37w103/USGS_1_n37w103.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n37w104/USGS_1_n37w104.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n37w105/USGS_1_n37w105.tif"
+        ]
+      },
+      "maskSha256": "5c1aedb2fad84a43953d25618a42926ee01153e83da7eb37914f99c05432ad2b",
+      "fireSha256": "376d719889370e98cea0efbc28a26ee5a5934673c81dc501012785e669714ba8",
+      "weatherSha256": "84f63502f75439a1c829ccf22b691bad23dba77039efbb9397131648b3915e6b"
+    },
+    "5A": {
+      "unit": "5A",
+      "elevationSource": "USGS staged 1-arc-second DEM",
+      "ownershipVersion": 4,
+      "landCoverage": 0.9998302978325471,
+      "excludedParkAcres": 0,
+      "publicAcres": 23882,
+      "remoteAcres": 0,
+      "highAcres": 0,
+      "remoteHighAcres": 0,
+      "routes": {
+        "usgs3": 0,
+        "usgs4": 0,
+        "usgs5": 274,
+        "usgs7": 4482,
+        "blm": 14,
+        "blmtrail": 0,
+        "fsroad": 230,
+        "fstrail": 6
+      },
+      "inputs": {
+        "usgs3": "434c20316806c65c84ba093e26fc27171643859b506a2e45e5a9781d973d6c2a",
+        "usgs4": "e357be614aeed46ff92959ff6f87434f4db924131fb1790c0c7c5c972cf636ff",
+        "usgs5": "2156e99454b8bf734d2c8ba5006755d57e5625053df7979f8dd639a9a2d5937b",
+        "usgs7": "0d091889c5925b38911454e20f53a9bd5b92f00bb8ddf0c443ed9ad426f1bf80",
+        "blm": "d957baba06af89f16b3d34707e3262372e70456d7ef978d7be10cde3e1922b0a",
+        "blmtrail": "d1ab40ebe7af6df4cbe9704617a40b2525cfb75c64e11d7cb9bbd9ba3df6ca6e",
+        "fsroad": "92af99dceac70cfa54086f6bbeaa086dad2186ff7c1d0b3a01b584a04143fa13",
+        "fstrail": "03fc770eea19cd84b6c072e5afcc3011734b753a45012ee4e34e8e73e8c8aa64",
+        "elevation": "2d2300edf8895311d38d8eec1313838a4012702066864790532a2adfc2b91637",
+        "elevationTiles": [
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n37w107/USGS_1_n37w107.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n37w108/USGS_1_n37w108.tif"
+        ]
+      },
+      "maskSha256": "e15ab854212359ead4449fb0271790a63bb03582eb1a69b01c5cc4b05bdd341e",
+      "fireSha256": "58d1959337e357c22cb88f490ec52c5ba8e5274ac01dc01f609c2951957bc3de",
+      "weatherSha256": "48d655f27a163a01ded26689121e2113c5ea85d7b7efcbf01ae139489df2149d"
+    },
+    "5B": {
+      "unit": "5B",
+      "elevationSource": "USGS staged 1-arc-second DEM",
+      "ownershipVersion": 4,
+      "landCoverage": 0.9999421468194963,
+      "excludedParkAcres": 0,
+      "publicAcres": 214243,
+      "remoteAcres": 13697,
+      "highAcres": 454,
+      "remoteHighAcres": 0,
+      "routes": {
+        "usgs3": 0,
+        "usgs4": 74,
+        "usgs5": 348,
+        "usgs7": 6855,
+        "blm": 12,
+        "blmtrail": 0,
+        "fsroad": 724,
+        "fstrail": 16
+      },
+      "inputs": {
+        "usgs3": "434c20316806c65c84ba093e26fc27171643859b506a2e45e5a9781d973d6c2a",
+        "usgs4": "5af53d6c6ea84512b2b962297b47e144ac7225729356fc4f0cf568cbbd9ed315",
+        "usgs5": "3a823855be8b23133211fd4f1360eb43ba6a266c40de09dbbffd1e3d9cc6b430",
+        "usgs7": "ab51ae4b6227d3dbce863f0baff112d939ba6ae49c24bcf65160354f8d5a6830",
+        "blm": "8ae6805c7ba46d1710c49a19348748d3bc1065e647a939c606e6a2a70cc70658",
+        "blmtrail": "d1ab40ebe7af6df4cbe9704617a40b2525cfb75c64e11d7cb9bbd9ba3df6ca6e",
+        "fsroad": "2ec5fd5012ca92c1532eb2832c56866f1360ce023de7866936675030b846664a",
+        "fstrail": "9856a569d5346a5383f3dacd400dca269c327eb555aff9f2f409be96db85276b",
+        "elevation": "2620e6ddfe683b182838ff8fab4f80be637a4496c03879268f249863dfc33523",
+        "elevationTiles": [
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n37w107/USGS_1_n37w107.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n37w108/USGS_1_n37w108.tif"
+        ]
+      },
+      "maskSha256": "9cea189066ed4df817341f4d8c0b467405ed7da4d91255c4bb638d0b33677a26",
+      "fireSha256": "59efdb6814c627e5834b6b58c21cf8e8e0da93b32a601fd9b65cda7f05cbf49e",
+      "weatherSha256": "d047e25cf83b701a67284250ab92da1333a66c47857ba26152d168d699839ec0"
+    },
+    "6A": {
+      "unit": "6A",
+      "elevationSource": "USGS staged 1-arc-second DEM",
+      "ownershipVersion": 4,
+      "landCoverage": 0.9999474762035956,
+      "excludedParkAcres": 0,
+      "publicAcres": 404694,
+      "remoteAcres": 59566,
+      "highAcres": 69990,
+      "remoteHighAcres": 34050,
+      "routes": {
+        "usgs3": 52,
+        "usgs4": 341,
+        "usgs5": 1251,
+        "usgs7": 22101,
+        "blm": 31,
+        "blmtrail": 0,
+        "fsroad": 893,
+        "fstrail": 49
+      },
+      "inputs": {
+        "usgs3": "67b5834ac90f13b9d3d020312eb3528c9729587324942bed1459c84c2b53afa7",
+        "usgs4": "f4f172fd62893f627df1a86f89f03abf6bf57436a7191e87839b3d2cad21114f",
+        "usgs5": "465baa840bcd48694e603e5acc0dbf16c2bc7d431232bf315c7ed07fce110074",
+        "usgs7": "0af4a436be58e838af6c2a38f854259d7ef686300cd820534f3c9cf8da7f10e2",
+        "blm": "7d0b10ab22245f1c5694e86fa9746fe3b0b0ef0fc00c9dde9cd3cdbd1994af62",
+        "blmtrail": "d1ab40ebe7af6df4cbe9704617a40b2525cfb75c64e11d7cb9bbd9ba3df6ca6e",
+        "fsroad": "319d504e449db139a6aeaddecab682a3830f84a5bdbcd478e1cccdf76642eefb",
+        "fstrail": "52173d81d6062439b1d0c4ab849556e17a7ce717b9abec7a9e8c6ee8ec29cc96",
+        "elevation": "3236cc597e6c211bd1d2c71111f4602b9c2e5bda1ded0f586cee75ccba2b938a",
+        "elevationTiles": [
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n36w107/USGS_1_n36w107.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n36w108/USGS_1_n36w108.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n37w107/USGS_1_n37w107.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n37w108/USGS_1_n37w108.tif"
+        ]
+      },
+      "maskSha256": "e6a2123a2afd1ef676fadc4d75de9ae5fdc02c1a0f02492056ec0c939e36494d",
+      "fireSha256": "367ec0833d2edc39d9c2089fdd071df06fbd1b8811d61a53d65b6f4dab3a83d4",
+      "weatherSha256": "3e8791ab9c6c1f5d63cf73c94ec381bae6430a1acc6be9c23fdf9851ed34008a"
+    },
+    "6B": {
+      "unit": "6B",
+      "elevationSource": "USGS staged 1-arc-second DEM",
+      "ownershipVersion": 4,
+      "landCoverage": 0.9999833177445834,
+      "excludedParkAcres": 0,
+      "publicAcres": 81,
+      "remoteAcres": 5,
+      "highAcres": 37,
+      "remoteHighAcres": 5,
+      "routes": {
+        "usgs3": 0,
+        "usgs4": 0,
+        "usgs5": 56,
+        "usgs7": 671,
+        "blm": 0,
+        "blmtrail": 0,
+        "fsroad": 127,
+        "fstrail": 4
+      },
+      "inputs": {
+        "usgs3": "434c20316806c65c84ba093e26fc27171643859b506a2e45e5a9781d973d6c2a",
+        "usgs4": "e357be614aeed46ff92959ff6f87434f4db924131fb1790c0c7c5c972cf636ff",
+        "usgs5": "169e201dadd1031c7a3fb6b0e39eb1e0803eefb956f531ff4dc7ce4334d74104",
+        "usgs7": "3553036ca3fc14f3231ecee1a0d8bea9e48631e33f361d1c8b98912633ab46bb",
+        "blm": "48817c53bf7bab3741980f67f16ce5b4407f6abd0135eaef924c585c46044fe6",
+        "blmtrail": "d1ab40ebe7af6df4cbe9704617a40b2525cfb75c64e11d7cb9bbd9ba3df6ca6e",
+        "fsroad": "972aab1615a28465046d860b3eb51e61df7699a40bf21d46db35feafb6d2de14",
+        "fstrail": "5cafe373cd8286dc858b6094631b95a16e1dca2cfc2ef40190fec88d07d638a9",
+        "elevation": "669b147c28e843ec35628ee2b67fd088eb16d9eaf3af7687d054a332b84db4fa",
+        "elevationTiles": [
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n36w107/USGS_1_n36w107.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n37w107/USGS_1_n37w107.tif"
+        ]
+      },
+      "maskSha256": "df3272edb7f787568c41166ebbefbc46e15df7506aace0935d0c540d8b844660",
+      "fireSha256": "2d8a18ae923cd50959264e3fbe828b65dc55a7323baa6674a75bc67fdaa3b610",
+      "weatherSha256": "117dd28ddefdd0b21de1d9c9951e1e801643a6ff43b68e71bc68eaae32393803"
+    },
+    "6C": {
+      "unit": "6C",
+      "elevationSource": "USGS staged 1-arc-second DEM",
+      "ownershipVersion": 4,
+      "landCoverage": 0.9998851692848869,
+      "excludedParkAcres": 0,
+      "publicAcres": 415531,
+      "remoteAcres": 75976,
+      "highAcres": 67456,
+      "remoteHighAcres": 10550,
+      "routes": {
+        "usgs3": 83,
+        "usgs4": 810,
+        "usgs5": 1963,
+        "usgs7": 25828,
+        "blm": 21,
+        "blmtrail": 0,
+        "fsroad": 784,
+        "fstrail": 30
+      },
+      "inputs": {
+        "usgs3": "f613c647247c565d9e77a41945b82ca5909f647e1fa64a1abc037b71d830340f",
+        "usgs4": "15998be58637198e3da5e1901acab7599fbe34a2d7bd224d8ea5c89926380c28",
+        "usgs5": "146f884e59ebb4f70d15d23d6f6f8ab2f7a7e6c8d610df009894eb7813ebef92",
+        "usgs7": "16aa23807ae3ba1fb3ada7543f3b67b996ea968413128b8b4d8433cac21d4d3f",
+        "blm": "5bbcd2716a0c08ce3c38d2261f240b357e95a124787dad24c6ae1f28526e1d54",
+        "blmtrail": "d1ab40ebe7af6df4cbe9704617a40b2525cfb75c64e11d7cb9bbd9ba3df6ca6e",
+        "fsroad": "3e6971c773448ae779aecf3067b56bc2b4d8cf65e4419cdc1add59cb88269db1",
+        "fstrail": "d7eef570ac00e590a4bbce55d56cb68f40a24045a3754aeb3d08b890b5cb6674",
+        "elevation": "0a8d358ae9b4f90e366c770e0786640c0deb349b041634d3cb00b3d44d52656b",
+        "elevationTiles": [
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n36w106/USGS_1_n36w106.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n36w107/USGS_1_n36w107.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n37w106/USGS_1_n37w106.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n37w107/USGS_1_n37w107.tif"
+        ]
+      },
+      "maskSha256": "4b6c1cf9cf8dbd0c4f77752a3e5291362d90725ad172f8add04360a32bf88fbd",
+      "fireSha256": "43d8d68e3f2f109a5721d60caa2c52cd20269eaac9006c04630bdba5f9d98fc8",
+      "weatherSha256": "b0ba57b73c9364088076a39ecb8aabf5040cf2fa3dff386c51b8950df6a808f4"
+    },
+    "7": {
+      "unit": "7",
+      "elevationSource": "USGS staged 1-arc-second DEM",
+      "ownershipVersion": 4,
+      "landCoverage": 0.9999331172047188,
+      "excludedParkAcres": 0,
+      "publicAcres": 788905,
+      "remoteAcres": 82122,
+      "highAcres": 0,
+      "remoteHighAcres": 0,
+      "routes": {
+        "usgs3": 8,
+        "usgs4": 996,
+        "usgs5": 1543,
+        "usgs7": 39115,
+        "blm": 128,
+        "blmtrail": 0,
+        "fsroad": 291,
+        "fstrail": 13
+      },
+      "inputs": {
+        "usgs3": "2352abb533ffd8bb7d896c7d5d8e37a3076ea72ad17cb6421c93ffb8758b70df",
+        "usgs4": "9dfaf59b7626ca85af3d16fa4f94dcf1a5a588ef2cf772a2645449d214fd8dbe",
+        "usgs5": "98ef694c44284b92e87fe73cffaec99e1c89e4069e1d045175dc0cd096c91c85",
+        "usgs7": "982ff671eb09840f30b324f661c9b4490609f224cd5a1eadfda54fb91f7d2309",
+        "blm": "98cbead171a5f376a4423fe9e1e487afba6f2e74ddb77b6ba184e2f54cb877fd",
+        "blmtrail": "d1ab40ebe7af6df4cbe9704617a40b2525cfb75c64e11d7cb9bbd9ba3df6ca6e",
+        "fsroad": "e5f3c4226d22ca6022e4117505c09d5438769fbd910f7e0998947415c0fdb249",
+        "fstrail": "bf645e93e417f68dc9a0f80f121ac1b23f22d00df8c44a8127d562537639b8ce",
+        "elevation": "63479479116f9c5db5a78cedbcb39aee239104f3f6b936c38773e22be633e602",
+        "elevationTiles": [
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n36w107/USGS_1_n36w107.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n36w108/USGS_1_n36w108.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n36w109/USGS_1_n36w109.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n37w107/USGS_1_n37w107.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n37w108/USGS_1_n37w108.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n37w109/USGS_1_n37w109.tif"
+        ]
+      },
+      "maskSha256": "7b4bc750b1d93a6ed26662555cbaf99d548a99f446ed264a9874aa5ecb1df86e",
+      "fireSha256": "6556f32fd963c88e1ea3eceb70503113dcdbe76f4c6b9a72c64bcb9a673c03ad",
+      "weatherSha256": "4ed0a149e9e31f68bd0ad719bf40601817559585865317223f07ea30cc9d221d"
+    },
+    "8": {
+      "unit": "8",
+      "elevationSource": "USGS staged 1-arc-second DEM",
+      "ownershipVersion": 4,
+      "landCoverage": 0.9999264390300602,
+      "excludedParkAcres": 0,
+      "publicAcres": 96231,
+      "remoteAcres": 21323,
+      "highAcres": 7384,
+      "remoteHighAcres": 3508,
+      "routes": {
+        "usgs3": 557,
+        "usgs4": 404,
+        "usgs5": 2297,
+        "usgs7": 41589,
+        "blm": 3,
+        "blmtrail": 0,
+        "fsroad": 55,
+        "fstrail": 44
+      },
+      "inputs": {
+        "usgs3": "3794858e71b48a54040fdbfd8ce8dbab47ad6fc21d644523804900b19145a6a8",
+        "usgs4": "401394f9806a633a05740406cba4f390e8261db29dd361718867cf092c8b23e3",
+        "usgs5": "7cd773cc103895eccf7ac11a186f6fa7a446ade0b3872792c29204062814e60d",
+        "usgs7": "03bf8ad0a0c7fd952e6f98753677fe8c12e2b77a27c084ff8bb6c95ff25ba136",
+        "blm": "47786e7a4a142d3699a30772a9843dec87ae89ff721b6e9ec3acf8c97995d07c",
+        "blmtrail": "d1ab40ebe7af6df4cbe9704617a40b2525cfb75c64e11d7cb9bbd9ba3df6ca6e",
+        "fsroad": "e910dcf1b985006e988d3d2ed29645e574e039464643ee6f6cce2bbd2d101972",
+        "fstrail": "4fec09b9bd80b3611178aebc75a092823094c557b85da61a057867dd58439169",
+        "elevation": "6668e58c48de2f11c21400cc81550d19f98bfc78012b0394c70bcbb2cb8fc222",
+        "elevationTiles": [
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n35w106/USGS_1_n35w106.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n35w107/USGS_1_n35w107.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n36w106/USGS_1_n36w106.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n36w107/USGS_1_n36w107.tif"
+        ]
+      },
+      "maskSha256": "628d7be348786aee77c55869a38f9ab60743754c9056204baa5448e229f40225",
+      "fireSha256": "37b89567f58d6602367f6d1fdfbdc4f4c05c7772b2380088e5059ff6fca54050",
+      "weatherSha256": "4748518a6574e2ad432039deb96aad4e1c579d0173e458e78d9df70a49839ea4"
+    },
+    "9": {
+      "unit": "9",
+      "elevationSource": "USGS staged 1-arc-second DEM",
+      "ownershipVersion": 4,
+      "landCoverage": 0.9998674017018963,
+      "excludedParkAcres": 0,
+      "publicAcres": 567135,
+      "remoteAcres": 67324,
+      "highAcres": 21766,
+      "remoteHighAcres": 1474,
+      "routes": {
+        "usgs3": 586,
+        "usgs4": 332,
+        "usgs5": 2734,
+        "usgs7": 65741,
+        "blm": 19,
+        "blmtrail": 0,
+        "fsroad": 257,
+        "fstrail": 31
+      },
+      "inputs": {
+        "usgs3": "da73483861214da3317e960473cf2e6f9f86580eb02b793eedfdd552a63f8984",
+        "usgs4": "96ca54b531a9ddb06ab297debe8cf693a4ec7293e93c4503553c4782db5597f2",
+        "usgs5": "eb3d963385808ea5d39090c230c1ff22834c123b53b75e79c9a558d6837274f7",
+        "usgs7": "f4316e0a80c2fa29c4fa0551972548e860a8e442332a3881b6a84e2d34862cec",
+        "blm": "356fb7e3bf5125eb333f2737cdb23de6d95612e5366d8f3c7091d2a80145b192",
+        "blmtrail": "d1ab40ebe7af6df4cbe9704617a40b2525cfb75c64e11d7cb9bbd9ba3df6ca6e",
+        "fsroad": "0ffa94517a34ecd84240b64a4ecb96502a2b847ca832a78ce62b4f9485c8cb17",
+        "fstrail": "30d72dd1c0749cbc3552009266f6d3effe5e61c41a1c4f9c097684a3e455b3b5",
+        "elevation": "5732caaf9d6b14fd3f9b1011bd7b3707e61d27f47d2ff390b9f1da9d131ead49",
+        "elevationTiles": [
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n35w107/USGS_1_n35w107.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n35w108/USGS_1_n35w108.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n35w109/USGS_1_n35w109.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n36w107/USGS_1_n36w107.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n36w108/USGS_1_n36w108.tif",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n36w109/USGS_1_n36w109.tif"
+        ]
+      },
+      "maskSha256": "9ae0301b5895b4c707456b384a5ea434713e697373c30aa2327cb66dd444d69a",
+      "fireSha256": "006cac195028a2caba17a4210d245c0cafff1772a38efb34971d1091a2aee322",
+      "weatherSha256": "597002eeae6a8265c653641d4a96b648da737872caf4be5dcde0862d9671dc3b"
+    }
+  }
+}

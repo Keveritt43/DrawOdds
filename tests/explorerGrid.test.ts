@@ -20,3 +20,9 @@ test('Montana never falls back to Idaho or Wyoming grid data',()=>{
  assert.equal(explorerGrid('MT','261',idaho,montana),montana);
  assert.equal(explorerGrid('MT','261',idaho,undefined),undefined);
 });
+
+test('New Mexico never borrows another state’s terrain grid',()=>{
+ const idaho={'1':{name:'Idaho'}};const nm={name:'New Mexico'};
+ assert.equal(explorerGrid('NM','1',idaho,nm),nm);
+ assert.equal(explorerGrid('NM','1',idaho,undefined),undefined);
+});

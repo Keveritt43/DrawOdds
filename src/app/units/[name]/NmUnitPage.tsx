@@ -12,8 +12,7 @@ import type { CoScored } from '@/lib/coScores';
 import { nmLicense, nmEligible, nmRestricted } from '@/lib/nmHunt';
 import { NmHuntCard } from '@/components/NmHuntCard';
 import { LandBar } from '@/components/LandBar';
-import { UnitMap } from '@/components/UnitMap';
-import { StateProvider } from '@/components/StateContext';
+import { NewMexicoUnitExplorerMap } from '@/components/NewMexicoUnitExplorerMap';
 
 type SP = { species?: string; type?: string };
 const FILTERS = {
@@ -72,11 +71,7 @@ export async function NmUnitPage({ name, sp = {} }: { name: string; sp?: SP }) {
         <LandBar shares={own.length ? own : null} />
         <p className="small muted" style={{ marginBottom: 0 }}>Surface manager from BLM&apos;s Surface Management Agency map, measured over this GMU. Public ownership is not permission to cross private land. State trust land counts as state land. Tribal land is closed unless the tribe permits; Defense land (White Sands, McGregor Range) is closed or permit-only.</p>
       </div>
-      <div className="card" style={{ padding: 0, overflow: 'hidden', minHeight: 480 }}>
-        <StateProvider code="NM">
-          <UnitMap nr={nr} focus={name} height="480px" bare savedUnits={[...fav.units]} signedIn={fav.signedIn} />
-        </StateProvider>
-      </div>
+      <NewMexicoUnitExplorerMap unit={name} nr={nr} savedUnits={[...fav.units]} signedIn={fav.signedIn} />
 
       <h2 id="hunts">Hunts In GMU {name}</h2>
       {!set.set && <p className="small"><Link href="/account#hunting-preferences">Set your New Mexico residency and pool</Link> for your own odds.</p>}
