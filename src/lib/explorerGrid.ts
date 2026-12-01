@@ -1,4 +1,4 @@
 /** A Colorado unit number must never resolve to the same-numbered Idaho grid. */
-export function explorerGrid<T>(state:'ID'|'CO'|'WY'|'MT', unit:string, idaho:Record<string,T>, colorado:T|undefined):T|undefined {
+export function explorerGrid<T>(state:'ID'|'CO'|'WY'|'MT'|'NM', unit:string, idaho:Record<string,T>, colorado:T|undefined):T|undefined {
  return state==='ID'?idaho[unit]:colorado;
 }
