@@ -1,0 +1,7 @@
+# Montana terrain explorer
+
+The explorer uses FWP 2026 deer/elk districts and distinct antelope districts and Yellowstone River portions, with antelope keys prefixed `A`. It uses one shared map per district and does not update scores or database records. Check current FWP regulations for current boundaries.
+
+BLM national Surface Management Agency data is rasterized at approximately 100 m, with private, tribal, undetermined and restricted or uncertain categories excluded from terrain highlights. Public management does not establish legal access; mapped roads and motorized trails can be incomplete, private, closed or seasonal. Elevation uses USGS 3DEP staged 1-arc-second data resampled to the equal-area grid. Road and trail sources are USGS National Map, BLM ground transportation and USFS motor vehicle use maps. Fire perimeters are NIFC and WFIGS 2010–2026; drought is US Drought Monitor 2026-11-24. SNOTEL stations within 35 miles of the district center are independently dated; NOAA snow is a separate live model.
+
+The offline scripts use cached Montana FWP and BLM GIS data as described in `mt_build_land.py`. Run `mt-fire-download.py` and `mt-weather-download.py`, then `mt-terrain-pilot.py <gis directory> --all`. Retry failures and run `mt-terrain-images.py <gis directory> --available`. `mt-terrain-package.py` requires every district and portion, validates source and image hashes, public acreage, dates and flags, and copies the reviewed images. No database or synchronization operations are performed.

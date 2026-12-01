@@ -16,8 +16,7 @@ import { mtHarvestSeries } from '@/lib/mtSeries';
 import { MtBmaDistrict } from '@/components/MtBma';
 import { MtHuntCard } from '@/components/MtHuntCard';
 import { LandBar } from '@/components/LandBar';
-import { UnitMap } from '@/components/UnitMap';
-import { StateProvider } from '@/components/StateContext';
+import { MontanaDistrictExplorerMap } from '@/components/MontanaDistrictExplorerMap';
 import { SuccessChart, HarvestChart, QualityChart } from '@/components/Charts';
 import { MtDeerQualityChart } from '@/components/MtCharts';
 
@@ -106,11 +105,7 @@ export async function MtUnitPage({ name, sp = {} }: { name: string; sp?: SP }) {
         <p className="small muted" style={{ marginBottom: 0 }}>Surface manager from BLM&apos;s Surface Management Agency map, measured over this district. Public ownership is not permission to cross private land; state trust land has its own access rules.</p>
       </div>
       <MtBmaDistrict unit={name} publicPct={unit.publicPct} />
-      <div className="card" style={{ padding: 0, overflow: 'hidden', minHeight: 480 }}>
-        <StateProvider code="MT">
-          <UnitMap nr={nr} focus={name} height="480px" bare unitSet={antelope ? 'antelope' : 'deer-elk'} savedUnits={[...fav.units]} signedIn={fav.signedIn} />
-        </StateProvider>
-      </div>
+      <MontanaDistrictExplorerMap district={name} antelope={antelope} nr={nr} savedUnits={[...fav.units]} signedIn={fav.signedIn} />
 
       <h2 id="hunts">Hunts In {antelope ? `Antelope ${label}` : label}</h2>
       {!pts.set && <p className="small"><Link href="/account#hunting-preferences">Set your Montana points</Link> for odds at your points.</p>}

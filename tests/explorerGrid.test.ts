@@ -9,8 +9,14 @@ test('same-number units use their own state data and missing Colorado data stays
  assert.equal(explorerGrid('CO','44',idaho,undefined),undefined);
 });
 
-test('Wyoming never falls back to another state’s same-numbered grid',()=>{
+test('Wyoming never falls back to another stateâ€™s same-numbered grid',()=>{
  const idaho={E1:{name:'Idaho'}};const wyoming={name:'Wyoming elk area 1'};
  assert.equal(explorerGrid('WY','E1',idaho,wyoming),wyoming);
  assert.equal(explorerGrid('WY','E1',idaho,undefined),undefined);
+});
+
+test('Montana never falls back to Idaho or Wyoming grid data',()=>{
+ const idaho={'261':{name:'Idaho'}};const montana={name:'Montana 261'};
+ assert.equal(explorerGrid('MT','261',idaho,montana),montana);
+ assert.equal(explorerGrid('MT','261',idaho,undefined),undefined);
 });
