@@ -12,8 +12,7 @@ import type { CoScored } from '@/lib/coScores';
 import { NvHuntCard } from '@/components/NvHuntCard';
 import { nvPo } from '@/lib/nvHunt';
 import { LandBar } from '@/components/LandBar';
-import { UnitMap } from '@/components/UnitMap';
-import { StateProvider } from '@/components/StateContext';
+import { NevadaUnitExplorerMap } from '@/components/NevadaUnitExplorerMap';
 import { SuccessChart, HarvestChart } from '@/components/Charts';
 import type { YearPoint } from '@/lib/history';
 
@@ -79,11 +78,7 @@ export async function NvUnitPage({ name, sp = {} }: { name: string; sp?: SP }) {
         <LandBar shares={own_} />
         <p className="small muted" style={{ marginBottom: 0 }}>Surface manager from BLM&apos;s Surface Management Agency map, measured over this unit. Public ownership is not permission to cross private land; military ranges and the Nevada National Security Site are public but closed to the public.</p>
       </div>
-      <div className="card" style={{ padding: 0, overflow: 'hidden', minHeight: 480 }}>
-        <StateProvider code="NV">
-          <UnitMap nr={nr} focus={name} height="480px" bare savedUnits={[...fav.units]} signedIn={fav.signedIn} />
-        </StateProvider>
-      </div>
+      <NevadaUnitExplorerMap unit={name} nr={nr} savedUnits={[...fav.units]} signedIn={fav.signedIn} />
 
       {(deerTrend.length > 1 || elkTrend.length > 1) && <>
         <h2>Hunter Success, Hunts On This Unit Alone</h2>
