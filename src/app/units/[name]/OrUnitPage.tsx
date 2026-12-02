@@ -12,8 +12,7 @@ import type { CoScored } from '@/lib/coScores';
 import { orIsGeneral, orPo, orUnitKind } from '@/lib/orHunt';
 import { OrHuntCard } from '@/components/OrHuntCard';
 import { LandBar } from '@/components/LandBar';
-import { UnitMap } from '@/components/UnitMap';
-import { StateProvider } from '@/components/StateContext';
+import { OregonUnitExplorerMap } from '@/components/OregonUnitExplorerMap';
 import { SuccessChart, HarvestChart } from '@/components/Charts';
 import type { YearPoint } from '@/lib/history';
 import orLand from '../../../../data/or/land.json';
@@ -88,11 +87,7 @@ export async function OrUnitPage({ name, sp = {} }: { name: string; sp?: SP }) {
         <LandBar shares={unit.landOwnership as { manager: string; pct: number }[] | null} />
         <p className="small muted" style={{ marginBottom: 0 }}>Surface manager from BLM&apos;s Surface Management Agency map, measured over this {kind === 'WMU' ? 'unit' : 'hunt area'}. Public ownership is not permission to cross private land. Much of western Oregon&apos;s private land is industrial timberland, some open only with a paid or reserved access permit. ODFW&apos;s Access &amp; Habitat program opens some private land by agreement: check ODFW&apos;s map for each area&apos;s rules.</p>
       </div>
-      <div className="card" style={{ padding: 0, overflow: 'hidden', minHeight: 480 }}>
-        <StateProvider code="OR">
-          <UnitMap nr={nr} focus={name} height="480px" bare savedUnits={[...fav.units]} signedIn={fav.signedIn} />
-        </StateProvider>
-      </div>
+      <OregonUnitExplorerMap unit={name} nr={nr} savedUnits={[...fav.units]} signedIn={fav.signedIn} />
 
       {(elkTrend.length > 1 || deerTrend.length > 1) && <>
         <h2>General Season Success</h2>
