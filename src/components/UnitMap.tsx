@@ -18,6 +18,7 @@ import { IdahoStateConditions } from './IdahoStateConditions';
 import { METRICS, METRIC_KEYS, colorsFor, isMsgSuccess, fixedScale, fillExpression, fmtNum as num, IDAHO_BOUNDS, type Classes, type Metric, type Sp } from '@/lib/mapMetrics';
 import { inPageGestures } from '@/lib/mapGestures';
 import { loadUnits } from '@/lib/unitData';
+import { detailMapBoundary } from '@/lib/detailMapBoundary';
 import { antlerLabel } from '@/lib/format';
 import { ELK_ZONES } from '@/lib/elkZones';
 import { unitKey } from "@/lib/states";
@@ -111,7 +112,7 @@ const SCALE_NOTE: Record<string, string> = { odds: ' Fixed scale: under 2%, 2-5,
 
 /** `bare`: just the unit on the map (unit pages), no shading or key. `unitSet`: Montana's deer/elk and antelope
  *  districts are different ground stored side by side ("261" and "A320"); draw only the set the page is about. */
-export function UnitMap({ nr, focus, focusUnits, returnHunt, height = '100%', savedUnits = [], signedIn = false, draw = 'DEP', bare = false, migrations = [], coPointsKey = '', unitSet, onMapReady, exploring = false, wySpeciesPrefix }: { wySpeciesPrefix?: 'A'|'D'|'E'; coPointsKey?: string; nr: boolean; focus?: string; focusUnits?: string[]; returnHunt?: string | null; height?: string; savedUnits?: string[]; signedIn?: boolean; draw?: 'DEP' | 'MSG'; bare?: boolean; migrations?: StudyLite[]; unitSet?: 'deer-elk' | 'antelope'; onMapReady?: (map:MlMap|null)=>void; exploring?:boolean }) {
+export function UnitMap({ nr, focus, focusUnits, returnHunt, height = '100%', savedUnits = [], signedIn = false, draw = 'DEP', bare = false, migrations = [], coPointsKey = '', unitSet, onMapReady, exploring = false, wySpeciesPrefix, isolateBoundary = false }: { isolateBoundary?: boolean; wySpeciesPrefix?: 'A'|'D'|'E'; coPointsKey?: string; nr: boolean; focus?: string; focusUnits?: string[]; returnHunt?: string | null; height?: string; savedUnits?: string[]; signedIn?: boolean; draw?: 'DEP' | 'MSG'; bare?: boolean; migrations?: StudyLite[]; unitSet?: 'deer-elk' | 'antelope'; onMapReady?: (map:MlMap|null)=>void; exploring?:boolean }) {
   const focusKey = (focusUnits ?? []).join(',');
   const [mapObj, setMapObj] = useState<MlMap | null>(null);
   useEffect(()=>{onMapReady?.(mapObj);return ()=>onMapReady?.(null);},[mapObj,onMapReady]);
@@ -265,7 +266,11 @@ export function UnitMap({ nr, focus, focusUnits, returnHunt, height = '100%', sa
           classes: cl,
           missing: miss,
           labels,
-        } = await loadUnits(st.code,coPointsKey).then((d) => {
+        } = await loadUnits(st.code,coPointsKey,isolateBoundary && focus && (st.code === 'OR' || st.code === 'WA') ? `detailBoundary=${encodeURIComponent(focus)}` : '').then((d) => {
+          if (isolateBoundary && focus && (st.code === 'OR' || st.code === 'UT' || st.code === 'WA')) {
+            const keep = (name: string) => detailMapBoundary(st.code, focus, name);
+            return { ...d, fc: { ...d.fc, features: d.fc.features.filter(f => keep(f.properties.name)) }, labels: { ...d.labels, features: d.labels.features.filter(f => keep(f.properties.name)) } };
+          }
           if (st.code === 'WY' && wySpeciesPrefix) {
             const keepWy = (n: unknown) => wyAreaBelongsToSpecies(n,wySpeciesPrefix);
             return { ...d, fc: { ...d.fc, features: d.fc.features.filter(f => keepWy(f.properties.name)) }, labels: { ...d.labels, features: d.labels.features.filter(f => keepWy(f.properties.name)).map(f => ({...f, properties: {...f.properties, name: f.properties.name.slice(1)}})) } };
@@ -343,7 +348,7 @@ export function UnitMap({ nr, focus, focusUnits, returnHunt, height = '100%', sa
       m.remove();
       map.current = null;
     };
-  }, [focus, focusKey, wySpeciesPrefix]);
+  }, [focus, focusKey, wySpeciesPrefix, isolateBoundary]);
 
   useEffect(() => {
     if (st.code !== 'CO' || bare || !mapObj) return;

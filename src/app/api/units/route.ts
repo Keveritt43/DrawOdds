@@ -71,6 +71,9 @@ export async function GET(req: Request) {
   const url = new URL(req.url);
   const statsOnly = url.searchParams.has("stats");
   const state = stateConfig(url.searchParams.get('state')).code;
+  // Detail maps may request one named overlapping hunt boundary. Ordinary
+  // finder maps continue to use the state's primary unit boundaries.
+  const detailBoundary = url.searchParams.get('detailBoundary');
   const methods = (url.searchParams.get('method') ?? '').split(',').filter(Boolean);
   const seasons = (url.searchParams.get('season') ?? '').split(',').filter(Boolean);
   const [units, allSums, general] = await Promise.all([
@@ -640,7 +643,7 @@ export async function GET(req: Request) {
       }
     }
   const features = units
-    .filter((u) => u.geometry && (state !== 'WA' || /^\d{3}$/.test(u.name)) && (state !== 'OR' || /^\d+$/.test(u.name)))
+    .filter((u) => u.geometry && (state !== 'WA' || /^\d{3}$/.test(u.name) || u.name === detailBoundary) && (state !== 'OR' || /^\d+$/.test(u.name) || u.name === detailBoundary))
     .map((u) => {
       const ayPct = u.acres ? Math.min(100, ((u.accessYesAcres ?? 0) / u.acres) * 100) : null;
       return {

@@ -32,3 +32,10 @@ test('Arizona never borrows another state’s terrain grid',()=>{
  assert.equal(explorerGrid('AZ','1',idaho,arizona),arizona);
  assert.equal(explorerGrid('AZ','1',idaho,undefined),undefined);
 });
+
+for (const state of ['OR','NV','UT','WA'] as const) {
+ test(`${state} never uses Idaho terrain when its own area is missing`,()=>{
+  const idaho={'1':{name:'Idaho'}};
+  assert.equal(explorerGrid(state,'1',idaho,undefined),undefined);
+ });
+}
