@@ -27,8 +27,10 @@ yes='https://gisportal-idfg.idaho.gov/hosting/rest/services/Access/Access/MapSer
 agreements='https://gisportal-idfg.idaho.gov/hosting/rest/services/Access/Access/MapServer/5'
 easement='https://gis.blm.gov/natlprograms/rest/services/recreation/BLM_Natl_MapLand/MapServer'
 county='https://maps.blainecountyid.gov/server/rest/services/Road_Information_Map_V2/MapServer/10'
+itd='https://gisp.itd.idaho.gov/server/rest/services/GDWarehouse/LocalRoadInventory/MapServer/1'
+usgs='https://cartowfs.nationalmap.gov/arcgis/rest/services/transportation/MapServer'
 county_where="(maintby IN (1,2,3,4,5,6,7,8) AND (local_roadclass IS NULL OR local_roadclass NOT IN ('Private Road','Private Driveway'))) OR local_roadclass = 'Private Road with Public Access'"
-sources=[('fs_road',roads,'1=1','objectid'),('fs_trail',trails,'1=1','objectid'),('blm',blm,'1=1','OBJECTID'),('county_road',county,county_where,'objectid'),('easement_line',easement+'/0','1=1','OBJECTID'),('easement_area',easement+'/1','1=1','OBJECTID'),('access_yes',yes,'1=1','OBJECTID'),('access_agreement',agreements,'1=1','OBJECTID')]
+sources=[('fs_road',roads,'1=1','objectid'),('fs_trail',trails,'1=1','objectid'),('blm',blm,'1=1','OBJECTID'),('county_road',county,county_where,'objectid'),('easement_line',easement+'/0','1=1','OBJECTID'),('easement_area',easement+'/1','1=1','OBJECTID'),('access_yes',yes,'1=1','OBJECTID'),('access_agreement',agreements,'1=1','OBJECTID'),('itd_road',itd,'1=1','OBJECTID'),('usgs_road',usgs+'/7','1=1','objectid'),('usgs_trail',usgs+'/8','1=1','objectid')]
 output=[];counts={}
 for kind,url,where,idfield in sources:
     args={'where':where,'geometry':','.join(map(str,boundary.bounds)),'geometryType':'esriGeometryEnvelope','inSR':4326,'spatialRel':'esriSpatialRelIntersects','returnIdsOnly':'true','f':'json'}
@@ -53,6 +55,10 @@ for kind,url,where,idfield in sources:
             fields=['id','name','mvum_symbol_name','jurisdiction','seasonal','passengervehicle','passengervehicle_datesopen','highclearancevehicle','highclearancevehicle_datesopen','atv','atv_datesopen','motorcycle','motorcycle_datesopen','forestname','districtname']
         elif kind=='blm':
             fields=['ROUTE_PRMRY_NM','PLAN_ASSET_CLASS','PLAN_OHV_ROUTE_DSGNTN','PLAN_ALLOW_MODE_TRNSPRT','PLAN_ACCESS_RSTRCT','PLAN_SEASON_RSTRCT_CODE','OHV_DSGNTN_LIM_EXPLAIN','PLAN_ROUTE_DSGNTN_AUTH']
+        elif kind=='itd_road':
+            fields=['RouteID','RoadStatus','SurfaceType','IsLRI','LRI_Jurisdiction_Primary','LRI_Jurisdiction_Secondary','SystemModifyDate']
+        elif kind.startswith('usgs_'):
+            fields=['name','tnmfrc','mtfcc_code','source_originator','trailtype','hikerpedestrian','motorcycle','ohvover50inches','seasonopen','primarytrailmaintainer','sourceoriginator','trailsurface','trailnumber']
         elif kind=='county_road':
             fields=['full_stname','maintby','local_roadclass','surface','use_res','local_restriction','comments','hwy_num']
         elif kind.startswith('easement_'):
