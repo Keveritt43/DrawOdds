@@ -12,8 +12,7 @@ import type { CoScored } from '@/lib/coScores';
 import { waLicense, waUnitKind } from '@/lib/waHunt';
 import { WaHuntCard } from '@/components/WaHuntCard';
 import { LandBar } from '@/components/LandBar';
-import { UnitMap } from '@/components/UnitMap';
-import { StateProvider } from '@/components/StateContext';
+import { WashingtonUnitExplorerMap } from '@/components/WashingtonUnitExplorerMap';
 import waUnits from '../../../../data/wa/land.json';
 
 type SP = { species?: string; type?: string };
@@ -81,11 +80,7 @@ export async function WaUnitPage({ name, sp = {} }: { name: string; sp?: SP }) {
         <LandBar shares={unit.landOwnership as { manager: string; pct: number }[] | null} />
         <p className="small muted" style={{ marginBottom: 0 }}>Surface manager from BLM&apos;s Surface Management Agency map, measured over this {lower(kind)}. Public ownership is not permission to cross private land. DNR trust land counts as state land; much of western Washington&apos;s private land is industrial timberland, often open only with a paid access permit.</p>
       </div>
-      {kind === 'GMU' && <div className="card" style={{ padding: 0, overflow: 'hidden', minHeight: 480 }}>
-        <StateProvider code="WA">
-          <UnitMap nr={nr} focus={name} height="480px" bare savedUnits={[...fav.units]} signedIn={fav.signedIn} />
-        </StateProvider>
-      </div>}
+      <WashingtonUnitExplorerMap unit={name} nr={nr} savedUnits={[...fav.units]} signedIn={fav.signedIn} />
 
       <section className="card" style={{ margin: '12px 0' }}>
         <h3 style={{ marginTop: 0 }}>Private Lands Access</h3>
