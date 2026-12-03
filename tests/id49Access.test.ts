@@ -24,4 +24,5 @@ test('Unit 49 access snapshot matches its source audit and preserves restriction
  assert.ok(county.every(f=>!['Private Road','Private Driveway'].includes(String(f.properties.local_roadclass))));
  assert.ok(county.every(f=>[1,2,3,4,5,6,7,8].includes(Number(f.properties.maintby))||f.properties.local_roadclass==='Private Road with Public Access'));
  assert.ok(data.features.filter(f=>f.properties.kind==='access_yes').every(f=>f.properties.ACTIVE==='Y'));
+ for(const kind of ['itd_road','usgs_road','usgs_trail']) assert.ok(data.features.some(f=>f.properties.kind===kind),kind);
 });

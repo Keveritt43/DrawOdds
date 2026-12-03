@@ -9,7 +9,10 @@
     "easement_line": "https://gis.blm.gov/natlprograms/rest/services/recreation/BLM_Natl_MapLand/MapServer/0",
     "easement_area": "https://gis.blm.gov/natlprograms/rest/services/recreation/BLM_Natl_MapLand/MapServer/1",
     "access_yes": "https://gisportal-idfg.idaho.gov/hosting/rest/services/Access/Access/MapServer/1",
-    "access_agreement": "https://gisportal-idfg.idaho.gov/hosting/rest/services/Access/Access/MapServer/5"
+    "access_agreement": "https://gisportal-idfg.idaho.gov/hosting/rest/services/Access/Access/MapServer/5",
+    "itd_road": "https://gisp.itd.idaho.gov/server/rest/services/GDWarehouse/LocalRoadInventory/MapServer/1",
+    "usgs_road": "https://cartowfs.nationalmap.gov/arcgis/rest/services/transportation/MapServer/7",
+    "usgs_trail": "https://cartowfs.nationalmap.gov/arcgis/rest/services/transportation/MapServer/8"
   },
   "counts": {
     "fs_road": {
@@ -43,7 +46,19 @@
     "access_agreement": {
       "source_bbox": 0,
       "in_unit": 0
+    },
+    "itd_road": {
+      "source_bbox": 226,
+      "in_unit": 161
+    },
+    "usgs_road": {
+      "source_bbox": 3896,
+      "in_unit": 2650
+    },
+    "usgs_trail": {
+      "source_bbox": 239,
+      "in_unit": 133
     }
   },
-  "sha256": "3c80c6e669b8c22501968873d324fb52565419a5c4e15b2a41a94ac4569402c0"
+  "sha256": "3492831ef36ab9a9f809586f5410eb5fe78b4ccd023f25733932290223aa8cea"
 }
