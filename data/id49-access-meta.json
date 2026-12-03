@@ -1,0 +1,49 @@
+{
+  "fetched": "2026-12-03",
+  "unitSource": "https://gisportal-idfg.idaho.gov/hosting/rest/services/Hunting/MapServer/3",
+  "sources": {
+    "fs_road": "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_MVUM_02/MapServer/4",
+    "fs_trail": "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_MVUM_02/MapServer/2",
+    "blm": "https://gis.blm.gov/idarcgis/rest/services/transportation/BLM_ID_Ground_Transportation_Linear_Features_GTLF/FeatureServer/0",
+    "county_road": "https://maps.blainecountyid.gov/server/rest/services/Road_Information_Map_V2/MapServer/10",
+    "easement_line": "https://gis.blm.gov/natlprograms/rest/services/recreation/BLM_Natl_MapLand/MapServer/0",
+    "easement_area": "https://gis.blm.gov/natlprograms/rest/services/recreation/BLM_Natl_MapLand/MapServer/1",
+    "access_yes": "https://gisportal-idfg.idaho.gov/hosting/rest/services/Access/Access/MapServer/1",
+    "access_agreement": "https://gisportal-idfg.idaho.gov/hosting/rest/services/Access/Access/MapServer/5"
+  },
+  "counts": {
+    "fs_road": {
+      "source_bbox": 82,
+      "in_unit": 28
+    },
+    "fs_trail": {
+      "source_bbox": 45,
+      "in_unit": 15
+    },
+    "blm": {
+      "source_bbox": 4284,
+      "in_unit": 3136
+    },
+    "county_road": {
+      "source_bbox": 2388,
+      "in_unit": 1592
+    },
+    "easement_line": {
+      "source_bbox": 20,
+      "in_unit": 15
+    },
+    "easement_area": {
+      "source_bbox": 2,
+      "in_unit": 1
+    },
+    "access_yes": {
+      "source_bbox": 7,
+      "in_unit": 3
+    },
+    "access_agreement": {
+      "source_bbox": 0,
+      "in_unit": 0
+    }
+  },
+  "sha256": "3c80c6e669b8c22501968873d324fb52565419a5c4e15b2a41a94ac4569402c0"
+}

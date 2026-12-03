@@ -1,0 +1,75 @@
+'use client';
+import {useEffect,useState} from 'react';
+import maplibregl,{type Map as MapLibreMap} from 'maplibre-gl';
+import {onStyleReady} from '@/lib/basemap';
+import meta from '../../data/id49-access-meta.json';
+
+const source='id49-access';
+const layers=['id49-access-fill','id49-access-outline','id49-fs-roads','id49-fs-trails','id49-blm-open','id49-blm-limited','id49-blm-closed','id49-blm-unknown','id49-easement-area','id49-easement-line','id49-county-casing','id49-county-road'];
+const shown=(v:boolean)=>v?'visible':'none';
+const text=(v:unknown)=>typeof v==='string'||typeof v==='number'?String(v).trim():'';
+const date=(v:unknown)=>typeof v==='number'&&Number.isFinite(v)?new Date(v).toISOString().slice(0,10):text(v);
+const yesNo=(v:unknown)=>v===1?'Yes':v===0?'No':text(v);
+
+/** Unit 49 pilot: published agency designations, not a determination of legal access. */
+export function IdahoAccessRoutes({map,open}:{map:MapLibreMap|null;open:boolean}) {
+ const [roads,setRoads]=useState(true),[trails,setTrails]=useState(true),[blm,setBlm]=useState(true),[county,setCounty]=useState(true),[agreements,setAgreements]=useState(false),[easements,setEasements]=useState(true),[ready,setReady]=useState(false),[error,setError]=useState('');
+ useEffect(()=>{
+  if(!open||!map)return;let cancelled=false;
+  const onError=(event:maplibregl.ErrorEvent)=>{if((event as maplibregl.ErrorEvent&{sourceId?:string}).sourceId===source)setError('Road and trail data could not be loaded.');};
+  map.on('error',onError);
+  const click=(event:maplibregl.MapMouseEvent)=>{
+   const available=[layers[9],layers[8],layers[2],layers[3],...layers.slice(4,8),layers[11],layers[0]].filter(id=>map.getLayer(id)&&map.getLayoutProperty(id,'visibility')!=='none');
+   const p=available.length?map.queryRenderedFeatures(event.point,{layers:available})[0]?.properties:null;if(!p)return;
+   const kind=text(p.kind);const title=kind==='fs_road'?'Forest Service MVUM road':kind==='fs_trail'?'Forest Service MVUM motorized trail':kind==='blm'?'BLM route record':kind==='county_road'?'Blaine County road record':kind.startsWith('easement_')?'BLM public-land access record':kind==='access_yes'?'Access Yes! property':'Idaho access agreement';
+   const fields=kind.startsWith('fs_')?[["Name",p.name],["Route",p.id],["Designation",p.mvum_symbol_name],["Season",p.seasonal],["Passenger vehicles",p.passengervehicle],["Passenger dates",p.passengervehicle_datesopen],["High-clearance",p.highclearancevehicle],["High-clearance dates",p.highclearancevehicle_datesopen],["ATV",p.atv],["ATV dates",p.atv_datesopen],["Motorcycle",p.motorcycle],["Motorcycle dates",p.motorcycle_datesopen],["Jurisdiction",p.jurisdiction],["Forest",p.forestname]]:kind==='blm'?[["Name",p.ROUTE_PRMRY_NM],["Route type",p.PLAN_ASSET_CLASS],["OHV designation",p.PLAN_OHV_ROUTE_DSGNTN],["Allowed travel",p.PLAN_ALLOW_MODE_TRNSPRT],["Access restriction",p.PLAN_ACCESS_RSTRCT],["Seasonal restriction",p.PLAN_SEASON_RSTRCT_CODE],["Other restrictions",p.OHV_DSGNTN_LIM_EXPLAIN]]:[["Name",p.NAME??p.Name],["ID",p.ID],["Access begins",date(p.AccessBegin)],["Access ends",date(p.AccessEnd)],["Big game",yesNo(p.BigGame)],["Landowner notification",yesNo(p.LandNotify)],["Description",p.Description]];
+   const managers:Record<string,string>={'1':'Blaine County','2':'Bellevue','3':'Carey','4':'East Magic','5':'Hailey','6':'Ketchum','7':'State','8':'Sun Valley','9':'Private','10':'Other'};
+   const details=kind.startsWith('easement_')?[["Name",p.FEATURE_NAME],["Map label",p.MAP_LABEL],["Restrictions",p.RESTRICTIONS],["Recorded at",p.RECORDING_LOCATION],["Record number",p.RECORDING_NUMBER],["Agency unit",p.AGENCY_UNIT]]:kind==='county_road'?[["Name",p.full_stname],["Maintained by",managers[text(p.maintby)]??text(p.maintby)],["Road class",p.local_roadclass],["Surface",p.surface],["Use restriction",p.use_res],["Local restriction",p.local_restriction],["Notes",p.comments]]:fields;
+   const lines=details.map(([k,v])=>text(v)?`${k}: ${text(v)}`:'').filter(Boolean);
+   const content=document.createElement('div');content.style.whiteSpace='pre-line';
+   content.textContent=[title,...lines,'Check the current agency map, orders and posted signs.'].join('\n');
+   if(kind==='access_yes'&&/^\d+$/.test(text(p.ID))){const link=document.createElement('a');link.href=`https://idfg.idaho.gov/ifwis/huntplanner/yes/property/${text(p.ID)}`;link.target='_blank';link.rel='noopener noreferrer';link.textContent='View current property rules';content.append(document.createElement('br'),link);}
+   const street=document.createElement('a');street.href=`https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${event.lngLat.lat},${event.lngLat.lng}`;street.target='_blank';street.rel='noopener noreferrer';street.textContent='View location in Google Street View';
+   content.append(document.createElement('br'),street,document.createTextNode(' (coverage varies; imagery does not establish access).'));
+   new maplibregl.Popup({maxWidth:'320px'}).setLngLat(event.lngLat).setDOMContent(content).addTo(map);
+  };
+  onStyleReady(map,()=>{if(cancelled)return;
+   try{
+    if(!map.getSource(source))map.addSource(source,{type:'geojson',data:'/idaho-access/49.geojson'});
+    map.addLayer({id:layers[0],type:'fill',source,filter:['in',['get','kind'],['literal',['access_yes','access_agreement']]],paint:{'fill-color':'#f6d04d','fill-opacity':0.22},layout:{visibility:'none'}},'units-line');
+    map.addLayer({id:layers[1],type:'line',source,filter:['in',['get','kind'],['literal',['access_yes','access_agreement']]],paint:{'line-color':'#f6d04d','line-width':2,'line-dasharray':[2,2]},layout:{visibility:'none'}},'units-line');
+    map.addLayer({id:layers[2],type:'line',source,filter:['==',['get','kind'],'fs_road'],paint:{'line-color':'#03c6ed','line-width':3}},'units-line');
+    map.addLayer({id:layers[3],type:'line',source,filter:['==',['get','kind'],'fs_trail'],paint:{'line-color':'#e16cfa','line-width':3,'line-dasharray':[2,1]}},'units-line');
+    for(const [id,status,color,dash] of [[layers[4],'OPEN','#ff9b35',false],[layers[5],'LIMITED','#f5dc54',true],[layers[6],'CLOSED','#f04a4a',true],[layers[7],'UNKNOWN','#b7b7b7',true]] as [string,string,string,boolean][]){
+     const designation=['coalesce',['get','PLAN_OHV_ROUTE_DSGNTN'],'UNKNOWN'] as maplibregl.ExpressionSpecification;
+     map.addLayer({id,type:'line',source,filter:['all',['==',['get','kind'],'blm'],status==='UNKNOWN'?['!', ['in',designation,['literal',['OPEN','LIMITED','CLOSED']]]]:['==',designation,status]],paint:{'line-color':color,'line-width':2,...(dash?{'line-dasharray':[2,2]}:{})}},'units-line');
+    }
+    map.addLayer({id:layers[8],type:'fill',source,filter:['==',['get','kind'],'easement_area'],paint:{'fill-color':'#39e180','fill-opacity':0.3}},'units-line');
+    map.addLayer({id:layers[9],type:'line',source,filter:['in',['get','kind'],['literal',['easement_line','easement_area']]],paint:{'line-color':'#39e180','line-width':4,'line-dasharray':[1,1]}},'units-line');
+    map.addLayer({id:layers[10],type:'line',source,filter:['==',['get','kind'],'county_road'],paint:{'line-color':'#252525','line-width':5}},layers[2]);
+    map.addLayer({id:layers[11],type:'line',source,filter:['==',['get','kind'],'county_road'],paint:{'line-color':'#fff','line-width':2}},layers[2]);
+    map.on('click',click);
+    setReady(true);
+   }catch{setError('Road and trail layers could not be loaded.');}
+  });
+  return()=>{cancelled=true;setReady(false);map.off('error',onError);map.off('click',click);for(const id of [...layers].reverse())if(map.getLayer(id))map.removeLayer(id);if(map.getSource(source))map.removeSource(source);};
+ },[map,open]);
+ useEffect(()=>{if(!map||!ready)return;for(const [id,on] of [[layers[0],agreements],[layers[1],agreements],[layers[2],roads],[layers[3],trails],...layers.slice(4,8).map(id=>[id,blm]),[layers[8],easements],[layers[9],easements],[layers[10],county],[layers[11],county]] as [string,boolean][])if(map.getLayer(id))map.setLayoutProperty(id,'visibility',shown(on));},[map,ready,roads,trails,blm,agreements,easements,county]);
+ if(!open)return null;
+ return <section className="card" aria-label="Unit 49 roads, trails and access" style={{margin:'12px 0'}}>
+  <h3 style={{marginTop:0}}>Roads, trails and access · Unit 49 pilot</h3>
+  <p className="small muted">Tap a line or area for agency details and a Google Street View link, where imagery is available. These are mapped records, not a guarantee of legal access or a connected public route. Roads can cross private land; seasonal rules, closures and posted signs apply.</p>
+  <div style={{display:'flex',flexWrap:'wrap',gap:12}}>
+   <label><input type="checkbox" checked={roads} onChange={e=>setRoads(e.target.checked)}/> <span style={{color:'#03c6ed'}}>■</span> Forest Service MVUM roads</label>
+   <label><input type="checkbox" checked={trails} onChange={e=>setTrails(e.target.checked)}/> <span style={{color:'#e16cfa'}}>■</span> Forest Service MVUM motorized trails</label>
+   <label><input type="checkbox" checked={blm} onChange={e=>setBlm(e.target.checked)}/> BLM route records · access varies</label>
+   <label><input type="checkbox" checked={county} onChange={e=>setCounty(e.target.checked)}/> <span style={{color:'#fff'}}>■</span> County and city road records</label>
+   <label><input type="checkbox" checked={easements} onChange={e=>setEasements(e.target.checked)}/> <span style={{color:'#39e180'}}>■</span> BLM mapped access easements</label>
+   <label><input type="checkbox" checked={agreements} onChange={e=>setAgreements(e.target.checked)}/> <span style={{color:'#f6d04d'}}>■</span> IDFG access agreements</label>
+  </div>
+  {blm&&<p className="small">BLM OHV designation: <span style={{color:'#ff9b35'}}>■</span> open · <span style={{color:'#f5dc54'}}>■</span> limited · <span style={{color:'#f04a4a'}}>■</span> closed · <span style={{color:'#b7b7b7'}}>■</span> unknown. Public right of way is not established by these designations.</p>}
+  {agreements&&<p className="small muted">IDFG’s Unit 49 summary currently says no Access Yes! properties, but its active agreement map contains areas intersecting the unit. Check each property’s current rules before relying on access.</p>}
+  <p className="small muted">Agency snapshots fetched {meta.fetched}. Forest Service routes show published vehicle and seasonal designations; BLM records include restricted and unverified routes. County records exclude roads classified as private or private driveways unless classified as having public access; a maintenance record alone does not establish a public right of way. BLM access records can have specific conditions and do not authorize use of surrounding private land. IDFG agreements are areas, not verified road easements; check each property’s current rules. Road and easement coverage is incomplete. <a href="https://www.blm.gov/programs/recreation/recreation-programs/travel-and-transportation/public-lands-access-data" target="_blank" rel="noreferrer">BLM access data</a> · <a href="https://idfg.idaho.gov/yes" target="_blank" rel="noreferrer">Access Yes! rules</a> · <a href="https://maps.blainecountyid.gov/" target="_blank" rel="noreferrer">Blaine County road map</a> · <a href="https://www.fs.usda.gov/visit/maps/motor-vehicle-use-maps" target="_blank" rel="noreferrer">Forest Service MVUMs</a></p>
+  {error&&<p role="status">{error}</p>}
+ </section>;
+}
