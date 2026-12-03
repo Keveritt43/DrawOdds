@@ -11,11 +11,10 @@ import { evaluateHunt, utLicense, type HunterSettings } from '@/lib/multiStateSe
 import type { CoScored } from '@/lib/coScores';
 import { UtHuntCard } from '@/components/UtHuntCard';
 import { LandBar } from '@/components/LandBar';
-import { UnitMap } from '@/components/UnitMap';
+import { UtahUnitExplorerMap } from '@/components/UtahUnitExplorerMap';
 import utLabels from '../../../../data/ut/boundary-labels.json';
 import { utGenElk } from '@/lib/utGenElk';
 import { utWalkin, UT_WALKIN_URL, UT_WALKIN_AUTH_URL } from '@/lib/utWalkin';
-import { StateProvider } from '@/components/StateContext';
 
 type SP = { species?: string; type?: string };
 const FILTERS = {
@@ -77,11 +76,7 @@ export async function UtUnitPage({ name, sp = {} }: { name: string; sp?: SP }) {
         <LandBar shares={unit.landOwnership as { manager: string; pct: number }[] | null} />
         <p className="small muted" style={{ marginBottom: 0 }}>Surface manager from BLM&apos;s Surface Management Agency map, measured over this boundary. Public ownership is not permission to cross private land; Utah trust lands (SITLA) count as state land and have their own access rules.</p>
       </div>
-      <div className="card" style={{ padding: 0, overflow: 'hidden', minHeight: 480 }}>
-        <StateProvider code="UT">
-          <UnitMap nr={nr} focus={name} height="480px" bare savedUnits={[...fav.units]} signedIn={fav.signedIn} />
-        </StateProvider>
-      </div>
+      <UtahUnitExplorerMap unit={name} nr={nr} savedUnits={[...fav.units]} signedIn={fav.signedIn} />
 
       <section className="card" style={{ margin: '12px 0' }}>
         <h3 style={{ marginTop: 0 }}>Walk-in Access</h3>
