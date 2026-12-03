@@ -1,0 +1,60 @@
+{
+  "fetched": "2026-12-03",
+  "districtYear": "2026",
+  "districtSource": "https://fwp-gis.mt.gov/arcgis/rest/services/admbnd/huntingDistricts/MapServer/3",
+  "sources": {
+    "bma_point": "https://fwp-gis.mt.gov/arcgis/rest/services/wild/hpNewBMA_MIL/MapServer/1",
+    "bma_route": "https://fwp-gis.mt.gov/arcgis/rest/services/wild/hpNewBMA_MIL/MapServer/2",
+    "bma_restricted": "https://fwp-gis.mt.gov/arcgis/rest/services/wild/hpNewBMA_MIL/MapServer/3",
+    "bma_closed": "https://fwp-gis.mt.gov/arcgis/rest/services/wild/hpNewBMA_MIL/MapServer/4",
+    "bma_area": "https://fwp-gis.mt.gov/arcgis/rest/services/wild/hpNewBMA_MIL/MapServer/5",
+    "mt_road": "https://gisservice.mt.gov/ArcGIS/rest/services/msdi_transportation_map_v1/MapServer/0",
+    "dnrc_road": "https://gis.dnrc.mt.gov/arcgis/rest/services/DNRALL/Statewide_Roads/FeatureServer/2",
+    "blm_road": "https://services1.arcgis.com/KbxwQRRfWyEYLgp4/arcgis/rest/services/BLM_Natl_GTLF_Public_Motorized_Roads/FeatureServer/3",
+    "easement_line": "https://gis.blm.gov/natlprograms/rest/services/recreation/BLM_Natl_MapLand/MapServer/0",
+    "easement_area": "https://gis.blm.gov/natlprograms/rest/services/recreation/BLM_Natl_MapLand/MapServer/1"
+  },
+  "counts": {
+    "bma_point": {
+      "source_bbox": 77,
+      "in_unit": 54
+    },
+    "bma_route": {
+      "source_bbox": 31,
+      "in_unit": 21
+    },
+    "bma_restricted": {
+      "source_bbox": 33,
+      "in_unit": 27
+    },
+    "bma_closed": {
+      "source_bbox": 0,
+      "in_unit": 0
+    },
+    "bma_area": {
+      "source_bbox": 48,
+      "in_unit": 33
+    },
+    "mt_road": {
+      "source_bbox": 4686,
+      "in_unit": 2576
+    },
+    "dnrc_road": {
+      "source_bbox": 8048,
+      "in_unit": 4461
+    },
+    "blm_road": {
+      "source_bbox": 164,
+      "in_unit": 64
+    },
+    "easement_line": {
+      "source_bbox": 32,
+      "in_unit": 18
+    },
+    "easement_area": {
+      "source_bbox": 0,
+      "in_unit": 0
+    }
+  },
+  "sha256": "f721651caf80287b7a3a52a06c5cb64d599daa1a6ea5964892223f83a3713f4d"
+}
