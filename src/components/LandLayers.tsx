@@ -15,6 +15,9 @@ export const ACCESS_YES = '#7b3fe4';
 
 function addOwnership(m: MlMap, before?: string) {
   if (m.getSource('sma')) return;
+  // Keep the Unit 49 road overlays legible when ownership is enabled afterwards.
+  if (m.getLayer('id49-blm-unclassified')) before = 'id49-blm-unclassified';
+  else if (m.getLayer('id49-usgs-road')) before = 'id49-usgs-road';
   m.addSource('sma', { type: 'raster', tiles: [`${SMA}/tile/{z}/{y}/{x}`], tileSize: 256, maxzoom: 16, attribution: 'Land: <a href="https://gis.blm.gov" target="_blank">BLM Surface Management Agency</a>' });
   m.addLayer({ id: 'sma', type: 'raster', source: 'sma', paint: { 'raster-opacity': 0.55 } }, before && m.getLayer(before) ? before : undefined);
 }
