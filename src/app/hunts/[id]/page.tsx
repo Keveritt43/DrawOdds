@@ -1,3 +1,4 @@
+import { idGeneralProjection } from '@/lib/idGeneralProjection';
 import { HuntLink } from '@/components/HuntNavigation';
 import { OverlappingElk } from '@/components/OverlappingElk';
 import { AddToPlan } from '@/components/Planner';
@@ -28,7 +29,7 @@ import { withStateTrophyScores } from '@/lib/stateTrophyScores';
 import { isIdaho2026Full55, isIdaho2026Deer1074 } from '@/lib/idahoHuntCorrections';
 import type { Metadata } from 'next';
 import type { Prisma } from '@prisma/client';
-import { OddsChart, ApplicantsChart, HarvestChart, SuccessChart, QualityChart, ChoiceChart } from '@/components/Charts';
+import { OddsChart, ApplicantsChart, HarvestChart, SuccessChart, QualityChart, ChoiceChart, GeneralOddsChart } from '@/components/Charts';
 import { SeasonStrip } from '@/components/SeasonStrip';
 import { LandBar } from '@/components/LandBar';
 import { Star } from '@/components/Star';
@@ -330,11 +331,15 @@ type NrDrawJson = { year: number; tags: number; applied: number[]; drew: number[
 function NrTagCard({ s }: { s: { nrDraw: unknown; tagSeasons: unknown; quota: number | null; quotaYear: number | null; capped: boolean; units: string[]; tagCode: string | null; species: string } }) {
   const d = s.nrDraw as NrDrawJson | null;
   const seasons = sortedSeasons(s.tagSeasons);
+  const projection = idGeneralProjection(s.tagCode, d);
   const sy = (s.tagSeasons as { year?: number } | null)?.year;
   const ord = ['1st', '2nd', '3rd', '4th', '5th'];
   return (
     <div className="card" style={{ marginTop: 16 }}>
       <h3 style={{ marginTop: 0 }}>Nonresident General Tag Draw</h3>
+      {projection && <div className="stat" style={{ marginBottom: 12 }}><div className="k">2027 projected first-choice odds · nonresident</div><div className="v">{(projection.odds * 100).toFixed(1)}%</div><div className="small muted">Planning scenario · {int(projection.quota)} 2027 tags · assumes 5% fewer first-choice applicants than 2026</div></div>}
+      {projection && <p className="small muted">Estimate, not a guarantee: 2027 tag limit ÷ 95% of 2026 first-choice applicants, capped at 100%. Demand can shift between hunts. Deer unit limits share a statewide cap that can restrict awards; group applications can affect the result. Later choices are not projected. <a href="https://idfg.idaho.gov/sites/default/files/seasons-rules-big-game-supplemental-proclamation-2027.pdf">2027 IDFG allocations</a> · <a href="https://idfg.idaho.gov/sites/default/files/nonresident-draw-data-and-descriptions_2026-draw.pdf">2026 draw results</a>. 2027 seasons are not yet set.</p>}
+      {projection && d?.applied[0] ? <GeneralOddsChart actual={Math.min(1, (d.drew[0] ?? 0) / d.applied[0])} projected={projection.odds} /> : null}
       <div className="stats" style={{ marginTop: 0 }}>
         <div className="stat"><div className="k">{d ? `${d.year} 1st-choice odds` : '1st-choice odds'}</div><div className="v">{d?.applied[0] ? `${Math.min(100, (100 * d.drew[0]) / d.applied[0]).toFixed(1)}%` : '-'}</div></div>
         <div className="stat"><div className="k">{d ? `${d.year} tags` : 'Tags'}</div><div className="v">{d ? int(d.tags) : '-'}</div></div>

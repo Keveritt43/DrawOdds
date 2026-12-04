@@ -151,3 +151,9 @@ export function ChoiceChart({ applied, drew }: { applied: number[]; drew: number
     </div>
   );
 }
+
+/** Idaho general tag: observed and planning scenario kept visually separate. */
+export function GeneralOddsChart({ actual, projected }: { actual: number; projected: number }) {
+  const data = [{ year: '2026 actual', odds: actual }, { year: '2027 projected', odds: projected }];
+  return <Frame title="Nonresident first-choice odds"><BarChart data={data} margin={{ top: 5, right: 10, left: 0, bottom: 0 }}><CartesianGrid stroke={GRID} vertical={false} /><XAxis dataKey="year" tickLine={false} /><YAxis domain={[0, 1]} tickFormatter={pctFmt} width={44} /><Tooltip formatter={tip} /><Bar name="First-choice odds" dataKey="odds" fill={NR} /></BarChart></Frame>;
+}
