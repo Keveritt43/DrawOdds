@@ -17,8 +17,10 @@ def get(url, params):
             time.sleep(2*(attempt+1))
 
 unit_url='https://gisportal-idfg.idaho.gov/hosting/rest/services/Hunting/MapServer/3'
-unit=get(unit_url+'/query',{'where':"NAME='49'",'outFields':'NAME,OBJECTID_1','outSR':4326,'f':'geojson'})
-if len(unit.get('features',[]))!=1:raise ValueError('Unit 49 identity')
+unit_id=sys.argv[1] if len(sys.argv)>1 else '49'
+if unit_id not in ('48','49','50','54'): raise ValueError('Unsupported unit')
+unit=get(unit_url+'/query',{'where':f"NAME='{unit_id}'",'outFields':'NAME,OBJECTID_1','outSR':4326,'f':'geojson'})
+if len(unit.get('features',[]))!=1:raise ValueError(f'Unit {unit_id} identity')
 boundary=make_valid(shape(unit['features'][0]['geometry']))
 roads='https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_MVUM_02/MapServer/4'
 trails='https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_MVUM_02/MapServer/2'
@@ -73,6 +75,6 @@ for kind,url,where,idfield in sources:
         output.append({'type':'Feature','geometry':mapping(clipped),'properties':allowed});included+=1
     counts[kind]={'source_bbox':len(ids),'in_unit':included};print(kind,counts[kind],flush=True)
 collection={'type':'FeatureCollection','features':output}
-path=pathlib.Path('public/idaho-access/49.geojson');path.parent.mkdir(parents=True,exist_ok=True);raw=json.dumps(collection,separators=(',',':')).encode();path.write_bytes(raw)
+path=pathlib.Path(f'public/idaho-access/{unit_id}.geojson');path.parent.mkdir(parents=True,exist_ok=True);raw=json.dumps(collection,separators=(',',':')).encode();path.write_bytes(raw)
 meta={'fetched':datetime.date.today().isoformat(),'unitSource':unit_url,'sources':{name:url for name,url,_,_ in sources},'counts':counts,'sha256':hashlib.sha256(raw).hexdigest()}
-pathlib.Path('data/id49-access-meta.json').write_text(json.dumps(meta,indent=2)+'\n',encoding='utf8')
+pathlib.Path(f'data/id{unit_id}-access-meta.json').write_text(json.dumps(meta,indent=2)+'\n',encoding='utf8')

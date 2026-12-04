@@ -172,7 +172,7 @@ export function LandToggles({ map, before, className = '', states, collapsible =
       {own && legend && legend.length > 0 && (
         <div className="sma-key">{legend.map((l) => <span key={l.label}><img src={l.img} alt="" width={14} height={10} />{l.label.replace(/\s*\(.*?\)\s*/g, '')}</span>)}</div>
       )}
-      {own && <p className="muted">Land managers from BLM. Private land isn&apos;t open without permission{ay ? '; Access Yes! (purple) is private land open by agreement' : ''}.</p>}
+      {own && <p className="muted">Land managers from BLM. Private land isn&apos;t open without permission{ay ? '; Access Yes! (purple) has agreement-specific access; check current rules and allowed activities' : ''}.</p>}
       {err && <p style={{ color: "var(--warn)" }}>{err}</p>}
     </div>
   );
