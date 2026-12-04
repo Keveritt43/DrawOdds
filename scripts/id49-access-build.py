@@ -18,7 +18,7 @@ def get(url, params):
 
 unit_url='https://gisportal-idfg.idaho.gov/hosting/rest/services/Hunting/MapServer/3'
 unit_id=sys.argv[1] if len(sys.argv)>1 else '49'
-if unit_id not in ('48','49','50','54'): raise ValueError('Unsupported unit')
+if unit_id not in ('36','48','49','50','54'): raise ValueError('Unsupported unit')
 unit=get(unit_url+'/query',{'where':f"NAME='{unit_id}'",'outFields':'NAME,OBJECTID_1','outSR':4326,'f':'geojson'})
 if len(unit.get('features',[]))!=1:raise ValueError(f'Unit {unit_id} identity')
 boundary=make_valid(shape(unit['features'][0]['geometry']))
@@ -78,3 +78,4 @@ collection={'type':'FeatureCollection','features':output}
 path=pathlib.Path(f'public/idaho-access/{unit_id}.geojson');path.parent.mkdir(parents=True,exist_ok=True);raw=json.dumps(collection,separators=(',',':')).encode();path.write_bytes(raw)
 meta={'fetched':datetime.date.today().isoformat(),'unitSource':unit_url,'sources':{name:url for name,url,_,_ in sources},'counts':counts,'sha256':hashlib.sha256(raw).hexdigest()}
 pathlib.Path(f'data/id{unit_id}-access-meta.json').write_text(json.dumps(meta,indent=2)+'\n',encoding='utf8')
+
