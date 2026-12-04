@@ -32,4 +32,8 @@ test('Unit 49 access snapshot matches its source audit and preserves restriction
  const forestTrails=data.features.filter(f=>f.properties.kind==='fs_trail');
  assert.ok(forestTrails.some(f=>f.properties.passengervehicle==='open'||f.properties.highclearancevehicle==='open'));
  assert.ok(forestTrails.some(f=>f.properties.motorcycle==='open'&&!f.properties.passengervehicle&&!f.properties.highclearancevehicle));
+ const chicken=data.features.find(f=>f.properties.kind==='blm'&&f.properties.source_id==='316431');
+ assert.equal(chicken?.properties.ROUTE_PRMRY_NM,'Chicken Creek');
+ assert.equal(chicken?.properties.OBSRVE_ROUTE_USE_CLASS,'NON-MECHANIZED');
+ assert.equal(chicken?.properties.PLAN_OHV_ROUTE_DSGNTN,'UNKNOWN');
 });
