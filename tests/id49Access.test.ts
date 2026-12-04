@@ -23,6 +23,13 @@ test('Unit 49 access snapshot matches its source audit and preserves restriction
  assert.ok(county.length>0);
  assert.ok(county.every(f=>!['Private Road','Private Driveway'].includes(String(f.properties.local_roadclass))));
  assert.ok(county.every(f=>[1,2,3,4,5,6,7,8].includes(Number(f.properties.maintby))||f.properties.local_roadclass==='Private Road with Public Access'));
+ const privateRoads=data.features.filter(f=>f.properties.kind==='county_private');
+ assert.ok(privateRoads.length>0);
+ assert.ok(privateRoads.every(f=>['Private Road','Private Driveway'].includes(String(f.properties.local_roadclass))));
  assert.ok(data.features.filter(f=>f.properties.kind==='access_yes').every(f=>f.properties.ACTIVE==='Y'));
  for(const kind of ['itd_road','usgs_road','usgs_trail']) assert.ok(data.features.some(f=>f.properties.kind===kind),kind);
+ for(const kind of ['blm_public_road','blm_limited_road']) assert.ok(data.features.some(f=>f.properties.kind===kind&&String(f.properties.PLAN_ASSET_CLASS).includes('ROAD')),kind);
+ const forestTrails=data.features.filter(f=>f.properties.kind==='fs_trail');
+ assert.ok(forestTrails.some(f=>f.properties.passengervehicle==='open'||f.properties.highclearancevehicle==='open'));
+ assert.ok(forestTrails.some(f=>f.properties.motorcycle==='open'&&!f.properties.passengervehicle&&!f.properties.highclearancevehicle));
 });
