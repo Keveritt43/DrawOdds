@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 
-for (const unit of ['48','50','54']) test(`Idaho Unit ${unit} access snapshot retains source records`,()=>{
+for (const unit of ['36','48','50','54']) test(`Idaho Unit ${unit} access snapshot retains source records`,()=>{
  const meta=JSON.parse(readFileSync(`data/id${unit}-access-meta.json`,'utf8'));
  const raw=readFileSync(`public/idaho-access/${unit}.geojson`);
  assert.equal(createHash('sha256').update(raw).digest('hex'),meta.sha256);

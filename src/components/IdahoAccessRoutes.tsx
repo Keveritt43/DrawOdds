@@ -2,11 +2,12 @@
 import {useEffect,useState} from 'react';
 import maplibregl,{type Map as MapLibreMap} from 'maplibre-gl';
 import {onStyleReady} from '@/lib/basemap';
+import meta36 from '../../data/id36-access-meta.json';
 import meta49 from '../../data/id49-access-meta.json';
 import meta48 from '../../data/id48-access-meta.json';
 import meta50 from '../../data/id50-access-meta.json';
 import meta54 from '../../data/id54-access-meta.json';
-const metadata: Record<string, {fetched:string}> = {'48':meta48,'49':meta49,'50':meta50,'54':meta54};
+const metadata: Record<string, {fetched:string}> = {'36':meta36,'48':meta48,'49':meta49,'50':meta50,'54':meta54};
 const source='id49-access';
 const layers=['id49-access-fill','id49-access-outline','id49-fs-roads','id49-fs-trails','id49-blm-open','id49-blm-limited','id49-blm-closed','id49-blm-unknown','id49-easement-area','id49-easement-line','id49-county-casing','id49-county-road','id49-itd-road','id49-usgs-road','id49-usgs-trail','id49-fs-fullsize-trail','id49-blm-public-road','id49-blm-limited-road','id49-county-private','id49-blm-unclassified','id49-blm-observed-trail'];
 const blmTrailUses=['NON-MECHANIZED','NON-MOTORIZED','MOTORIZED SINGLE TRACK','ATV'];
@@ -91,6 +92,8 @@ export function IdahoAccessRoutes({map,open,unit}:{map:MapLibreMap|null;open:boo
    <label><input type="checkbox" checked={easements} onChange={e=>setEasements(e.target.checked)}/> <span style={{color:'#39e180'}}>■</span> BLM mapped access easements</label>
    <label><input type="checkbox" checked={agreements} onChange={e=>setAgreements(e.target.checked)}/> <span style={{color:'#f6d04d'}}>■</span> IDFG access agreements</label>
   </div>
+  {unit==='36'&&(agreements||easements)&&<p className="small muted">The current snapshot contains no Access Yes! agreements or BLM MAPLand access easements within Unit 36. This does not establish that other access rights do not exist. Check current agency information.</p>}
+  {unit==='36'&&<p className="small muted">Unit 36 includes designated wilderness, where motorized travel is prohibited. Mapped roads and trails do not establish vehicle permission; check Forest Service maps and current orders.</p>}
   {blm&&<p className="small"><label><input type="checkbox" checked={blmClosed} onChange={e=>setBlmClosed(e.target.checked)}/> Show other BLM records marked closed to OHV use</label> <span className="muted">(off by default)</span></p>}
   <div aria-label="Road and access map legend" className="small" style={{margin:'12px 0',display:'grid',gap:6}}>
    <strong>Map legend</strong>
