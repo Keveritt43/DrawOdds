@@ -1,0 +1,94 @@
+{
+  "fetched": "2026-12-03",
+  "unitSource": "https://gisportal-idfg.idaho.gov/hosting/rest/services/Hunting/MapServer/3",
+  "sources": {
+    "fs_road": "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_MVUM_02/MapServer/4",
+    "fs_trail": "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_MVUM_02/MapServer/2",
+    "blm": "https://gis.blm.gov/idarcgis/rest/services/transportation/BLM_ID_Ground_Transportation_Linear_Features_GTLF/FeatureServer/0",
+    "blm_public_road": "https://gis.blm.gov/arcgis/rest/services/transportation/BLM_Natl_GTLF_Public_Display/MapServer/0",
+    "blm_limited_road": "https://gis.blm.gov/arcgis/rest/services/transportation/BLM_Natl_GTLF_Public_Display/MapServer/1",
+    "county_road": "https://maps.blainecountyid.gov/server/rest/services/Road_Information_Map_V2/MapServer/10",
+    "county_private": "https://maps.blainecountyid.gov/server/rest/services/Road_Information_Map_V2/MapServer/10",
+    "easement_line": "https://gis.blm.gov/natlprograms/rest/services/recreation/BLM_Natl_MapLand/MapServer/0",
+    "easement_area": "https://gis.blm.gov/natlprograms/rest/services/recreation/BLM_Natl_MapLand/MapServer/1",
+    "access_yes": "https://gisportal-idfg.idaho.gov/hosting/rest/services/Access/Access/MapServer/1",
+    "access_agreement": "https://gisportal-idfg.idaho.gov/hosting/rest/services/Access/Access/MapServer/5",
+    "itd_road": "https://gisp.itd.idaho.gov/server/rest/services/GDWarehouse/LocalRoadInventory/MapServer/1",
+    "usgs_road": "https://cartowfs.nationalmap.gov/arcgis/rest/services/transportation/MapServer/7",
+    "usgs_interstate": "https://cartowfs.nationalmap.gov/arcgis/rest/services/transportation/MapServer/3",
+    "usgs_us_highway": "https://cartowfs.nationalmap.gov/arcgis/rest/services/transportation/MapServer/4",
+    "usgs_state_highway": "https://cartowfs.nationalmap.gov/arcgis/rest/services/transportation/MapServer/5",
+    "usgs_trail": "https://cartowfs.nationalmap.gov/arcgis/rest/services/transportation/MapServer/8"
+  },
+  "counts": {
+    "fs_road": {
+      "source_bbox": 146,
+      "in_unit": 122
+    },
+    "fs_trail": {
+      "source_bbox": 73,
+      "in_unit": 51
+    },
+    "blm": {
+      "source_bbox": 3558,
+      "in_unit": 2376
+    },
+    "blm_public_road": {
+      "source_bbox": 1,
+      "in_unit": 1
+    },
+    "blm_limited_road": {
+      "source_bbox": 0,
+      "in_unit": 0
+    },
+    "county_road": {
+      "source_bbox": 2558,
+      "in_unit": 1322
+    },
+    "county_private": {
+      "source_bbox": 63,
+      "in_unit": 54
+    },
+    "easement_line": {
+      "source_bbox": 16,
+      "in_unit": 11
+    },
+    "easement_area": {
+      "source_bbox": 1,
+      "in_unit": 1
+    },
+    "access_yes": {
+      "source_bbox": 3,
+      "in_unit": 3
+    },
+    "access_agreement": {
+      "source_bbox": 0,
+      "in_unit": 0
+    },
+    "itd_road": {
+      "source_bbox": 183,
+      "in_unit": 102
+    },
+    "usgs_road": {
+      "source_bbox": 4433,
+      "in_unit": 2137
+    },
+    "usgs_interstate": {
+      "source_bbox": 0,
+      "in_unit": 0
+    },
+    "usgs_us_highway": {
+      "source_bbox": 27,
+      "in_unit": 12
+    },
+    "usgs_state_highway": {
+      "source_bbox": 212,
+      "in_unit": 202
+    },
+    "usgs_trail": {
+      "source_bbox": 1057,
+      "in_unit": 818
+    }
+  },
+  "sha256": "d6014f638649b77f07b145a4e0822eac18124de48cd6b425bc8d1e0778335492"
+}
