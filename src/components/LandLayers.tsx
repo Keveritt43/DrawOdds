@@ -122,7 +122,7 @@ function useSmaLegend(on: boolean) {
 /** The switches + legends. `before`: layer id to draw under (unit outlines / labels). `states`: the states on the
  *  map (combined Find Hunts); defaults to the header state. Access Yes! is Idaho's layer only: Wyoming's program
  *  has the same name but no outlines here, so it gets no switch. */
-export function LandToggles({ map, before, className = '', states }: { map: MlMap | null; before?: string; className?: string; states?: string[] }) {
+export function LandToggles({ map, before, className = '', states, collapsible = false }: { map: MlMap | null; before?: string; className?: string; states?: string[]; collapsible?: boolean }) {
   const header = useStateConfig();
   const on = states ?? [header.code];
   const idaho = on.includes('ID'), montana = on.includes('MT');
@@ -149,7 +149,7 @@ export function LandToggles({ map, before, className = '', states }: { map: MlMa
     if (ay) addAccessYes(map, before).then(() => vis(map, ['ay-fill', 'ay-line'], true)).catch(() => setErr('Could not load Access Yes! properties.'));
     else vis(map, ['ay-fill', 'ay-line'], false);
   }, [map, ay, before]);
-  return (
+  const controls = (
     <div className={`land-toggles ${className}`}>
       <label><input type="checkbox" checked={own} onChange={() => setOwn((x) => !x)} /> Public / private land</label>
       {idaho && (
@@ -176,4 +176,7 @@ export function LandToggles({ map, before, className = '', states }: { map: MlMa
       {err && <p style={{ color: "var(--warn)" }}>{err}</p>}
     </div>
   );
+  if (!collapsible) return controls;
+  const active = Number(own) + Number(ay) + Number(b1) + Number(b2);
+  return <details className="land-layer-disclosure"><summary>Land layers{active > 0 ? ` (${active} on)` : ''}</summary>{controls}</details>;
 }

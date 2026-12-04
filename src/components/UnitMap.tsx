@@ -467,7 +467,7 @@ export function UnitMap({ nr, focus, focusUnits, returnHunt, height = '100%', sa
     <div style={{ position: "relative", height }}>
       <div ref={el} style={{ position: "absolute", inset: 0 }} />
       {bare && migrations.length > 0 && <MigrationControls map={mapObj} studies={migrations} before="units-label" collapsible />}
-      {bare && <div className="card land-float"><LandToggles map={mapObj} before="units-line" /></div>}
+      {bare && <div className="card land-float"><LandToggles map={mapObj} before="units-line" collapsible /></div>}
       {bare ? null : (
         <MapKey
           filters={
