@@ -79,7 +79,7 @@ export default async function ComparePage({ searchParams }: { searchParams: Prom
       ) : (
         <>
         <p className="small muted">Odds use your residency and points for each state. Colorado uses historical outcomes at saved regular and weighted points for moose, sheep and goat, and projections at saved points for the other species. Green = best of these {hunts.length}.</p>
-        <div className="cmp-wrap">
+        <div className="cmp-wrap" role="region" aria-label="Hunt comparison" tabIndex={0}>
           <table className="cmp-table">
             <thead>
               <tr>

@@ -453,11 +453,12 @@ table.results.compare td .small { display: block; }
 .btn.disabled { opacity: .5; pointer-events: none; }
 .cmp-table { width: 100%; border-collapse: collapse; }
 .cmp-table th, .cmp-table td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
-.cmp-table thead th { font-family: var(--font-display); font-size: 1.15rem; }
+.cmp-table thead th { position: sticky; top: 0; z-index: 2; background: var(--card); font-family: var(--font-display); font-size: 1.15rem; box-shadow: 0 1px 0 var(--line); }
 .cmp-table tbody th { color: var(--muted); font-weight: 500; white-space: nowrap; width: 1%; }
 .cmp-table td.best { background: #e6f4e3; font-weight: 700; }
 @media (prefers-color-scheme: dark) { .cmp-table td.best { background: #1f3a22; } }
-.cmp-wrap { overflow-x: auto; }
+.cmp-wrap { overflow: auto; max-height: max(220px, calc(100dvh - 160px)); }
+@media print { .cmp-wrap { max-height: none; overflow: visible; } .cmp-table thead th { position: static; } }
 /* planner */
 .plan-sec { margin: 14px 0; }
 .plan-sec h2 { margin-top: 0; }
@@ -555,6 +556,7 @@ table.results.compare td .small { display: block; }
 /* compare on phones: the row labels stay put while the hunts scroll sideways */
 @media (max-width: 720px) {
   .cmp-table tbody th, .cmp-table thead th:first-child { position: sticky; left: 0; z-index: 1; background: var(--card); white-space: normal; min-width: 92px; max-width: 110px; font-size: .8rem; box-shadow: 1px 0 0 var(--line); }
+  .cmp-table thead th:first-child { z-index: 3; }
   .cmp-table td { min-width: 120px; font-size: .85rem; }
 }
 /* the fixed compare tray must never cover the end of a page */
