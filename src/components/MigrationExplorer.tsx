@@ -185,7 +185,7 @@ export function MigrationExplorer({ studies, initial, initialUnits = [], initial
 
       <div style={{ position: 'relative', height: 'min(640px, 75vh)' }} className="card">
         <div ref={el} style={{ position: 'absolute', inset: 0, borderRadius: 'inherit', overflow: 'hidden' }} />
-        <div className="card land-float"><LandToggles map={map} before="units-line" /></div>
+        <div className="card land-float"><LandToggles map={map} before="units-line" collapsible /></div>
       </div>
       <div className="mig-legend">
         <MigrationKey classes={STANDARD_CLASSES} />

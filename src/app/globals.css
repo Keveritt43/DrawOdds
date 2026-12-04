@@ -483,6 +483,8 @@ table.results.compare td .small { display: block; }
 .sma-key { display: grid; grid-template-columns: 1fr 1fr; gap: 1px 8px; font-size: .72rem; margin-left: 20px; }
 .sma-key span { display: flex; align-items: center; gap: 4px; } .sma-key img { flex: none; border: 1px solid rgba(0,0,0,.2); }
 .land-float { position: absolute; left: 10px; bottom: 34px; z-index: 2; padding: 8px 10px; max-width: min(300px, calc(100% - 70px)); }
+.land-layer-disclosure > summary { cursor: pointer; font-size: .8rem; font-weight: 600; white-space: nowrap; }
+.land-layer-disclosure > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 /* each number on a hunt card is its own small card */
 .hrow-stats.three { gap: 8px; }

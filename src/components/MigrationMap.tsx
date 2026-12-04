@@ -48,7 +48,7 @@ export function MigrationMap({ studies, height = '560px' }: { studies: StudyLite
     <div style={{ position: 'relative', height }} className="card" >
       <div ref={el} style={{ position: 'absolute', inset: 0, borderRadius: 'inherit', overflow: 'hidden' }} />
       <MigrationControls map={map} studies={studies} defaultOn fit before="units-label" headless />
-      <div className="card land-float"><LandToggles map={map} before="units-line" /></div>
+      <div className="card land-float"><LandToggles map={map} before="units-line" collapsible /></div>
     </div>
     <div className="mig-legend">
       <MigrationKey classes={STANDARD_CLASSES.filter((c) => studies.some((s) => s.classes.some((k) => k.key === c.key && !k.notMapped)))} />
