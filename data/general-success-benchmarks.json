@@ -1,0 +1,88 @@
+{
+  "sources": {
+    "ID": "2026-12-04 read-only production summary snapshot, harvest through 2025; duplicate observations removed",
+    "WA": "2026-12-04 read-only production summary snapshot of WDFW general hunts, harvest through 2025"
+  },
+  "minimumHunters": 50,
+  "minimumYears": 3,
+  "minimumCohort": 20,
+  "percentiles": [
+    25,
+    75,
+    90
+  ],
+  "groups": {
+    "ID:ELK:SEASON:MUZZLELOADER": {
+      "count": 42,
+      "low": 0.06451612903225806,
+      "high": 0.15072463768115943,
+      "top": 0.19
+    },
+    "ID:ELK:SEASON:ARCHERY": {
+      "count": 79,
+      "low": 0.10468594217347957,
+      "high": 0.16084739113377794,
+      "top": 0.18572372769332451
+    },
+    "ID:DEER:SEASON:ARCHERY": {
+      "count": 84,
+      "low": 0.07274360125729681,
+      "high": 0.1544682571775172,
+      "top": 0.2125
+    },
+    "ID:DEER:SEASON:ANY": {
+      "count": 99,
+      "low": 0.1862190812720848,
+      "high": 0.31667190610919,
+      "top": 0.38166243654822335
+    },
+    "ID:DEER:SEASON:MUZZLELOADER": {
+      "count": 29,
+      "low": 0.1016949152542373,
+      "high": 0.44155844155844154,
+      "top": 0.48951048951048953
+    },
+    "ID:ELK:SEASON:ANY": {
+      "count": 84,
+      "low": 0.11761045426260112,
+      "high": 0.2250233426704015,
+      "top": 0.3224043715846995
+    },
+    "ID:ELK:TAG": {
+      "count": 43,
+      "low": 0.1273029552471754,
+      "high": 0.21550404548436475,
+      "top": 0.24260979729729729
+    },
+    "ID:DEER:TAG": {
+      "count": 94,
+      "low": 0.1770171257062147,
+      "high": 0.3072372999304106,
+      "top": 0.365998256320837
+    },
+    "WA:DEER:ANTLERED": {
+      "count": 263,
+      "low": 0.09433962264150944,
+      "high": 0.23940677966101695,
+      "top": 0.29161849710982657
+    },
+    "WA:DEER:EITHER": {
+      "count": 104,
+      "low": 0.1732418524871355,
+      "high": 0.2943864229765013,
+      "top": 0.4050632911392405
+    },
+    "WA:ELK:ANTLERED": {
+      "count": 173,
+      "low": 0.03956989247311828,
+      "high": 0.0888468809073724,
+      "top": 0.12195121951219512
+    },
+    "WA:ELK:EITHER": {
+      "count": 96,
+      "low": 0.05785123966942149,
+      "high": 0.15272727272727274,
+      "top": 0.20833333333333334
+    }
+  }
+}

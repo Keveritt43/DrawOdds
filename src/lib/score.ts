@@ -1,3 +1,4 @@
+import { generalSuccessReference } from './generalSuccess';
 import type { TrophyScore } from './trophyTiers';
 import { trophyQualityBonus } from './trophyTiers';
 import { trophyForHunt } from './trophyHunt';
@@ -99,7 +100,9 @@ export function scoreHunts(rows: ScoreInput[]): Map<string, ScoreOutput> {
     // No hunter minimum (owner, Nov 24): any hunt with harvest history scores. Small samples are
     // pulled toward a conservative baseline by the prior k below, and cards still say "Small sample".
     if (!finite(n) || n < 1 || !finite(h) || h < 0 || h > n) continue;
-    const [hi, lo, top] = successBands(r.species, r.weapon, r.nrTag ? 'GENERAL' : r.type);
+    const ref = generalSuccessReference(r);
+    if (['ID', 'WA'].includes(r.state ?? '') && (r.type === 'GENERAL' || r.nrTag) && ['DEER', 'ELK'].includes(r.species) && !ref) continue;
+    const [hi, lo, top] = ref ? [ref.high, ref.low, ref.top] : successBands(r.species, r.weapon, r.nrTag ? 'GENERAL' : r.type);
     const points: [number, number][] = [[0, 0], [lo, 30], [hi, 75], [top, 100]];
     // A fixed conservative prior avoids changing a hunt when unrelated peers are added.
     const k = MSG.has(r.species) ? 10 : 50;

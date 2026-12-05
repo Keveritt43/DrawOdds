@@ -22,7 +22,7 @@ export function WaHuntCard({ r, odds, points, nr, basis, mode = 'proj', saved, s
   const projected = mode === 'proj' && !!po?.projected;
   const chance = chanceOf(odds, 0, odds ?? 0);
   const years = r.harvestYears;
-  const crowd = crowdVerdict(r.huntersSqMi), success = successVerdict(r.success5, r.species, r.weapon, r.type);
+  const crowd = crowdVerdict(r.huntersSqMi), success = successVerdict(r.success5, r.species, r.weapon, r.type, {state:r.state, nrTag:r.nrTag, antlerClass:r.antlerClass});
   const where = r.units.length > 3 ? (lic === 'multi' ? 'Statewide' : `${r.units.length} GMUs`) : r.areaName;
   const side = po?.side ? (po.side === 'EAST' ? 'Eastern elk tag' : 'Western elk tag') : '';
   return (
