@@ -24,7 +24,7 @@ export function UtHuntCard({ r, odds, points, nr, basis, mode = 'proj', saved, s
   const lic = kind === 'otc' ? 'otc' : r.type === 'GENERAL' ? 'general' : r.privateOnly ? 'cwmu' : r.species === 'BISON' ? 'oial' : 'le';
   const chance = chanceOf(odds, 0, odds ?? 0);
   const years = r.harvestYears;
-  const crowd = crowdVerdict(r.huntersSqMi), success = successVerdict(r.success5, r.species, r.weapon, r.type);
+  const crowd = crowdVerdict(r.huntersSqMi), success = successVerdict(r.success5, r.species, r.weapon, r.type, {state:r.state, nrTag:r.nrTag, antlerClass:r.antlerClass});
   const units = r.units.length > 3 ? `${r.units.length} hunt boundaries` : r.areaName;
   return (
     <article className="hrow co-row ut-row">

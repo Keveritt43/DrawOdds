@@ -1,3 +1,4 @@
+import { GeneralSuccessNote } from '@/components/GeneralSuccessNote';
 import Link from 'next/link';
 import { WyWildernessNote } from '@/components/WyWildernessNote';
 import type { HuntSummary } from '@prisma/client';
@@ -85,6 +86,7 @@ export async function WyHuntPage({ s, sp }: { s: HuntSummary; sp: { odds?: strin
         </div>
       )}
       {po.harvestBasis && <p className="small muted">Harvest source: {po.harvestBasis}{po.verifiedRegionHarvest ? "." : "; license holders may appear in more than one area."}</p>}
+      <GeneralSuccessNote r={s} />
       <ScoreRow r={{ ...s, scoreOppRes: nr ? null : opportunity(s.scoreQuality, mine), scoreOppNr: nr ? opportunity(s.scoreQuality, mine) : null }} nr={nr} open />
       <div className="co-top">
         <div className="card co-mine">

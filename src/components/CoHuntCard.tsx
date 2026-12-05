@@ -42,7 +42,7 @@ export async function CoHuntCard({
   const general = (r.pointOdds as unknown as PointOdds)?.general;
   const years = Math.min(5, r.harvestYears),
     crowd = crowdVerdict(r.huntersSqMi),
-    success = successVerdict(r.success5, r.species, r.weapon, r.type);
+    success = successVerdict(r.success5, r.species, r.weapon, r.type, {state:r.state, nrTag:r.nrTag, antlerClass:r.antlerClass});
   return (
     <article className="hrow co-row">
       <div className="hrow-top">

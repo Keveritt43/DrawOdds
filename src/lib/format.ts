@@ -1,3 +1,4 @@
+import { generalSuccessReference } from './generalSuccess';
 export const pct = (v: number | null | undefined, digits = 0) =>
   v === null || v === undefined || Number.isNaN(v) ? '-' : `${(v * 100).toFixed(digits)}%`;
 /** Odds-style percent: one decimal under 10% (but a plain "0%"), whole numbers above. A real chance under 0.1%
@@ -138,12 +139,14 @@ export function successBands(species: string, _weapon = 'ANY', type: string = 'G
   if (species === 'ELK') return type === 'CONTROLLED' ? [0.5, 0.2, 0.8] : [0.2, 0.1, 0.5];
   return [...(SUCCESS_BANDS[species] ?? [0.5, 0.25, 0.75])];
 }
-export function successVerdict(v: number | null | undefined, species: string, weapon = 'ANY', type = 'GENERAL'): Verdict {
+export function successVerdict(v: number | null | undefined, species: string, weapon = 'ANY', type = 'GENERAL', context?: { state: string; nrTag?: boolean | null; antlerClass?: string | null }): Verdict {
   if (v === null || v === undefined) return { text: 'No harvest data', tone: 'none' };
-  const [hi, lo] = successBands(species, weapon, type);
-  if (v >= hi) return { text: `High for ${SPECIES_LABEL[species]?.toLowerCase() ?? 'this'}`, tone: 'good' };
-  if (v >= lo) return { text: 'Typical', tone: 'ok' };
-  return { text: `Low for ${SPECIES_LABEL[species]?.toLowerCase() ?? 'this'}`, tone: 'bad' };
+  const ref = context && generalSuccessReference({ ...context, species, weapon, type });
+  if (context && (type === 'GENERAL' || context.nrTag) && ['DEER','ELK'].includes(species) && !ref) return { text: 'No comparison', tone: 'none' };
+  const [hi, lo] = ref ? [ref.median, ref.low] : successBands(species, weapon, type);
+  if (v >= hi) return { text: ref ? 'Good (general)' : `High for ${SPECIES_LABEL[species]?.toLowerCase() ?? 'this'}`, tone: 'good' };
+  if (v >= lo) return { text: ref ? 'Typical (gen.)' : 'Typical', tone: 'ok' };
+  return { text: ref ? 'Low (general)' : `Low for ${SPECIES_LABEL[species]?.toLowerCase() ?? 'this'}`, tone: 'bad' };
 }
 
 export function crowdVerdict(v: number | null | undefined): Verdict {

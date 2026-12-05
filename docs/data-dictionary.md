@@ -23,6 +23,8 @@ This describes the current Idaho and Colorado implementation, not a universal de
 - **Colorado:** CPW estimates can be unit/season aggregates rather than exact hunt-code results; overlapping or multi-unit data must retain their reported scope and limitations. Some years may be unavailable or excluded for ambiguity.
 - **Limitations:** Survey estimates and sample sizes vary. Tag holders are not automatically hunters afield; pooled windows and different source geographies or years may not be comparable. Missing or invalid evidence is unknown. See `src/sync/steps/summary.ts`, `src/sync/co/harvest.ts` and `docs/colorado-rollout.md`.
 
+**General-hunt success labels:** Idaho, Washington, Oregon, Utah and Wyoming use comparable within-state general-hunt reference groups where sufficient evidence exists. Labels classify observed rates below the 25th percentile as low, at or above the median as good, and the rest typical; absent comparable evidence is shown as unknown. References and limitations are in `data/general-success-benchmarks.json` and `docs/general-success-comparison-evidence.md`. The label does not alter harvest rates, Quality, Opportunity, score-based filtering or score-based sorting.
+
 ## Hunter density and elbow room
 
 - **Meaning and units:** Estimated hunters per square mile per year. Where pooled counts and area are available, density is `(hunters5 / harvestYears) / (acres / 640)`. This is generally an area-wide average, not a count of people encountered or an estimate confined to public land.

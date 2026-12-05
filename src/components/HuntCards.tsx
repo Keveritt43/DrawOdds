@@ -99,7 +99,7 @@ function Stats({ r, c }: { r: HuntSummary; c: CardCtx }) {
         {/* the 5-year number leads: it's what the sort, the verdict and the picks use, and one season swings */}
         <Term k="success">Success {yrs(r)}</Term>
         <b className={r.smallSample ? 'faint' : ''}>{pct(r.success5)}</b>
-        {r.smallSample ? <span className="verdict none">Small sample</span> : <Chip v={successVerdict(r.success5, r.species, r.weapon, r.nrTag ? 'GENERAL' : r.type)} />}
+        {r.smallSample ? <span className="verdict none">Small sample</span> : <Chip v={successVerdict(r.success5, r.species, r.weapon, r.nrTag ? 'GENERAL' : r.type, {state:r.state, nrTag:r.nrTag, antlerClass:r.antlerClass})} />}
         <span className="sub">
           {c.sort === 'harvest' ? `5-yr harvest ${int(r.harvest5)}` : c.sort === 'hunters' || c.sort === 'huntersLow' ? `5-yr hunters ${int(r.hunters5)}` : r.harvestLastYear && r.successLast !== null ? <>{r.harvestLastYear}: {pct(r.successLast)}{!r.smallSample && (r.hunters5 ?? 0) / Math.max(1, r.harvestYears) >= 30 && <Delta now={r.successLast} prev={r.successPrev} kind="pts" good="up" />}</> : ''}
         </span>
@@ -324,7 +324,7 @@ export function ZoneCard({ zone, rows, c }: { zone: string; rows: HuntSummary[];
                 <div className="ztag-odds"><b>{residentTag(r)}</b></div>
               )}
               <div className="ztag-more">
-                <span><Term k="success">Success</Term> <b>{pct(r.success5)}</b> <Chip v={successVerdict(r.success5, 'ELK')} /></span>
+                <span><Term k="success">Success</Term> <b>{pct(r.success5)}</b> <Chip v={successVerdict(r.success5, 'ELK', r.weapon, 'GENERAL', {state:r.state, nrTag:r.nrTag, antlerClass:r.antlerClass})} /></span>
                 <span><Term k="crowd">Hunters/mi²</Term> <b>{density(r.huntersSqMi)}</b> <Chip v={crowdVerdict(r.huntersSqMi)} /></span>
               </div>
             </div>

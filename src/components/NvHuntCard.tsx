@@ -16,7 +16,7 @@ export function NvHuntCard({ r, odds, points, nr, basis, saved, signedIn }: {
   const po = r.pointOdds as unknown as NvPointOdds | null;
   const chance = chanceOf(odds, 0, odds ?? 0);
   const years = r.harvestYears;
-  const crowd = crowdVerdict(r.huntersSqMi), success = successVerdict(r.success5, r.species, r.weapon, r.type);
+  const crowd = crowdVerdict(r.huntersSqMi), success = successVerdict(r.success5, r.species, r.weapon, r.type, {state:r.state, nrTag:r.nrTag, antlerClass:r.antlerClass});
   const resOnly = po?.residentsOnly === true;
   return (
     <article className="hrow co-row nv-row">

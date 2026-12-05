@@ -23,7 +23,7 @@ export function NmHuntCard({ r, odds, nr, basis, pool, mode = 'proj', saved, sig
   const projected = mode === 'proj' && !!po?.projected;
   const chance = chanceOf(odds, 0, odds ?? 0);
   const years = r.harvestYears;
-  const crowd = crowdVerdict(r.huntersSqMi), success = successVerdict(r.success5, r.species, r.weapon, r.type);
+  const crowd = crowdVerdict(r.huntersSqMi), success = successVerdict(r.success5, r.species, r.weapon, r.type, {state:r.state, nrTag:r.nrTag, antlerClass:r.antlerClass});
   const where = r.units.length > 3 ? `${r.units.length} GMUs` : r.areaName;
   return (
     <article className="hrow co-row nm-row">

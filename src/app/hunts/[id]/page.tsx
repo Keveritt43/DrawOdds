@@ -1,3 +1,4 @@
+import { GeneralSuccessNote } from '@/components/GeneralSuccessNote';
 import { idGeneralProjection } from '@/lib/idGeneralProjection';
 import { HuntLink } from '@/components/HuntNavigation';
 import { OverlappingElk } from '@/components/OverlappingElk';
@@ -224,6 +225,7 @@ export default async function HuntPage({ params, searchParams }: { params: Promi
         <div className="stat"><div className="k">Huntable (public + AY!)</div><div className="v">{pct100(s.huntablePct)}</div></div>
       </div>
 
+      <GeneralSuccessNote r={s} />
       {s.smallSample && <div className="note">Fewer than 50 hunters over 5 years. One or two animals swing the success rate a lot. Don&apos;t read much into a single year.</div>}
       {recentBoundaryChanges(s.units) && <div className="note">IDFG changed the boundary of unit {recentBoundaryChanges(s.units)!.units.join(', ')} in {recentBoundaryChanges(s.units)!.year}. Earlier years may cover different ground.</div>}
       {renumbered && <div className="note">IDFG renumbered this hunt over the years (hunt numbers: {[...new Set(history.map((h) => h.huntNumber).filter(Boolean))].join(', ')}). History is matched by hunt area and tag count; check the IDFG page if a year looks off.</div>}

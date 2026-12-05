@@ -1,3 +1,4 @@
+import { GeneralSuccessNote } from '@/components/GeneralSuccessNote';
 import { mtHarvestProxy, mtProxyRate } from '@/lib/mtHarvestProxy';
 import Link from 'next/link';
 import type { HuntSummary } from '@prisma/client';
@@ -130,6 +131,7 @@ export async function MtHuntPage({ s, sp }: { s: HuntSummary; sp: { pool?: strin
         {!otc && <div className="stat"><div className="k">Draw and fill</div><div className="v">{fill === null ? '–' : pct(fill)}</div><div className="small muted">{mine.parts ? 'both draws × success' : 'odds × success'}</div></div>}
       </div>
       {moved.length > 0 && <p className="small muted">{moved.map((m) => `${mtUnitLabel(m.u)}'s outline changed slightly for ${po.regs.year} (${Math.round(m.iou! * 100)}% the same ground as the seasons used)`).join('; ')}: FWP&apos;s earlier estimates still count.</p>}
+      <GeneralSuccessNote r={s} />
       <ScoreRow r={{ ...s, scoreOppRes: nr ? null : opportunity(s.scoreQuality, mine.odds), scoreOppNr: nr ? opportunity(s.scoreQuality, mine.odds) : null }} nr={nr} open />
 
       {/* 3. The charts */}
