@@ -142,11 +142,11 @@ export function successBands(species: string, _weapon = 'ANY', type: string = 'G
 export function successVerdict(v: number | null | undefined, species: string, weapon = 'ANY', type = 'GENERAL', context?: { state: string; nrTag?: boolean | null; antlerClass?: string | null }): Verdict {
   if (v === null || v === undefined) return { text: 'No harvest data', tone: 'none' };
   const ref = context && generalSuccessReference({ ...context, species, weapon, type });
-  if (context && (type === 'GENERAL' || context.nrTag) && ['DEER','ELK'].includes(species) && !ref) return { text: 'No peer comparison', tone: 'none' };
+  if (context && (type === 'GENERAL' || context.nrTag) && ['DEER','ELK'].includes(species) && !ref) return { text: 'No comparison', tone: 'none' };
   const [hi, lo] = ref ? [ref.median, ref.low] : successBands(species, weapon, type);
-  if (v >= hi) return { text: ref ? 'Good for similar general hunts' : `High for ${SPECIES_LABEL[species]?.toLowerCase() ?? 'this'}`, tone: 'good' };
-  if (v >= lo) return { text: ref ? 'Typical for similar general hunts' : 'Typical', tone: 'ok' };
-  return { text: ref ? 'Low for similar general hunts' : `Low for ${SPECIES_LABEL[species]?.toLowerCase() ?? 'this'}`, tone: 'bad' };
+  if (v >= hi) return { text: ref ? 'Good (general)' : `High for ${SPECIES_LABEL[species]?.toLowerCase() ?? 'this'}`, tone: 'good' };
+  if (v >= lo) return { text: ref ? 'Typical (gen.)' : 'Typical', tone: 'ok' };
+  return { text: ref ? 'Low (general)' : `Low for ${SPECIES_LABEL[species]?.toLowerCase() ?? 'this'}`, tone: 'bad' };
 }
 
 export function crowdVerdict(v: number | null | undefined): Verdict {
