@@ -40,7 +40,7 @@ async function main(){
   const before=await read(tx); const changed=before.plan.filter(r=>JSON.stringify(r.before)!==JSON.stringify(r.after));
   console.log('GENERAL_REVIEW '+JSON.stringify({digest:before.digest,version:before.version,rows:before.rows.length,changed:changed.length,fingerprints:before.fingerprints}));
   if(mode==='dry-run'){
-   const backup=gzipSync(Buffer.from(JSON.stringify(before))).toString('base64');
+   const backup=gzipSync(Buffer.from(JSON.stringify({idaho:before.all.filter(r=>r.state==='ID'),rows:before.rows,plan:before.plan,digest:before.digest,version:before.version,fingerprints:before.fingerprints}))).toString('base64');
    for(let i=0;i<backup.length;i+=3000){console.log(`GENERAL_PLAN ${String(i/3000).padStart(4,'0')} ${backup.slice(i,i+3000)}`);await new Promise(r=>setTimeout(r,40));}
    console.log(`GENERAL_PLAN_END ${hash(backup)} ${backup.length}`); return;
   }
