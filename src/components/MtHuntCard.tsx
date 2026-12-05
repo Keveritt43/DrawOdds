@@ -27,7 +27,7 @@ export function MtHuntCard({ r, odds, parts, points, nr, basis, saved, signedIn 
   const shown = parts ? parts.permit : odds;
   const chance = chanceOf(shown, 0, shown ?? 0);
   const years = r.harvestYears;
-  const crowd = crowdVerdict(r.huntersSqMi), success = successVerdict(r.success5, r.species, r.weapon, r.type);
+  const crowd = crowdVerdict(r.huntersSqMi), success = successVerdict(r.success5, r.species, r.weapon, r.type, {state:r.state, nrTag:r.nrTag, antlerClass:r.antlerClass});
   const notBuying = !general && /not buying/.test(basis);
   const withCombo = nr && !general && po?.needsGeneral === true;
   const deer = r.species === 'DEER' && po?.deer?.length === 1 ? (po.deer[0] === 'MULE' ? 'Mule deer' : 'Whitetail') : null;

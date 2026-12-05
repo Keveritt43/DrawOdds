@@ -1,3 +1,4 @@
+import { GeneralSuccessNote } from '@/components/GeneralSuccessNote';
 import Link from 'next/link';
 import { huntWeaponLabel } from '@/lib/huntWeaponLabel';
 import type { HuntSummary } from '@prisma/client';
@@ -116,6 +117,7 @@ export async function UtHuntPage({ s, sp }: { s: HuntSummary; sp: { pool?: strin
         <div className="stat"><div className="k">Public land</div><div className="v">{s.privateOnly ? '0%' : s.publicPct === null ? '–' : `${Math.round(s.publicPct)}%`}</div><div className="small muted">{s.privateOnly ? 'private land only' : s.units.length > 1 ? `${s.units.length} boundaries` : 'of the boundary'}</div></div>
         {!otc && <div className="stat"><div className="k">Draw and fill</div><div className="v">{fill === null ? '–' : pct(fill)}</div><div className="small muted">odds × success</div></div>}
       </div>
+      <GeneralSuccessNote r={s} />
       <ScoreRow r={{ ...s, scoreOppRes: nr ? null : opportunity(s.scoreQuality, mine.odds), scoreOppNr: nr ? opportunity(s.scoreQuality, mine.odds) : null }} nr={nr} open />
 
       {/* 3. The charts */}

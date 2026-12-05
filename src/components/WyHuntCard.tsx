@@ -21,7 +21,7 @@ export function WyHuntCard({ r, odds, points, nr, special, poolLink, mode, saved
   const chance = chanceOf(odds, 0, odds ?? 0);
   const years = Math.min(5, r.harvestYears),
     crowd = crowdVerdict(r.huntersSqMi),
-    success = successVerdict(r.success5, r.species, r.weapon, r.type);
+    success = successVerdict(r.success5, r.species, r.weapon, r.type, {state:r.state, nrTag:r.nrTag, antlerClass:r.antlerClass});
   const pool = wyPool(nr, special);
   const projected = mode === 'proj' && !!po?.projected && nr;
   const special_ = po?.pools.special;

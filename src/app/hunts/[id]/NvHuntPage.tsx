@@ -1,3 +1,4 @@
+import { GeneralSuccessNote } from '@/components/GeneralSuccessNote';
 import Link from 'next/link';
 import { huntWeaponLabel } from '@/lib/huntWeaponLabel';
 import type { HuntSummary } from '@prisma/client';
@@ -103,6 +104,7 @@ export async function NvHuntPage({ s, sp }: { s: HuntSummary; sp: { pool?: strin
         <div className="stat"><div className="k">Public land</div><div className="v">{s.publicPct === null ? '–' : `${Math.round(s.publicPct)}%`}</div><div className="small muted">{closed >= 1 ? `${Math.round(closed)}% is closed military or DOE land` : s.units.length > 1 ? `${s.units.length} units` : 'of the unit'}</div></div>
         <div className="stat"><div className="k">Draw and fill</div><div className="v">{fill === null ? '–' : pct(fill)}</div><div className="small muted">odds × success</div></div>
       </div>
+      <GeneralSuccessNote r={s} />
       <ScoreRow r={{ ...s, scoreOppRes: nr ? null : opportunity(s.scoreQuality, mine.odds), scoreOppNr: nr ? opportunity(s.scoreQuality, mine.odds) : null }} nr={nr} open />
 
       {table && Object.keys(table.last ?? {}).length > 0 && <>

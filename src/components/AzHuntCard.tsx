@@ -16,7 +16,7 @@ export function AzHuntCard({ r, odds, points, nr, basis, saved, signedIn }: {
   const po = r.pointOdds as unknown as AzPointOdds | null;
   const chance = chanceOf(odds, 0, odds ?? 0);
   const years = r.harvestYears;
-  const crowd = crowdVerdict(r.huntersSqMi), success = successVerdict(r.success5, r.species, r.weapon, r.type);
+  const crowd = crowdVerdict(r.huntersSqMi), success = successVerdict(r.success5, r.species, r.weapon, r.type, {state:r.state, nrTag:r.nrTag, antlerClass:r.antlerClass});
   const cut = azBonusCut(r, nr);
   const lic = AZ_LICENSES.find((l) => l.value === po?.license)?.label;
   return (
