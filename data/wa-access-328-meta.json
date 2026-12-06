@@ -1,0 +1,66 @@
+{
+  "unit": "328",
+  "fetched": "2026-12-06",
+  "boundarySource": "out/wa-terrain-sources/units.json",
+  "sources": {
+    "green_2022": "https://services.arcgis.com/4x406oNViizbGo13/arcgis/rest/services/Adding_GreenDotRoads/FeatureServer/0",
+    "county": "https://gis.co.kittitas.wa.us/kcgis/rest/services/COMPAS/TaxMap/MapServer/19",
+    "county_private": "https://gis.co.kittitas.wa.us/kcgis/rest/services/COMPAS/TaxMap/MapServer/18",
+    "wsdot": "https://data.wsdot.wa.gov/arcgis/rest/services/Shared/WSDOTPublicRoads/MapServer/6",
+    "dnr": "https://gis.dnr.wa.gov/site3/rest/services/Transportation/Public_Forest_Roads/FeatureServer/8",
+    "dnr_gate": "https://gis.dnr.wa.gov/site3/rest/services/Transportation/Public_Forest_Roads/FeatureServer/1",
+    "fs_road": "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_MVUM_02/MapServer/4",
+    "fs_trail": "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_MVUM_02/MapServer/2",
+    "usgs_road": "https://cartowfs.nationalmap.gov/arcgis/rest/services/transportation/MapServer/7",
+    "easement": "https://gis.blm.gov/natlprograms/rest/services/recreation/BLM_Natl_MapLand/MapServer/0",
+    "usgs_trail": "https://cartowfs.nationalmap.gov/arcgis/rest/services/transportation/MapServer/8"
+  },
+  "greenDotDataLastEdited": "2022-05-05",
+  "counts": {
+    "green_2022": {
+      "source_bbox": 1987,
+      "in_unit": 398
+    },
+    "county": {
+      "source_bbox": 4332,
+      "in_unit": 228
+    },
+    "county_private": {
+      "source_bbox": 1087,
+      "in_unit": 83
+    },
+    "wsdot": {
+      "source_bbox": 1298,
+      "in_unit": 29
+    },
+    "dnr": {
+      "source_bbox": 30477,
+      "in_unit": 3644
+    },
+    "dnr_gate": {
+      "source_bbox": 1248,
+      "in_unit": 383
+    },
+    "fs_road": {
+      "source_bbox": 0,
+      "in_unit": 0
+    },
+    "fs_trail": {
+      "source_bbox": 0,
+      "in_unit": 0
+    },
+    "usgs_road": {
+      "source_bbox": 13173,
+      "in_unit": 1340
+    },
+    "easement": {
+      "source_bbox": 0,
+      "in_unit": 0
+    },
+    "usgs_trail": {
+      "source_bbox": 570,
+      "in_unit": 177
+    }
+  },
+  "sha256": "68c537f613c0a2926613e3051186c4a3d7bd10d014569919369f8c434f5007cc"
+}
