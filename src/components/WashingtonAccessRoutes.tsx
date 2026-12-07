@@ -2,6 +2,7 @@
 import {useEffect,useRef,useState} from 'react';
 import maplibregl,{type Map as MapLibreMap} from 'maplibre-gl';
 import {onStyleReady} from '@/lib/basemap';
+import {RoadConfidence,roadConfidenceIds,removeRoadConfidence} from './RoadConfidence';
 import meta328 from '../../data/wa-access-328-meta.json';
 import meta329 from '../../data/wa-access-329-meta.json';
 import meta334 from '../../data/wa-access-334-meta.json';
@@ -21,14 +22,14 @@ const source='wa-access-roads';
 const label:Record<string,string>={county:'Kittitas County road record',county_private:'Kittitas County private road record',wsdot:'Washington transportation road record',dnr:'DNR road record',dnr_gate:'DNR gate or road barrier record',fs_road:'Forest Service motor vehicle map road',fs_trail:'Forest Service motor vehicle map trail',usgs_road:'USGS mapped road',usgs_trail:'USGS mapped trail',easement:'BLM access record',green_2022:'Historical DNR Green Dot record (2022)'};
 const txt=(v:unknown)=>typeof v==='string'||typeof v==='number'?String(v).trim():'';
 export function WashingtonAccessRoutes({map,unit,open}:{map:MapLibreMap|null;unit:string;open:boolean}) {
- const [roads,setRoads]=useState(false),[trails,setTrails]=useState(false),[privateRoads,setPrivateRoads]=useState(false),[gates,setGates]=useState(false),[easements,setEasements]=useState(false),[historic,setHistoric]=useState(false),[ready,setReady]=useState(false),[error,setError]=useState('');
+ const [roads,setRoads]=useState(false),[trails,setTrails]=useState(false),[gates,setGates]=useState(false),[easements,setEasements]=useState(false),[historic,setHistoric]=useState(false),[ready,setReady]=useState(false),[error,setError]=useState('');
  const roadDataRequested=useRef(false);
  const [mapName,setMapName]=useState<MapName|'none'>(unit==='328'?'naneum':unit==='340'?'murray':'quilomene');
  useEffect(()=>{setMapName(unit==='328'?'naneum':unit==='340'?'murray':'quilomene');},[unit]);
  useEffect(()=>{
   if(!map||!open)return;let cancelled=false;
   const click=(e:maplibregl.MapMouseEvent)=>{
-   const available=layers.filter(id=>map.getLayer(id)&&map.getLayoutProperty(id,'visibility')!=='none');
+   const available=[...layers,...roadConfidenceIds('WA')].filter(id=>map.getLayer(id)&&map.getLayoutProperty(id,'visibility')!=='none');
    const p=available.length?map.queryRenderedFeatures(e.point,{layers:available})[0]?.properties:null;if(!p)return;
    const kind=txt(p.kind),fields:Record<string,string>={FULLNAME:'Road',RoadName:'Road',ROAD_NM:'Road',name:'Name',id:'Route',ROAD_NO:'Route',ROAD_STATUS_LBL:'DNR condition',ROAD_PUBLIC_ACCESS_LBL:'DNR access',RDBARR_LBL:'Barrier type',RDBARR_STATUS_LBL:'Barrier status',GATE_OWN_NM:'Barrier owner',ROADCLASS:'County road class',OWNEDBY:'County owner',MAINTBY:'Maintained by',ROADSURFACE:'Surface',Jurisdiction:'Jurisdiction',mvum_symbol_name:'Forest Service designation',passengervehicle_datesopen:'Passenger vehicle open dates',highclearancevehicle_datesopen:'High-clearance open dates',motorcycle_datesopen:'Motorcycle open dates',atv_datesopen:'ATV open dates',RESTRICTIONS:'Easement restrictions',RECORDING_LOCATION:'Recorded at',RECORDING_NUMBER:'Record number',SEASONAL:'Seasonal flag'};
    const content=document.createElement('div');content.style.whiteSpace='pre-line';content.style.color='#222';
@@ -48,27 +49,26 @@ export function WashingtonAccessRoutes({map,unit,open}:{map:MapLibreMap|null;uni
    map.moveLayer(layers[1],'units-line');
    map.on('click',click);setReady(true);
   }catch{setError('Washington access layers could not be loaded.');}});
-  return()=>{cancelled=true;roadDataRequested.current=false;setReady(false);map.off('click',click);map.off('error',onError);for(const id of [...layers].reverse())if(map.getLayer(id))map.removeLayer(id);for(const key of Object.keys(maps)){const id=`wa-official-${key}`;if(map.getLayer(id))map.removeLayer(id);if(map.getSource(id))map.removeSource(id);}if(map.getSource(source))map.removeSource(source);};
+  return()=>{cancelled=true;roadDataRequested.current=false;setReady(false);map.off('click',click);map.off('error',onError);for(const id of [...layers].reverse())if(map.getLayer(id))map.removeLayer(id);for(const key of Object.keys(maps)){const id=`wa-official-${key}`;if(map.getLayer(id))map.removeLayer(id);if(map.getSource(id))map.removeSource(id);}removeRoadConfidence(map,'WA');if(map.getSource(source))map.removeSource(source);};
  },[map,open,unit]);
- useEffect(()=>{if(!map||!ready)return;if(!roadDataRequested.current&&(roads||trails||privateRoads||gates||easements||historic)){const s=map.getSource(source) as maplibregl.GeoJSONSource|undefined;if(s){roadDataRequested.current=true;s.setData(`/washington-access/${unit}.geojson`);}}for(const key of Object.keys(maps)){const id=`wa-official-${key}`;if(map.getLayer(id))map.setLayoutProperty(id,'visibility',mapName===key?'visible':'none');}for(const [id,on] of [[layers[0],roads],[layers[1],privateRoads],[layers[2],roads],[layers[3],roads],[layers[4],gates],[layers[5],roads],[layers[6],trails],[layers[7],roads],[layers[8],easements],[layers[9],historic],[layers[10],trails]] as [string,boolean][])if(map.getLayer(id))map.setLayoutProperty(id,'visibility',on?'visible':'none');},[map,ready,unit,mapName,roads,trails,privateRoads,gates,easements,historic]);
+ useEffect(()=>{if(!map||!ready)return;if(!roadDataRequested.current&&(roads||trails||gates||easements||historic)){const s=map.getSource(source) as maplibregl.GeoJSONSource|undefined;if(s){roadDataRequested.current=true;s.setData(`/washington-access/${unit}.geojson`);}}for(const key of Object.keys(maps)){const id=`wa-official-${key}`;if(map.getLayer(id))map.setLayoutProperty(id,'visibility',mapName===key?'visible':'none');}for(const [id,on] of [[layers[0],false],[layers[1],false],[layers[2],false],[layers[3],false],[layers[4],gates],[layers[5],false],[layers[6],trails],[layers[7],false],[layers[8],easements],[layers[9],historic],[layers[10],trails]] as [string,boolean][])if(map.getLayer(id))map.setLayoutProperty(id,'visibility',on?'visible':'none');},[map,ready,unit,mapName,roads,trails,gates,easements,historic]);
  if(!open)return null;
  return <section className="card" aria-label={`Washington Unit ${unit} road access`} style={{margin:'12px 0'}}>
   <h3 style={{marginTop:0}}>Roads and Green Dot access · Unit {unit}</h3>
   <p className="small muted">The official 2026 map shows Green Dot routes in green and identifies public access roads, management boundaries and seasonal restrictions. Check the full map and posted signs; the overlay is approximate and does not show live closures.</p>
   <label>Official Green Dot map <select value={mapName} onChange={e=>setMapName(e.target.value as MapName|'none')}><option value="none">Off</option>{Object.entries(maps).map(([key,m])=><option key={key} value={key}>{m.label}</option>)}</select></label>
   <p className="small muted">Road and trail records extend up to 10 miles beyond the unit boundary, including mapped highways. Coverage and access can vary; zoom or pan outside the unit to follow an approach.</p>
+  <RoadConfidence map={map} ready={ready} source={source} state="WA" onAnyChange={setRoads}/>
   <div style={{display:'flex',flexWrap:'wrap',gap:12,marginTop:12}}>
-   <label><input type="checkbox" checked={roads} onChange={e=>setRoads(e.target.checked)}/> <span style={{color:"#03c6ed"}}>━━</span> Full-size vehicle roads · access and conditions vary</label>
-   <label><input type="checkbox" checked={trails} onChange={e=>setTrails(e.target.checked)}/> <span style={{color:"#b7b7b7"}}>┄┄</span> Mapped trails · vehicle use unknown</label>
-   <label><input type="checkbox" checked={privateRoads} onChange={e=>setPrivateRoads(e.target.checked)}/> County private-road records</label>
+   <label><input type="checkbox" checked={trails} onChange={e=>setTrails(e.target.checked)}/> Mapped trails · vehicle use unknown</label>
    <label><input type="checkbox" checked={gates} onChange={e=>setGates(e.target.checked)}/> DNR gates and barriers</label>
    <label><input type="checkbox" checked={easements} onChange={e=>setEasements(e.target.checked)}/> BLM access records</label>
    <label><input type="checkbox" checked={historic} onChange={e=>setHistoric(e.target.checked)}/> Historical Green Dot GIS (2022) · not current status</label>
   </div>
-  <p className="small muted">Cyan mapped roads are not a Green Dot designation or proof of public access. Within a Green Dot management area, use designated Green Dot roads and specifically identified public access roads. Other roads are off-limits to motor vehicles. The map does not yet automatically X out nondesignated roads; verify each route on the current agency map.</p>
+  <p className="small muted">Agency-designated roads are not automatically Green Dot designations or proof of current access. Within a Green Dot management area, use designated Green Dot roads and specifically identified public access roads. Other roads are off-limits to motor vehicles. The map does not yet automatically X out nondesignated roads; verify each route on the current agency map.</p>
   <details className="small"><summary style={{padding:'8px 0',cursor:'pointer',fontWeight:600}}>Map legend and sources</summary>
    <p>Official map: green = Green Dot road; gray road symbols can denote public access routes. The management boundary and seasonal-closure areas are shown on the full agency map.</p>
-   <p>Road overlays: cyan = mapped full-size roads and highways; gray = DNR or private road records and trails with access or vehicle use unknown; purple dashed = Forest Service smaller-vehicle trail; yellow dots = DNR barriers; dotted green = BLM access record. Dashed bright green is historical 2022 GIS only. Cyan identifies a road, not a guarantee that it is public or currently open.</p>
+   <p>Cyan = agency public-road record; yellow = access unverified; orange dashed = possibly private or restricted; pink = mapped private. Purple dashed = Forest Service smaller-vehicle trail; yellow dots = DNR barriers; dotted green = BLM access record. Dashed bright green is historical 2022 GIS only. Agency records do not guarantee current public access.</p>
    <p>Road records were fetched {metadata[unit].fetched}. The state map is a georeferenced image and can have alignment offsets. County and DNR road inventories include private or restricted roads; a line or gate record alone does not establish public access. The national Forest Service motor-vehicle map service returned no records for these units; the trail inventory does not establish allowed vehicle use. Road and easement records are incomplete. Temporary closures, conditions, and landowner permissions can change.</p>
    <p><a href="https://wdfw.wa.gov/about/wdfw-lands/green-dot" target="_blank" rel="noreferrer">WDFW Green Dot rules and maps</a> · {Object.entries(maps).map(([key,m])=><span key={key}><a href={m.url} target="_blank" rel="noreferrer">{m.label} PDF</a> · </span>)}<a href="https://data.wsdot.wa.gov/arcgis/rest/services/Shared/WSDOTPublicRoads/MapServer" target="_blank" rel="noreferrer">WSDOT roads</a> · <a href="https://gis.co.kittitas.wa.us/kcgis/rest/services/COMPAS/TaxMap/MapServer" target="_blank" rel="noreferrer">Kittitas County GIS</a> · <a href="https://gis.dnr.wa.gov/site3/rest/services/Transportation/Public_Forest_Roads/FeatureServer" target="_blank" rel="noreferrer">DNR roads and gates</a></p>
   </details>

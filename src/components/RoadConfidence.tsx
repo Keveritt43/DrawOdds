@@ -1,0 +1,36 @@
+'use client';
+import {useEffect,useState} from 'react';
+import type {Map as MapLibreMap, FilterSpecification} from 'maplibre-gl';
+
+type State = 'ID'|'WA'|'MT';
+const colors=['#00d1e9','#e6c451','#f49b38','#ee6375'];
+const names=['Agency-designated public vehicle routes','Other mapped roads · access unverified','Possibly private or restricted','Mapped private road or driveway'];
+export const roadConfidenceIds=(state:State)=>colors.map((_,i)=>`road-confidence-${state}-${i}`);
+const kind=(...values:string[])=>['in',['get','kind'],['literal',values]];
+const eq=(key:string,value:string)=>['==',['coalesce',['get',key],''],value];
+const isPrivate=['any',eq('OWNEDBY','PRIVATE'),eq('Ownership','Private'),eq('kind','county_private')];
+const fsFull=['all',kind('fs_road','fs_trail'),['any',eq('passengervehicle','open'),eq('highclearancevehicle','open')]];
+const idPublic=['any',fsFull,['all',kind('county_road'),eq('local_roadclass','Private Road with Public Access')]];
+const idPossible=['all',kind('county_road'),['!',idPublic],['any',['==',['get','maintby'],9],eq('local_roadclass','Agricultural Access')]];
+const waPublic=['any',kind('wsdot'),fsFull];
+const waPossible=['all',kind('dnr'),['in',['coalesce',['get','ROAD_PUBLIC_ACCESS_LBL'],''],['literal',['Management Only','Temporarily Gated','Not Driveable']]]];
+const mtPossible=['all',kind('mt_road','dnrc_road'),['any',eq('route_group','restricted'),eq('Status','RESIDENTIAL ACCESS')]];
+export const filterSet=(state:State):FilterSpecification[]=>{
+ const publicFilter=state==='ID'?idPublic:state==='WA'?waPublic:['==',['get','kind'],'__no_validated_public_roads__'];
+ const possible=state==='ID'?idPossible:state==='WA'?waPossible:mtPossible;
+ const eligible=state==='ID'?kind('county_road','county_private','itd_road','usgs_road','usgs_interstate','usgs_us_highway','usgs_state_highway','blm_public_road','blm_limited_road'):state==='WA'?kind('county','county_private','wsdot','dnr','fs_road','usgs_road','usgs_interstate','usgs_us_highway','usgs_state_highway'):kind('mt_road','dnrc_road','blm_road');
+ return [publicFilter,['all',eligible,['!',publicFilter],['!',possible],['!',isPrivate]],['all',possible,['!',isPrivate]],['all',eligible,isPrivate]] as FilterSpecification[];
+};
+export function removeRoadConfidence(map:MapLibreMap,state:State){for(const id of roadConfidenceIds(state))if(map.getLayer(id))map.removeLayer(id);}
+
+/** Road classes describe source evidence, not a determination of a public right of way. */
+export function RoadConfidence({map,ready,source,state,onPublicChange,onAnyChange}:{map:MapLibreMap|null;ready:boolean;source:string;state:State;onPublicChange?:(on:boolean)=>void;onAnyChange?:(on:boolean)=>void}) {
+ const [enabled,setEnabled]=useState<boolean[]>(state==='WA'?[false,false,false,false]:[true,true,true,true]);
+ useEffect(()=>{if(!map||!ready||!map.getSource(source))return;const ids=roadConfidenceIds(state),filters=filterSet(state);
+  ids.forEach((id,i)=>{if(!map.getLayer(id))map.addLayer({id,type:'line',source,filter:filters[i],paint:{'line-color':colors[i],'line-width':i===3?3.5:3,...(i===1||i===2?{'line-dasharray':[3,2]}:{})},layout:{visibility:'none'}},'units-line');});
+  for(const id of ['idaho-closed-roads','idaho-closed-trails','mt620-closed-x'])if(map.getLayer(id))map.moveLayer(id,'units-line');
+  return()=>removeRoadConfidence(map,state);
+ },[map,ready,source,state]);
+ useEffect(()=>{if(map&&ready)roadConfidenceIds(state).forEach((id,i)=>{if(map.getLayer(id))map.setLayoutProperty(id,'visibility',enabled[i]?'visible':'none');});onPublicChange?.(enabled[0]);onAnyChange?.(enabled.some(Boolean));},[map,ready,state,enabled,onPublicChange,onAnyChange]);
+ return <div style={{display:'flex',flexWrap:'wrap',gap:12}} aria-label="Road access evidence layers">{names.map((name,i)=><label key={name}><input type="checkbox" checked={enabled[i]} onChange={e=>{const checked=e.currentTarget.checked;setEnabled(old=>old.map((v,j)=>i===j?checked:v));}}/> <span style={{color:colors[i]}}>━━</span> {name}</label>)}<p className="small muted" style={{width:'100%',margin:'2px 0'}}>Colors describe agency records, not a guarantee of access today. Private ownership can have public easements; roads from different sources can overlap or disagree. Tap a line for its source and check current rules.</p></div>;
+}

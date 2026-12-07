@@ -2,6 +2,7 @@
 import {useEffect,useState} from 'react';
 import maplibregl,{type Map as MapLibreMap} from 'maplibre-gl';
 import {onStyleReady} from '@/lib/basemap';
+import {RoadConfidence,roadConfidenceIds,removeRoadConfidence} from './RoadConfidence';
 import meta from '../../data/mt-a620-access-meta.json';
 
 const source='mt-a620-access';
@@ -13,12 +14,12 @@ const visible=(on:boolean)=>on?'visible':'none';
 
 /** FWP map features are source records, not a connected route or permission to enter. */
 export function Montana620Access({map,open}:{map:MapLibreMap|null;open:boolean}) {
- const [bma,setBma]=useState(true),[roads,setRoads]=useState(true),[dnrc,setDnrc]=useState(true),[restricted,setRestricted]=useState(false),[blm,setBlm]=useState(false),[easements,setEasements]=useState(false),[ready,setReady]=useState(false),[error,setError]=useState('');
+ const [bma,setBma]=useState(true),[easements,setEasements]=useState(false),[ready,setReady]=useState(false),[error,setError]=useState('');
  useEffect(()=>{
   if(!open||!map)return;let cancelled=false;
   const onError=(e:maplibregl.ErrorEvent)=>{if((e as maplibregl.ErrorEvent&{sourceId?:string}).sourceId===source)setError('Montana access map data could not be loaded.');};
   const click=(e:maplibregl.MapMouseEvent)=>{
-   const ids=[...layers].reverse().filter(id=>map.getLayer(id)&&map.getLayoutProperty(id,'visibility')!=='none');
+   const ids=[...layers,...roadConfidenceIds('MT')].reverse().filter(id=>map.getLayer(id)&&map.getLayoutProperty(id,'visibility')!=='none');
    const p=ids.length?map.queryRenderedFeatures(e.point,{layers:ids})[0]?.properties:null;if(!p)return;
    const kind=value(p.kind),name=value(p.BMANAME),type=value(p.PTYPE),klass=value(p.CLASS);
    const title=kind==='bma_point'?'FWP Block Management point':kind==='bma_route'?'FWP Block Management route':kind==='bma_restricted'?'FWP Block Management restriction':kind==='bma_closed'?'FWP restricted Block Management area':kind==='bma_area'?'FWP Block Management Area':kind==='mt_road'?'Montana road inventory':kind==='dnrc_road'?'Montana DNRC road record':kind==='blm_road'?'BLM motorized route record':'BLM access easement';
@@ -43,7 +44,7 @@ export function Montana620Access({map,open}:{map:MapLibreMap|null;open:boolean})
    add({id:layers[6],type:'line',source,filter:['==',['get','kind'],'blm_road'],paint:{'line-color':'#b7b7b7','line-width':2}});
    add({id:layers[7],type:'fill',source,filter:['==',['get','kind'],'easement_area'],paint:{'fill-color':'#33dbad','fill-opacity':0.25}});
    add({id:layers[8],type:'line',source,filter:['in',['get','kind'],['literal',['easement_line','easement_area']]],paint:{'line-color':'#33dbad','line-width':4,'line-dasharray':[1,1]}});
-   for(const [id,cls,color] of [[layers[9],'Access Road','#03c6ed'],[layers[10],'Game Retrieval Road','#ffda5a'],[layers[11],'Closed Road','#b7b7b7']]) add({id,type:'line',source,filter:['all',['==',['get','kind'],'bma_route'],['==',['get','CLASS'],cls]],paint:{'line-color':color,'line-width':4}});
+   for(const [id,cls,color] of [[layers[9],'Access Road','#e6c451'],[layers[10],'Game Retrieval Road','#ffda5a'],[layers[11],'Closed Road','#b7b7b7']]) add({id,type:'line',source,filter:['all',['==',['get','kind'],'bma_route'],['==',['get','CLASS'],cls]],paint:{'line-color':color,'line-width':4}});
    const canvas=document.createElement('canvas');canvas.width=20;canvas.height=20;const ctx=canvas.getContext('2d');if(!ctx)throw Error('Canvas unavailable');
    const draw=()=>{ctx.beginPath();ctx.moveTo(4,4);ctx.lineTo(16,16);ctx.moveTo(16,4);ctx.lineTo(4,16);ctx.stroke();};
    ctx.lineCap='round';ctx.strokeStyle='#fff';ctx.lineWidth=5;draw();ctx.strokeStyle='#be0018';ctx.lineWidth=3;draw();
@@ -52,20 +53,17 @@ export function Montana620Access({map,open}:{map:MapLibreMap|null;open:boolean})
    add({id:layers[12],type:'circle',source,filter:['==',['get','kind'],'bma_point'],paint:{'circle-color':['case',['in',['get','CLASS'],['literal',['Sign-in Box','Parking Sign-in Box']]],'#ffcc52',['==',['get','CLASS'],'Parking Area'],'#5fd1ff','#dfadff'],'circle-radius':6,'circle-stroke-color':'#1a1a1a','circle-stroke-width':2}});
    map.on('click',click);setReady(true);
   }catch{setError('Montana access layers could not be loaded.');}});
-  return()=>{cancelled=true;setReady(false);map.off('error',onError);map.off('click',click);for(const id of [...layers].reverse())if(map.getLayer(id))map.removeLayer(id);if(map.getSource(source))map.removeSource(source);if(map.hasImage(closedIcon))map.removeImage(closedIcon);};
+  return()=>{cancelled=true;setReady(false);map.off('error',onError);map.off('click',click);for(const id of [...layers].reverse())if(map.getLayer(id))map.removeLayer(id);removeRoadConfidence(map,'MT');if(map.getSource(source))map.removeSource(source);if(map.hasImage(closedIcon))map.removeImage(closedIcon);};
  },[map,open]);
- useEffect(()=>{if(!map||!ready)return;for(const [id,on] of [[layers[0],bma],[layers[1],bma],[layers[2],bma],[layers[3],bma],[layers[4],roads],[layers[5],restricted],[layers[6],blm],[layers[7],easements],[layers[8],easements],[layers[9],bma],[layers[10],bma],[layers[11],bma],[layers[12],bma],[layers[13],dnrc],[layers[14],bma]] as [string,boolean][])if(map.getLayer(id))map.setLayoutProperty(id,'visibility',visible(on));},[map,ready,bma,roads,dnrc,restricted,blm,easements]);
+ useEffect(()=>{if(!map||!ready)return;for(const [id,on] of [[layers[0],bma],[layers[1],bma],[layers[2],bma],[layers[3],bma],[layers[4],false],[layers[5],false],[layers[6],false],[layers[7],easements],[layers[8],easements],[layers[9],bma],[layers[10],bma],[layers[11],bma],[layers[12],bma],[layers[13],false],[layers[14],bma]] as [string,boolean][])if(map.getLayer(id))map.setLayoutProperty(id,'visibility',visible(on));},[map,ready,bma,easements]);
  if(!open)return null;
- const legend=[['#03c6ed','Mapped road or FWP BMA access road · check access'],['#ffda5a','FWP game-retrieval road'],['#ff5363','Red X: road marked closed on the 2026 FWP map'],['#ffcc52','Sign-in or parking / sign-in box (point)'],['#5fd1ff','Parking area (point)'],['#dfadff','Map box or ranch headquarters (point)'],['#c391ff','BMA boundary'],['#e7794a','FWP restriction area; tap for type'],['#b7b7b7','Private, restricted or unclassified route (optional)'],['#33dbad','BLM recorded access easement (optional)']];
+ const legend=[['#00d1e9','Agency-designated public vehicle route'],['#e6c451','Access unverified or FWP BMA access road'],['#f49b38','Possibly private or restricted'],['#ee6375','Mapped private road or driveway'],['#ffda5a','FWP game-retrieval road'],['#ff5363','Red X: road marked closed on the 2026 FWP map'],['#ffcc52','Sign-in or parking / sign-in box (point)'],['#5fd1ff','Parking area (point)'],['#dfadff','Map box or ranch headquarters (point)'],['#c391ff','BMA boundary'],['#e7794a','FWP restriction area; tap for type'],['#b7b7b7','Private, restricted or unclassified route (optional)'],['#33dbad','BLM recorded access easement (optional)']];
  return <section className="card" aria-label="Antelope district 620 roads and access" style={{margin:'12px 0'}}>
   <h3 style={{marginTop:0}}>Roads and Block Management · antelope 620</h3>
   <p className="small muted">Tap a point, road or area for its FWP map and rules when available. The FWP features reproduce agency map records; check the current PDF, species, dates, permission and vehicle rules. Mapped routes do not establish access across other private land.</p>
+  <RoadConfidence map={map} ready={ready} source={source} state="MT"/>
   <div style={{display:'flex',flexWrap:'wrap',gap:12}}>
    <label><input type="checkbox" checked={bma} onChange={e=>setBma(e.target.checked)}/> FWP BMA roads, points and areas</label>
-   <label><input type="checkbox" checked={roads} onChange={e=>setRoads(e.target.checked)}/> Montana roads · access unknown</label>
-   <label><input type="checkbox" checked={dnrc} onChange={e=>setDnrc(e.target.checked)}/> DNRC roads · access unverified</label>
-   <label><input type="checkbox" checked={restricted} onChange={e=>setRestricted(e.target.checked)}/> Roads marked private or restricted</label>
-   <label><input type="checkbox" checked={blm} onChange={e=>setBlm(e.target.checked)}/> BLM route records</label>
    <label><input type="checkbox" checked={easements} onChange={e=>setEasements(e.target.checked)}/> BLM access easements</label>
   </div>
   <details className="small" style={{margin:'12px 0'}}><summary style={{cursor:'pointer',padding:'8px 0',fontWeight:600}}>Map legend</summary><div aria-label="Montana access map legend" style={{display:'grid',gap:6,marginTop:8}}>{legend.map(([color,label])=><div key={label} style={{display:'flex',alignItems:'center',gap:10}}><span aria-hidden="true" style={{width:28,flex:'0 0 28px',height:label.includes('(point)')?12:4,borderRadius:label.includes('(point)')?'50%':0,background:color}}/><span>{label}</span></div>)}</div></details>
