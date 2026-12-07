@@ -5,7 +5,8 @@ import {onStyleReady} from '@/lib/basemap';
 import meta from '../../data/mt-a620-access-meta.json';
 
 const source='mt-a620-access';
-const layers=['mt620-bma-area','mt620-bma-line','mt620-restricted','mt620-closed-area','mt620-roads','mt620-restricted-roads','mt620-blm-roads','mt620-easement-area','mt620-easement','mt620-bma-access','mt620-bma-retrieval','mt620-bma-closed','mt620-points','mt620-dnrc-roads'];
+const layers=['mt620-bma-area','mt620-bma-line','mt620-restricted','mt620-closed-area','mt620-roads','mt620-restricted-roads','mt620-blm-roads','mt620-easement-area','mt620-easement','mt620-bma-access','mt620-bma-retrieval','mt620-bma-closed','mt620-points','mt620-dnrc-roads','mt620-closed-x'];
+const closedIcon='mt620-closed-x-icon';
 const value=(v:unknown)=>typeof v==='string'||typeof v==='number'?String(v).trim():'';
 const isSafePdf=(v:string)=>{try{const u=new URL(v);return u.protocol==='https:'&&u.hostname==='fwp.mt.gov'&&u.pathname.toLowerCase().endsWith('.pdf');}catch{return false;}};
 const visible=(on:boolean)=>on?'visible':'none';
@@ -36,21 +37,26 @@ export function Montana620Access({map,open}:{map:MapLibreMap|null;open:boolean})
    add({id:layers[1],type:'line',source,filter:['==',['get','kind'],'bma_area'],paint:{'line-color':'#c391ff','line-width':1.5}});
    add({id:layers[2],type:'fill',source,filter:['==',['get','kind'],'bma_restricted'],paint:{'fill-color':'#e7794a','fill-opacity':0.45}});
    add({id:layers[3],type:'fill',source,filter:['==',['get','kind'],'bma_closed'],paint:{'fill-color':'#de4343','fill-opacity':0.45}});
-   add({id:layers[4],type:'line',source,filter:['all',['==',['get','kind'],'mt_road'],['==',['get','route_group'],'unverified']],paint:{'line-color':'#dedede','line-width':2}});
-   map.addLayer({id:layers[13],type:'line',source,filter:['all',['==',['get','kind'],'dnrc_road'],['==',['get','route_group'],'unverified']],paint:{'line-color':'#a8b4ff','line-width':2}},layers[4]);
-   add({id:layers[5],type:'line',source,filter:['all',['in',['get','kind'],['literal',['mt_road','dnrc_road']]],['==',['get','route_group'],'restricted']],paint:{'line-color':'#b87e7e','line-width':2,'line-dasharray':[3,2]}});
-   add({id:layers[6],type:'line',source,filter:['==',['get','kind'],'blm_road'],paint:{'line-color':'#f2a44d','line-width':2}});
+   add({id:layers[4],type:'line',source,filter:['all',['==',['get','kind'],'mt_road'],['==',['get','route_group'],'unverified']],paint:{'line-color':'#03c6ed','line-width':2}});
+   map.addLayer({id:layers[13],type:'line',source,filter:['all',['==',['get','kind'],'dnrc_road'],['==',['get','route_group'],'unverified']],paint:{'line-color':'#03c6ed','line-width':2}},layers[4]);
+   add({id:layers[5],type:'line',source,filter:['all',['in',['get','kind'],['literal',['mt_road','dnrc_road']]],['==',['get','route_group'],'restricted']],paint:{'line-color':'#b7b7b7','line-width':2,'line-dasharray':[3,2]}});
+   add({id:layers[6],type:'line',source,filter:['==',['get','kind'],'blm_road'],paint:{'line-color':'#b7b7b7','line-width':2}});
    add({id:layers[7],type:'fill',source,filter:['==',['get','kind'],'easement_area'],paint:{'fill-color':'#33dbad','fill-opacity':0.25}});
    add({id:layers[8],type:'line',source,filter:['in',['get','kind'],['literal',['easement_line','easement_area']]],paint:{'line-color':'#33dbad','line-width':4,'line-dasharray':[1,1]}});
-   for(const [id,cls,color] of [[layers[9],'Access Road','#40e0a0'],[layers[10],'Game Retrieval Road','#ffda5a'],[layers[11],'Closed Road','#ff6464']]) add({id,type:'line',source,filter:['all',['==',['get','kind'],'bma_route'],['==',['get','CLASS'],cls]],paint:{'line-color':color,'line-width':4}});
+   for(const [id,cls,color] of [[layers[9],'Access Road','#03c6ed'],[layers[10],'Game Retrieval Road','#ffda5a'],[layers[11],'Closed Road','#b7b7b7']]) add({id,type:'line',source,filter:['all',['==',['get','kind'],'bma_route'],['==',['get','CLASS'],cls]],paint:{'line-color':color,'line-width':4}});
+   const canvas=document.createElement('canvas');canvas.width=20;canvas.height=20;const ctx=canvas.getContext('2d');if(!ctx)throw Error('Canvas unavailable');
+   const draw=()=>{ctx.beginPath();ctx.moveTo(4,4);ctx.lineTo(16,16);ctx.moveTo(16,4);ctx.lineTo(4,16);ctx.stroke();};
+   ctx.lineCap='round';ctx.strokeStyle='#fff';ctx.lineWidth=5;draw();ctx.strokeStyle='#be0018';ctx.lineWidth=3;draw();
+   if(!map.hasImage(closedIcon))map.addImage(closedIcon,ctx.getImageData(0,0,20,20),{pixelRatio:2});
+   add({id:layers[14],type:'symbol',source,filter:['all',['==',['get','kind'],'bma_route'],['==',['get','CLASS'],'Closed Road']],layout:{'symbol-placement':'line','symbol-spacing':65,'icon-image':closedIcon,'icon-allow-overlap':true,'icon-ignore-placement':true}});
    add({id:layers[12],type:'circle',source,filter:['==',['get','kind'],'bma_point'],paint:{'circle-color':['case',['in',['get','CLASS'],['literal',['Sign-in Box','Parking Sign-in Box']]],'#ffcc52',['==',['get','CLASS'],'Parking Area'],'#5fd1ff','#dfadff'],'circle-radius':6,'circle-stroke-color':'#1a1a1a','circle-stroke-width':2}});
    map.on('click',click);setReady(true);
   }catch{setError('Montana access layers could not be loaded.');}});
-  return()=>{cancelled=true;setReady(false);map.off('error',onError);map.off('click',click);for(const id of [...layers].reverse())if(map.getLayer(id))map.removeLayer(id);if(map.getSource(source))map.removeSource(source);};
+  return()=>{cancelled=true;setReady(false);map.off('error',onError);map.off('click',click);for(const id of [...layers].reverse())if(map.getLayer(id))map.removeLayer(id);if(map.getSource(source))map.removeSource(source);if(map.hasImage(closedIcon))map.removeImage(closedIcon);};
  },[map,open]);
- useEffect(()=>{if(!map||!ready)return;for(const [id,on] of [[layers[0],bma],[layers[1],bma],[layers[2],bma],[layers[3],bma],[layers[4],roads],[layers[5],restricted],[layers[6],blm],[layers[7],easements],[layers[8],easements],[layers[9],bma],[layers[10],bma],[layers[11],bma],[layers[12],bma],[layers[13],dnrc]] as [string,boolean][])if(map.getLayer(id))map.setLayoutProperty(id,'visibility',visible(on));},[map,ready,bma,roads,dnrc,restricted,blm,easements]);
+ useEffect(()=>{if(!map||!ready)return;for(const [id,on] of [[layers[0],bma],[layers[1],bma],[layers[2],bma],[layers[3],bma],[layers[4],roads],[layers[5],restricted],[layers[6],blm],[layers[7],easements],[layers[8],easements],[layers[9],bma],[layers[10],bma],[layers[11],bma],[layers[12],bma],[layers[13],dnrc],[layers[14],bma]] as [string,boolean][])if(map.getLayer(id))map.setLayoutProperty(id,'visibility',visible(on));},[map,ready,bma,roads,dnrc,restricted,blm,easements]);
  if(!open)return null;
- const legend=[['#40e0a0','FWP BMA access road'],['#ffda5a','FWP game-retrieval road'],['#ff6464','FWP BMA closed road'],['#ffcc52','Sign-in or parking / sign-in box (point)'],['#5fd1ff','Parking area (point)'],['#dfadff','Map box or ranch headquarters (point)'],['#c391ff','BMA boundary'],['#e7794a','FWP restriction area; tap for type'],['#dedede','Montana road record · access unknown'],['#a8b4ff','DNRC road record · access unverified'],['#b87e7e','Road marked private or restricted (optional)'],['#f2a44d','BLM route record (optional)'],['#33dbad','BLM recorded access easement (optional)']];
+ const legend=[['#03c6ed','Mapped road or FWP BMA access road · check access'],['#ffda5a','FWP game-retrieval road'],['#ff5363','Red X: road marked closed on the 2026 FWP map'],['#ffcc52','Sign-in or parking / sign-in box (point)'],['#5fd1ff','Parking area (point)'],['#dfadff','Map box or ranch headquarters (point)'],['#c391ff','BMA boundary'],['#e7794a','FWP restriction area; tap for type'],['#b7b7b7','Private, restricted or unclassified route (optional)'],['#33dbad','BLM recorded access easement (optional)']];
  return <section className="card" aria-label="Antelope district 620 roads and access" style={{margin:'12px 0'}}>
   <h3 style={{marginTop:0}}>Roads and Block Management · antelope 620</h3>
   <p className="small muted">Tap a point, road or area for its FWP map and rules when available. The FWP features reproduce agency map records; check the current PDF, species, dates, permission and vehicle rules. Mapped routes do not establish access across other private land.</p>
