@@ -3,6 +3,7 @@ import {useEffect,useState} from 'react';
 import maplibregl,{type Map as MapLibreMap} from 'maplibre-gl';
 import {onStyleReady} from '@/lib/basemap';
 import {IdahoSeasonalMarkers} from './IdahoSeasonalMarkers';
+import {RoadConfidence,roadConfidenceIds,removeRoadConfidence} from './RoadConfidence';
 import {idahoMonthDay,mvumVehicleStatus} from '@/lib/mvumSeason';
 import meta36 from '../../data/id36-access-meta.json';
 import meta49 from '../../data/id49-access-meta.json';
@@ -34,7 +35,7 @@ export function IdahoAccessRoutes({map,open,unit}:{map:MapLibreMap|null;open:boo
   const onError=(event:maplibregl.ErrorEvent)=>{if((event as maplibregl.ErrorEvent&{sourceId?:string}).sourceId===source)setError('Road and trail data could not be loaded.');};
   map.on('error',onError);
   const click=(event:maplibregl.MapMouseEvent)=>{
-   const available=[layers[9],layers[8],layers[2],layers[3],...layers.slice(4,8),layers[11],...layers.slice(12),layers[0]].filter(id=>map.getLayer(id)&&map.getLayoutProperty(id,'visibility')!=='none');
+   const available=[layers[9],layers[8],layers[2],layers[3],...layers.slice(4,8),layers[11],...layers.slice(12),layers[0],...roadConfidenceIds('ID')].filter(id=>map.getLayer(id)&&map.getLayoutProperty(id,'visibility')!=='none');
    const p=available.length?map.queryRenderedFeatures(event.point,{layers:available})[0]?.properties:null;if(!p)return;
    const kind=text(p.kind);const title=kind==='fs_road'?'Forest Service MVUM road':kind==='fs_trail'?'Forest Service MVUM motorized trail':kind.startsWith('blm_')?'BLM managed road':kind==='blm'?'BLM route record':kind==='county_road'?'Blaine County road record':kind==='county_private'?'County record: private road or driveway':kind==='itd_road'?'Idaho transportation road record':kind.startsWith('usgs_')?'USGS mapped '+(kind==='usgs_trail'?'trail':'road'):kind.startsWith('easement_')?'BLM public-land access record':kind==='access_yes'?'Access Yes! property':'Idaho access agreement';
    const fields=kind.startsWith('fs_')?[["Name",p.name],["Route",p.id],["Designation",p.mvum_symbol_name],["Season",p.seasonal],["Passenger vehicles",p.passengervehicle],["Passenger dates",p.passengervehicle_datesopen],["High-clearance",p.highclearancevehicle],["High-clearance dates",p.highclearancevehicle_datesopen],["ATV",p.atv],["ATV dates",p.atv_datesopen],["Motorcycle",p.motorcycle],["Motorcycle dates",p.motorcycle_datesopen],["Jurisdiction",p.jurisdiction],["Forest",p.forestname]]:kind==='blm'||kind.startsWith('blm_')?[["Name",p.ROUTE_PRMRY_NM],["Route type",p.PLAN_ASSET_CLASS],["Motorized designation",p.PLAN_OHV_ROUTE_DSGNTN],["Allowed travel",p.PLAN_ALLOW_MODE_TRNSPRT],["Surface",p.OBSRVE_SRFCE_TYPE],["Observed physical suitability",p.OBSRVE_ROUTE_USE_CLASS],["Planned mode",p.PLAN_MODE_TRNSPRT],["Access restriction",p.PLAN_ACCESS_RSTRCT],["Seasonal restriction",p.PLAN_SEASON_RSTRCT_CODE],["Other restrictions",p.OHV_DSGNTN_LIM_EXPLAIN]]:[["Name",p.NAME??p.Name],["ID",p.ID],["Access begins",date(p.AccessBegin)],["Access ends",date(p.AccessEnd)],["Big game",yesNo(p.BigGame)],["Description",p.Description]];
@@ -84,19 +85,19 @@ export function IdahoAccessRoutes({map,open,unit}:{map:MapLibreMap|null;open:boo
     setReady(true);
    }catch{setError('Road and trail layers could not be loaded.');}
   });
-  return()=>{cancelled=true;setReady(false);map.off('error',onError);map.off('click',click);for(const id of [...layers].reverse())if(map.getLayer(id))map.removeLayer(id);if(map.getSource(source))map.removeSource(source);};
+  return()=>{cancelled=true;setReady(false);map.off('error',onError);map.off('click',click);for(const id of [...layers].reverse())if(map.getLayer(id))map.removeLayer(id);removeRoadConfidence(map,'ID');if(map.getSource(source))map.removeSource(source);};
  },[map,open,unit]);
- useEffect(()=>{if(!map||!ready)return;for(const [id,on] of [[layers[0],agreements],[layers[1],agreements],[layers[2],roads],[layers[3],trails],[layers[4],blm],[layers[5],blm],[layers[6],blm&&blmClosed],[layers[7],blm],[layers[8],easements],[layers[9],easements],[layers[10],roads],[layers[11],roads],[layers[12],roads],[layers[13],roads],[layers[14],unknown],[layers[15],roads],[layers[16],unknown],[layers[17],unknown],[layers[18],unknown],[layers[19],unknown],[layers[20],trails],[layers[21],nonmotorized]] as [string,boolean][])if(map.getLayer(id))map.setLayoutProperty(id,'visibility',shown(on));},[map,ready,roads,trails,nonmotorized,unknown,blm,blmClosed,agreements,easements]);
+ useEffect(()=>{if(!map||!ready)return;for(const [id,on] of [[layers[0],agreements],[layers[1],agreements],[layers[2],false],[layers[3],trails],[layers[4],blm],[layers[5],blm],[layers[6],blm&&blmClosed],[layers[7],blm],[layers[8],easements],[layers[9],easements],[layers[10],false],[layers[11],false],[layers[12],false],[layers[13],false],[layers[14],unknown],[layers[15],false],[layers[16],false],[layers[17],false],[layers[18],false],[layers[19],false],[layers[20],trails],[layers[21],nonmotorized]] as [string,boolean][])if(map.getLayer(id))map.setLayoutProperty(id,'visibility',shown(on));},[map,ready,roads,trails,nonmotorized,unknown,blm,blmClosed,agreements,easements]);
  if(!open)return null;
  return <section className="card" aria-label={`Unit ${unit} roads, trails and access`} style={{margin:'12px 0'}}>
   <IdahoSeasonalMarkers map={map} unit={unit} open={open} roads={roads} trails={trails}/>
   <h3 style={{marginTop:0}}>Roads, trails and access · Unit {unit}</h3>
   <p className="small muted">Tap a line or area for agency details and a Google Street View link, where imagery is available. These are mapped records, not a guarantee of legal access or a connected public route. Roads can cross private land; seasonal rules, closures and posted signs apply.</p>
+  <RoadConfidence map={map} ready={ready} source={source} state="ID" onPublicChange={setRoads}/>
   <div style={{display:'flex',flexWrap:'wrap',gap:12}}>
-   <label><input type="checkbox" checked={roads} onChange={e=>setRoads(e.target.checked)}/> <span style={{color:"#03c6ed"}}>━━</span> Full-size vehicle roads · access and conditions vary</label>
    <label><input type="checkbox" checked={trails} onChange={e=>setTrails(e.target.checked)}/> <span style={{color:"#e16cfa"}}>┄┄</span> Smaller motorized routes · ATV / motorcycle</label>
    <label><input type="checkbox" checked={nonmotorized} onChange={e=>setNonmotorized(e.target.checked)}/> <span style={{color:"#ffdc48"}}>┄┄</span> Non-motorized routes</label>
-   <label><input type="checkbox" checked={unknown} onChange={e=>setUnknown(e.target.checked)}/> <span style={{color:"#b7b7b7"}}>┄┄</span> Routes with vehicle use or access unknown</label>
+   <label><input type="checkbox" checked={unknown} onChange={e=>setUnknown(e.target.checked)}/> Mapped trails · allowed use unknown</label>
    <label><input type="checkbox" checked={blm} onChange={e=>setBlm(e.target.checked)}/> Other BLM routes · vehicle type often unknown</label>
    <label><input type="checkbox" checked={easements} onChange={e=>setEasements(e.target.checked)}/> <span style={{color:'#39e180'}}>■</span> BLM mapped access easements</label>
    <label><input type="checkbox" checked={agreements} onChange={e=>setAgreements(e.target.checked)}/> <span style={{color:'#f6d04d'}}>■</span> IDFG access agreements</label>
@@ -107,7 +108,7 @@ export function IdahoAccessRoutes({map,open,unit}:{map:MapLibreMap|null;open:boo
   <details className="small" style={{margin:'12px 0'}}><summary style={{cursor:'pointer',padding:'8px 0',fontWeight:600}}>Map legend</summary>
   <div aria-label="Road and access map legend" style={{display:'grid',gap:6,marginTop:8}}>
    <div><span style={{color:"#ff5363",fontWeight:800}}>× × ×</span> Forest Service route outside published open dates for the displayed vehicle types today</div>
-   {[["#03c6ed","Full-size vehicle road or mapped road; access and conditions vary"],["#e16cfa","Smaller motorized route (dashed)"],["#ffdc48","Observed non-motorized route (dashed)"],["#b7b7b7","Use or access unknown, including private-road records (dashed)"],["#39e180","BLM access easement (dotted)"],["#f6d04d","IDFG access agreement boundary (dashed)"]].map(([color,label])=><div key={label} style={{display:'flex',alignItems:'center',gap:10}}><span aria-hidden="true" style={{display:'inline-block',width:30,flex:'0 0 30px',height:0,borderTop:`4px ${label.includes('dashed')?'dashed':label.includes('dotted')?'dotted':'solid'} ${color}`}}/><span>{label}</span></div>)}
+   {[["#00d1e9","Agency-designated public vehicle route"],["#e6c451","Other mapped road · access unverified (dashed)"],["#f49b38","Possibly private or restricted (dashed)"],["#ee6375","Mapped private road or driveway"],["#e16cfa","Smaller motorized route (dashed)"],["#ffdc48","Observed non-motorized route (dashed)"],["#b7b7b7","Mapped trail · use unknown (dashed)"],["#39e180","BLM access easement (dotted)"],["#f6d04d","IDFG access agreement boundary (dashed)"]].map(([color,label])=><div key={label} style={{display:'flex',alignItems:'center',gap:10}}><span aria-hidden="true" style={{display:'inline-block',width:30,flex:'0 0 30px',height:0,borderTop:`4px ${label.includes('dashed')?'dashed':label.includes('dotted')?'dotted':'solid'} ${color}`}}/><span>{label}</span></div>)}
   </div>
   </details>
   <p className="small muted">Red Xs show scheduled Forest Service motor-vehicle closures, not temporary closures. Mapped roads may cross private land; check current rules.</p>
