@@ -16,7 +16,12 @@
     "usgs_us_highway": "https://cartowfs.nationalmap.gov/arcgis/rest/services/transportation/MapServer/4",
     "usgs_state_highway": "https://cartowfs.nationalmap.gov/arcgis/rest/services/transportation/MapServer/5",
     "usgs_trail": "https://cartowfs.nationalmap.gov/arcgis/rest/services/transportation/MapServer/8",
-    "easement": "https://gis.blm.gov/natlprograms/rest/services/recreation/BLM_Natl_MapLand/MapServer/0"
+    "easement": "https://gis.blm.gov/natlprograms/rest/services/recreation/BLM_Natl_MapLand/MapServer/0",
+    "wsdot_state_1": "https://data.wsdot.wa.gov/arcgis/rest/services/Shared/WSDOTPublicRoads/MapServer/1",
+    "wsdot_state_2": "https://data.wsdot.wa.gov/arcgis/rest/services/Shared/WSDOTPublicRoads/MapServer/2",
+    "wsdot_state_3": "https://data.wsdot.wa.gov/arcgis/rest/services/Shared/WSDOTPublicRoads/MapServer/3",
+    "wsdot_state_4": "https://data.wsdot.wa.gov/arcgis/rest/services/Shared/WSDOTPublicRoads/MapServer/4",
+    "wa_county_public": "https://data.wsdot.wa.gov/arcgis/rest/services/Shared/CRABRoutes/MapServer/0"
   },
   "coverageMilesBeyondUnit": 10,
   "greenDotDataLastEdited": "2022-05-05",
@@ -90,8 +95,34 @@
       "source_bbox": 3,
       "in_unit": 0,
       "in_coverage": 0
+    },
+    "wsdot_state_1": {
+      "source_bbox": 25,
+      "in_unit": 2,
+      "in_coverage": 9
+    },
+    "wsdot_state_2": {
+      "source_bbox": 24,
+      "in_unit": 2,
+      "in_coverage": 9
+    },
+    "wsdot_state_3": {
+      "source_bbox": 189,
+      "in_unit": 0,
+      "in_coverage": 37
+    },
+    "wsdot_state_4": {
+      "source_bbox": 43,
+      "in_unit": 0,
+      "in_coverage": 7
+    },
+    "wa_county_public": {
+      "source_bbox": 2261,
+      "in_unit": 25,
+      "in_coverage": 435
     }
   },
-  "sha256": "bbeadf7849300af3dd7b2c6d8275846853fa9f52a3635b786a52174260596eed",
-  "coordinatePrecision": 6
+  "sha256": "7784ba24d55ccc7033b2424ecceeca747b48ac93ef02b6f50f109d00c26b5281",
+  "coordinatePrecision": 6,
+  "publicRoadsFetched": "2026-12-07"
 }

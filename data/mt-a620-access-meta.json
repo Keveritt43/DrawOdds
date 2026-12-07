@@ -12,7 +12,10 @@
     "dnrc_road": "https://gis.dnrc.mt.gov/arcgis/rest/services/DNRALL/Statewide_Roads/FeatureServer/2",
     "blm_road": "https://services1.arcgis.com/KbxwQRRfWyEYLgp4/arcgis/rest/services/BLM_Natl_GTLF_Public_Motorized_Roads/FeatureServer/3",
     "easement_line": "https://gis.blm.gov/natlprograms/rest/services/recreation/BLM_Natl_MapLand/MapServer/0",
-    "easement_area": "https://gis.blm.gov/natlprograms/rest/services/recreation/BLM_Natl_MapLand/MapServer/1"
+    "easement_area": "https://gis.blm.gov/natlprograms/rest/services/recreation/BLM_Natl_MapLand/MapServer/1",
+    "mdt_0": "https://gis.mtmdt.us/server/rest/services/MDTGIS/State_Maintained_Routes/MapServer/0",
+    "mdt_1": "https://gis.mtmdt.us/server/rest/services/MDTGIS/State_Maintained_Routes/MapServer/1",
+    "mdt_2": "https://gis.mtmdt.us/server/rest/services/MDTGIS/State_Maintained_Routes/MapServer/2"
   },
   "counts": {
     "bma_point": {
@@ -54,7 +57,20 @@
     "easement_area": {
       "source_bbox": 0,
       "in_unit": 0
+    },
+    "mdt_0": {
+      "source_bbox": 132,
+      "in_unit": 66
+    },
+    "mdt_1": {
+      "source_bbox": 0,
+      "in_unit": 0
+    },
+    "mdt_2": {
+      "source_bbox": 0,
+      "in_unit": 0
     }
   },
-  "sha256": "f721651caf80287b7a3a52a06c5cb64d599daa1a6ea5964892223f83a3713f4d"
+  "sha256": "01d0474cb4c09cacb4ea0cca29d8f704e54093c58666d01db4f0a7589548c4d6",
+  "publicRoadsFetched": "2026-12-07"
 }

@@ -9,3 +9,7 @@ Montana's statewide centerline inventory supplies additional roads, clearly mark
 Montana DNRC's statewide roads inventory also combines Census, state library and DNRC road sources. Its 4,461 district records are presented as unverified inventories, not public routes. Rows labelled residential, restricted, closed or private by the source are separated and hidden by default. Other rows may still cross private property; source status alone cannot establish a complete legal route.
 
 Source pages: https://fwp.mt.gov/hunt/access/blockmanagement/guide-maps ; https://gisservice.mt.gov/ArcGIS/rest/services/msdi_transportation_map_v1/MapServer/0 ; https://www.blm.gov/programs/recreation/recreation-programs/travel-and-transportation/public-lands-access-data .
+
+### Public road evidence
+
+Montana DOT state-maintained routes and open BLM public motorized roads are blue. The FWP Block Management routes retain their property-specific designations. After rebuilding the base snapshot, run `python scripts/access-public-road-supplement.py montana` to add the verified highway and county sources and update the snapshot hashes. Gray is access unknown and pink is an agency private-road record. Source records can overlap.
