@@ -17,6 +17,7 @@ import { LandToggles } from './LandLayers';
 import { IdahoStateConditions } from './IdahoStateConditions';
 import { METRICS, METRIC_KEYS, colorsFor, isMsgSuccess, fixedScale, fillExpression, fmtNum as num, IDAHO_BOUNDS, type Classes, type Metric, type Sp } from '@/lib/mapMetrics';
 import { inPageGestures } from '@/lib/mapGestures';
+import { addMapLocation } from '@/lib/mapLocation';
 import { loadUnits } from '@/lib/unitData';
 import { detailMapBoundary } from '@/lib/detailMapBoundary';
 import { antlerLabel } from '@/lib/format';
@@ -255,6 +256,7 @@ export function UnitMap({ nr, focus, focusUnits, returnHunt, height = '100%', sa
     });
     map.current = m;
     m.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'bottom-right');
+    addMapLocation(m, 'bottom-right');
     // unit pages: the map sits in the page; the Unit Map page is the map itself
     if (bare) inPageGestures(m);
     // full screen takes the map's wrapper, so the key and panels come along

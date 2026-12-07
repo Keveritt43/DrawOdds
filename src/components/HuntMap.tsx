@@ -8,6 +8,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { useFinderRouter } from './FinderBusy';
 import { inPageGestures } from '@/lib/mapGestures';
+import { addMapLocation } from '@/lib/mapLocation';
 import maplibregl, { type ExpressionSpecification, type Map as MlMap } from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { baseStyle, setBasemap, type Basemap, onStyleReady, addStateOutlines } from '@/lib/basemap';
@@ -142,6 +143,7 @@ export function HuntMap({ matched, selected, chips, showZones = false, zones = [
     inPageGestures(m, "(max-width: 1100px)");
     map.current = m;
     m.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
+    addMapLocation(m, 'top-right');
     // full screen takes the map's wrapper, so the key and panels come along
     m.addControl(new maplibregl.FullscreenControl({ container: el.current!.parentElement ?? undefined }), 'top-right');
     onStyleReady(m, async () => {
