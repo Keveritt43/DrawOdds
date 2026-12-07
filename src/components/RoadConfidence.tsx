@@ -13,19 +13,24 @@ const fsFull=['all',kind('fs_road','fs_trail'),['any',eq('passengervehicle','ope
 const idPublic=['any',fsFull,['all',kind('county_road'),eq('local_roadclass','Private Road with Public Access')]];
 const idPossible=['all',kind('county_road'),['!',idPublic],['any',['==',['get','maintby'],9],eq('local_roadclass','Agricultural Access')]];
 const waPublic=['any',kind('wsdot'),fsFull];
+export const waClosedRoad: FilterSpecification = ['all',
+ ['==',['get','kind'],'dnr'],
+ ['==',['get','ROAD_STATUS_LBL'],'Closed'],
+ ['!=',['get','ROAD_PUBLIC_ACCESS_LBL'],'Year-Round'],
+];
 const waPossible=['all',kind('dnr'),['in',['coalesce',['get','ROAD_PUBLIC_ACCESS_LBL'],''],['literal',['Management Only','Temporarily Gated','Not Driveable']]]];
 const mtPossible=['all',kind('mt_road','dnrc_road'),['any',eq('route_group','restricted'),eq('Status','RESIDENTIAL ACCESS')]];
 export const filterSet=(state:State):FilterSpecification[]=>{
  const publicFilter=state==='ID'?idPublic:state==='WA'?waPublic:['==',['get','kind'],'__no_validated_public_roads__'];
  const possible=state==='ID'?idPossible:state==='WA'?waPossible:mtPossible;
  const eligible=state==='ID'?kind('county_road','county_private','itd_road','usgs_road','usgs_interstate','usgs_us_highway','usgs_state_highway','blm_public_road','blm_limited_road'):state==='WA'?kind('county','county_private','wsdot','dnr','fs_road','usgs_road','usgs_interstate','usgs_us_highway','usgs_state_highway'):kind('mt_road','dnrc_road','blm_road');
- return [publicFilter,['all',eligible,['!',publicFilter],['!',possible],['!',isPrivate]],['all',possible,['!',isPrivate]],['all',eligible,isPrivate]] as FilterSpecification[];
+ return [publicFilter,['all',eligible,['!',publicFilter],['!',possible],['!',isPrivate],...(state==='WA'?[['!',waClosedRoad]]:[])],['all',possible,['!',isPrivate],...(state==='WA'?[['!',waClosedRoad]]:[])],['all',eligible,isPrivate]] as FilterSpecification[];
 };
 export function removeRoadConfidence(map:MapLibreMap,state:State){for(const id of roadConfidenceIds(state))if(map.getLayer(id))map.removeLayer(id);}
 
 /** Road classes describe source evidence, not a determination of a public right of way. */
 export function RoadConfidence({map,ready,source,state,onPublicChange,onPublicLayerChange,onAnyChange,showInventory=true}:{map:MapLibreMap|null;ready:boolean;source:string;state:State;onPublicChange?:(on:boolean)=>void;onPublicLayerChange?:(on:boolean)=>void;onAnyChange?:(on:boolean)=>void;showInventory?:boolean}) {
- const [enabled,setEnabled]=useState<boolean[]>(state==='WA'?[true,false,false,false]:[true,true,true,true]);
+ const [enabled,setEnabled]=useState<boolean[]>([true,false,false,false]);
  const [sources,setSources]=useState([true,true,true,true]);
  useEffect(()=>{if(!map||!ready||!map.getSource(source))return;const ids=roadConfidenceIds(state),filters=filterSet(state);
   // Public designations draw last so overlapping inventories cannot stripe a blue road.
