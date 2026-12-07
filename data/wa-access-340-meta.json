@@ -16,7 +16,12 @@
     "usgs_us_highway": "https://cartowfs.nationalmap.gov/arcgis/rest/services/transportation/MapServer/4",
     "usgs_state_highway": "https://cartowfs.nationalmap.gov/arcgis/rest/services/transportation/MapServer/5",
     "usgs_trail": "https://cartowfs.nationalmap.gov/arcgis/rest/services/transportation/MapServer/8",
-    "easement": "https://gis.blm.gov/natlprograms/rest/services/recreation/BLM_Natl_MapLand/MapServer/0"
+    "easement": "https://gis.blm.gov/natlprograms/rest/services/recreation/BLM_Natl_MapLand/MapServer/0",
+    "wsdot_state_1": "https://data.wsdot.wa.gov/arcgis/rest/services/Shared/WSDOTPublicRoads/MapServer/1",
+    "wsdot_state_2": "https://data.wsdot.wa.gov/arcgis/rest/services/Shared/WSDOTPublicRoads/MapServer/2",
+    "wsdot_state_3": "https://data.wsdot.wa.gov/arcgis/rest/services/Shared/WSDOTPublicRoads/MapServer/3",
+    "wsdot_state_4": "https://data.wsdot.wa.gov/arcgis/rest/services/Shared/WSDOTPublicRoads/MapServer/4",
+    "wa_county_public": "https://data.wsdot.wa.gov/arcgis/rest/services/Shared/CRABRoutes/MapServer/0"
   },
   "coverageMilesBeyondUnit": 10,
   "greenDotDataLastEdited": "2022-05-05",
@@ -90,8 +95,34 @@
       "source_bbox": 3,
       "in_unit": 0,
       "in_coverage": 0
+    },
+    "wsdot_state_1": {
+      "source_bbox": 25,
+      "in_unit": 3,
+      "in_coverage": 12
+    },
+    "wsdot_state_2": {
+      "source_bbox": 24,
+      "in_unit": 3,
+      "in_coverage": 12
+    },
+    "wsdot_state_3": {
+      "source_bbox": 189,
+      "in_unit": 9,
+      "in_coverage": 126
+    },
+    "wsdot_state_4": {
+      "source_bbox": 43,
+      "in_unit": 1,
+      "in_coverage": 24
+    },
+    "wa_county_public": {
+      "source_bbox": 2261,
+      "in_unit": 13,
+      "in_coverage": 957
     }
   },
-  "sha256": "e0b02cbbb56548edd91cd26a959b5f639240ff5ab98d5ec14189647b985c9b79",
-  "coordinatePrecision": 6
+  "sha256": "251c29ed7ab3542fe0c6649c70f4b4bbfdb02b19a380bf5c899c2b4c565c1a8e",
+  "coordinatePrecision": 6,
+  "publicRoadsFetched": "2026-12-07"
 }

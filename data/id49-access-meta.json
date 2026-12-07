@@ -18,7 +18,8 @@
     "usgs_interstate": "https://cartowfs.nationalmap.gov/arcgis/rest/services/transportation/MapServer/3",
     "usgs_us_highway": "https://cartowfs.nationalmap.gov/arcgis/rest/services/transportation/MapServer/4",
     "usgs_state_highway": "https://cartowfs.nationalmap.gov/arcgis/rest/services/transportation/MapServer/5",
-    "usgs_trail": "https://cartowfs.nationalmap.gov/arcgis/rest/services/transportation/MapServer/8"
+    "usgs_trail": "https://cartowfs.nationalmap.gov/arcgis/rest/services/transportation/MapServer/8",
+    "itd_highway": "https://gisp.itd.idaho.gov/server/rest/services/GDWarehouse/RoadNetwork_Primary/MapServer/6"
   },
   "counts": {
     "fs_road": {
@@ -88,7 +89,12 @@
     "usgs_trail": {
       "source_bbox": 239,
       "in_unit": 133
+    },
+    "itd_highway": {
+      "source_bbox": 205,
+      "in_unit": 3
     }
   },
-  "sha256": "55800c0abaf643b7adf15d297ae7a8850f18b67376256915422223795c69c42a"
+  "sha256": "52553e866fce331b26a01d1b421e8e3bf1e4621d1996034e51ec5e18dce37001",
+  "publicRoadsFetched": "2026-12-07"
 }

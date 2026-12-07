@@ -16,7 +16,12 @@
     "usgs_us_highway": "https://cartowfs.nationalmap.gov/arcgis/rest/services/transportation/MapServer/4",
     "usgs_state_highway": "https://cartowfs.nationalmap.gov/arcgis/rest/services/transportation/MapServer/5",
     "usgs_trail": "https://cartowfs.nationalmap.gov/arcgis/rest/services/transportation/MapServer/8",
-    "easement": "https://gis.blm.gov/natlprograms/rest/services/recreation/BLM_Natl_MapLand/MapServer/0"
+    "easement": "https://gis.blm.gov/natlprograms/rest/services/recreation/BLM_Natl_MapLand/MapServer/0",
+    "wsdot_state_1": "https://data.wsdot.wa.gov/arcgis/rest/services/Shared/WSDOTPublicRoads/MapServer/1",
+    "wsdot_state_2": "https://data.wsdot.wa.gov/arcgis/rest/services/Shared/WSDOTPublicRoads/MapServer/2",
+    "wsdot_state_3": "https://data.wsdot.wa.gov/arcgis/rest/services/Shared/WSDOTPublicRoads/MapServer/3",
+    "wsdot_state_4": "https://data.wsdot.wa.gov/arcgis/rest/services/Shared/WSDOTPublicRoads/MapServer/4",
+    "wa_county_public": "https://data.wsdot.wa.gov/arcgis/rest/services/Shared/CRABRoutes/MapServer/0"
   },
   "coverageMilesBeyondUnit": 10,
   "greenDotDataLastEdited": "2022-05-05",
@@ -90,8 +95,34 @@
       "source_bbox": 3,
       "in_unit": 0,
       "in_coverage": 0
+    },
+    "wsdot_state_1": {
+      "source_bbox": 25,
+      "in_unit": 5,
+      "in_coverage": 6
+    },
+    "wsdot_state_2": {
+      "source_bbox": 24,
+      "in_unit": 5,
+      "in_coverage": 6
+    },
+    "wsdot_state_3": {
+      "source_bbox": 189,
+      "in_unit": 24,
+      "in_coverage": 41
+    },
+    "wsdot_state_4": {
+      "source_bbox": 43,
+      "in_unit": 5,
+      "in_coverage": 7
+    },
+    "wa_county_public": {
+      "source_bbox": 2261,
+      "in_unit": 258,
+      "in_coverage": 310
     }
   },
-  "sha256": "9b874cc3c11f5d72626fb865de1250c6ec45012d3c73c4648ece1ea2a7872549",
-  "coordinatePrecision": 6
+  "sha256": "ebabe64171a2f37763db44dd6a5f787ae5dbab51bcfd376869eef932cfbf1fc9",
+  "coordinatePrecision": 6,
+  "publicRoadsFetched": "2026-12-07"
 }
