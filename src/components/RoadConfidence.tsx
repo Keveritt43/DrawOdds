@@ -140,6 +140,6 @@ export function RoadConfidence({map,ready,source,state,onPublicChange,onPublicLa
     {state==='WA'&&<label><input type="checkbox" checked={greenDot} onChange={e=>setGreenDot(e.currentTarget.checked)}/> Green Dot map roads (2026)</label>}
    </div>
   </details>
-  <p className="small muted" style={{margin:'2px 0'}}>Tap a road for its source. A red X marks a mapped vehicle closure. Check current orders and posted signs before driving.</p>
+  <p className="small muted" style={{margin:'2px 0'}}>Tap a road for its source. Red X marks a mapped vehicle closure.</p>
  </div>;
 }
