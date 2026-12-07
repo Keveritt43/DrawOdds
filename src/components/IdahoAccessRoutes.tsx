@@ -94,8 +94,6 @@ export function IdahoAccessRoutes({map,open,unit}:{map:MapLibreMap|null;open:boo
  return <section className="card" aria-label={`Unit ${unit} roads, trails and access`} style={{margin:'12px 0'}}>
   <IdahoSeasonalMarkers map={map} unit={unit} open={open} roads={roads} trails={trails}/>
   <h3 style={{marginTop:0}}>Roads, trails and access · Unit {unit}</h3>
-  <p className="small muted">Use Land layers for public and private ownership. Travel colors show the recorded vehicle type or trail use. Check individual routes for seasonal limits.</p>
-  <p className="small muted">Tap a line or area for agency details and a Google Street View link, where imagery is available. These are mapped records, not a guarantee of legal access or a connected public route. Roads can cross private land; seasonal rules, closures and posted signs apply.</p>
   <RoadConfidence map={map} ready={ready} source={source} state="ID" onPublicChange={setRoads}/>
   <div style={{display:'flex',flexWrap:'wrap',gap:12}}>
    <label><input type="checkbox" checked={trails} onChange={e=>setTrails(e.target.checked)}/> <span style={{color:"#e16cfa"}}>┄┄</span> Smaller motorized routes · ATV / motorcycle</label>
@@ -114,8 +112,9 @@ export function IdahoAccessRoutes({map,open,unit}:{map:MapLibreMap|null;open:boo
    {[...roadClasses.map(({color,label})=>[color,label]),["#e16cfa","Smaller motorized route (dashed)"],["#ffdc48","Observed non-motorized route (dashed)"],["#b7b7b7","Mapped trail · use unknown (dashed)"],["#39e180","BLM access easement (dotted)"],["#f6d04d","IDFG access agreement boundary (dashed)"]].map(([color,label])=><div key={label} style={{display:'flex',alignItems:'center',gap:10}}><span aria-hidden="true" style={{display:'inline-block',width:30,flex:'0 0 30px',height:0,borderTop:`4px ${label.includes('dashed')?'dashed':label.includes('dotted')?'dotted':'solid'} ${color}`}}/><span>{label}</span></div>)}
   </div>
   </details>
-  <p className="small muted">Red Xs show scheduled Forest Service motor-vehicle closures, not temporary closures. Mapped roads may cross private land; check current rules.</p>
   <details className="small" style={{margin:'12px 0'}}><summary style={{cursor:'pointer',padding:'8px 0',fontWeight:600}}>Road access details</summary>
+  <p className="small muted">Use Land layers for public and private ownership. Travel colors show the recorded vehicle type or trail use. Check individual routes for seasonal limits.</p>
+  <p className="small muted">Tap a line or area for agency details and a Google Street View link, where imagery is available. These are mapped records, not a guarantee of legal access or a connected public route. Roads can cross private land; seasonal rules, closures and posted signs apply.</p>
   <p className="small muted">Red Xs mark Forest Service routes outside published motorized open dates today, using Idaho Mountain Time. Missing or unclear dates are not marked; temporary closures and current conditions are not included. Road lines include agency inventories, not a guaranteed drivable or publicly accessible network. Some require high clearance, are seasonally closed, cross private land or have restrictions. Gray unclassified BLM lines may be trails or closed to OHV use; truck access is unknown. BLM observed uses are grouped under the smaller motorized and non-motorized switches; observation does not determine legal use. Pink roads carry an agency private-road designation. Gray roads lack enough evidence to verify vehicle access. Tap a line for details. Mapped segments can stop at the unit boundary or where agency coverage ends; gaps are not automatically connected. Different records can overlap; the dashed trail style does not mean it is disconnected.</p>
   </details>
   {unit==='48'&&agreements&&<p className="small muted">Draper Wood River Preserve and Colorado Gulch Preserve are fishing-only according to IDFG; hunting is not allowed. Check each property page for current rules and notification requirements.</p>}
@@ -127,4 +126,3 @@ export function IdahoAccessRoutes({map,open,unit}:{map:MapLibreMap|null;open:boo
   {error&&<p role="status">{error}</p>}
  </section>;
 }
-

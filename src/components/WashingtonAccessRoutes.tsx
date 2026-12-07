@@ -92,13 +92,10 @@ export function WashingtonAccessRoutes({map,unit,open}:{map:MapLibreMap|null;uni
  if(!open)return null;
  return <section className="card" aria-label={`Washington Unit ${unit} road access`} style={{margin:'12px 0'}}>
   <h3 style={{marginTop:0}}>Roads and Green Dot access · Unit {unit}</h3>
-  <p className="small muted">The official 2026 map shows Green Dot routes in green and identifies public access roads, management boundaries and seasonal restrictions. Check the full map and posted signs; the overlay is approximate and does not show live closures.</p>
   <label>Official Green Dot map <select value={mapName} onChange={e=>setMapName(e.target.value as MapName|'none')}><option value="none">Off</option>{Object.entries(maps).map(([key,m])=><option key={key} value={key}>{m.label}</option>)}</select></label>
-  <p className="small muted">Road and trail records extend up to 10 miles beyond the unit boundary, including mapped highways. Coverage and access can vary; zoom or pan outside the unit to follow an approach.</p>
   {mapName!=='none'&&<label><input type="checkbox" checked={inventory} onChange={e=>setInventory(e.currentTarget.checked)}/> Show additional road inventory</label>}
   {mapName==='murray'&&<label style={{display:'block'}}><input type="checkbox" checked={jeep} onChange={e=>setJeep(e.currentTarget.checked)}/> <span style={{color:'#e16cfa'}}>━━</span> Designated Green Dot Jeep trails</label>}
   <RoadConfidence map={map} ready={ready} source={source} state="WA" onAnyChange={setRoads} onPublicLayerChange={setGreenRoads} showInventory={mapName==='none'||inventory} officialGreenDot={mapName!=='none'}/>
-  <p className="small muted">With the public-road layer enabled, blue also traces Green Dot roads extracted from the selected 2026 agency map. Jeep trails are separate. The map image and blue tracing are approximate; seasonal closures and current orders still apply. Tapping the tracing can show an overlapping inventory record instead of the map designation. Forest Service motor-vehicle records were unavailable for these units in the source snapshot, so blue does not include every Forest Service road.</p>
   <div style={{display:'flex',flexWrap:'wrap',gap:12,marginTop:12}}>
    <label><input type="checkbox" checked={trails} onChange={e=>setTrails(e.target.checked)}/> Mapped trails · check hiking, bike and motorized rules</label>
    <label><input type="checkbox" checked={closures} onChange={e=>setClosures(e.currentTarget.checked)}/> Red X · documented road closures</label>
@@ -106,8 +103,12 @@ export function WashingtonAccessRoutes({map,unit,open}:{map:MapLibreMap|null;uni
    <label><input type="checkbox" checked={easements} onChange={e=>setEasements(e.target.checked)}/> BLM access records</label>
    <label><input type="checkbox" checked={historic} onChange={e=>setHistoric(e.target.checked)}/> Historical Green Dot GIS (2022) · not current status</label>
   </div>
-  <p className="small muted"><strong>Inside the Green Dot boundary:</strong> Green or blue routes allow motor vehicles subject to seasonal rules. Follow the official sheet for public-road exceptions. Other roads are closed to motor vehicles except where posted or where the sheet allows limited travel near a junction. Walking and non-motorized biking follow land access and any separate entry closures.</p>
+  <p className="small muted">Inside Green Dot areas, follow the official map for vehicle routes and seasonal closures.</p>
   <details className="small"><summary style={{padding:'8px 0',cursor:'pointer',fontWeight:600}}>Map legend and sources</summary>
+  <p className="small muted">The official 2026 map shows Green Dot routes in green and identifies public access roads, management boundaries and seasonal restrictions. Check the full map and posted signs; the overlay is approximate and does not show live closures.</p>
+  <p className="small muted">Road and trail records extend up to 10 miles beyond the unit boundary, including mapped highways. Coverage and access can vary; zoom or pan outside the unit to follow an approach.</p>
+  <p className="small muted">With the public-road layer enabled, blue also traces Green Dot roads extracted from the selected 2026 agency map. Jeep trails are separate. The map image and blue tracing are approximate; seasonal closures and current orders still apply. Tapping the tracing can show an overlapping inventory record instead of the map designation. Forest Service motor-vehicle records were unavailable for these units in the source snapshot, so blue does not include every Forest Service road.</p>
+  <p className="small muted"><strong>Inside the Green Dot boundary:</strong> Green or blue routes allow motor vehicles subject to seasonal rules. Follow the official sheet for public-road exceptions. Other roads are closed to motor vehicles except where posted or where the sheet allows limited travel near a junction. Walking and non-motorized biking follow land access and any separate entry closures.</p>
    <p>On the Naneum sheet, red also marks the published March 1 through April 15 seasonal road closures during those dates. Red X marks a road that DNR records as closed, unless its access field says year-round. This is a road status, independent of ownership and foot access. Other Green Dot restrictions follow the official map. Some sheets allow limited travel up to 100 feet from designated junctions.</p>
    <p>Official map: green or cyan = designated Green Dot road. Purple on the L.T. Murray sheet = designated Jeep trail. Gray public-access symbols identify designated exceptions. Check the full map for the management boundary and seasonal closures. Use Land layers to see ownership separately from vehicle designations.</p>
    <p>Blue shows verified public vehicle access. Gray shows unknown vehicle access. Pink shows agency-listed private roads. Follow the official Green Dot sheet inside the management boundary. Purple dashed = Forest Service smaller-vehicle trail; yellow dots = DNR barriers; dotted green = BLM access record. Dashed bright green is historical 2022 GIS only. Agency records do not guarantee current public access.</p>
@@ -117,4 +118,3 @@ export function WashingtonAccessRoutes({map,unit,open}:{map:MapLibreMap|null;uni
   {error&&<p role="status">{error}</p>}
  </section>;
 }
-
