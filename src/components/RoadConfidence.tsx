@@ -13,7 +13,11 @@ const fsFull=['all',kind('fs_road','fs_trail'),['any',eq('passengervehicle','ope
 const idPublic=['any',fsFull,['all',kind('county_road'),eq('local_roadclass','Private Road with Public Access')]];
 const idPossible=['all',kind('county_road'),['!',idPublic],['any',['==',['get','maintby'],9],eq('local_roadclass','Agricultural Access')]];
 const waPublic=['any',kind('wsdot'),fsFull];
-export const waClosedRoad=['all',kind('dnr'),eq('ROAD_STATUS_LBL','Closed'),['!',eq('ROAD_PUBLIC_ACCESS_LBL','Year-Round')]] as FilterSpecification;
+export const waClosedRoad: FilterSpecification = ['all',
+ ['==',['get','kind'],'dnr'],
+ ['==',['get','ROAD_STATUS_LBL'],'Closed'],
+ ['!=',['get','ROAD_PUBLIC_ACCESS_LBL'],'Year-Round'],
+];
 const waPossible=['all',kind('dnr'),['in',['coalesce',['get','ROAD_PUBLIC_ACCESS_LBL'],''],['literal',['Management Only','Temporarily Gated','Not Driveable']]]];
 const mtPossible=['all',kind('mt_road','dnrc_road'),['any',eq('route_group','restricted'),eq('Status','RESIDENTIAL ACCESS')]];
 export const filterSet=(state:State):FilterSpecification[]=>{
