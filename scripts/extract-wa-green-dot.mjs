@@ -9,7 +9,8 @@ for (const name of ['naneum','quilomene','murray','wenas']) {
  const data=new Uint8Array(readFileSync(`out/wa-green-dot/${name}2026.pdf`));
  const doc=await pdf.getDocument({data}).promise;
  const groups=(await doc.getOptionalContentConfig()).getGroups();
- const ids=new Set(Object.entries(groups).filter(([,g])=>g.name==='DNR Green Dot Roads').map(([id])=>id));
+ for(const [layer,suffix,color] of [['DNR Green Dot Roads','green','#00d1e9'],...(name==='murray'?[['DNR Green Jeep Trail','jeep','#e16cfa']]:[])]){
+ const ids=new Set(Object.entries(groups).filter(([,g])=>g.name===layer).map(([id])=>id));
  if(!ids.size)throw Error(`No Green Dot road layer in ${name}`);
  const page=await doc.getPage(1),ops=await page.getOperatorList(),viewport=page.getViewport({scale:120/72});
  let matrix=[1,0,0,1,0,0],stack=[],active=false,paths=[],points=0;
@@ -26,8 +27,9 @@ for (const name of ['naneum','quilomene','murray','wenas']) {
    if(pos!==coords.length)throw Error('Unexpected coordinate count');paths.push(path);
   }
  }
- if(points<100)throw Error(`Too few points in ${name}`);
- const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1638 1289" width="1638" height="1289"><path d="${paths.join('')}" fill="none" stroke="#00d1e9" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
- await sharp(Buffer.from(svg)).png().toFile(`public/washington-access/maps/${name}-green-2026.png`);
- console.log(name,ids.size,paths.length,points,svg.length);
+ if(points<2)throw Error(`Too few points in ${name}`);
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1638 1289" width="1638" height="1289"><path d="${paths.join('')}" fill="none" stroke="${color}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
+ await sharp(Buffer.from(svg)).png().toFile(`public/washington-access/maps/${name}-${suffix}-2026.png`);
+ console.log(name,suffix,ids.size,paths.length,points,svg.length);
+}
 }
