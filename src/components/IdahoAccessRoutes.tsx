@@ -29,7 +29,7 @@ const yesNo=(v:unknown)=>v===1?'Yes':v===0?'No':text(v);
 /** Published agency designations, not a determination of legal access. */
 export function IdahoAccessRoutes({map,open,unit}:{map:MapLibreMap|null;open:boolean;unit:string}) {
  const meta=metadata[unit];
- const [roads,setRoads]=useState(true),[trails,setTrails]=useState(false),[nonmotorized,setNonmotorized]=useState(false),[unknown,setUnknown]=useState(true),[blm,setBlm]=useState(false),[blmClosed,setBlmClosed]=useState(false),[agreements,setAgreements]=useState(false),[easements,setEasements]=useState(false),[ready,setReady]=useState(false),[error,setError]=useState('');
+ const [roads,setRoads]=useState(true),[trails,setTrails]=useState(false),[nonmotorized,setNonmotorized]=useState(false),[unknown,setUnknown]=useState(false),[blm,setBlm]=useState(false),[blmClosed,setBlmClosed]=useState(false),[agreements,setAgreements]=useState(false),[easements,setEasements]=useState(false),[ready,setReady]=useState(false),[error,setError]=useState('');
  useEffect(()=>{
   if(!open||!map)return;let cancelled=false;
   const onError=(event:maplibregl.ErrorEvent)=>{if((event as maplibregl.ErrorEvent&{sourceId?:string}).sourceId===source)setError('Road and trail data could not be loaded.');};
@@ -61,7 +61,7 @@ export function IdahoAccessRoutes({map,open,unit}:{map:MapLibreMap|null;open:boo
     map.addLayer({id:layers[1],type:'line',source,filter:['in',['get','kind'],['literal',['access_yes','access_agreement']]],paint:{'line-color':'#f6d04d','line-width':2,'line-dasharray':[2,2]},layout:{visibility:'none'}},'units-line');
     map.addLayer({id:layers[2],type:'line',source,filter:['==',['get','kind'],'fs_road'],paint:{'line-color':'#03c6ed','line-width':3}},'units-line');
     const fullSize=['any',['==',['get','passengervehicle'],'open'],['==',['get','highclearancevehicle'],'open']] as maplibregl.ExpressionSpecification;
-    map.addLayer({id:layers[3],type:'line',source,filter:['all',['==',['get','kind'],'fs_trail'],['!',fullSize]],paint:{'line-color':'#e16cfa','line-width':3,'line-dasharray':[2,1]}},'units-line');
+    map.addLayer({id:layers[3],type:'line',source,filter:['all',['==',['get','kind'],'fs_trail'],['!',fullSize],['any',['==',['get','motorcycle'],'open'],['==',['get','atv'],'open']]],paint:{'line-color':'#e16cfa','line-width':3,'line-dasharray':[2,1]}},'units-line');
     map.addLayer({id:layers[15],type:'line',source,filter:['all',['==',['get','kind'],'fs_trail'],fullSize],paint:{'line-color':'#03c6ed','line-width':3}},'units-line');
     map.addLayer({id:layers[16],type:'line',source,filter:['==',['get','kind'],'blm_public_road'],paint:{'line-color':'#b7b7b7','line-width':3,'line-dasharray':[2,1]}},'units-line');
     map.addLayer({id:layers[17],type:'line',source,filter:['==',['get','kind'],'blm_limited_road'],paint:{'line-color':'#b7b7b7','line-width':3,'line-dasharray':[2,1]}},'units-line');
@@ -92,6 +92,7 @@ export function IdahoAccessRoutes({map,open,unit}:{map:MapLibreMap|null;open:boo
  return <section className="card" aria-label={`Unit ${unit} roads, trails and access`} style={{margin:'12px 0'}}>
   <IdahoSeasonalMarkers map={map} unit={unit} open={open} roads={roads} trails={trails}/>
   <h3 style={{marginTop:0}}>Roads, trails and access · Unit {unit}</h3>
+  <p className="small muted">Use Land layers for public and private ownership. Travel colors show the recorded vehicle type or trail use. Check individual routes for seasonal limits.</p>
   <p className="small muted">Tap a line or area for agency details and a Google Street View link, where imagery is available. These are mapped records, not a guarantee of legal access or a connected public route. Roads can cross private land; seasonal rules, closures and posted signs apply.</p>
   <RoadConfidence map={map} ready={ready} source={source} state="ID" onPublicChange={setRoads}/>
   <div style={{display:'flex',flexWrap:'wrap',gap:12}}>
