@@ -1,68 +1,68 @@
 {
   "ID": {
     "36": {
-      "nearRoadCells": 139186,
-      "remoteCells": 72527,
-      "remoteAndNearRoadCells": 471,
-      "sha256": "0145035972475775aeaedc5319603da5687e2eb66ecc089f225d694ac4a1af48"
+      "additionalRemoteCells": 60644,
+      "originalRemoteCells": 72527,
+      "protectedRoadCells": 132257,
+      "sha256": "e8fa251132a6b4ea31508e03d085994efa51fc8322eedf7274f7d4957acf0c8a"
     },
     "48": {
-      "nearRoadCells": 88385,
-      "remoteCells": 21519,
-      "remoteAndNearRoadCells": 340,
-      "sha256": "b3cc0f1602172a09ce11d4a336aeb95c63b4ce3fc659e1cb1148f5f82301b56e"
+      "additionalRemoteCells": 34969,
+      "originalRemoteCells": 21519,
+      "protectedRoadCells": 77867,
+      "sha256": "491ac29a332b60cb54e36b6cea506ab21bff54e02bc9bdc30ec172ca26d77b17"
     },
     "49": {
-      "nearRoadCells": 90007,
-      "remoteCells": 39673,
-      "remoteAndNearRoadCells": 653,
-      "sha256": "30e791156476af69600cc1661816ba95c7c7c20ef7950b86d7f3fd01dcf3bb12"
+      "additionalRemoteCells": 43161,
+      "originalRemoteCells": 39673,
+      "protectedRoadCells": 53274,
+      "sha256": "2cb80a173d4137d2595b30b31e1c1df6bfc15bcef57ffe085af1e712031a99de"
     },
     "50": {
-      "nearRoadCells": 243189,
-      "remoteCells": 97749,
-      "remoteAndNearRoadCells": 2227,
-      "sha256": "1338e317f06cbd9fae3c8c876791c5dabbf38ec3fdced034d97a473fc2d17b3d"
+      "additionalRemoteCells": 30423,
+      "originalRemoteCells": 97749,
+      "protectedRoadCells": 227325,
+      "sha256": "030bd3bb81e8dc4c7db1997a18cb176111e07b3252af0d8aeafa54c917bf4b85"
     },
     "54": {
-      "nearRoadCells": 195318,
-      "remoteCells": 11163,
-      "remoteAndNearRoadCells": 158,
-      "sha256": "6b252aacd728eca65490488f550d965e533ce8b105ca76faea1f36cfa6d65060"
+      "additionalRemoteCells": 30279,
+      "originalRemoteCells": 11163,
+      "protectedRoadCells": 166796,
+      "sha256": "8f3315de75dc8e24aaece133bfa9c8200e98c4fb79ad10a02b81aefdf186bfce"
     }
   },
   "WA": {
     "328": {
-      "nearRoadCells": 49592,
-      "remoteCells": 14,
-      "remoteAndNearRoadCells": 14,
-      "sha256": "ddd83e2ea96c8500aa87353e3dfd1e4e199f2df2063174c8e34dd016f72b2ec0"
+      "additionalRemoteCells": 20296,
+      "originalRemoteCells": 14,
+      "protectedRoadCells": 29289,
+      "sha256": "6024c036f2db250aab7f190e9fd51beec9ddd9334e9978165778c366769bc7a1"
     },
     "329": {
-      "nearRoadCells": 57725,
-      "remoteCells": 2367,
-      "remoteAndNearRoadCells": 1711,
-      "sha256": "3bfca21c76e9fac2d44147ba474d4cef7a23d562e4b594e203700b18c99d8660"
+      "additionalRemoteCells": 4539,
+      "originalRemoteCells": 2367,
+      "protectedRoadCells": 52847,
+      "sha256": "84db8e7bec2bc57b427996ed0eb15a18a36ce099b3d79c3a1461328dff52ff3e"
     },
     "334": {
-      "nearRoadCells": 808,
-      "remoteCells": 0,
-      "remoteAndNearRoadCells": 0,
-      "sha256": "05ac26ded70226ebc863175dcd436e584107ed3bf0eafb48bf93db5d21afb190"
+      "additionalRemoteCells": 92,
+      "originalRemoteCells": 0,
+      "protectedRoadCells": 716,
+      "sha256": "1ef1a04a5f6d2c0d05487e5f2a73cd850b879d9866b8f76e103d920dce4f925f"
     },
     "340": {
-      "nearRoadCells": 49433,
-      "remoteCells": 2170,
-      "remoteAndNearRoadCells": 1724,
-      "sha256": "75f17d06b8319b67e99473f4ce927ae1e620b45c3241f8fdddb372f33ba5d047"
+      "additionalRemoteCells": 9621,
+      "originalRemoteCells": 2170,
+      "protectedRoadCells": 38265,
+      "sha256": "81f8da3951d5842188b547386fc9981f5fb1ff88900c628b4190b28dfd260974"
     }
   },
   "MT": {
     "A620": {
-      "nearRoadCells": 295270,
-      "remoteCells": 90405,
-      "remoteAndNearRoadCells": 9646,
-      "sha256": "789f312f50fe6e6bd687ace702aab3f5438ecff09ac22300ec3c2e870e08518c"
+      "additionalRemoteCells": 244132,
+      "originalRemoteCells": 90405,
+      "protectedRoadCells": 43386,
+      "sha256": "33b1b1a454d1c0ba362ea0d58bd2eefbe8b973f23d9d87d429bf60644cd04a4e"
     }
   }
 }

@@ -1,4 +1,4 @@
-"""Build one-mile road proximity shading from the same records as the map legend."""
+"""Build additional remote shading from the map’s verified public road records."""
 
 import hashlib
 import json
@@ -38,11 +38,9 @@ def extent(corners, width, height):
     right, top = MERCATOR.transform(east,north)
     return from_bounds(left,bottom,right,top,width,height)
 
-def save_hatch(mask, file, period):
-    y, x = np.ogrid[:mask.shape[0], :mask.shape[1]]
-    stripes = ((x+y) % period) < max(1,period//3)
+def save_shade(mask, file):
     pixels = np.full((*mask.shape,4), (255,170,52,0), dtype=np.uint8)
-    pixels[:,:,3] = np.where(mask & stripes, 230, 0)
+    pixels[:,:,3] = np.where(mask, 160, 0)
     Image.fromarray(pixels).save(file, optimize=True)
 
 def road_geometries(code, units, target):
@@ -70,19 +68,25 @@ def add_green_dot(roads, local, local_transform):
                 for (row,col), (x,y) in zip([(0,0),(0,width),(height,width),(height,0)],sheet["coordinates"])]
         roads |= warp_mask(alpha,from_gcps(gcps),"EPSG:4326",roads,local_transform,local)
 
-def build_unit(code, folder, units, target, grid):
+def build_unit(code, folder, units, target, grid, overview_transform):
     corners = grid["corners"]
     (west,north), _, (east,south), _ = corners
     longitude = (west+east)/2
     local = f"EPSG:{32601+int((longitude+180)/6)}"
     projection = Transformer.from_crs(4326,local,always_xy=True)
     left,bottom,right,top = projection.transform_bounds(west,south,east,north,densify_pts=21)
-    width = math.ceil((right-left+2*METERS_PER_MILE)/SAMPLE_SPACING)
-    height = math.ceil((top-bottom+2*METERS_PER_MILE)/SAMPLE_SPACING)
-    left -= METERS_PER_MILE
-    bottom -= METERS_PER_MILE
+    display_transform = extent(corners,grid["width"],grid["height"])
+    # Keep the entire displayed cell outside the one-mile exclusion area.
+    # Mercator pixel sizes overstate ground distances in the pilot states.
+    sampling_margin = math.hypot(SAMPLE_SPACING,SAMPLE_SPACING) + (100 if code=="wa" else 5)
+    fine_limit = METERS_PER_MILE + sampling_margin + math.hypot(display_transform.a,display_transform.e)/2
+    coarse_limit = fine_limit + math.hypot(overview_transform.a,overview_transform.e)/2
+    width = math.ceil((right-left+2*coarse_limit)/SAMPLE_SPACING)
+    height = math.ceil((top-bottom+2*coarse_limit)/SAMPLE_SPACING)
+    left -= coarse_limit
+    bottom -= coarse_limit
     local_transform = from_bounds(left,bottom,left+width*SAMPLE_SPACING,bottom+height*SAMPLE_SPACING,width,height)
-    nearby = box(west-0.04,south-0.025,east+0.04,north+0.025)
+    nearby = box(west-0.07,south-0.05,east+0.07,north+0.05)
     roads = rasterize(((transform(projection.transform,g),1) for g in road_geometries(code,units,target)
                        if not g.is_empty and g.intersects(nearby)),
                       out_shape=(height,width), transform=local_transform,all_touched=True,dtype="uint8")
@@ -90,19 +94,20 @@ def build_unit(code, folder, units, target, grid):
         add_green_dot(roads,local,local_transform)
     if not roads.any():
         raise ValueError(f"No roads rasterized for {code} {target}")
-    within = distance_transform_edt(roads == 0, sampling=SAMPLE_SPACING) <= METERS_PER_MILE
+    distance = distance_transform_edt(roads == 0, sampling=SAMPLE_SPACING)
     filename = target.upper() if code=="mt" else target
     terrain = np.asarray(Image.open(f"public/{folder}-fire/{filename}.png").convert("RGB"))
     if terrain.shape[:2] != (grid["height"],grid["width"]):
         raise ValueError(f"Terrain dimensions changed for {code} {target}")
-    raster_transform = extent(corners,grid["width"],grid["height"])
-    on_grid = warp_mask(within,local_transform,local,terrain[:,:,0],raster_transform,"EPSG:3857")
+    near = warp_mask(distance<=fine_limit,local_transform,local,terrain[:,:,0],display_transform,"EPSG:3857")!=0
+    near_at_overview = warp_mask(distance<=coarse_limit,local_transform,local,terrain[:,:,0],display_transform,"EPSG:3857")!=0
     public = (terrain[:,:,0]&1)!=0
-    mask = public & (on_grid!=0)
     remote = public & ((terrain[:,:,0]&2)!=0)
-    if not mask.any():
-        raise ValueError(f"No public road-proximity cells for {code} {target}")
-    return mask, raster_transform, int(remote.sum()), int((remote&mask).sum())
+    # Blue keeps all of its original cells. Orange fills only the additional
+    # ground that becomes potentially remote when using verified roads alone.
+    candidates = public & ~remote
+    return (candidates & ~near, candidates & ~near_at_overview, display_transform,
+            int(remote.sum()), int((public&near).sum()))
 
 if __name__ == "__main__":
     statewide_corners = read("public/state-terrain/corners.json")
@@ -116,13 +121,14 @@ if __name__ == "__main__":
             overview_transform=extent(statewide_corners[code.upper()],base.width,base.height)
         metadata[code.upper()]={}
         for unit in units:
-            mask,geo,remote,shared = build_unit(code,folder,units,unit,grids[unit.upper() if code=="mt" else unit])
+            mask,coarse,geo,remote,protected = build_unit(
+                code,folder,units,unit,grids[unit.upper() if code=="mt" else unit],overview_transform)
             target = unit.upper() if code=="mt" else unit
             filename=path/f"{target}.png"
-            save_hatch(mask,filename,8)
-            overview |= warp_mask(mask,geo,"EPSG:3857",overview,overview_transform,"EPSG:3857")
-            metadata[code.upper()][target]={"nearRoadCells":int(mask.sum()),"remoteCells":remote,
-                "remoteAndNearRoadCells":shared,"sha256":hashlib.sha256(filename.read_bytes()).hexdigest()}
+            save_shade(mask,filename)
+            overview |= warp_mask(coarse,geo,"EPSG:3857",overview,overview_transform,"EPSG:3857")
+            metadata[code.upper()][target]={"additionalRemoteCells":int(mask.sum()),"originalRemoteCells":remote,
+                "protectedRoadCells":protected,"sha256":hashlib.sha256(filename.read_bytes()).hexdigest()}
             print(code,unit,metadata[code.upper()][target],flush=True)
-        save_hatch(overview!=0,path/"state.png",4)
+        save_shade(overview!=0,path/"state.png")
     Path("data/road-terrain-coverage.json").write_text(json.dumps(metadata,indent=2)+"\n",encoding="utf-8")
