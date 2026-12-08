@@ -1,8 +1,14 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { NODATA, type Classes } from '@/lib/mapMetrics';
 import type { Basemap } from '@/lib/basemap';
+
+const shadeCategories = {
+  display: 'Map display', land: 'Land & access', terrain: 'Wildfire & terrain',
+  harvest: 'Harvest & pressure', draw: 'Draw odds & points', trophy: 'Trophy, quality & herds',
+} as const;
+export type ShadeCategory = keyof typeof shadeCategories;
 
 export interface KeyItem { color: string; label: string; line?: boolean; dashed?: boolean }
 export interface Ramp { classes: Classes | undefined; colors: string[]; fmt: (v: number) => string; none: string; missing: number; unit: string; /** categories instead of ranges (elk objectives) */ labels?: string[] }
@@ -17,7 +23,7 @@ export function MapKey({
 }: {
   filters?: React.ReactNode;
   value: string;
-  options: { value: string; label: string }[];
+  options: { value: string; label: string; category: ShadeCategory }[];
   onChange: (v: string) => void;
   /** color-ramp legend; leave out for a swatch legend (`items`) */
   ramp?: Ramp;
@@ -41,6 +47,12 @@ export function MapKey({
   useEffect(() => {
     if (folded) setOpen(false);
   }, [folded]);
+  const lastByCategory = useRef<Partial<Record<ShadeCategory,string>>>({});
+  const categoryId = useId();
+  const shadeId = useId();
+  const category = options.find(option=>option.value===value)?.category ?? options[0]?.category;
+  const categories = (Object.keys(shadeCategories) as ShadeCategory[]).filter(group=>options.some(option=>option.category===group));
+  const visibleOptions = options.filter(option=>option.category===category);
   const b = ramp?.classes?.breaks ?? [];
   const fmt = ramp?.fmt ?? String;
   const cat = ramp?.classes?.labels ?? (ramp?.labels && ramp.classes?.idx ? ramp.labels : null);
@@ -61,13 +73,26 @@ export function MapKey({
     <div className={`card mappanel${open ? ' open' : ''}`}>
       {filters && <div className="mk-filters">{filters}</div>}
       <div className="mp-row">
-        <label className="mk-lab" htmlFor="shade-by">Shade</label>
-        <select id="shade-by" aria-label="Shade by" value={value} onChange={(e) => onChange(e.target.value)}>
-          {options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
+        <label className="mk-lab" htmlFor={categoryId}>Category</label>
+        <select id={categoryId} aria-label="Shading category" value={category} onChange={e=>{
+          const next=e.currentTarget.value as ShadeCategory;
+          if(category)lastByCategory.current[category]=value;
+          const option=options.find(option=>option.category===next&&option.value===lastByCategory.current[next])
+            ?? options.find(option=>option.category===next);
+          if(option)onChange(option.value);
+        }}>
+          {categories.map(group=><option key={group} value={group}>{shadeCategories[group]}</option>)}
         </select>
         <button type="button" className="mp-more" aria-expanded={open} aria-label={open ? 'Hide map key details' : 'Show map key details'} onClick={() => setOpen((o) => !o)}>
           {open ? '▴' : '▾'}
         </button>
+      </div>
+
+      <div className="mp-row">
+        <label className="mk-lab" htmlFor={shadeId}>Shade</label>
+        <select id={shadeId} aria-label="Shade by" value={value} onChange={e=>onChange(e.target.value)}>
+          {visibleOptions.map(option=><option key={option.value} value={option.value}>{option.label}</option>)}
+        </select>
       </div>
 
       {ramp ? (

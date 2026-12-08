@@ -1,5 +1,5 @@
 import { idConditionsUnit } from '@/lib/idConditions';
-import { idFireUnit } from '@/lib/idFire';
+import { idFirePercent, idFireUnit } from '@/lib/idFire';
 import { idTerrainUnit } from '@/lib/idTerrain';
 import { withoutMtProxySuccess } from '@/lib/mtHarvestProxy';
 import { withUtSeasonCorrections } from '@/lib/utSeasonCorrections';
@@ -54,7 +54,7 @@ const MIN_HUNTERS = 50;
 
 /** Fields the map can color by. Breaks are computed from the live data on every request. */
 const SHADED = [
-  'idDrought', 'idTrailheads', 'idFireRecent', 'idRemote', 'idRemoteHigh', 'publicPct', 'huntablePct', 'genSuccessDeer', 'genSuccessElk', 'huntersSqMiDeer', 'huntersSqMiElk', 'bestResOdds', 'bestNrOdds',
+  'idDrought', 'idTrailheads', 'idFireRecent', 'idFireMaturePct', 'idRemote', 'idRemoteHigh', 'publicPct', 'huntablePct', 'genSuccessDeer', 'genSuccessElk', 'huntersSqMiDeer', 'huntersSqMiElk', 'bestResOdds', 'bestNrOdds',
   'ctlOddsResDeer', 'ctlOddsNrDeer', 'ctlSuccessDeer', 'ctlOddsResElk', 'ctlOddsNrElk', 'ctlSuccessElk',
   'ctlOddsResPronghorn', 'ctlOddsNrPronghorn', 'ctlSuccessPronghorn',
   'ctlOddsResMoose', 'ctlOddsNrMoose', 'ctlSuccessMoose', 'ctlOddsResBighorn', 'ctlOddsNrBighorn', 'ctlSuccessBighorn',
@@ -657,6 +657,7 @@ export async function GET(req: Request) {
           idDrought: state === 'ID' ? idConditionsUnit(u.name)?.drought.current ?? null : null,
           idTrailheads: state === 'ID' ? idConditionsUnit(u.name)?.trailheads.length ?? null : null,
           idFireRecent: state === 'ID' ? idFireUnit(u.name)?.periodAcres.recent ?? null : null,
+          idFireMaturePct: state === 'ID' ? idFirePercent(u.name, 'mature') : null,
           idRemote: state === 'ID' ? (idTerrainUnit(u.name)?.remoteAcres ?? null) : null,
           idRemoteHigh: state === 'ID' ? (idTerrainUnit(u.name)?.remoteHighAcres ?? null) : null,
           publicPct: u.publicPct,

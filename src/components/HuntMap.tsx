@@ -1,6 +1,6 @@
 'use client';
 import { idConditionsUnit, ID_CONDITIONS_DATE } from '@/lib/idConditions';
-import { idFireUnit, FIRE_PERIODS } from '@/lib/idFire';
+import { idFirePercent, idFireUnit, FIRE_PERIODS } from '@/lib/idFire';
 import { idTerrainUnit } from '@/lib/idTerrain';
 import { useStateConfig } from './StateContext';
 
@@ -12,13 +12,18 @@ import { addMapLocation } from '@/lib/mapLocation';
 import maplibregl, { type ExpressionSpecification, type Map as MlMap } from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { baseStyle, setBasemap, type Basemap, onStyleReady, addStateOutlines } from '@/lib/basemap';
-import { MapKey, type KeyItem } from './MapKey';
+import { MapKey, type KeyItem, type ShadeCategory } from './MapKey';
 import { LandToggles } from './LandLayers';
 import { divergingClasses, type BreakMode } from '@/lib/breaks';
 import { OBJ_SOURCE } from '@/lib/elkObjectives';
-import { colorsFor, msgSuccessClasses, scoreClasses, trophyClasses, fixedClasses, FIXED_SCALES, OBJECTIVE_LABELS, type FixedScale, fillExpression, fmtNum, IDAHO_BOUNDS, MATCH, ZONE, AREA } from '@/lib/mapMetrics';
+import { colorsFor, METRICS, msgSuccessClasses, scoreClasses, trophyClasses, fixedClasses, FIXED_SCALES, OBJECTIVE_LABELS, type FixedScale, fillExpression, fmtNum, IDAHO_BOUNDS, MATCH, ZONE, AREA } from '@/lib/mapMetrics';
 
-export type MatchStat = { trophy: number | null; score: number | null; odds: number | null; fill: number | null; success: number | null; crowd: number | null; public: number | null; huntable: number | null; objBull: number | null; objCow: number | null; wilderness: number | null; remote?: number | null; remoteHigh?: number | null; fireRecent?: number | null; drought?: number | null; trailheads?: number | null };
+import { loadUnits, loadSearchUnits } from "@/lib/unitData";
+import { searchBounds, searchUnitLabel } from '@/lib/searchStates';
+import { STATES, type StateCode } from '@/lib/states';
+import { unpackStats, type PackedStats } from '@/lib/mapStatsPack';
+
+export type MatchStat = { trophy: number | null; score: number | null; odds: number | null; fill: number | null; success: number | null; crowd: number | null; public: number | null; huntable: number | null; objBull: number | null; objCow: number | null; wilderness: number | null; remote?: number | null; remoteHigh?: number | null; fireRecent?: number | null; fireMaturePct?: number | null; drought?: number | null; trailheads?: number | null };
 type ShadeKey = 'match' | 'none' | keyof MatchStat;
 const pct1 = (v: number) => `${fmtNum(v * 100)}%`;
 type Mode = BreakMode | "score" | "trophy" | FixedScale;
@@ -27,6 +32,8 @@ const SHADES: Record<Exclude<ShadeKey, 'match' | 'none'>, { label: string; mode:
   drought: { label: 'Moderate or Worse Drought · % of unit (Idaho)', mode: 'pct', better: 'low', fmt: v=>`${fmtNum(v)}%`, none: 'Not measured', note: `Share of each Idaho unit in D1 or worse on ${ID_CONDITIONS_DATE}. US Drought Monitor; a dated snapshot, not a prediction of hunting quality.`, scaleNote: 'Colors show mapped drought coverage.' },
   trailheads: { label: 'Mapped Agency Access Sites · count (Idaho)', mode: 'pct', better: 'high', fmt: fmtNum, none: 'Not measured', note: 'Forest Service trailheads and BLM trailheads, staging areas and access points, November 2026. Incomplete; sites may be closed or duplicated. Not a hunter count or proof of access.', scaleNote: 'Colors show listed sites, not hunting quality.' },
   fireRecent: { label: `Mapped Wildfire Perimeters ${FIRE_PERIODS.recent} · acres (Idaho)`, mode: 'pct', better: 'high', fmt: fmtNum, none: 'Not measured', note: `Acres inside mapped wildfire perimeters, ${FIRE_PERIODS.recent}, in each Idaho unit. Perimeters can contain unburned and private land; inventory is incomplete and is not a forage or access measure. Overlapping perimeters count once.`, scaleNote: 'Colors describe mapped area, not hunting quality.' },
+  fireMaturePct: { label: METRICS.idFireMaturePct.label + ' (Idaho)', mode: 'burnShare', better: 'high',
+    fmt: METRICS.idFireMaturePct.fmt, none: METRICS.idFireMaturePct.none, note: METRICS.idFireMaturePct.note, scaleNote: '' },
   remote: { label: 'Remote Public Land · sq mi (Idaho)', mode: 'pct', better: 'high', fmt: fmtNum, none: 'Not measured', note: 'Estimated public land over one mile from mapped roads and motorized trails. Some routes are missing or closed; this does not establish access or hunter pressure. Unit context, not hunt-area acreage. Sources downloaded November 2026; source vintages vary.', scaleNote: 'Yellow = typical for the matching units.' },
   remoteHigh: { label: 'Remote Public Land Above 9,000 ft · sq mi (Idaho)', mode: 'pct', better: 'high', fmt: fmtNum, none: 'Not measured', note: 'Estimated overlap of public land above 9,000 feet and more than one mile from mapped roads and motorized trails. Some routes are missing or closed; this does not establish access or hunter pressure. Unit context, not hunt-area acreage. Sources downloaded November 2026; source vintages vary.', scaleNote: 'Yellow = typical for the matching units.' },
   trophy: {label:'Trophy Score (Best Matching Hunt)',mode:'trophy',better:'high',fmt:fmtNum,none:'No eligible trophy tier',labels:['Standard','Good','Excellent','Elite'],note:'Highest applicable tier among matching hunts in each unit or hunt area. County associations do not locate individual records, and demand does not measure animal size. Tiers can be provisional when evidence is missing.',scaleNote:'Fixed tiers; Standard is neutral, not a low trophy estimate.'},
@@ -41,11 +48,13 @@ const SHADES: Record<Exclude<ShadeKey, 'match' | 'none'>, { label: string; mode:
   wilderness: { label: 'Wilderness % (Matching Areas)', mode: 'pct', better: 'low', fmt: (v) => `${fmtNum(v)}%`, none: 'Not measured outside Wyoming', note: 'Share of each Wyoming hunt area that is federally designated wilderness, where a nonresident needs a licensed or resident guide (W.S. 23-2-401). Green = less of the area inside a wilderness boundary. This is not a judgement of the hunting: some of the best areas are almost entirely wilderness. The rule follows the boundary, not the area, so check the official wilderness map before you hunt.', scaleNote: 'Yellow = typical for these results.' },
   objCow: { label: 'Elk: Cows vs Population Objective', mode: 'objective', better: 'high', fmt: String, labels: OBJECTIVE_LABELS, none: 'No numeric objective', note: `Cow elk numbers against IDFG's objective for the unit's elk zone (${OBJ_SOURCE}). Above = more cows than the target; often more antlerless tags.`, scaleNote: '' },
 };
-import { loadUnits, loadSearchUnits } from "@/lib/unitData";
-import { searchBounds, searchUnitLabel } from '@/lib/searchStates';
-import { STATES, type StateCode } from '@/lib/states';
-import { unpackStats, type PackedStats } from '@/lib/mapStatsPack';
-
+const SHADE_CATEGORIES: Record<ShadeKey,ShadeCategory> = {
+  none:'display', match:'display', public:'land', huntable:'land', wilderness:'land', trailheads:'land',
+  drought:'terrain', remote:'terrain', remoteHigh:'terrain', fireRecent:'terrain', fireMaturePct:'terrain',
+  trophy:'trophy', score:'trophy', objBull:'trophy', objCow:'trophy',
+  odds:'draw', fill:'draw', success:'harvest', crowd:'harvest',
+};
+const IDAHO_UNIT_SHADES = ['remote','remoteHigh','fireRecent','fireMaturePct','drought','trailheads'];
 /**
  * Filtering map. By default units with a matching hunt are filled blaze orange and the rest are outlines;
  * "Shade" switches the fill to any unit metric (public land, success, crowding, odds) while matching units keep
@@ -71,7 +80,7 @@ export function HuntMap({ matched, selected, chips, showZones = false, zones = [
     const units = Object.fromEntries(Object.entries(original.units).map(([key, value]) => {
       const isIdaho = key.startsWith('ID:') || (!key.includes(':') && !states && st.code === 'ID');
       const t = isIdaho ? idTerrainUnit(key.replace(/^ID:/, '')) : null;
-      return [key, { ...value, remote: t ? t.remoteAcres / 640 : null, remoteHigh: t ? t.remoteHighAcres / 640 : null, drought: isIdaho ? idConditionsUnit(key.replace(/^ID:/, ''))?.drought.current ?? null : null, trailheads: isIdaho ? idConditionsUnit(key.replace(/^ID:/, ''))?.trailheads.length ?? null : null, fireRecent: isIdaho ? idFireUnit(key.replace(/^ID:/, ''))?.periodAcres.recent ?? null : null }];
+      return [key, { ...value, remote: t ? t.remoteAcres / 640 : null, remoteHigh: t ? t.remoteHighAcres / 640 : null, drought: isIdaho ? idConditionsUnit(key.replace(/^ID:/, ''))?.drought.current ?? null : null, trailheads: isIdaho ? idConditionsUnit(key.replace(/^ID:/, ''))?.trailheads.length ?? null : null, fireMaturePct: isIdaho ? idFirePercent(key.replace(/^ID:/, ''),'mature') : null, fireRecent: isIdaho ? idFireUnit(key.replace(/^ID:/, ''))?.periodAcres.recent ?? null : null }];
     }));
     return { ...original, units };
   }, [packedUnits, statsProp, states, st.code]);
@@ -112,7 +121,7 @@ export function HuntMap({ matched, selected, chips, showZones = false, zones = [
     const { matched, selected, stats } = latestPaint.current;
     const m = map.current;
     if (!m || !loaded.current) return;
-    for (const u of prevMatched.current) m.setFeatureState({ source: 'units', id: u }, { match: false, trophy: null, score: null, odds: null, fill: null, success: null, crowd: null, public: null, huntable: null, objBull: null, objCow: null, wilderness: null, remote: null, remoteHigh: null, fireRecent: null, drought: null, trailheads: null });
+    for (const u of prevMatched.current) m.setFeatureState({ source: 'units', id: u }, { match: false, trophy: null, score: null, odds: null, fill: null, success: null, crowd: null, public: null, huntable: null, objBull: null, objCow: null, wilderness: null, remote: null, remoteHigh: null, fireRecent: null, fireMaturePct: null, drought: null, trailheads: null });
     for (const u of matched) m.setFeatureState({ source: 'units', id: u }, { match: true, ...(stats.units[u] ?? {}) });
     prevMatched.current = matched;
     if (prevSel.current) m.setFeatureState({ source: 'units', id: prevSel.current }, { sel: false });
@@ -393,13 +402,13 @@ export function HuntMap({ matched, selected, chips, showZones = false, zones = [
   ];
   const where = areaMode ? "hunt areas" : "units";
   const options = [
-    { value: "none", label: "No Shading (outline matches)" },
-    { value: 'match', label: areaMode ? 'Matching Hunt Areas' : 'Matching Hunts' },
+    { value: 'match', label: areaMode ? 'Matching Hunt Areas' : 'Matching Hunts', category:SHADE_CATEGORIES.match },
+    { value: "none", label: "No Shading (outline matches)", category:SHADE_CATEGORIES.none },
     ...(Object.keys(SHADES) as (keyof typeof SHADES)[])
       .filter(
         (k) =>
-          !(areaMode && (k.startsWith("obj") || k === 'remote' || k === 'remoteHigh' || k === 'fireRecent' || k === 'drought' || k === 'trailheads')) &&
-          (!['remote', 'remoteHigh', 'fireRecent', 'drought', 'trailheads'].includes(k) || (states ? states.includes('ID') : stCode === 'ID')) &&
+          !(areaMode && (k.startsWith("obj") || IDAHO_UNIT_SHADES.includes(k))) &&
+          (!IDAHO_UNIT_SHADES.includes(k) || (states ? states.includes('ID') : stCode === 'ID')) &&
           // only Wyoming hunt areas are measured for wilderness, so the option appears only with Wyoming selected
           (k !== 'wilderness' ? true : !!states?.includes('WY')) &&
           (!states && stCode === "ID" ||
@@ -407,7 +416,7 @@ export function HuntMap({ matched, selected, chips, showZones = false, zones = [
             !["objBull", "objCow", "huntable"].includes(k)),
       )
       // Idaho alone keeps its own program's name; with Montana selected the option covers both programs
-      .map((k) => ({ value: k, label: (k === 'huntable' && !states?.includes('MT') ? 'Public + Access Yes! % (Matching Units)' : k === 'huntable' && !states?.includes('ID') ? 'Public + Block Mgmt Type 1 % (Matching Units)' : SHADES[k].label).replace('Units', areaMode ? 'Areas' : 'Units') })),
+      .map((k) => ({ value: k, category:SHADE_CATEGORIES[k], label: (k === 'huntable' && !states?.includes('MT') ? 'Public + Access Yes! % (Matching Units)' : k === 'huntable' && !states?.includes('ID') ? 'Public + Block Mgmt Type 1 % (Matching Units)' : SHADES[k].label).replace('Units', areaMode ? 'Areas' : 'Units') })),
   ];
   // the map now outlives a change of states: a shading the new search can't offer (wilderness without Wyoming) falls back
   const optionValues = options.map(o => o.value).join(',');
