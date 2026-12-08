@@ -7,8 +7,12 @@ const SNOW='https://mapservices.weather.noaa.gov/raster/rest/services/snow/NOHRS
 const droughtColors=[['D0 · Dry','#ffff00'],['D1 · Moderate','#fcd37f'],['D2 · Severe','#ffaa00'],['D3 · Extreme','#e60000'],['D4 · Exceptional','#730000']];
 const snowColors=[['0.04–0.20','#80a5c0'],['0.20–0.39','#5f7eb5'],['0.39–0.98','#4448ab'],['0.98–2','#462ca7'],['2–3.9','#501490'],['3.9–5.9','#8722a4'],['5.9–9.8','#9b3394'],['9.8–20','#bd589a'],['20–30','#bd7290'],['30–39','#c38e96'],['39–79','#b39e99']];
 /** Dated USDM polygons and live NOAA model above the normal unit shading, below unit outlines. */
-export function IdahoStateConditions({map,before='units-line'}:{map:MlMap|null;before?:string}) {
- const [drought,setDrought]=useState(false),[snow,setSnow]=useState(false),[valid,setValid]=useState<string|null>(null),[error,setError]=useState('');
+type WeatherSelection={drought:boolean;snowpack:boolean};
+export function IdahoStateConditions({map,before='units-line',selection,onSelectionChange}:{map:MlMap|null;before?:string;selection?:WeatherSelection;onSelectionChange?:(selection:WeatherSelection)=>void}) {
+ const [local,setLocal]=useState<WeatherSelection>({drought:false,snowpack:false});
+ const {drought,snowpack:snow}=selection??local;
+ const change=onSelectionChange??setLocal;
+ const [valid,setValid]=useState<string|null>(null),[error,setError]=useState('');
  useEffect(()=>{
   if(!map)return;let live=true;
   if(!drought){if(map.getLayer('id-weather-drought'))map.setLayoutProperty('id-weather-drought','visibility','none');return;}
@@ -44,8 +48,8 @@ export function IdahoStateConditions({map,before='units-line'}:{map:MlMap|null;b
  },[map]);
  return <details style={{marginTop:8}}><summary><b>Snowpack &amp; drought layers</b></summary>
   <div className="land-toggles" style={{marginTop:6}}>
-   <label><input type="checkbox" checked={snow} onChange={e=>{setError('');setSnow(e.target.checked);}}/> Snowpack · NOAA model</label>
-   <label><input type="checkbox" checked={drought} onChange={e=>{setError('');setDrought(e.target.checked);}}/> Drought · Idaho · {visualMeta.droughtDate}</label>
+   <label><input type="checkbox" checked={snow} onChange={e=>{setError('');change({drought,snowpack:e.target.checked});}}/> Snowpack · NOAA model</label>
+   <label><input type="checkbox" checked={drought} onChange={e=>{setError('');change({drought:e.target.checked,snowpack:snow});}}/> Drought · Idaho · {visualMeta.droughtDate}</label>
   </div>
   {snow && <><p className="small muted" style={{margin:'6px 0'}}>NOAA modeled snow water equivalent (inches), about 1 km. {valid?`Valid ${valid}.`:'Checking NOAA timestamp.'} Transparent can mean little snow or missing data. Drought draws above snow.</p><div className="sma-key" aria-label="Snow water equivalent legend">{snowColors.map(([label,color])=><span key={label}><i aria-hidden="true" style={{background:color,display:'inline-block',width:12,height:10,borderRadius:2,flexShrink:0}}/> {label} in</span>)}</div></>}
   {drought && <><p className="small muted" style={{margin:'6px 0'}}>US Drought Monitor: {visualMeta.droughtDate}, within Idaho game units. Not a forecast.</p><div className="sma-key" aria-label="Drought category legend">{droughtColors.map(([label,color])=><span key={label}><i aria-hidden="true" style={{background:color,display:'inline-block',width:12,height:10,borderRadius:2,flexShrink:0}}/> {label}</span>)}</div></>}

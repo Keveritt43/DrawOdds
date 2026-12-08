@@ -1,4 +1,5 @@
 'use client';
+import { SavedMapViews } from './SavedMapViews';
 import { IdahoConditionsAge } from './IdahoConditionsAge';
 import {useEffect,useState} from 'react';
 import maplibregl from 'maplibre-gl';
@@ -25,15 +26,14 @@ const corners=(grid:Grid)=>grid.corners as [[number,number],[number,number],[num
 export function IdahoZoneExplorerMap({zone,units,returnHunt,nr,savedUnits,signedIn}:{zone:string;units:string[];returnHunt:string|null;nr:boolean;savedUnits:string[];signedIn:boolean}) {
  const [map,setMap]=useState<maplibregl.Map|null>(null),[open,setOpen]=useState(false),[ready,setReady]=useState(false);
  const [pixels,setPixels]=useState<Record<string,Pixels>>({}),[failed,setFailed]=useState<string[]>([]),[matched,setMatched]=useState<number|null>(null);
- const [showFire,setShowFire]=useState(true),[showStations,setShowStations]=useState(false),[stationError,setStationError]=useState(false),[saved,setSaved]=useState(false),[message,setMessage]=useState(''),[shareLink,setShareLink]=useState('');
+ const [showFire,setShowFire]=useState(true),[weather,setWeather]=useState({drought:false,snowpack:false}),[showStations,setShowStations]=useState(false),[stationError,setStationError]=useState(false),[saved,setSaved]=useState(false),[message,setMessage]=useState(''),[shareLink,setShareLink]=useState('');
  const [options,setOptions]=useState<OverlapOptions>({remote:false,high:false,steep:false,fire:'none',matchAll:false});
  const key=units.join(',');
- const view:ExplorerView={fire:showFire,drought:false,snowpack:false,station:showStations,terrain:options};
- const applyView=(v:ExplorerView)=>{setShowFire(v.fire);setShowStations(v.station);setOptions(v.terrain);};
- useEffect(()=>{const v=readExplorerView(window.location.search);if(v){applyView(v);setOpen(true);}else if(window.location.hash==='#terrain-overlap')setOpen(true);try{setSaved(!!localStorage.getItem('id-zone-explorer:'+zone));}catch{setSaved(false);}},[zone]);
- const save=()=>{try{localStorage.setItem('id-zone-explorer:'+zone,writeExplorerView(view));setSaved(true);setMessage('View saved on this device.');}catch{setMessage('Could not save on this device.');}};
+ const view:ExplorerView={fire:showFire,drought:weather.drought,snowpack:weather.snowpack,station:showStations,terrain:options};
+ const applyView=(v:ExplorerView)=>{setShowFire(v.fire);setWeather({drought:v.drought,snowpack:v.snowpack});setShowStations(v.station);setOptions(v.terrain);};
+ useEffect(()=>{const v=readExplorerView(window.location.search);if(v){applyView(v);setOpen(true);}else if(window.location.hash==='#terrain-overlap'||new URLSearchParams(window.location.search).has('view'))setOpen(true);try{setSaved(!!localStorage.getItem('id-zone-explorer:'+zone));}catch{setSaved(false);}},[zone]);
  const restore=()=>{try{const v=readExplorerView(localStorage.getItem('id-zone-explorer:'+zone)??'');if(!v)throw Error();applyView(v);setMessage('Saved view restored.');}catch{setMessage('Saved view is unavailable.');}};
- const share=async()=>{const u=new URL(window.location.href);for(const [k,v] of new URLSearchParams(writeExplorerView(view)))u.searchParams.set(k,v);u.hash='terrain-overlap';setShareLink(u.toString());try{await navigator.clipboard.writeText(u.toString());setMessage('Link copied.');}catch{setMessage('Copy the link below to share this view.');}};
+ const share=async()=>{const u=new URL(window.location.href);u.searchParams.delete('view');u.searchParams.delete('editView');for(const [k,v] of new URLSearchParams(writeExplorerView(view)))u.searchParams.set(k,v);u.hash='terrain-overlap';setShareLink(u.toString());try{await navigator.clipboard.writeText(u.toString());setMessage('Link copied.');}catch{setMessage('Copy the link below to share this view.');}};
  const hasTerrain=options.remote||options.high||options.steep||options.fire!=='none';
  useEffect(()=>{
   if(!open||!map)return;
@@ -82,14 +82,14 @@ export function IdahoZoneExplorerMap({zone,units,returnHunt,nr,savedUnits,signed
   <details id="terrain-overlap" open={open} onToggle={e=>{if(e.target===e.currentTarget)setOpen(e.currentTarget.open);}} style={{margin:'16px 0'}}>
    <summary className="explore-summary"><b>Explore terrain, wildfire and conditions</b></summary><IdahoConditionsAge />
    <p className="small muted">Choose layers and terrain conditions across the {zone} zone. Public-managed terrain cells are shown for each mapped unit.</p>
-   <div style={{display:'flex',gap:8,flexWrap:'wrap',margin:'10px 0'}}><button type="button" className="btn small" onClick={save}>Save view</button>{saved&&<button type="button" className="btn small" onClick={restore}>Restore saved view</button>}<button type="button" className="btn small" onClick={share}>Share view</button></div>
-   <p className="small muted">Save one view per zone on this device, or share its terrain settings. Map position and snowpack or drought settings are not saved.</p>
+   <div style={{display:'flex',gap:8,flexWrap:'wrap',margin:'10px 0'}}><button type="button" className="btn small" onClick={share}>Share view</button></div>
+   <SavedMapViews key={zone} state="ID" enabled={open} settings={view} onApply={applyView} legacyRestore={saved?restore:undefined}/>
    {message&&<p role="status" className="small">{message}</p>}{shareLink&&<label className="small">Share link <input readOnly value={shareLink} onFocus={e=>e.currentTarget.select()} style={{width:'100%'}}/></label>}
    <details className="map-control-group">
     <summary>Map layers</summary>
     <div style={{margin:'8px 0'}}><label><input type="checkbox" checked={showFire} onChange={e=>setShowFire(e.target.checked)}/> Wildfire age · mapped {visualMeta.fireCoverage} (snapshot {visualMeta.snapshot})</label></div>
     {showFire&&<div className="small" aria-label="Wildfire age legend" style={{display:'flex',flexWrap:'wrap',gap:10,margin:'8px 0'}}>{FIRE_BANDS.map(b=><span key={b.id}><span aria-hidden="true" style={{display:'inline-block',background:b.color,width:12,height:12,marginRight:4}}/>{b.label}</span>)}</div>}
-    {open&&<IdahoStateConditions map={ready?map:null} before={`zone-fire-${units.find(u=>!!gridByUnit[u])??''}`}/>}
+    {open&&<IdahoStateConditions map={ready?map:null} before={`zone-fire-${units.find(u=>!!gridByUnit[u])??''}`} selection={weather} onSelectionChange={setWeather}/>}
     <label style={{display:'block',margin:'8px 0'}}><input type="checkbox" checked={showStations} onChange={e=>setShowStations(e.target.checked)}/> Nearby snow stations</label>
     {showStations&&<p className="small muted">Stations are point observations near unit centers, not snow cover across the zone. Orange is below 80% of the same-date median, light blue 80–120%, dark blue above 120%, and gray means the median is unavailable.{stationError?' Some station data could not be loaded.':''}</p>}
    </details>
