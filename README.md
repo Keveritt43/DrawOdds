@@ -34,6 +34,7 @@ IDFG (public data)                       nightly cron: npm run sync
    * `AUTH_SECRET` = output of `openssl rand -base64 32`
    * `AUTH_URL` = your public URL (Settings -> Networking -> Generate domain)
    * `AUTH_RESEND_KEY` + `EMAIL_FROM` (optional at first: without a key, sign-in links are printed in the deploy logs)
+   * `DRAWODDS_ACCOUNT_NUMBER_SIGN_IN` (optional test login) is the SHA-256 digest of a 39-digit cryptographically generated number, followed by a comma and a UTC expiry. This signs in to a dedicated test account. Store only the digest and expiry on Railway. Removing or rotating the verifier also invalidates its existing test sessions.
    * `ADMIN_EMAILS` = your email
    * `SYNC_USER_AGENT` = `IdahoHuntPlanner/0.1 (+mailto:you@example.com)`
 4. Deploy. The start command runs `prisma db push` first, so the schema is created and kept in sync automatically.
