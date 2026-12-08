@@ -1,0 +1,68 @@
+{
+  "ID": {
+    "36": {
+      "nearRoadCells": 139186,
+      "remoteCells": 72527,
+      "remoteAndNearRoadCells": 471,
+      "sha256": "0145035972475775aeaedc5319603da5687e2eb66ecc089f225d694ac4a1af48"
+    },
+    "48": {
+      "nearRoadCells": 88385,
+      "remoteCells": 21519,
+      "remoteAndNearRoadCells": 340,
+      "sha256": "b3cc0f1602172a09ce11d4a336aeb95c63b4ce3fc659e1cb1148f5f82301b56e"
+    },
+    "49": {
+      "nearRoadCells": 90007,
+      "remoteCells": 39673,
+      "remoteAndNearRoadCells": 653,
+      "sha256": "30e791156476af69600cc1661816ba95c7c7c20ef7950b86d7f3fd01dcf3bb12"
+    },
+    "50": {
+      "nearRoadCells": 243189,
+      "remoteCells": 97749,
+      "remoteAndNearRoadCells": 2227,
+      "sha256": "1338e317f06cbd9fae3c8c876791c5dabbf38ec3fdced034d97a473fc2d17b3d"
+    },
+    "54": {
+      "nearRoadCells": 195318,
+      "remoteCells": 11163,
+      "remoteAndNearRoadCells": 158,
+      "sha256": "6b252aacd728eca65490488f550d965e533ce8b105ca76faea1f36cfa6d65060"
+    }
+  },
+  "WA": {
+    "328": {
+      "nearRoadCells": 49592,
+      "remoteCells": 14,
+      "remoteAndNearRoadCells": 14,
+      "sha256": "ddd83e2ea96c8500aa87353e3dfd1e4e199f2df2063174c8e34dd016f72b2ec0"
+    },
+    "329": {
+      "nearRoadCells": 57725,
+      "remoteCells": 2367,
+      "remoteAndNearRoadCells": 1711,
+      "sha256": "3bfca21c76e9fac2d44147ba474d4cef7a23d562e4b594e203700b18c99d8660"
+    },
+    "334": {
+      "nearRoadCells": 808,
+      "remoteCells": 0,
+      "remoteAndNearRoadCells": 0,
+      "sha256": "05ac26ded70226ebc863175dcd436e584107ed3bf0eafb48bf93db5d21afb190"
+    },
+    "340": {
+      "nearRoadCells": 49433,
+      "remoteCells": 2170,
+      "remoteAndNearRoadCells": 1724,
+      "sha256": "75f17d06b8319b67e99473f4ce927ae1e620b45c3241f8fdddb372f33ba5d047"
+    }
+  },
+  "MT": {
+    "A620": {
+      "nearRoadCells": 295270,
+      "remoteCells": 90405,
+      "remoteAndNearRoadCells": 9646,
+      "sha256": "789f312f50fe6e6bd687ace702aab3f5438ecff09ac22300ec3c2e870e08518c"
+    }
+  }
+}

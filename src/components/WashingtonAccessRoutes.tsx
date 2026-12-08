@@ -3,6 +3,7 @@ import {useEffect,useRef,useState} from 'react';
 import maplibregl,{type Map as MapLibreMap} from 'maplibre-gl';
 import {onStyleReady} from '@/lib/basemap';
 import {RoadConfidence,appendRoadSource,roadConfidenceIds,removeRoadConfidence,waClosedRoad} from './RoadConfidence';
+import maps from '../../data/wa-green-dot-sheets.json';
 import meta328 from '../../data/wa-access-328-meta.json';
 import meta329 from '../../data/wa-access-329-meta.json';
 import meta334 from '../../data/wa-access-334-meta.json';
@@ -10,12 +11,6 @@ import meta340 from '../../data/wa-access-340-meta.json';
 const metadata:Record<string,{fetched:string;sources:Record<string,string>}>={'328':meta328,'329':meta329,'334':meta334,'340':meta340};
 
 // Georeferenced crops of the May 2026 DNR cooperative road management maps.
-const maps={
- naneum:{label:'Naneum / Colockum',url:'https://dnr.wa.gov/geo/naneumcolockum.pdf',coordinates:[[-120.540,47.346],[-119.989,47.3449],[-119.992,47.0505],[-120.539,47.0516]]},
- quilomene:{label:'Whiskey Dick / Quilomene',url:'https://dnr.wa.gov/geo/whiskeydickquilomene.pdf',coordinates:[[-120.408,47.1593],[-119.951,47.158],[-119.954,46.9127],[-120.409,46.914]]},
- murray:{label:'L.T. Murray',url:'https://dnr.wa.gov/geo/ltmurray.pdf',coordinates:[[-121.065,47.1575],[-120.608,47.1588],[-120.607,46.9135],[-121.063,46.9122]]},
- wenas:{label:'Wenas',url:'https://dnr.wa.gov/geo/wenas.pdf',coordinates:[[-120.91336,46.97173],[-120.40922,46.97244],[-120.40967,46.70104],[-120.9113,46.70034]]},
-} as const;
 type MapName=keyof typeof maps;
 const layers=['wa-access-county','wa-access-private','wa-access-wsdot','wa-access-dnr','wa-access-gates','wa-access-fs','wa-access-trail','wa-access-usgs','wa-access-easement','wa-access-historic-green','wa-access-usgs-trail','wa-dnr-closed-road'];
 const closureLayer=layers[11], closureIcon='wa-dnr-closure-x';

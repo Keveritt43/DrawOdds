@@ -1,5 +1,6 @@
 'use client';
 import { SavedMapViews } from './SavedMapViews';
+import {hasRoadTerrain, RoadTerrainKey, RoadTerrainLayer, roadTerrainLayerId} from './RoadTerrainLayer';
 import { IdahoConditionsAge } from './IdahoConditionsAge';
 import {useEffect,useState} from 'react';
 import maplibregl from 'maplibre-gl';
@@ -72,7 +73,7 @@ export function IdahoZoneExplorerMap({zone,units,returnHunt,nr,savedUnits,signed
    const canvas=document.createElement('canvas');canvas.width=p.width;canvas.height=p.height;const ctx=canvas.getContext('2d');if(!ctx)continue;const output=ctx.createImageData(p.width,p.height);
    for(let i=0;i<p.data.length;i+=4){const category=idTerrainCategory(p.data[i],p.data[i+1],p.data[i+2],options);if(!category)continue;count++;const color=colors[category];output.data[i]=parseInt(color.slice(1,3),16);output.data[i+1]=parseInt(color.slice(3,5),16);output.data[i+2]=parseInt(color.slice(5,7),16);output.data[i+3]=180;}
    ctx.putImageData(output,0,0);const url=canvas.toDataURL('image/png');const source=map.getSource(id) as maplibregl.ImageSource|undefined;
-   if(source){source.updateImage({url,coordinates:corners(grid)});map.setLayoutProperty(id,'visibility','visible');}else{map.addSource(id,{type:'image',url,coordinates:corners(grid)});map.addLayer({id,type:'raster',source:id,paint:{'raster-opacity':0.9,'raster-fade-duration':0,'raster-resampling':'nearest'}},'units-line');}
+   if(source){source.updateImage({url,coordinates:corners(grid)});map.setLayoutProperty(id,'visibility','visible');}else{map.addSource(id,{type:'image',url,coordinates:corners(grid)});map.addLayer({id,type:'raster',source:id,paint:{'raster-opacity':0.9,'raster-fade-duration':0,'raster-resampling':'nearest'}},map.getLayer(roadTerrainLayerId(u))?roadTerrainLayerId(u):'units-line');}
   }
   setMatched(hasTerrain && Object.keys(pixels).length===key.split(',').length ? count : null);
  },[ready,map,key,pixels,options,hasTerrain]);
@@ -93,6 +94,7 @@ export function IdahoZoneExplorerMap({zone,units,returnHunt,nr,savedUnits,signed
     <label style={{display:'block',margin:'8px 0'}}><input type="checkbox" checked={showStations} onChange={e=>setShowStations(e.target.checked)}/> Nearby snow stations</label>
     {showStations&&<p className="small muted">Stations are point observations near unit centers, not snow cover across the zone. Orange is below 80% of the same-date median, light blue 80–120%, dark blue above 120%, and gray means the median is unavailable.{stationError?' Some station data could not be loaded.':''}</p>}
    </details>
+   {units.filter(u=>hasRoadTerrain('ID',u)).map(u=><RoadTerrainLayer key={u} map={open&&ready?map:null} state="ID" area={u} corners={gridByUnit[u].corners} enabled={options.remote}/>)}
    <details className="map-control-group">
     <summary>Find overlapping terrain</summary>
     <div className="checks2" style={{display:'flex',flexWrap:'wrap',gap:12,margin:'8px 0'}}>
@@ -104,6 +106,7 @@ export function IdahoZoneExplorerMap({zone,units,returnHunt,nr,savedUnits,signed
     <label style={{display:'block'}}>Within a mapped wildfire perimeter <select value={options.fire} onChange={e=>setOptions({...options,fire:e.target.value as IdahoFirePeriod|'none'})}><option value="none">Any fire history</option>{(Object.entries(FIRE_PERIODS) as [IdahoFirePeriod,string][]).map(([k,label])=><option key={k} value={k}>{label}</option>)}</select></label>
     {hasTerrain&&<><div className="small" aria-label="Terrain conditions legend" style={{display:'flex',flexWrap:'wrap',gap:10,margin:'8px 0'}}>{visible.map(id=><span key={id}><span aria-hidden="true" style={{display:'inline-block',background:colors[id],width:12,height:12,marginRight:4}}/>{labels[id]}</span>)}</div><p className="small muted">Colors show selected conditions on public-managed cells; combined colors show overlap. {options.matchAll?'Only areas meeting every selected terrain condition are shown.':'Areas meeting any selected terrain condition are shown.'} Terrain colors are translucent and can blend with other layers.</p></>}
    </details>
+   {options.remote&&units.some(u=>hasRoadTerrain('ID',u))&&<RoadTerrainKey partial/>}
    {failed.length>0&&<p role="alert">Map data could not be loaded for units {failed.join(', ')}. Other units are still shown.</p>}
    {hasTerrain&&Object.keys(pixels).length+failed.length<units.length&&<p className="small muted">Loading terrain data for the zone…</p>}
    {hasTerrain&&matched===0&&failed.length===0&&<p className="small muted">No mapped areas meet these settings in this zone.</p>}

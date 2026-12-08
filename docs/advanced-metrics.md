@@ -54,3 +54,9 @@ The single-unit explorer visualizes 2010–2026 mapped fire age, November 17 dro
 ### Statewide terrain overview
 
 The statewide terrain map uses reduced-resolution mosaics of the published unit wildfire and terrain snapshots, with the available drought polygons and snow stations combined by state. The overview assets record their own snapshot dates. Open a unit for its finer terrain data and local access layers. After rebuilding unit snapshots, run `python scripts/build-state-terrain-overviews.py` with Pillow and Shapely to rebuild the statewide packages. Saved map views store a named selection of terrain and weather layers for one state in the user's existing account preferences.
+
+### Road proximity hatching
+
+When the one-mile terrain option is enabled, the road pilots also hatch public-managed terrain within one straight-line mile of verified or unknown-access road records. The existing blue distance mask stays visible. The dashed shading is a separate comparison with the access inventory, including Washington's georeferenced 2026 Green Dot roads. It does not recalculate screening metrics or use the road visibility switches. The statewide maps and Idaho elk-zone maps show hatching only where participating units have pilot data. The Idaho and Montana road inventory may miss routes across pilot boundaries.
+
+After refreshing pilot road snapshots or terrain grids, run `npm exec -- tsx scripts/select-road-terrain-features.ts` and then `python scripts/build-road-terrain.py` with the existing GIS dependencies. The build uses the verified and unknown road legend filters, samples distance at 50 m in local UTM, and aligns the output to the existing display grids. Counts and file hashes live in `data/road-terrain-coverage.json`.

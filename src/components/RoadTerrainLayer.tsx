@@ -1,0 +1,39 @@
+'use client';
+
+import {useEffect} from 'react';
+import type {Map as MlMap} from 'maplibre-gl';
+import type {StateCode} from '@/lib/states';
+import coverage from '../../data/road-terrain-coverage.json';
+
+export const roadTerrainLayerId = (area: string) => 'terrain-road-proximity-'+area;
+const pilots: Partial<Record<StateCode, Record<string, unknown>>> = coverage;
+
+export function hasRoadTerrain(state: StateCode, area: string) {
+ const units = pilots[state];
+ return !!units && (area === 'state' || Object.hasOwn(units, area));
+}
+
+export function RoadTerrainLayer({map,state,area,corners,enabled}:{
+ map: MlMap|null;state:StateCode;area:string;corners:number[][];enabled:boolean;
+}) {
+ useEffect(()=>{
+  if(!map||!enabled||!hasRoadTerrain(state,area))return;
+  const id=roadTerrainLayerId(area);
+  const before=map.getStyle()?.layers.find(layer=>layer.id.startsWith('road-confidence-')||layer.id==='overview-stations')?.id??'units-line';
+  map.addSource(id,{type:'image',url:`/road-terrain/${state.toLowerCase()}/${encodeURIComponent(area)}.png`,
+   coordinates:corners as [[number,number],[number,number],[number,number],[number,number]]});
+  map.addLayer({id,type:'raster',source:id,paint:{'raster-resampling':'nearest','raster-fade-duration':0}},map.getLayer(before)?before:undefined);
+  return ()=>{
+   if(map.getLayer(id))map.removeLayer(id);
+   if(map.getSource(id))map.removeSource(id);
+  };
+ },[map,state,area,corners,enabled]);
+ return null;
+}
+
+export function RoadTerrainKey({partial=false}:{partial?:boolean}) {
+ return <p className="small" style={{margin:'6px 0'}}>
+  <span aria-hidden="true" style={{color:'#ffaa34',fontWeight:700}}>▨</span>{' '}
+  Within 1 mile of a verified or unverified road{partial?' · road pilot areas only':''}
+ </p>;
+}
