@@ -4,6 +4,7 @@ import {useEffect, useState} from 'react';
 import type {ImageSource, Map as MlMap} from 'maplibre-gl';
 import {useStateConfig} from './StateContext';
 import {UnitMap} from './UnitMap';
+import {hasRoadTerrain, RoadTerrainKey, RoadTerrainLayer, roadTerrainLayerId} from './RoadTerrainLayer';
 import {SavedMapViews} from './SavedMapViews';
 import {onStyleReady} from '@/lib/basemap';
 import {DEFAULT_EXPLORER_VIEW, readExplorerView, writeExplorerView, type ExplorerView} from '@/lib/idExplorerView';
@@ -137,7 +138,7 @@ export function StateTerrainMap(props: Parameters<typeof UnitMap>[0]) {
    source.updateImage({url,coordinates:corners});map.setLayoutProperty('overview-terrain','visibility','visible');
   } else {
    map.addSource('overview-terrain',{type:'image',coordinates:corners,url});
-   map.addLayer({id:'overview-terrain',type:'raster',source:'overview-terrain',paint:{'raster-resampling':'nearest','raster-fade-duration':0}},map.getLayer('overview-stations')?'overview-stations':undefined);
+   map.addLayer({id:'overview-terrain',type:'raster',source:'overview-terrain',paint:{'raster-resampling':'nearest','raster-fade-duration':0}},map.getLayer(roadTerrainLayerId('state'))?roadTerrainLayerId('state'):'overview-stations');
   }
  },[activeTerrain,map,ready,pixels,corners,view.terrain]);
 
@@ -173,6 +174,7 @@ export function StateTerrainMap(props: Parameters<typeof UnitMap>[0]) {
       <span key={label}><i aria-hidden="true" style={{width:12,height:12,background:terrainColors[i]}}/>{label}</span>)}
     </div>}
    </details>
+   {view.terrain.remote&&hasRoadTerrain(code,'state')&&<RoadTerrainKey partial/>}
    <details className="map-control-group"><summary>Map layer details and sources</summary>
     <p className="small muted">The statewide overview combines available agency unit snapshots at a coarser resolution. Fire records cover {snapshot.fireCoverage}. Terrain colors show public-managed cells. Data coverage and legal access vary. The <a href={snowServer}>NOAA snowpack layer</a> shows modeled water in snow.</p>
    </details>
@@ -180,6 +182,7 @@ export function StateTerrainMap(props: Parameters<typeof UnitMap>[0]) {
    {shareLink&&<label className="small">Share link <input readOnly value={shareLink} onFocus={e=>e.currentTarget.select()} style={{width:'100%'}}/></label>}
    {(terrainError||weatherError)&&<p role="status" className="small">{terrainError||weatherError}</p>}
   </section>
+  <RoadTerrainLayer map={ready?map:null} state={code} area="state" corners={corners} enabled={view.terrain.remote}/>
   <div className="mapbox">
    <UnitMap {...props} bare onMapReady={setMap} exploring terrainSearch={writeExplorerView(view)}/>
   </div>

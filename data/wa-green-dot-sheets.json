@@ -1,0 +1,90 @@
+{
+  "naneum": {
+    "label": "Naneum / Colockum",
+    "url": "https://dnr.wa.gov/geo/naneumcolockum.pdf",
+    "coordinates": [
+      [
+        -120.54,
+        47.346
+      ],
+      [
+        -119.989,
+        47.3449
+      ],
+      [
+        -119.992,
+        47.0505
+      ],
+      [
+        -120.539,
+        47.0516
+      ]
+    ]
+  },
+  "quilomene": {
+    "label": "Whiskey Dick / Quilomene",
+    "url": "https://dnr.wa.gov/geo/whiskeydickquilomene.pdf",
+    "coordinates": [
+      [
+        -120.408,
+        47.1593
+      ],
+      [
+        -119.951,
+        47.158
+      ],
+      [
+        -119.954,
+        46.9127
+      ],
+      [
+        -120.409,
+        46.914
+      ]
+    ]
+  },
+  "murray": {
+    "label": "L.T. Murray",
+    "url": "https://dnr.wa.gov/geo/ltmurray.pdf",
+    "coordinates": [
+      [
+        -121.065,
+        47.1575
+      ],
+      [
+        -120.608,
+        47.1588
+      ],
+      [
+        -120.607,
+        46.9135
+      ],
+      [
+        -121.063,
+        46.9122
+      ]
+    ]
+  },
+  "wenas": {
+    "label": "Wenas",
+    "url": "https://dnr.wa.gov/geo/wenas.pdf",
+    "coordinates": [
+      [
+        -120.91336,
+        46.97173
+      ],
+      [
+        -120.40922,
+        46.97244
+      ],
+      [
+        -120.40967,
+        46.70104
+      ],
+      [
+        -120.9113,
+        46.70034
+      ]
+    ]
+  }
+}
