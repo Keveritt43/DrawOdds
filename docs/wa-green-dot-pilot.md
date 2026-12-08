@@ -16,3 +16,5 @@ December 2026: The 2026 PDF contains a named vector layer, “DNR Green Dot Road
 ### Public road evidence
 
 The state highway and CRAB county routes join WSDOT local public roads in blue. The official Green Dot sheet remains the reference for motorized travel within the management boundary. After rebuilding the base snapshot, run `python scripts/access-public-road-supplement.py washington` to add the verified highway and county sources and update the snapshot hashes. Gray is access unknown and pink is an agency private-road record. Source records can overlap.
+
+Statewide rollout: all Washington terrain areas use the regional road tiles, including the four pilot GMUs. The six May 1, 2026 sheets now include Oak Creek and Ahtanum on the unit and statewide maps. Purple Jeep routes are separate from the blue route traces in L.T. Murray, Oak Creek and Ahtanum. The statewide road snapshot includes explicit DNR closed-road records. The agency PDFs were checked for a usable boundary polygon, but the named linework has open edges and incomplete rings. Automatic red Xs inferred from a road's absence on the map are excluded.

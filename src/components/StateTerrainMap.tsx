@@ -5,6 +5,8 @@ import type {ImageSource, Map as MlMap} from 'maplibre-gl';
 import {useStateConfig} from './StateContext';
 import {UnitMap} from './UnitMap';
 import {hasRoadTerrain, RoadTerrainKey, RoadTerrainLayer, roadTerrainLayerId} from './RoadTerrainLayer';
+import {RegionalRoads} from './RegionalRoads';
+import {WashingtonAccessRoutes} from './WashingtonAccessRoutes';
 import {SavedMapViews} from './SavedMapViews';
 import {onStyleReady} from '@/lib/basemap';
 import {DEFAULT_EXPLORER_VIEW, readExplorerView, writeExplorerView, type ExplorerView} from '@/lib/idExplorerView';
@@ -175,6 +177,8 @@ export function StateTerrainMap(props: Parameters<typeof UnitMap>[0]) {
     </div>}
    </details>
    {view.terrain.remote&&hasRoadTerrain(code,'state')&&<RoadTerrainKey partial/>}
+   {(code==='ID'||code==='MT')&&<RegionalRoads state={code} map={ready?map:null} open/>}
+   {code==='WA'&&<WashingtonAccessRoutes unit="state" map={ready?map:null} open/>}
    <details className="map-control-group"><summary>Map layer details and sources</summary>
     <p className="small muted">The statewide overview combines available agency unit snapshots at a coarser resolution. Fire records cover {snapshot.fireCoverage}. Terrain colors show public-managed cells. Data coverage and legal access vary. The <a href={snowServer}>NOAA snowpack layer</a> shows modeled water in snow.</p>
    </details>

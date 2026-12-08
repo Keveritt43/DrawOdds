@@ -1,8 +1,9 @@
 'use client';
-import {useEffect,useState} from 'react';
+import {useEffect,useRef,useState} from 'react';
 import maplibregl,{type Map as MapLibreMap} from 'maplibre-gl';
 import {onStyleReady} from '@/lib/basemap';
 import {RoadConfidence,appendRoadSource,roadClasses,roadConfidenceIds,removeRoadConfidence} from './RoadConfidence';
+import {useStateRoadTiles} from './useStateRoadTiles';
 import meta from '../../data/mt-a620-access-meta.json';
 
 const source='mt-a620-access';
@@ -15,6 +16,9 @@ const visible=(on:boolean)=>on?'visible':'none';
 /** FWP map features are source records, not a connected route or permission to enter. */
 export function Montana620Access({map,open}:{map:MapLibreMap|null;open:boolean}) {
  const [bma,setBma]=useState(true),[easements,setEasements]=useState(false),[ready,setReady]=useState(false),[error,setError]=useState('');
+ const regional=useStateRoadTiles(map,'MT',source,open&&ready,'/montana-access/a620.geojson');
+ const regionalSources=useRef(regional.sources);
+ regionalSources.current=regional.sources;
  useEffect(()=>{
   if(!open||!map)return;let cancelled=false;
   const onError=(e:maplibregl.ErrorEvent)=>{if((e as maplibregl.ErrorEvent&{sourceId?:string}).sourceId===source)setError('Montana access map data could not be loaded.');};
@@ -27,13 +31,13 @@ export function Montana620Access({map,open}:{map:MapLibreMap|null;open:boolean})
    const note=kind.startsWith('mdt_')?'State-maintained route. Check current orders and posted signs.':kind.startsWith('bma_')?`2026 FWP map feature. ${type==='1'?'Type 1: hunters administer their own permission under the property rules.':type==='2'?'Type 2: permission from the landowner or FWP is required.':''} Species, season and vehicle rules vary by property. Check the current property map and posted signs.`:kind==='mt_road'||kind==='dnrc_road'?'Road inventory only. Public access and connecting routes are unverified.':kind==='blm_road'?'Check the BLM designation and vehicle restrictions for this route.':'Easement conditions apply; the surrounding private land is not necessarily open.';
    const content=document.createElement('div');content.style.whiteSpace='pre-line';content.style.color='#222';content.textContent=[title,...fields.map(([k,v])=>value(v)?`${k}: ${value(v)}`:'').filter(Boolean),note].join('\n');
    const pdf=value(p.PDFMAP);if(isSafePdf(pdf)){const link=document.createElement('a');link.href=pdf;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Open FWP property map and rules (PDF)';content.append(document.createElement('br'),link);}
-   appendRoadSource(content,(meta.sources as Record<string,string>)[kind],p.source_id);
+   appendRoadSource(content,(meta.sources as Record<string,string>)[kind]??regionalSources.current[kind],p.source_id);
    const street=document.createElement('a');street.href=`https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${e.lngLat.lat},${e.lngLat.lng}`;street.target='_blank';street.rel='noopener noreferrer';street.textContent='View location in Google Street View';content.append(document.createElement('br'),street,document.createTextNode(' (coverage varies; imagery does not establish access).'));
    new maplibregl.Popup({maxWidth:'320px'}).setLngLat(e.lngLat).setDOMContent(content).addTo(map);
   };
   map.on('error',onError);
   onStyleReady(map,()=>{if(cancelled)return;try{
-   map.addSource(source,{type:'geojson',data:'/montana-access/a620.geojson'});
+   map.addSource(source,{type:'geojson',data:{type:'FeatureCollection',features:[]}});
    const add=(layer:maplibregl.AddLayerObject)=>map.addLayer(layer,'units-line');
    add({id:layers[0],type:'fill',source,filter:['==',['get','kind'],'bma_area'],paint:{'fill-color':'#9966db','fill-opacity':0.16}});
    add({id:layers[1],type:'line',source,filter:['==',['get','kind'],'bma_area'],paint:{'line-color':'#c391ff','line-width':1.5}});
@@ -74,6 +78,6 @@ export function Montana620Access({map,open}:{map:MapLibreMap|null;open:boolean})
    <p className="small muted">Montana road records may omit ownership and access restrictions. Many mapped roads may be private, even when the source does not mark them that way. A blank field does not mean public access. A BMA road applies only under that property’s rules; a sign-in box or parking point does not by itself authorize entry. FWP’s map snapshot is for {meta.districtYear}; fetched {meta.fetched}. Agreements, closures and access can change. <a href="https://fwp.mt.gov/hunt/access/blockmanagement/guide-maps" target="_blank" rel="noreferrer">Current FWP maps and updates</a> · <a href="https://gis.mtmdt.us/server/rest/services/MDTGIS/State_Maintained_Routes/MapServer" target="_blank" rel="noreferrer">Montana DOT state-maintained routes</a> · <a href="https://gisservice.mt.gov/ArcGIS/rest/services/msdi_transportation_map_v1/MapServer/0" target="_blank" rel="noreferrer">Montana road inventory</a> · <a href="https://www.blm.gov/programs/recreation/recreation-programs/travel-and-transportation/public-lands-access-data" target="_blank" rel="noreferrer">BLM access data</a></p>
    </details>
   </details>
-  {error&&<p role="status">{error}</p>}
+  {(error||regional.notice)&&<p role="status">{error||regional.notice}</p>}
  </section>;
 }

@@ -1,7 +1,7 @@
 {
   "naneum": {
     "label": "Naneum / Colockum",
-    "url": "https://dnr.wa.gov/geo/naneumcolockum.pdf",
+    "url": "https://dnr.wa.gov/sites/default/files/2025-03/naneumcolockum.pdf",
     "coordinates": [
       [
         -120.54,
@@ -19,11 +19,19 @@
         -120.539,
         47.0516
       ]
-    ]
+    ],
+    "crop": [
+      376,
+      0,
+      1639,
+      1290
+    ],
+    "issued": "2026-05-01",
+    "sha256": "d7ca774f44cc22df5edab05ac610c335454b8d3be1be96596b298753144de5a1"
   },
   "quilomene": {
     "label": "Whiskey Dick / Quilomene",
-    "url": "https://dnr.wa.gov/geo/whiskeydickquilomene.pdf",
+    "url": "https://dnr.wa.gov/sites/default/files/2025-03/whiskeydickquilomene.pdf",
     "coordinates": [
       [
         -120.408,
@@ -41,11 +49,19 @@
         -120.409,
         46.914
       ]
-    ]
+    ],
+    "crop": [
+      376,
+      0,
+      1639,
+      1290
+    ],
+    "issued": "2026-05-01",
+    "sha256": "d868df43494c6aec51163505dc0a059bf501d476029f3da99d1ca0f366f66c93"
   },
   "murray": {
     "label": "L.T. Murray",
-    "url": "https://dnr.wa.gov/geo/ltmurray.pdf",
+    "url": "https://dnr.wa.gov/sites/default/files/2025-03/ltmurray.pdf",
     "coordinates": [
       [
         -121.065,
@@ -63,11 +79,19 @@
         -121.063,
         46.9122
       ]
-    ]
+    ],
+    "crop": [
+      376,
+      0,
+      1639,
+      1290
+    ],
+    "issued": "2026-05-01",
+    "sha256": "867420c0671d06cbd391b9c8a8bc43e0dc8bb2a15378e527e7ec24de3801a721"
   },
   "wenas": {
     "label": "Wenas",
-    "url": "https://dnr.wa.gov/geo/wenas.pdf",
+    "url": "https://dnr.wa.gov/sites/default/files/2025-03/wenas.pdf",
     "coordinates": [
       [
         -120.91336,
@@ -85,6 +109,74 @@
         -120.9113,
         46.70034
       ]
-    ]
+    ],
+    "crop": [
+      376,
+      0,
+      1639,
+      1290
+    ],
+    "issued": "2026-05-01",
+    "sha256": "11c49b033ceffa7b4486fb1cadfb2cceaf67aea0a0a56363a40a7f2a56f1bc3e"
+  },
+  "oakcreek": {
+    "label": "Oak Creek",
+    "url": "https://dnr.wa.gov/sites/default/files/2025-03/oakcreek.pdf",
+    "coordinates": [
+      [
+        -121.03877,
+        46.87375
+      ],
+      [
+        -120.53554,
+        46.87501
+      ],
+      [
+        -120.53536,
+        46.60361
+      ],
+      [
+        -121.03608,
+        46.60236
+      ]
+    ],
+    "crop": [
+      376,
+      0,
+      1639,
+      1290
+    ],
+    "issued": "2026-05-01",
+    "sha256": "fe6a7f08ea8e4d2a7b1f855f3c2508d385a2ee92503fbc7199322be6c1706f23"
+  },
+  "ahtanum": {
+    "label": "Ahtanum",
+    "url": "https://dnr.wa.gov/sites/default/files/2025-03/ahtanum.pdf",
+    "coordinates": [
+      [
+        -121.325,
+        46.6877
+      ],
+      [
+        -120.824,
+        46.6903
+      ],
+      [
+        -120.822,
+        46.4189
+      ],
+      [
+        -121.321,
+        46.4163
+      ]
+    ],
+    "crop": [
+      376,
+      0,
+      1639,
+      1290
+    ],
+    "issued": "2026-05-01",
+    "sha256": "99575b4ae5333df2c9a1b3ac43c7003a21f326a370e0c0d04389721b2e6ec172"
   }
 }

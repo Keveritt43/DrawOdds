@@ -1,5 +1,6 @@
 """Build additional remote shading from the map’s verified public road records."""
 
+import argparse
 import hashlib
 import json
 import math
@@ -17,6 +18,7 @@ from rasterio.warp import reproject, Resampling
 from scipy.ndimage import distance_transform_edt
 from shapely.geometry import box, shape
 from shapely.ops import transform
+from shapely.strtree import STRtree
 
 PILOTS = {
     "id": ("idaho", ["36","48","49","50","54"]),
@@ -57,18 +59,18 @@ def warp_mask(mask, source_transform, source_crs, target, target_transform, targ
               resampling=Resampling.nearest)
     return output
 
-def add_green_dot(roads, local, local_transform):
-    sheets = read("data/wa-green-dot-sheets.json")
-    for name, sheet in sheets.items():
+def green_dot_sources():
+    for name, sheet in read("data/wa-green-dot-sheets.json").items():
         image = Path(f"public/washington-access/maps/{name}-green-2026.png")
         with Image.open(image) as rgba:
             alpha = np.asarray(rgba.getchannel("A")) > 127
             height,width = alpha.shape
         gcps = [GroundControlPoint(row=row,col=col,x=x,y=y)
                 for (row,col), (x,y) in zip([(0,0),(0,width),(height,width),(height,0)],sheet["coordinates"])]
-        roads |= warp_mask(alpha,from_gcps(gcps),"EPSG:4326",roads,local_transform,local)
+        xs, ys = zip(*sheet["coordinates"])
+        yield box(min(xs),min(ys),max(xs),max(ys)), alpha, from_gcps(gcps)
 
-def build_unit(code, folder, units, target, grid, overview_transform):
+def build_unit(code, folder, target, grid, overview_transform, road_index, green_dot):
     corners = grid["corners"]
     (west,north), _, (east,south), _ = corners
     longitude = (west+east)/2
@@ -87,20 +89,22 @@ def build_unit(code, folder, units, target, grid, overview_transform):
     bottom -= coarse_limit
     local_transform = from_bounds(left,bottom,left+width*SAMPLE_SPACING,bottom+height*SAMPLE_SPACING,width,height)
     nearby = box(west-0.07,south-0.05,east+0.07,north+0.05)
-    roads = rasterize(((transform(projection.transform,g),1) for g in road_geometries(code,units,target)
-                       if not g.is_empty and g.intersects(nearby)),
-                      out_shape=(height,width), transform=local_transform,all_touched=True,dtype="uint8")
-    if code == "wa":
-        add_green_dot(roads,local,local_transform)
-    if not roads.any():
-        raise ValueError(f"No roads rasterized for {code} {target}")
-    distance = distance_transform_edt(roads == 0, sampling=SAMPLE_SPACING)
+    segments = [road_index.geometries[index] for index in road_index.query(nearby, predicate="intersects")]
+    roads = rasterize(((transform(projection.transform,g),1) for g in segments),
+                      out_shape=(height,width), transform=local_transform,all_touched=True,dtype="uint8") \
+        if segments else np.zeros((height,width),dtype=np.uint8)
+    for bounds, alpha, source_transform in green_dot:
+        if bounds.intersects(nearby):
+            roads |= warp_mask(alpha,source_transform,"EPSG:4326",roads,local_transform,local)
+    distance = distance_transform_edt(roads == 0, sampling=SAMPLE_SPACING) if roads.any() else None
     filename = target.upper() if code=="mt" else target
     terrain = np.asarray(Image.open(f"public/{folder}-fire/{filename}.png").convert("RGB"))
     if terrain.shape[:2] != (grid["height"],grid["width"]):
         raise ValueError(f"Terrain dimensions changed for {code} {target}")
-    near = warp_mask(distance<=fine_limit,local_transform,local,terrain[:,:,0],display_transform,"EPSG:3857")!=0
-    near_at_overview = warp_mask(distance<=coarse_limit,local_transform,local,terrain[:,:,0],display_transform,"EPSG:3857")!=0
+    near = warp_mask(distance<=fine_limit,local_transform,local,terrain[:,:,0],display_transform,"EPSG:3857")!=0 \
+        if distance is not None else np.zeros(terrain.shape[:2],dtype=bool)
+    near_at_overview = warp_mask(distance<=coarse_limit,local_transform,local,terrain[:,:,0],display_transform,"EPSG:3857")!=0 \
+        if distance is not None else near
     public = (terrain[:,:,0]&1)!=0
     remote = public & ((terrain[:,:,0]&2)!=0)
     # Blue keeps all of its original cells. Orange fills only the additional
@@ -110,25 +114,36 @@ def build_unit(code, folder, units, target, grid, overview_transform):
             int(remote.sum()), int((public&near).sum()))
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("states", nargs="*", choices=list(PILOTS), default=list(PILOTS))
+    parser.add_argument("--manifest", type=Path, default=Path("data/road-terrain-coverage.json"))
+    args = parser.parse_args()
     statewide_corners = read("public/state-terrain/corners.json")
-    metadata = {}
-    for code,(folder,units) in PILOTS.items():
+    metadata_path = args.manifest
+    metadata = read(metadata_path) if metadata_path.exists() else {}
+    for code in args.states:
+        folder, pilots = PILOTS[code]
         grids = read(f"data/{code}-fire-grid.json")
+        statewide_roads = [shape(record) for record in read(f"out/state-road-sources/{code.upper()}-verified.json")]
+        for unit in pilots:
+            statewide_roads.extend(road_geometries(code, [unit], unit))
+        road_index = STRtree([g for g in statewide_roads if not g.is_empty])
+        green_dot = list(green_dot_sources()) if code == "wa" else []
         path=OUTPUT/code
         path.mkdir(parents=True,exist_ok=True)
         with Image.open(f"public/state-terrain/{code}/terrain.png") as base:
             overview = np.zeros((base.height,base.width),dtype=np.uint8)
             overview_transform=extent(statewide_corners[code.upper()],base.width,base.height)
         metadata[code.upper()]={}
-        for unit in units:
+        for unit, grid in grids.items():
             mask,coarse,geo,remote,protected = build_unit(
-                code,folder,units,unit,grids[unit.upper() if code=="mt" else unit],overview_transform)
-            target = unit.upper() if code=="mt" else unit
+                code,folder,unit,grid,overview_transform,road_index,green_dot)
+            target = unit
             filename=path/f"{target}.png"
             save_shade(mask,filename)
             overview |= warp_mask(coarse,geo,"EPSG:3857",overview,overview_transform,"EPSG:3857")
             metadata[code.upper()][target]={"additionalRemoteCells":int(mask.sum()),"originalRemoteCells":remote,
                 "protectedRoadCells":protected,"sha256":hashlib.sha256(filename.read_bytes()).hexdigest()}
-            print(code,unit,metadata[code.upper()][target],flush=True)
+            print(code,unit,int(mask.sum()),protected,flush=True)
         save_shade(overview!=0,path/"state.png")
-    Path("data/road-terrain-coverage.json").write_text(json.dumps(metadata,indent=2)+"\n",encoding="utf-8")
+    metadata_path.write_text(json.dumps(metadata,indent=2)+"\n",encoding="utf-8")

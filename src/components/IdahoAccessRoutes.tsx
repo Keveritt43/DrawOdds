@@ -1,9 +1,10 @@
 'use client';
-import {useEffect,useState} from 'react';
+import {useEffect,useRef,useState} from 'react';
 import maplibregl,{type Map as MapLibreMap} from 'maplibre-gl';
 import {onStyleReady} from '@/lib/basemap';
 import {IdahoSeasonalMarkers} from './IdahoSeasonalMarkers';
 import {RoadConfidence,appendRoadSource,roadClasses,roadConfidenceIds,removeRoadConfidence} from './RoadConfidence';
+import {useStateRoadTiles} from './useStateRoadTiles';
 import {idahoMonthDay,mvumVehicleStatus} from '@/lib/mvumSeason';
 import meta36 from '../../data/id36-access-meta.json';
 import meta49 from '../../data/id49-access-meta.json';
@@ -30,6 +31,9 @@ const yesNo=(v:unknown)=>v===1?'Yes':v===0?'No':text(v);
 export function IdahoAccessRoutes({map,open,unit}:{map:MapLibreMap|null;open:boolean;unit:string}) {
  const meta=metadata[unit];
  const [roads,setRoads]=useState(true),[trails,setTrails]=useState(false),[nonmotorized,setNonmotorized]=useState(false),[unknown,setUnknown]=useState(false),[blm,setBlm]=useState(false),[blmClosed,setBlmClosed]=useState(false),[agreements,setAgreements]=useState(false),[easements,setEasements]=useState(false),[ready,setReady]=useState(false),[error,setError]=useState('');
+ const regional=useStateRoadTiles(map,'ID',source,open&&ready,`/idaho-access/${unit}.geojson`);
+ const regionalSources=useRef(regional.sources);
+ regionalSources.current=regional.sources;
  useEffect(()=>{
   if(!open||!map)return;let cancelled=false;
   const onError=(event:maplibregl.ErrorEvent)=>{if((event as maplibregl.ErrorEvent&{sourceId?:string}).sourceId===source)setError('Road and trail data could not be loaded.');};
@@ -51,14 +55,14 @@ export function IdahoAccessRoutes({map,open,unit}:{map:MapLibreMap|null;open:boo
    const access=roadClasses[roadConfidenceIds('ID').indexOf(hit.layer.id)]?.label;
    content.textContent=[title,access,...lines,...(season==='closed'?['Outside published open dates for the displayed vehicle types today.']:season==='open'?['Within published open dates for at least one displayed vehicle type today; current conditions and orders may differ.']:[]),...(kind==='blm'||kind.startsWith('blm_')?['BLM observed physical suitability describes conditions, not the legal travel designation. A non-mechanized observation is not evidence of a truck route; planned mode and allowed use can differ. Check current maps, orders and signs.']:[]),...(kind==='county_private'?['County classifies this as a private road or driveway. Public access has not been verified; do not assume permission.']:[]),...(kind==='access_yes'&&directions[text(p.ID)]?[`IDFG directions: ${directions[text(p.ID)]}`,'Directions are approximate; an exact gate is not verified.']:[]),'Check the current agency map, orders and posted signs.'].join('\n');
    if(kind==='access_yes'&&/^\d+$/.test(text(p.ID))){const link=document.createElement('a');link.href=`https://idfg.idaho.gov/ifwis/huntplanner/yes/property/${text(p.ID)}`;link.target='_blank';link.rel='noopener noreferrer';link.textContent='View current property rules';content.append(document.createElement('br'),link);}
-   appendRoadSource(content,(metadata[unit].sources as Record<string,string>)[kind],p.source_id);
+   appendRoadSource(content,metadata[unit].sources[kind]??regionalSources.current[kind],p.source_id);
    const street=document.createElement('a');street.href=`https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${event.lngLat.lat},${event.lngLat.lng}`;street.target='_blank';street.rel='noopener noreferrer';street.textContent='View location in Google Street View';
    content.append(document.createElement('br'),street,document.createTextNode(' (coverage varies; imagery does not establish access).'));
    new maplibregl.Popup({maxWidth:'320px'}).setLngLat(event.lngLat).setDOMContent(content).addTo(map);
   };
   onStyleReady(map,()=>{if(cancelled)return;
    try{
-    if(!map.getSource(source))map.addSource(source,{type:'geojson',data:`/idaho-access/${unit}.geojson`});
+    if(!map.getSource(source))map.addSource(source,{type:'geojson',data:{type:'FeatureCollection',features:[]}});
     map.addLayer({id:layers[0],type:'fill',source,filter:['in',['get','kind'],['literal',['access_yes','access_agreement']]],paint:{'fill-color':'#f6d04d','fill-opacity':0.22},layout:{visibility:'none'}},'units-line');
     map.addLayer({id:layers[1],type:'line',source,filter:['in',['get','kind'],['literal',['access_yes','access_agreement']]],paint:{'line-color':'#f6d04d','line-width':2,'line-dasharray':[2,2]},layout:{visibility:'none'}},'units-line');
     map.addLayer({id:layers[2],type:'line',source,filter:['==',['get','kind'],'fs_road'],paint:{'line-color':'#03c6ed','line-width':3}},'units-line');
@@ -125,6 +129,6 @@ export function IdahoAccessRoutes({map,open,unit}:{map:MapLibreMap|null;open:boo
    <p className="small muted">Agency snapshots fetched {meta.fetched}. Forest Service routes show published vehicle and seasonal designations; BLM records include restricted and unverified routes. Public roads include the ITD State Highway System and Local Road Inventory, and Blaine County segments with a public road class and an identified public maintainer. Private roads may have public easements. BLM access records can have specific conditions and do not authorize use of surrounding private land. IDFG agreements are areas, not verified road easements; allowed activities vary, and some properties do not allow big-game hunting. Check each property’s current rules. Road and easement coverage is incomplete. <a href="https://www.blm.gov/programs/recreation/recreation-programs/travel-and-transportation/public-lands-access-data" target="_blank" rel="noreferrer">BLM access data</a> · <a href="https://idfg.idaho.gov/yes" target="_blank" rel="noreferrer">Access Yes! rules</a> · <a href="https://itd.idaho.gov/gis-maps/" target="_blank" rel="noreferrer">Idaho road inventories</a> · <a href="https://maps.blainecountyid.gov/" target="_blank" rel="noreferrer">Blaine County road map</a> · <a href="https://www.fs.usda.gov/visit/maps/motor-vehicle-use-maps" target="_blank" rel="noreferrer">Forest Service MVUMs</a></p>
    </details>
   </details>
-  {error&&<p role="status">{error}</p>}
+  {(error||regional.notice)&&<p role="status">{error||regional.notice}</p>}
  </section>;
 }

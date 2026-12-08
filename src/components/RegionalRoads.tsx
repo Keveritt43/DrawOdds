@@ -1,0 +1,179 @@
+'use client';
+
+import {useEffect, useState} from 'react';
+import maplibregl, {type Map as MlMap, type MapMouseEvent} from 'maplibre-gl';
+import {onStyleReady} from '@/lib/basemap';
+import {mvumVehicleStatus} from '@/lib/mvumSeason';
+import {appendRoadSource, removeRoadConfidence, RoadConfidence, roadConfidenceIds} from './RoadConfidence';
+import {useStateRoadTiles} from './useStateRoadTiles';
+
+const source='regional-road-network';
+const closure='regional-road-closure';
+const trail='regional-smaller-motorized';
+const mappedTrail='regional-mapped-trail';
+const easement='regional-road-easement';
+const easementArea='regional-road-easement-area';
+const properties='regional-access-properties';
+const propertyRoutes='regional-access-routes';
+const propertyPoints='regional-access-points';
+const fullSize=['passengervehicle','highclearancevehicle'];
+const validName=['name','RoadName','ROUTE_NAME','ROAD_NM','ROUTE_PRMRY_NM','FULLNAME','FEATURE_NAME','NAME','Name','BMANAME'];
+const validId=['id','RouteID','RouteId','ROUTE_ID','StateRouteNumber','ROAD_NO','RoadNumber','SHSNumber'];
+const classes=['Verified public vehicle access','Vehicle access unknown','Agency-listed private road'];
+
+function monthDay(state:'ID'|'MT'|'WA', now:Date) {
+ const parts=new Intl.DateTimeFormat('en-US',{timeZone:state==='WA'?'America/Los_Angeles':'America/Denver',month:'numeric',day:'numeric'}).formatToParts(now);
+ return [Number(parts.find(p=>p.type==='month')?.value),Number(parts.find(p=>p.type==='day')?.value)];
+}
+
+export function RegionalRoads({map,open,state}:{map:MlMap|null;open:boolean;state:'ID'|'MT'|'WA'}) {
+ const [ready,setReady]=useState(false),[trails,setTrails]=useState(false),[easements,setEasements]=useState(false),[closures,setClosures]=useState(true);
+ const [otherTrails,setOtherTrails]=useState(false),[access,setAccess]=useState(state==='MT');
+ const [clock,setClock]=useState(()=>new Date());
+ const {notice,sources}=useStateRoadTiles(map,state,source,open&&ready);
+
+ useEffect(()=>{
+  if(!open)return;
+  setClock(new Date());
+  const timer=window.setInterval(()=>setClock(new Date()),60_000);
+  return()=>window.clearInterval(timer);
+ },[open]);
+ useEffect(()=>{
+  if(!map||!open)return;
+  let canceled=false;
+  onStyleReady(map,()=>{
+   if(canceled)return;
+   const anchor=map.getLayer('units-line')?'units-line':undefined;
+   map.addSource(source,{type:'geojson',data:{type:'FeatureCollection',features:[]}});
+   const accessKinds=state==='MT'?['bma_area','bma_restricted','bma_closed']:['access_yes','access_agreement'];
+   map.addLayer({id:properties,source,type:'fill',minzoom:8,filter:['in',['get','kind'],['literal',accessKinds]],
+    paint:{'fill-color':['match',['get','kind'],'bma_restricted','#e7794a','bma_closed','#de4343','#ac73f1'],
+     'fill-opacity':['match',['get','kind'],'bma_restricted',0.45,'bma_closed',0.45,0.2]},layout:{visibility:'none'}},anchor);
+   map.addLayer({id:propertyRoutes,source,type:'line',minzoom:9,filter:['==',['get','kind'],'bma_route'],
+    paint:{'line-width':3,'line-color':['match',['get','CLASS'],'Access Road','#33dbad','Game Retrieval Road','#ffda5a','Closed Road','#b7b7b7','#b7b7b7']},layout:{visibility:'none'}},anchor);
+   map.addLayer({id:propertyPoints,source,type:'circle',minzoom:9,filter:['==',['get','kind'],'bma_point'],
+    paint:{'circle-radius':5,'circle-color':['match',['get','CLASS'],['Sign-in Box','Parking Sign-in Box'],'#ffcc52','Parking Area','#5fd1ff','#dfadff'],
+     'circle-stroke-color':'#222','circle-stroke-width':1.5},layout:{visibility:'none'}},anchor);
+   map.addLayer({id:trail,source,type:'line',minzoom:9,filter:['all',['==',['get','kind'],'fs_trail'],
+    ['!=',['get','accessClass'],0],['any',['==',['get','atv'],'open'],['==',['get','motorcycle'],'open']]],
+    paint:{'line-width':2.5,'line-color':'#d998f4','line-dasharray':[2,1]},layout:{visibility:'none'}},anchor);
+   map.addLayer({id:mappedTrail,source,type:'line',minzoom:9,filter:['==',['get','kind'],'usgs_trail'],
+    paint:{'line-width':1.5,'line-color':'#eee2aa','line-dasharray':[2,1]},layout:{visibility:'none'}},anchor);
+   map.addLayer({id:easement,source,type:'line',minzoom:9,filter:['==',['get','kind'],'easement_line'],
+    paint:{'line-width':3,'line-color':'#39e180','line-dasharray':[1,1]},layout:{visibility:'none'}},anchor);
+   map.addLayer({id:easementArea,source,type:'fill',minzoom:9,filter:['==',['get','kind'],'easement_area'],
+    paint:{'fill-opacity':0.24,'fill-color':'#39e180'},layout:{visibility:'none'}},anchor);
+   const canvas=document.createElement('canvas');
+   canvas.width=20;canvas.height=20;
+   const ctx=canvas.getContext('2d');
+   if(ctx){
+    ctx.beginPath();ctx.moveTo(4,4);ctx.lineTo(16,16);ctx.moveTo(16,4);ctx.lineTo(4,16);
+    ctx.lineCap='round';ctx.strokeStyle='#fff';ctx.lineWidth=5;ctx.stroke();
+    ctx.strokeStyle='#be0018';ctx.lineWidth=3;ctx.stroke();
+    map.addImage(closure,ctx.getImageData(0,0,20,20),{pixelRatio:2});
+    map.addLayer({id:closure,source,type:'symbol',minzoom:10,filter:['==',['get','kind'],'dnr_closure'],
+     layout:{'symbol-placement':'line','symbol-spacing':60,'icon-image':closure,'icon-allow-overlap':true,'icon-ignore-placement':true}},anchor);
+   }
+   setReady(true);
+  });
+  return()=>{
+   canceled=true;setReady(false);
+   for(const id of [closure,trail,mappedTrail,easement,easementArea,properties,propertyRoutes,propertyPoints])if(map.getLayer(id))map.removeLayer(id);
+   removeRoadConfidence(map,state);
+   if(map.getSource(source))map.removeSource(source);
+   if(map.hasImage(closure))map.removeImage(closure);
+  };
+ },[map,state,open]);
+ useEffect(()=>{
+  if(!map||!ready)return;
+  for(const [id,on] of [[trail,trails],[mappedTrail,otherTrails],[easement,easements],[easementArea,easements],
+   [properties,access],[propertyRoutes,access],[propertyPoints,access],[closure,closures]] as const)
+   if(map.getLayer(id))map.setLayoutProperty(id,'visibility',on?'visible':'none');
+  let previousFilter='';
+  const updateClosure=()=>{
+   if(!map.getLayer(closure)||!closures)return;
+   const [month,day]=monthDay(state,clock);
+   const closedRoads=new Set<string>(),closedTrails=new Set<string>();
+   for(const feature of map.querySourceFeatures(source)){
+    const p=feature.properties;
+    if((p.kind==='fs_road'||p.kind==='fs_trail')&&p.accessClass===0&&mvumVehicleStatus(p,fullSize,month,day)==='closed')
+     (p.kind==='fs_road'?closedRoads:closedTrails).add(String(p.source_id));
+   }
+   const filter:maplibregl.FilterSpecification=['any',
+    ['all',['==',['get','kind'],'dnr_closure'],['!=',['get','ROAD_PUBLIC_ACCESS_LBL'],'Year-Round']],
+    ['==',['get','kind'],'dnrc_closure'],
+    ['all',['==',['get','kind'],'bma_route'],['==',['get','CLASS'],'Closed Road'],['literal',access]],
+    ['all',['==',['get','kind'],'fs_road'],['in',['get','source_id'],['literal',[...closedRoads].sort()]]],
+    ['all',['==',['get','kind'],'fs_trail'],['in',['get','source_id'],['literal',[...closedTrails].sort()]]],
+   ];
+   const signature=JSON.stringify(filter);
+   if(signature===previousFilter)return;
+   previousFilter=signature;
+   map.setFilter(closure,filter);
+   map.moveLayer(closure,map.getLayer('units-line')?'units-line':undefined);
+  };
+  const onSource=(event:{sourceId?:string;sourceDataType?:string})=>{
+   if(event.sourceId===source&&event.sourceDataType==='content')updateClosure();
+  };
+  updateClosure();map.on('sourcedata',onSource);
+  return()=>{map.off('sourcedata',onSource);};
+ },[map,ready,state,trails,otherTrails,easements,closures,access,clock]);
+ useEffect(()=>{
+  if(!map||!ready)return;
+  const click=(event:MapMouseEvent)=>{
+   const visible=[closure,propertyPoints,propertyRoutes,...roadConfidenceIds(state),trail,mappedTrail,easement,easementArea,properties]
+    .filter(id=>map.getLayer(id)&&map.getLayoutProperty(id,'visibility')!=='none');
+   const feature=visible.length?map.queryRenderedFeatures(event.point,{layers:visible})[0]:null;
+   if(!feature)return;
+   const p=feature.properties;
+   const name=validName.map(key=>p[key]).find(Boolean)??validId.map(key=>p[key]).find(Boolean)??'Mapped route';
+   const content=document.createElement('div');
+   content.style.color='#222';content.style.whiteSpace='pre-line';
+   const [month,day]=monthDay(state,clock);
+   const roadStatus=mvumVehicleStatus(p,fullSize,month,day);
+   const caption=feature.layer.id===closure?'Closed to vehicles under published rules':p.kind.startsWith('bma_')?'FWP Block Management · property rules apply':
+    p.kind.startsWith('access_')?'Idaho access agreement · property rules apply':feature.layer.id===trail?'Smaller motorized trail':
+    feature.layer.id===mappedTrail?'Mapped trail · check travel rules':classes[p.accessClass]??'Recorded access easement';
+   content.textContent=[name,caption,p.CLASS,
+    roadStatus==='closed'?'Outside published open dates for full-size vehicles today.':'',p.mvum_symbol_name,p.RESTRICTIONS].filter(Boolean).join('\n');
+   let propertyUrl='';
+   if(p.kind==='access_yes'&&/^\d+$/.test(String(p.ID)))propertyUrl=`https://idfg.idaho.gov/ifwis/huntplanner/yes/property/${p.ID}`;
+   if(p.kind.startsWith('bma_')&&typeof p.PDFMAP==='string'){
+    try{const url=new URL(p.PDFMAP);if(url.protocol==='https:'&&url.hostname==='fwp.mt.gov'&&url.pathname.toLowerCase().endsWith('.pdf'))propertyUrl=url.href;}catch{}
+   }
+   if(propertyUrl){
+    const link=document.createElement('a');link.href=propertyUrl;link.target='_blank';link.rel='noopener noreferrer';
+    link.textContent='Open property map and rules';content.append(document.createElement('br'),link);
+   }
+   appendRoadSource(content,sources[p.kind],p.source_id);
+   if(!p.kind.startsWith('bma_')&&!p.kind.startsWith('access_')){
+    const street=document.createElement('a');
+    street.href=`https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${event.lngLat.lat},${event.lngLat.lng}`;
+    street.target='_blank';street.rel='noopener noreferrer';street.textContent='View location in Google Street View';
+    content.append(document.createElement('br'),street);
+   }
+   new maplibregl.Popup({maxWidth:'320px'}).setLngLat(event.lngLat).setDOMContent(content).addTo(map);
+  };
+  map.on('click',click);
+  return()=>{map.off('click',click);};
+ },[map,ready,state,sources,clock]);
+ if(!open)return null;
+ return <section className="card" style={{margin:'12px 0'}}>
+  <details className="map-control-group">
+   <summary>Roads, trails and access</summary>
+   <RoadConfidence map={map} ready={ready} source={source} state={state}/>
+   <p className="small muted">Tap a route for its source. Red Xs mark documented vehicle closures.</p>
+   <div style={{display:'grid',gap:6}}>
+    {state!=='WA'&&<label><input type="checkbox" checked={access} onChange={event=>setAccess(event.target.checked)}/> {state==='MT'?'FWP Block Management routes, access points and property rules':'Access Yes! and IDFG access agreements'}</label>}
+    <label><input type="checkbox" checked={trails} onChange={event=>setTrails(event.target.checked)}/> Smaller motorized trails · ATV / motorcycle</label>
+    <label><input type="checkbox" checked={otherTrails} onChange={event=>setOtherTrails(event.target.checked)}/> Mapped trails · check hiking, bike and motorized rules</label>
+    <label><input type="checkbox" checked={easements} onChange={event=>setEasements(event.target.checked)}/> BLM access easements</label>
+    <label><input type="checkbox" checked={closures} onChange={event=>setClosures(event.target.checked)}/> Red X · documented vehicle closures</label>
+   </div>
+   <details className="small"><summary>Agency sources and coverage</summary>
+    <p>Verified roads use published routes and vehicle designations. Unknown roads are inventory records. The private layer shows explicit private-road records where the agency supplies them. Routes and closures can vary by date, vehicle and location.</p>
+   </details>
+  </details>
+  {notice&&<p className="small muted" role="status">{notice}</p>}
+ </section>;
+}

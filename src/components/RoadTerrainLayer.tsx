@@ -34,6 +34,6 @@ export function RoadTerrainLayer({map,state,area,corners,enabled}:{
 export function RoadTerrainKey({partial=false}:{partial?:boolean}) {
  return <p className="small" style={{margin:'6px 0'}}>
   <span aria-hidden="true" style={{color:'#ffaa34',fontWeight:700}}>■</span>{' '}
-  Potentially remote · more than 1 mile from verified roads{partial?' · road pilot areas only':''}
+  Potentially remote · more than 1 mile from verified roads{partial?' · areas with terrain data':''}
  </p>;
 }
