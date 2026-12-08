@@ -3,6 +3,7 @@ import Resend from 'next-auth/providers/resend';
 import { PrismaAdapter } from '@auth/prisma-adapter';
 import type { Residency } from '@prisma/client';
 import { db } from '@/lib/db';
+import { ACCOUNT_NUMBER_SESSION_PREFIX, sessionCookie, TEST_ACCOUNT_EMAIL, testAccountConfig } from '@/lib/accountNumberSignIn';
 
 declare module 'next-auth' {
   interface Session {
@@ -12,8 +13,28 @@ declare module 'next-auth' {
 
 const FROM = process.env.EMAIL_FROM ?? 'DrawOdds Idaho <onboarding@resend.dev>';
 
+const adapter = PrismaAdapter(db);
+
 export const { handlers, auth, signIn, signOut } = NextAuth({
-  adapter: PrismaAdapter(db),
+  adapter: {
+    ...adapter,
+    async getSessionAndUser(sessionToken) {
+      const test = sessionToken.startsWith(ACCOUNT_NUMBER_SESSION_PREFIX);
+      if (test) {
+        const config = testAccountConfig();
+        if (!config || !sessionToken.startsWith(config.prefix)) return null;
+      }
+      const result = await adapter.getSessionAndUser!(sessionToken);
+      return result && (result.user.email === TEST_ACCOUNT_EMAIL) === test ? result : null;
+    },
+    async updateSession(session) {
+      // Auth.js can extend database sessions when it reads them. Test sessions have a fixed expiry.
+      return session.sessionToken.startsWith(ACCOUNT_NUMBER_SESSION_PREFIX)
+        ? db.session.findUnique({where:{sessionToken:session.sessionToken}})
+        : adapter.updateSession!(session);
+    },
+  },
+  cookies: { sessionToken: sessionCookie },
   session: { strategy: 'database' },
   pages: { signIn: '/login', verifyRequest: '/login?sent=1' },
   providers: [
@@ -43,10 +64,18 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     }),
   ],
   callbacks: {
+    signIn: ({user}) => user.email !== TEST_ACCOUNT_EMAIL,
     session({ session, user }) {
-      session.user.id = user.id;
-      session.user.residency = (user as unknown as { residency: Residency }).residency ?? 'RESIDENT';
-      return session;
+      return {
+        expires: new Date(session.expires).toISOString(),
+        user: {
+          id: user.id,
+          name: user.name,
+          image: user.image,
+          email: user.email===TEST_ACCOUNT_EMAIL ? null : user.email,
+          residency: (user as unknown as { residency: Residency }).residency ?? 'RESIDENT',
+        },
+      };
     },
   },
 });

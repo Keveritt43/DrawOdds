@@ -7,6 +7,7 @@ import { auth, signIn, signOut } from '@/auth';
 import { db } from '@/lib/db';
 import { RESIDENCY_COOKIE, DRAW_COOKIE } from '@/lib/residency';
 import { getPointsStore, POINTS_COOKIE, type StatePoints } from '@/lib/points';
+import { signInDestination, TEST_ACCOUNT_EMAIL } from '@/lib/accountNumberSignIn';
 import { setAccountPreference } from '@/lib/accountPreferences';
 import { parseMtForm } from '@/lib/mtPoints';
 import { parseUtForm } from '@/lib/utPoints';
@@ -135,10 +136,8 @@ async function toggleGuestFavorite(kind: 'hunts' | 'units', id: number | string)
 
 export async function emailSignIn(formData: FormData) {
   const email = String(formData.get('email') ?? '').trim().toLowerCase();
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return;
-  const next = String(formData.get('next') ?? '');
-  // only same-site paths: "/hunts?x" yes, "//evil.com" or "https://..." no
-  await signIn('resend', { email, redirectTo: /^\/(?![\/\\])/.test(next) ? next : '/account' });
+  if (email === TEST_ACCOUNT_EMAIL || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return;
+  await signIn('resend', {email, redirectTo:signInDestination(formData.get('next'))});
 }
 
 export async function doSignOut() {

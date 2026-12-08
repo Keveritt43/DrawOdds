@@ -47,7 +47,7 @@ export default async function Account() {
   const settings={ID:residency,CO:colorado,WY:wyoming,MT:montana,UT:utah,WA:washington,NM:newMexico,OR:oregon,NV:nevada,AZ:arizona};
   return <main className="wrap account-page" style={{margin:'24px auto 48px',maxWidth:1000}}>
     <h1>Your account</h1>
-    <p className="muted">{session?.user?.email ?? 'Testing without sign-in: preferences and favorite hunts/units are saved in this browser; named filters are saved on this device.'}</p>
+    <p className="muted">{session?.user ? (session.user.email ?? 'Signed in with an account number.') : 'Testing without sign-in: preferences and favorite hunts/units are saved in this browser; named filters are saved on this device.'}</p>
     <nav className="account-links" aria-label="Account sections">
       <Link href="#hunting-preferences">Hunting Preferences</Link>
       {enabledStates().map(state=><Link key={state.code} href={'#saved-'+state.code.toLowerCase()}>{state.name} Saved Items</Link>)}
