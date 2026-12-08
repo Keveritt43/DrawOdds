@@ -79,25 +79,31 @@ export function IdahoZoneExplorerMap({zone,units,returnHunt,nr,savedUnits,signed
  const selected=(options.remote?1:0)|(options.high?2:0)|(options.steep?4:0);
  const visible=selected?Object.keys(colors).map(Number).filter(n=>n<8&&(n&selected)===n&&(!options.matchAll||n===selected)):options.fire!=='none'?[8]:[];
  return <StateProvider code="ID">
-  <details id="terrain-overlap" open={open} onToggle={e=>setOpen(e.currentTarget.open)} style={{margin:'16px 0'}}>
+  <details id="terrain-overlap" open={open} onToggle={e=>{if(e.target===e.currentTarget)setOpen(e.currentTarget.open);}} style={{margin:'16px 0'}}>
    <summary className="explore-summary"><b>Explore terrain, wildfire and conditions</b></summary><IdahoConditionsAge />
    <p className="small muted">Choose layers and terrain conditions across the {zone} zone. Public-managed terrain cells are shown for each mapped unit.</p>
    <div style={{display:'flex',gap:8,flexWrap:'wrap',margin:'10px 0'}}><button type="button" className="btn small" onClick={save}>Save view</button>{saved&&<button type="button" className="btn small" onClick={restore}>Restore saved view</button>}<button type="button" className="btn small" onClick={share}>Share view</button></div>
    <p className="small muted">Save one view per zone on this device, or share its terrain settings. Map position and snowpack or drought settings are not saved.</p>
    {message&&<p role="status" className="small">{message}</p>}{shareLink&&<label className="small">Share link <input readOnly value={shareLink} onFocus={e=>e.currentTarget.select()} style={{width:'100%'}}/></label>}
-   <b>Map layers</b><div style={{margin:'8px 0'}}><label><input type="checkbox" checked={showFire} onChange={e=>setShowFire(e.target.checked)}/> Wildfire age · mapped {visualMeta.fireCoverage} (snapshot {visualMeta.snapshot})</label></div>
-   {showFire&&<div className="small" aria-label="Wildfire age legend" style={{display:'flex',flexWrap:'wrap',gap:10,margin:'8px 0'}}>{FIRE_BANDS.map(b=><span key={b.id}><span aria-hidden="true" style={{display:'inline-block',background:b.color,width:12,height:12,marginRight:4}}/>{b.label}</span>)}</div>}
-   {open&&<IdahoStateConditions map={ready?map:null} before={`zone-fire-${units.find(u=>!!gridByUnit[u])??''}`}/>}
-   <label style={{display:'block',margin:'8px 0'}}><input type="checkbox" checked={showStations} onChange={e=>setShowStations(e.target.checked)}/> Nearby snow stations</label>
-   {showStations&&<p className="small muted">Stations are point observations near unit centers, not snow cover across the zone. Orange is below 80% of the same-date median, light blue 80–120%, dark blue above 120%, and gray means the median is unavailable.{stationError?' Some station data could not be loaded.':''}</p>}
-   <p><b>Find overlapping terrain</b></p><div className="checks2" style={{display:'flex',flexWrap:'wrap',gap:12,margin:'8px 0'}}>
-    <label><input type="checkbox" checked={options.remote} onChange={e=>setOptions({...options,remote:e.target.checked})}/> More than 1 mile from mapped roads and motorized trails</label>
-    <label><input type="checkbox" checked={options.high} onChange={e=>setOptions({...options,high:e.target.checked})}/> Above 9,000 feet</label>
-    <label><input type="checkbox" checked={options.steep} onChange={e=>setOptions({...options,steep:e.target.checked})}/> Slope 20° or steeper</label>
-   </div>
-   {selected!==0&&<label style={{display:'block',margin:'8px 0'}}><input type="checkbox" checked={!!options.matchAll} onChange={e=>setOptions({...options,matchAll:e.target.checked})}/> Show only areas matching every selected terrain condition</label>}
-   <label style={{display:'block'}}>Within a mapped wildfire perimeter <select value={options.fire} onChange={e=>setOptions({...options,fire:e.target.value as IdahoFirePeriod|'none'})}><option value="none">Any fire history</option>{(Object.entries(FIRE_PERIODS) as [IdahoFirePeriod,string][]).map(([k,label])=><option key={k} value={k}>{label}</option>)}</select></label>
-   {hasTerrain&&<><div className="small" aria-label="Terrain conditions legend" style={{display:'flex',flexWrap:'wrap',gap:10,margin:'8px 0'}}>{visible.map(id=><span key={id}><span aria-hidden="true" style={{display:'inline-block',background:colors[id],width:12,height:12,marginRight:4}}/>{labels[id]}</span>)}</div><p className="small muted">Colors show selected conditions on public-managed cells; combined colors show overlap. {options.matchAll?'Only areas meeting every selected terrain condition are shown.':'Areas meeting any selected terrain condition are shown.'} Terrain colors are translucent and can blend with other layers.</p></>}
+   <details className="map-control-group">
+    <summary>Map layers</summary>
+    <div style={{margin:'8px 0'}}><label><input type="checkbox" checked={showFire} onChange={e=>setShowFire(e.target.checked)}/> Wildfire age · mapped {visualMeta.fireCoverage} (snapshot {visualMeta.snapshot})</label></div>
+    {showFire&&<div className="small" aria-label="Wildfire age legend" style={{display:'flex',flexWrap:'wrap',gap:10,margin:'8px 0'}}>{FIRE_BANDS.map(b=><span key={b.id}><span aria-hidden="true" style={{display:'inline-block',background:b.color,width:12,height:12,marginRight:4}}/>{b.label}</span>)}</div>}
+    {open&&<IdahoStateConditions map={ready?map:null} before={`zone-fire-${units.find(u=>!!gridByUnit[u])??''}`}/>}
+    <label style={{display:'block',margin:'8px 0'}}><input type="checkbox" checked={showStations} onChange={e=>setShowStations(e.target.checked)}/> Nearby snow stations</label>
+    {showStations&&<p className="small muted">Stations are point observations near unit centers, not snow cover across the zone. Orange is below 80% of the same-date median, light blue 80–120%, dark blue above 120%, and gray means the median is unavailable.{stationError?' Some station data could not be loaded.':''}</p>}
+   </details>
+   <details className="map-control-group">
+    <summary>Find overlapping terrain</summary>
+    <div className="checks2" style={{display:'flex',flexWrap:'wrap',gap:12,margin:'8px 0'}}>
+     <label><input type="checkbox" checked={options.remote} onChange={e=>setOptions({...options,remote:e.target.checked})}/> More than 1 mile from mapped roads and motorized trails</label>
+     <label><input type="checkbox" checked={options.high} onChange={e=>setOptions({...options,high:e.target.checked})}/> Above 9,000 feet</label>
+     <label><input type="checkbox" checked={options.steep} onChange={e=>setOptions({...options,steep:e.target.checked})}/> Slope 20° or steeper</label>
+    </div>
+    {selected!==0&&<label style={{display:'block',margin:'8px 0'}}><input type="checkbox" checked={!!options.matchAll} onChange={e=>setOptions({...options,matchAll:e.target.checked})}/> Show only areas matching every selected terrain condition</label>}
+    <label style={{display:'block'}}>Within a mapped wildfire perimeter <select value={options.fire} onChange={e=>setOptions({...options,fire:e.target.value as IdahoFirePeriod|'none'})}><option value="none">Any fire history</option>{(Object.entries(FIRE_PERIODS) as [IdahoFirePeriod,string][]).map(([k,label])=><option key={k} value={k}>{label}</option>)}</select></label>
+    {hasTerrain&&<><div className="small" aria-label="Terrain conditions legend" style={{display:'flex',flexWrap:'wrap',gap:10,margin:'8px 0'}}>{visible.map(id=><span key={id}><span aria-hidden="true" style={{display:'inline-block',background:colors[id],width:12,height:12,marginRight:4}}/>{labels[id]}</span>)}</div><p className="small muted">Colors show selected conditions on public-managed cells; combined colors show overlap. {options.matchAll?'Only areas meeting every selected terrain condition are shown.':'Areas meeting any selected terrain condition are shown.'} Terrain colors are translucent and can blend with other layers.</p></>}
+   </details>
    {failed.length>0&&<p role="alert">Map data could not be loaded for units {failed.join(', ')}. Other units are still shown.</p>}
    {hasTerrain&&Object.keys(pixels).length+failed.length<units.length&&<p className="small muted">Loading terrain data for the zone…</p>}
    {hasTerrain&&matched===0&&failed.length===0&&<p className="small muted">No mapped areas meet these settings in this zone.</p>}
