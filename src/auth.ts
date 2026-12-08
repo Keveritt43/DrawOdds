@@ -66,10 +66,16 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
   callbacks: {
     signIn: ({user}) => user.email !== TEST_ACCOUNT_EMAIL,
     session({ session, user }) {
-      session.user.id = user.id;
-      if (user.email===TEST_ACCOUNT_EMAIL) session.user.email=null;
-      session.user.residency = (user as unknown as { residency: Residency }).residency ?? 'RESIDENT';
-      return session;
+      return {
+        expires: new Date(session.expires).toISOString(),
+        user: {
+          id: user.id,
+          name: user.name,
+          image: user.image,
+          email: user.email===TEST_ACCOUNT_EMAIL ? null : user.email,
+          residency: (user as unknown as { residency: Residency }).residency ?? 'RESIDENT',
+        },
+      };
     },
   },
 });
