@@ -11,7 +11,7 @@ import 'maplibre-gl/dist/maplibre-gl.css';
 import { baseStyle, setBasemap, type Basemap, onStyleReady, addStateOutlines } from '@/lib/basemap';
 import Link from 'next/link';
 import { Star } from './Star';
-import { MapKey, KeySeg } from './MapKey';
+import { MapKey, KeySeg, type ShadeCategory } from './MapKey';
 import { MigrationControls, type StudyLite } from './MigrationLayers';
 import { LandToggles } from './LandLayers';
 import { IdahoStateConditions } from './IdahoStateConditions';
@@ -109,7 +109,14 @@ const WA_NOTE: Partial<Record<Metric, string>> = {
   ctlPressure: 'Lowest hunter density among special permits touching the GMU.',
 };
 
-const SCALE_NOTE: Record<string, string> = { odds: ' Fixed scale: under 2%, 2-5, 5-10, 10-15 (yellow), 15-30, 30-50, 50-80, 80%+.', fill: ' Fixed scale: 20-30% is yellow.', land: ' Fixed scale: 50-60% is yellow.', objective: '' };
+const SHADE_CATEGORIES: Record<Metric, ShadeCategory> = {
+  public:'land', huntable:'land', idTrailheads:'land',
+  idFireRecent:'terrain', idFireMaturePct:'terrain', idDrought:'terrain', idRemote:'terrain', idRemoteHigh:'terrain',
+  success:'harvest', pressure:'harvest', ctlSuccess:'harvest', ctlPressure:'harvest',
+  ctlOdds:'draw', ctlFill:'draw', ctlPoints:'draw', ctlCreep:'draw',
+  genTrophy:'trophy', ctlTrophy:'trophy', ctlQuality:'trophy', objBull:'trophy', objCow:'trophy',
+};
+const SCALE_NOTE: Record<string, string> = { odds: ' Fixed scale: under 2%, 2-5, 5-10, 10-15 (yellow), 15-30, 30-50, 50-80, 80%+.', fill: ' Fixed scale: 20-30% is yellow.', land: ' Fixed scale: 50-60% is yellow.', objective: '', burnShare: '' };
 
 /** `bare`: just the unit on the map (unit pages), no shading or key. `unitSet`: Montana's deer/elk and antelope
  *  districts are different ground stored side by side ("261" and "A320"); draw only the set the page is about. */
@@ -166,12 +173,12 @@ export function UnitMap({ nr, focus, focusUnits, returnHunt, height = '100%', sa
   const utFlag = `ut${htype === 'GENERAL' ? 'Gen' : 'Ctl'}${({ ELK: 'Elk', DEER: 'Deer', PRONGHORN: 'Pronghorn', BISON: 'Bison' } as Record<string, string>)[sp] ?? 'Elk'}`;
   // Montana: no point cutoffs (bonus points, no projection) and no elk objectives; its walk-in access is Block
   // Management Type 1, in the slot Idaho's Access Yes! uses
-  const options = [{ value: 'none', label: 'No Shading' }, ...METRIC_KEYS.filter((k) => st.code !== 'ID' && (k === 'idRemote' || k === 'idRemoteHigh' || k === 'idFireRecent' || k === 'idDrought' || k === 'idTrailheads') ? false : st.code === "ID" ? !["ctlQuality", "ctlPressure", "ctlPoints", "ctlCreep"].includes(k) : ut ? !["objBull", "objCow", "ctlPoints", "ctlCreep"].includes(k) : mt || orS || st.code === "NV" ? !["objBull", "objCow", "ctlPoints", "ctlCreep"].includes(k) : !["huntable", "objBull", "objCow"].includes(k))
+  const options = [{ value: 'none', label: 'No Shading', category: 'display' as const }, ...METRIC_KEYS.filter((k) => st.code !== 'ID' && (k === 'idRemote' || k === 'idRemoteHigh' || k === 'idFireRecent' || k === 'idFireMaturePct' || k === 'idDrought' || k === 'idTrailheads') ? false : st.code === "ID" ? !["ctlQuality", "ctlPressure", "ctlPoints", "ctlCreep"].includes(k) : ut ? !["objBull", "objCow", "ctlPoints", "ctlCreep"].includes(k) : mt || orS || st.code === "NV" ? !["objBull", "objCow", "ctlPoints", "ctlCreep"].includes(k) : !["huntable", "objBull", "objCow"].includes(k))
       .filter((k) => !['genTrophy','ctlTrophy'].includes(k) || ['DEER','ELK','PRONGHORN'].includes(sp))
       .filter(
         (k) => METRICS[k].kind === 'land' || METRICS[k].kind === (htype === 'CONTROLLED' ? 'controlled' : 'general'),
       )
-    .map((k) => ({ value: k, label: ut && k === 'ctlOdds' ? 'Draw Odds At My Points (Best Limited-Entry Hunt)' : ut && k === 'ctlFill' ? 'Draw And Fill At My Points (Best Limited-Entry Hunt)' : ut && k === 'ctlSuccess' ? 'Limited-Entry Hunt Success %' : ut && k === 'success' ? (sp === 'ELK' ? 'General Bull Elk Success %' : 'General Buck Deer Success %') : ut && k === 'pressure' ? (sp === 'ELK' ? 'General Bull Elk Hunters / Sq Mi' : 'General Buck Deer Hunters / Sq Mi') : ut && k === 'huntable' ? 'Public + Walk-in Access %' : orS && k === 'huntable' ? 'Public + Access & Habitat %' : mt && k === 'huntable' ? 'Public + Block Management Type 1 %' : mt && k === 'ctlOdds' ? 'Draw Odds At My Points (Best Buck / Bull License)' : mt && k === 'ctlFill' ? 'Draw And Fill At My Points (Best Buck / Bull License)' : mt && k === 'ctlSuccess' ? 'Drawn License Success %' : st.code==='CO' && (k==='ctlSuccess' || k==='success') ? 'Harvest Success %' : st.code==='CO' && k==='ctlPoints' ? 'Points Needed' : st.code==='CO' && k==='ctlOdds' ? 'Draw Odds At My Points (Best Antlered Hunt)' : st.code==='CO' && k==='ctlFill' ? 'Draw And Fill At My Points (Best Antlered Hunt)' : METRICS[k].label })),
+    .map((k) => ({ value: k, category: SHADE_CATEGORIES[k], label: ut && k === 'ctlOdds' ? 'Draw Odds At My Points (Best Limited-Entry Hunt)' : ut && k === 'ctlFill' ? 'Draw And Fill At My Points (Best Limited-Entry Hunt)' : ut && k === 'ctlSuccess' ? 'Limited-Entry Hunt Success %' : ut && k === 'success' ? (sp === 'ELK' ? 'General Bull Elk Success %' : 'General Buck Deer Success %') : ut && k === 'pressure' ? (sp === 'ELK' ? 'General Bull Elk Hunters / Sq Mi' : 'General Buck Deer Hunters / Sq Mi') : ut && k === 'huntable' ? 'Public + Walk-in Access %' : orS && k === 'huntable' ? 'Public + Access & Habitat %' : mt && k === 'huntable' ? 'Public + Block Management Type 1 %' : mt && k === 'ctlOdds' ? 'Draw Odds At My Points (Best Buck / Bull License)' : mt && k === 'ctlFill' ? 'Draw And Fill At My Points (Best Buck / Bull License)' : mt && k === 'ctlSuccess' ? 'Drawn License Success %' : st.code==='CO' && (k==='ctlSuccess' || k==='success') ? 'Harvest Success %' : st.code==='CO' && k==='ctlPoints' ? 'Points Needed' : st.code==='CO' && k==='ctlOdds' ? 'Draw Odds At My Points (Best Antlered Hunt)' : st.code==='CO' && k==='ctlFill' ? 'Draw And Fill At My Points (Best Antlered Hunt)' : METRICS[k].label })),
   ];
   // Utah: keep the shading valid for the chosen animal and hunt type (fall back to public land)
   useEffect(() => {
@@ -563,6 +570,7 @@ export function UnitMap({ nr, focus, focusUnits, returnHunt, height = '100%', sa
                   </td>
                 </tr>
               )}
+              {metric==='idFireMaturePct' && !noShade && <tr><td>Wildfire 3–8 years ago</td><td style={{textAlign:'right'}}>{v('idFireMaturePct')===null?'Not measured':METRICS.idFireMaturePct.fmt(v('idFireMaturePct')!)}</td></tr>}
               <tr><td>Public land</td><td style={{ textAlign: 'right' }}>{v('publicPct') !== null ? `${Math.round(v('publicPct')!)}%` : '-'}</td></tr>
               {mt && (
                 <tr>

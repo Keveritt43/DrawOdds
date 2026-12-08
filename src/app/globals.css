@@ -229,6 +229,7 @@ table.results .num { text-align: right; white-space: nowrap; }
 .mapbox { height: calc(100vh - 100px); position: relative; }
 .mappanel { position: absolute; top: 10px; left: 10px; z-index: 5; width: min(440px, calc(100% - 64px)); max-height: calc(100% - 20px); overflow: auto; padding: 8px 10px; }
 .mp-row { display: flex; gap: 6px; align-items: center; }
+.mp-row + .mp-row { margin-top: 4px; }
 .mp-row select { flex: 1 1 auto; min-width: 0; padding: 6px 8px; font-size: .9rem; margin: 0; }
 .mp-seg { flex: 0 0 auto; }
 .mp-seg button { padding: 5px 9px; font-size: .82rem; }

@@ -1,4 +1,4 @@
-import { ID_CONDITIONS_DATE, FIRE_PERIODS } from './idSnapshot';
+import { ID_CONDITIONS_DATE, FIRE_PERIODS, MATURE_FIRE_YEARS } from './idSnapshot';
 import type { Classes, BreakMode } from './breaks';
 import { benchmarkClasses, divergingClasses, countClasses } from './breaks';
 /** Unit shading shared by every map: what each metric means, its color ramp and how to print it. */
@@ -45,11 +45,12 @@ const num = (v: number) => (v >= 10 ? String(Math.round(v)) : v >= 1 ? String(Nu
 const pctOf = (v: number) => `${num(v)}%`;
 export const fmtNum = num;
 
-export type Metric = 'idDrought' | 'idTrailheads' | 'idFireRecent' | 'idRemote' | 'idRemoteHigh' | 'public' | 'huntable' | 'success' | 'pressure' | 'ctlOdds' | 'ctlFill' | 'ctlSuccess' | 'objBull' | 'objCow' | 'ctlQuality' | 'ctlPressure' | 'ctlPoints' | 'ctlCreep' | 'genTrophy' | 'ctlTrophy';
+export type Metric = 'idDrought' | 'idTrailheads' | 'idFireRecent' | 'idFireMaturePct' | 'idRemote' | 'idRemoteHigh' | 'public' | 'huntable' | 'success' | 'pressure' | 'ctlOdds' | 'ctlFill' | 'ctlSuccess' | 'objBull' | 'objCow' | 'ctlQuality' | 'ctlPressure' | 'ctlPoints' | 'ctlCreep' | 'genTrophy' | 'ctlTrophy';
   export const METRICS: Record<Metric, MetricDef> = {
   idDrought: { label: 'Unit in Moderate or Worse Drought (%)', kind:'land', field:()=> 'idDrought', ramp: ORANGE, fmt:v=>`${fmtNum(v)}%`, none:'Not measured', note:`Unit area in D1 or worse on ${ID_CONDITIONS_DATE}. U.S. Drought Monitor; conditions change. Not a forecast of herd or hunting outcomes.` },
   idTrailheads: { label: 'Mapped Agency Access Sites', kind:'land', field:()=> 'idTrailheads', ramp: ORANGE, fmt:fmtNum, none:'Not measured', note:'Forest Service trailheads and BLM trailheads, staging areas and access points in the unit, November 2026 snapshot. Incomplete, may be closed or duplicated; not hunter pressure or proof of access.' },
-  idFireRecent: { label: `Mapped Wildfire Perimeters ${FIRE_PERIODS.recent} (acres)`, kind:'land', field:()=> 'idFireRecent', ramp: ORANGE, fmt:fmtNum, none:'Not measured', note:`Acres in mapped ${FIRE_PERIODS.recent} wildfire perimeters, all land. Perimeters may contain unburned and private ground, inventory is incomplete, and the measure does not establish forage or access. Overlap counts once.` },
+  idFireRecent: { label: 'Wildfire 1–3 years ago (acres)', kind:'land', field:()=> 'idFireRecent', ramp: ORANGE, fmt:fmtNum, none:'Not measured', note:`Acres in mapped ${FIRE_PERIODS.recent} wildfire perimeters, all land. Perimeters may contain unburned and private ground, inventory is incomplete, and the measure does not establish forage or access. Overlap counts once.` },
+  idFireMaturePct: { label: 'Wildfire 3–8 years ago (% of unit)', kind:'land', field:()=> 'idFireMaturePct', ramp: ORANGE, fmt:v=>`${Number(v.toFixed(v<1?2:1))}%`, none:'Not measured', note:`Share of the entire Idaho unit within mapped ${MATURE_FIRE_YEARS} wildfire perimeters. Overlaps count once. Perimeters can contain unburned and private ground, and the inventory is incomplete. Darker orange means a larger share.` },
   idRemote: { label: 'Remote Public Land (sq mi)', kind: 'land', field: () => 'idRemote', ramp: GREEN, fmt: v => fmtNum(v / 640), none: 'Not measured', note: 'Estimated public land over one mile from mapped roads and motorized trails. Route coverage is incomplete, and routes can be closed or private. Not proof of legal access or hunting pressure; Sources downloaded November 2026; source vintages vary.' },
   idRemoteHigh: { label: 'Remote Public Land Above 9,000 ft (sq mi)', kind: 'land', field: () => 'idRemoteHigh', ramp: GREEN, fmt: v => fmtNum(v / 640), none: 'Not measured', note: 'Estimated overlapping public land above 9,000 feet and over one mile from mapped roads and motorized trails. Route coverage is incomplete; not proof of legal access or hunter pressure. Sources downloaded November 2026; source vintages vary.' },
  genTrophy: {label:'Trophy Score (General Hunts)',kind:'general',bySpecies:true,ramp:GREEN,fmt:num,none:'No eligible hunt',field:sp=>`genTrophy${SPK(sp)}`,labels:['Standard','Good','Excellent','Elite'],note:'Highest eligible general-hunt tier for this unit. Geographic associations can cover a small part of a unit and do not locate individual records; a Standard unit is not evidence of low trophy potential.'},
@@ -164,14 +165,15 @@ export const FIXED_SCALES = {
   odds: [0.02, 0.05, 0.1, 0.15, 0.3, 0.5, 0.8],
   fill: [0.05, 0.1, 0.2, 0.3, 0.45, 0.6],
   land: [25, 40, 50, 60, 75, 90],
+  burnShare: [0.5, 1, 3, 7, 15],
   // elk population objectives: 0 below, 1 within, 2 above (no deep red / deep green: three plain categories)
   objective: [0.5, 1.5],
 } as const;
 export type FixedScale = keyof typeof FIXED_SCALES;
-const FIXED_IDX: Record<FixedScale, number[]> = { odds: [0, 1, 2, 3, 4, 5, 6, 7], fill: [0, 1, 2, 3, 4, 5, 6], land: [0, 1, 2, 3, 4, 5, 6], objective: [1, 4, 6] };
+const FIXED_IDX: Record<FixedScale, number[]> = { odds: [0, 1, 2, 3, 4, 5, 6, 7], fill: [0, 1, 2, 3, 4, 5, 6], land: [0, 1, 2, 3, 4, 5, 6], objective: [1, 4, 6], burnShare: [0, 1, 2, 3, 4, 5] };
 export const fixedScale = (field: string): FixedScale | null =>
-  /^obj/i.test(field) ? 'objective' : /Odds/.test(field) ? 'odds' : /^ctlFill/.test(field) ? 'fill' : /^(publicPct|huntablePct)$/.test(field) ? 'land' : null;
-export const fixedClasses = (values: number[], scale: FixedScale) => benchmarkClasses(values, [...FIXED_SCALES[scale]], FIXED_IDX[scale], scale === 'odds' ? RYG8 : undefined);
+  field === 'idFireMaturePct' ? 'burnShare' : /^obj/i.test(field) ? 'objective' : /Odds/.test(field) ? 'odds' : /^ctlFill/.test(field) ? 'fill' : /^(publicPct|huntablePct)$/.test(field) ? 'land' : null;
+export const fixedClasses = (values: number[], scale: FixedScale) => benchmarkClasses(values, [...FIXED_SCALES[scale]], FIXED_IDX[scale], scale === 'odds' ? RYG8 : scale === 'burnShare' ? ORANGE : undefined);
 export const OBJECTIVE_LABELS = OBJECTIVE_LABELS_C;
 
 /** Integer point bands, retaining the hunter's points as yellow even near zero. */
