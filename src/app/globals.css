@@ -810,3 +810,6 @@ html[data-finder-busy] .f-list, html[data-finder-busy] .f-map { opacity: .55; tr
 .explore-summary { display: list-item; width: fit-content; cursor: pointer; color: #fff; background: #b8460b; border-radius: 7px; padding: 10px 14px; }
 .explore-summary:hover { background: #9e3b08; }
 .explore-summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.map-control-group > summary { padding: 10px 0; cursor: pointer; font-weight: 700; }
+.map-control-group > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.map-control-group + .map-control-group { border-top: 1px solid var(--line); }
