@@ -20,7 +20,7 @@ export function RoadTerrainLayer({map,state,area,corners,enabled}:{
   if(!map||!enabled||!hasRoadTerrain(state,area))return;
   const id=roadTerrainLayerId(area);
   const before=map.getStyle()?.layers.find(layer=>layer.id.startsWith('road-confidence-')||layer.id==='overview-stations')?.id??'units-line';
-  map.addSource(id,{type:'image',url:`/road-terrain/${state.toLowerCase()}/${encodeURIComponent(area)}.png`,
+  map.addSource(id,{type:'image',url:`/road-terrain/${state.toLowerCase()}/${encodeURIComponent(area)}.png?v=2`,
    coordinates:corners as [[number,number],[number,number],[number,number],[number,number]]});
   map.addLayer({id,type:'raster',source:id,paint:{'raster-resampling':'nearest','raster-fade-duration':0}},map.getLayer(before)?before:undefined);
   return ()=>{
@@ -33,7 +33,7 @@ export function RoadTerrainLayer({map,state,area,corners,enabled}:{
 
 export function RoadTerrainKey({partial=false}:{partial?:boolean}) {
  return <p className="small" style={{margin:'6px 0'}}>
-  <span aria-hidden="true" style={{color:'#ffaa34',fontWeight:700}}>▨</span>{' '}
-  Within 1 mile of a verified or unverified road{partial?' · road pilot areas only':''}
+  <span aria-hidden="true" style={{color:'#ffaa34',fontWeight:700}}>■</span>{' '}
+  Potentially remote · more than 1 mile from verified roads{partial?' · road pilot areas only':''}
  </p>;
 }
