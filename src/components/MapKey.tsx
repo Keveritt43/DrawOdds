@@ -14,9 +14,8 @@ export interface KeyItem { color: string; label: string; line?: boolean; dashed?
 export interface Ramp { classes: Classes | undefined; colors: string[]; fmt: (v: number) => string; none: string; missing: number; unit: string; /** categories instead of ranges (elk objectives) */ labels?: string[] }
 
 /**
- * The key every shaded map carries: optional filters (animal, hunt type), a "Shade" picker that is always there,
- * the legend for what's shown right now (a color ramp, or swatches), and - folded away - class counts, the note
- * and the basemap switch.
+ * The map controls start expanded and can fold away while keeping the active map selections.
+ * The key has its own disclosure for class counts, the note and the basemap switch.
  */
 export function MapKey({
   filters, value, options, onChange, ramp, items = [], extraItems = [], note, kind, onKind, err, layers, folded = false,
@@ -70,7 +69,8 @@ export function MapKey({
   );
 
   return (
-    <div className={`card mappanel${open ? ' open' : ''}`}>
+    <details className={`card mappanel${open ? ' open' : ''}`} open>
+      <summary>Map controls</summary>
       {filters && <div className="mk-filters">{filters}</div>}
       <div className="mp-row">
         <label className="mk-lab" htmlFor={categoryId}>Category</label>
@@ -129,7 +129,7 @@ export function MapKey({
         </div>
       )}
       {err && <p className="small" style={{ color: 'var(--bad)', margin: '6px 0 0' }}>{err}</p>}
-    </div>
+    </details>
   );
 }
 

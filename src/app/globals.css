@@ -228,6 +228,10 @@ table.results .num { text-align: right; white-space: nowrap; }
 /* ---------- maps elsewhere ---------- */
 .mapbox { height: calc(100vh - 100px); position: relative; }
 .mappanel { position: absolute; top: 10px; left: 10px; z-index: 5; width: min(440px, calc(100% - 64px)); max-height: calc(100% - 20px); overflow: auto; padding: 8px 10px; }
+details.mappanel:not([open]) { width: max-content; }
+.mappanel > summary { cursor: pointer; font-weight: 700; padding-block: 3px; }
+.mappanel[open] > summary { margin-bottom: 6px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+.mappanel > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .mp-row { display: flex; gap: 6px; align-items: center; }
 .mp-row + .mp-row { margin-top: 4px; }
 .mp-row select { flex: 1 1 auto; min-width: 0; padding: 6px 8px; font-size: .9rem; margin: 0; }
