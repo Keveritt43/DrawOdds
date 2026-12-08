@@ -113,11 +113,15 @@ const SCALE_NOTE: Record<string, string> = { odds: ' Fixed scale: under 2%, 2-5,
 
 /** `bare`: just the unit on the map (unit pages), no shading or key. `unitSet`: Montana's deer/elk and antelope
  *  districts are different ground stored side by side ("261" and "A320"); draw only the set the page is about. */
-export function UnitMap({ nr, focus, focusUnits, returnHunt, height = '100%', savedUnits = [], signedIn = false, draw = 'DEP', bare = false, migrations = [], coPointsKey = '', unitSet, onMapReady, exploring = false, wySpeciesPrefix, isolateBoundary = false }: { isolateBoundary?: boolean; wySpeciesPrefix?: 'A'|'D'|'E'; coPointsKey?: string; nr: boolean; focus?: string; focusUnits?: string[]; returnHunt?: string | null; height?: string; savedUnits?: string[]; signedIn?: boolean; draw?: 'DEP' | 'MSG'; bare?: boolean; migrations?: StudyLite[]; unitSet?: 'deer-elk' | 'antelope'; onMapReady?: (map:MlMap|null)=>void; exploring?:boolean }) {
+export function UnitMap({ nr, focus, focusUnits, returnHunt, height = '100%', savedUnits = [], signedIn = false, draw = 'DEP', bare = false, migrations = [], coPointsKey = '', unitSet, onMapReady, exploring = false, wySpeciesPrefix, isolateBoundary = false, terrainSearch }: { terrainSearch?: string; isolateBoundary?: boolean; wySpeciesPrefix?: 'A'|'D'|'E'; coPointsKey?: string; nr: boolean; focus?: string; focusUnits?: string[]; returnHunt?: string | null; height?: string; savedUnits?: string[]; signedIn?: boolean; draw?: 'DEP' | 'MSG'; bare?: boolean; migrations?: StudyLite[]; unitSet?: 'deer-elk' | 'antelope'; onMapReady?: (map:MlMap|null)=>void; exploring?:boolean }) {
   const focusKey = (focusUnits ?? []).join(',');
   const [mapObj, setMapObj] = useState<MlMap | null>(null);
   useEffect(()=>{onMapReady?.(mapObj);return ()=>onMapReady?.(null);},[mapObj,onMapReady]);
   const st = useStateConfig();
+  const detailsHref = (name: string) => {
+    const unit = '/units/'+encodeURIComponent(unitKey(st.code,name));
+    return terrainSearch ? unit+'?'+terrainSearch+'#terrain-overlap' : unit;
+  };
   const msg = draw === "MSG" && (st.code === "ID" || st.code === "WA");
   const el = useRef<HTMLDivElement>(null);
   const map = useRef<MlMap | null>(null);
@@ -381,7 +385,7 @@ export function UnitMap({ nr, focus, focusUnits, returnHunt, height = '100%', sa
         if (m.getLayer('units-zone')) m.setLayoutProperty('units-zone','visibility',exploring ? 'none' : 'visible');
         return;
       }
-      if (noShade) {
+      if (noShade || exploring) {
         m.setPaintProperty('units-fill', 'fill-opacity', 0);
         return;
       }
@@ -510,7 +514,7 @@ export function UnitMap({ nr, focus, focusUnits, returnHunt, height = '100%', sa
           kind={kind}
           onKind={setKind}
           err={err}
-          layers={<><LandToggles map={mapObj} before="units-line" />{st.code === 'ID' && <IdahoStateConditions map={mapObj} />}</>}
+          layers={<><LandToggles map={mapObj} before="units-line" />{st.code === 'ID' && !terrainSearch && <IdahoStateConditions map={mapObj} />}</>}
           folded={!!sel && sel.name !== focus}
         />
       )}
@@ -522,7 +526,7 @@ export function UnitMap({ nr, focus, focusUnits, returnHunt, height = '100%', sa
             <Link className="btn primary" href={`/hunts?zone=${encodeURIComponent(zoneSel)}&species=ELK`}>Elk Hunts Here</Link>
             <Link className="btn" href={`/migration?zone=${encodeURIComponent(zoneSel)}`}>Migrations</Link>
           </div>
-          <p className="small" style={{ margin: 0 }}>Units: {(ELK_ZONES[zoneSel] ?? []).map((u, i) => <span key={u}>{i ? ', ' : ''}<Link href={`/units/${encodeURIComponent(u)}`}>{u}</Link></span>)}</p>
+          <p className="small" style={{ margin: 0 }}>Units: {(ELK_ZONES[zoneSel] ?? []).map((u, i) => <span key={u}>{i ? ', ' : ''}<Link href={detailsHref(u)}>{u}</Link></span>)}</p>
           <p className="small muted" style={{ margin: '6px 0 0' }}>Shading is still by unit. Switch Outline back to Units to tap a unit.</p>
         </div>
       )}
@@ -535,7 +539,7 @@ export function UnitMap({ nr, focus, focusUnits, returnHunt, height = '100%', sa
             <div style={{ display: 'flex', gap: 8, margin: '8px 0 4px' }}>
               <Link
                 className="btn primary"
-                href={st.code === 'ID' && returnHunt ? idahoUnitResearchHref(sel.name,returnHunt) : `/units/${encodeURIComponent(unitKey(st.code, sel.name))}`}
+                href={st.code === 'ID' && returnHunt ? idahoUnitResearchHref(sel.name,returnHunt) : detailsHref(sel.name)}
               >
                 {ut ? 'Boundary Details' : 'Unit Details'}
               </Link>
@@ -645,7 +649,7 @@ export function UnitMap({ nr, focus, focusUnits, returnHunt, height = '100%', sa
           )}
           {sel.name !== focus && (
             <div style={{ display: 'flex', gap: 8, marginTop: 8 }}>
-              <Link className="btn primary" href={`/units/${encodeURIComponent(unitKey(st.code,sel.name))}`}>Unit Details</Link>
+              <Link className="btn primary" href={detailsHref(sel.name)}>Unit Details</Link>
               <Link className="btn" href={st.code === 'ID' ? `/hunts?unit=${encodeURIComponent(sel.name)}` : `/hunts?states=${st.code}&unit=${st.code}:${encodeURIComponent(sel.name)}`}>Hunts Here</Link>
             </div>
           )}

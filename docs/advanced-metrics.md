@@ -50,3 +50,7 @@ The pilot now shows designated USFS trailheads and BLM trailheads, staging areas
 ## Idaho visual conditions layers (November 2026)
 
 The single-unit explorer visualizes 2010–2026 mapped fire age, November 17 drought categories, a live external NOAA modeled snow-water layer and the nearby dated SNOTEL point, plus charts of fire-area share, April snow relative to its station median and past drought snapshots. Fire age is not a productivity rating. See the data dictionary and `idaho-visual-validation.md` for source, scale, coverage and overlay limitations.
+
+### Statewide terrain overview
+
+The statewide terrain map uses reduced-resolution mosaics of the published unit wildfire and terrain snapshots, with the available drought polygons and snow stations combined by state. The overview assets record their own snapshot dates. Open a unit for its finer terrain data and local access layers. After rebuilding unit snapshots, run `python scripts/build-state-terrain-overviews.py` with Pillow and Shapely to rebuild the statewide packages. Saved map views store a named selection of terrain and weather layers for one state in the user's existing account preferences.

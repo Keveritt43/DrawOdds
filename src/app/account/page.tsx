@@ -24,6 +24,8 @@ import type { PointOdds } from '@/lib/coHunt';
 import { seasonsSummary } from '@/lib/tagSeasons';
 import { doSignOut } from '@/app/actions';
 import { HuntingPreferences } from '@/components/HuntingPreferences';
+import { AccountMapViews } from '@/components/SavedMapViews';
+import { readSavedMapViews } from '@/lib/savedMapViews';
 import { AccountPresets } from '@/components/AccountPresets';
 import { Star } from '@/components/Star';
 import { MyApplications } from '@/components/MyApplications';
@@ -34,6 +36,7 @@ export const metadata = { title: 'Account' };
 export default async function Account() {
   const [session, {residency}, {store}, fav] = await Promise.all([auth(),getResidency(undefined,'ID'),getPointsStore(),getFavorites()]);
   const colorado=readState(store,'CO'), wyoming=readState(store,'WY'), montana=readMtPoints(store), utah=readUtPoints(store), washington=readWaPoints(store), newMexico=readNmSettings(store), oregon=readOrPoints(store), nevada=readNvPoints(store), arizona=readAzPoints(store), presets=readPresets(store);
+  const mapViews = session?.user?.id ? readSavedMapViews(store) : [];
   const savedRefs=[...fav.units].map(parseUnitKey);
   const [units,hunts,apps]=await Promise.all([
     savedRefs.length?db.unit.findMany({where:{OR:savedRefs},select:{state:true,name:true,elkZone:true,publicPct:true}}):[],
@@ -51,7 +54,7 @@ export default async function Account() {
     </nav>
     <HuntingPreferences idaho={residency} colorado={colorado} wyoming={wyoming} montana={enabledStates().some(s=>s.code==='MT')?montana:undefined} utah={enabledStates().some(s=>s.code==='UT')?utah:undefined} washington={enabledStates().some(s=>s.code==='WA')?washington:undefined} newMexico={enabledStates().some(s=>s.code==='NM')?newMexico:undefined} oregon={enabledStates().some(s=>s.code==='OR')?oregon:undefined} nevada={enabledStates().some(s=>s.code==='NV')?nevada:undefined} arizona={enabledStates().some(s=>s.code==='AZ')?arizona:undefined} openState={(await getState()).code}/>
     <section id="saved-items">
-      <h2>Saved Filters, Units &amp; Hunts</h2>
+      <h2>Saved Filters, Map Views, Units &amp; Hunts</h2>
       <p className="small muted">Organized by state. A search spanning both states appears under each state.</p>
       {enabledStates().map(state=>{
         const stateUnits=units.filter(u=>u.state===state.code).sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
@@ -68,6 +71,8 @@ export default async function Account() {
           <p className="small"><Link href={'/hunts?states='+state.code}>Find {state.name} Hunts</Link> · <a href={'/api/state?code='+state.code+'&next=%2Fmap'}>{state.name} Unit Map</a></p>
           <h3>Saved Filters</h3>
           <AccountPresets state={state.code} owner={fav.userId} initial={presets}/>
+          <h3 id={'map-views-'+state.code.toLowerCase()}>Saved Map Views</h3>
+          <AccountMapViews state={state.code} owner={session?.user?.id ?? null} initial={mapViews.filter(view=>view.state===state.code)}/>
           <h3>Favorite Units</h3>
           {!stateUnits.length&&<p className="small muted">No favorite units yet. Tap the ☆ on a unit page or map.</p>}
           <div className="account-unit-list">{stateUnits.map(u=>{
