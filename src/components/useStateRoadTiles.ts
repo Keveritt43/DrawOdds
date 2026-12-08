@@ -1,0 +1,116 @@
+'use client';
+
+import {useEffect, useState} from 'react';
+import type {Feature, FeatureCollection, GeoJsonProperties, Geometry} from 'geojson';
+import type {GeoJSONSource, Map as MlMap} from 'maplibre-gl';
+
+type State = 'ID' | 'MT' | 'WA';
+type Manifest = {tiles:string[]; tileScale:number; sources:Record<string,string>};
+type Road = Feature<Geometry, GeoJsonProperties>;
+type RoadCollection = FeatureCollection<Geometry, GeoJsonProperties>;
+const empty: RoadCollection = {type:'FeatureCollection', features:[]};
+
+// Fetch and decode only tiles covering the displayed approach. Keep a bounded
+// cache so moving between neighboring units does not load a statewide inventory.
+const manifestCache = new Map<State,Promise<Manifest>>();
+const tileCache = new Map<string,Promise<Road[]>>();
+const MAX_CACHED_TILES = 32;
+
+async function requireResponse(url:string) {
+ const response=await fetch(url);
+ if(!response.ok)throw Error(`Road data HTTP ${response.status}`);
+ return response;
+}
+
+function getManifest(state:State) {
+ let request=manifestCache.get(state);
+ if(!request){
+  request=requireResponse(`/access-road-tiles/${state.toLowerCase()}/index.json`)
+   .then(response=>response.json() as Promise<Manifest>)
+   .catch(error=>{manifestCache.delete(state);throw error;});
+  manifestCache.set(state,request);
+ }
+ return request;
+}
+
+function getTile(state:State,key:string) {
+ const url=`/access-road-tiles/${state.toLowerCase()}/${key}.json.gz`;
+ let request=tileCache.get(url);
+ if(request){tileCache.delete(url);tileCache.set(url,request);return request;}
+ request=requireResponse(url).then(async response=>{
+  if(!response.body)throw Error('Empty road tile');
+  const stream=response.body.pipeThrough(new DecompressionStream('gzip'));
+  return await new Response(stream).json() as Road[];
+ }).catch(error=>{tileCache.delete(url);throw error;});
+ tileCache.set(url,request);
+ if(tileCache.size>MAX_CACHED_TILES){
+  const oldest=tileCache.keys().next().value;
+  if(oldest)tileCache.delete(oldest);
+ }
+ return request;
+}
+
+function visibleKeys(map:MlMap,{tiles,tileScale}:Manifest) {
+ if(map.getZoom()<7.5)return [];
+ const bounds=map.getBounds();
+ const available=new Set(tiles);
+ const west=Math.floor(bounds.getWest()*tileScale),east=Math.floor(bounds.getEast()*tileScale);
+ const south=Math.floor(bounds.getSouth()*tileScale),north=Math.floor(bounds.getNorth()*tileScale);
+ const keys=[];
+ for(let x=west;x<=east;x++)for(let y=south;y<=north;y++){
+  const key=`${x}_${y}`;
+  if(available.has(key))keys.push(key);
+ }
+ return keys;
+}
+
+export function useStateRoadTiles(map:MlMap|null,state:State, source:string, enabled:boolean, localUrl?:string) {
+ const [notice,setNotice]=useState('');
+ const [sources,setSources]=useState<Record<string,string>>({});
+
+ useEffect(()=>{
+  if(!map||!enabled)return;
+  let canceled=false, revision=0, currentKey:string|undefined;
+  const local=localUrl
+   ? requireResponse(localUrl).then(async response=>{
+      const collection=await response.json() as RoadCollection;
+      if(!canceled)(map.getSource(source) as GeoJSONSource|undefined)?.setData(collection);
+      return collection;
+     })
+   : Promise.resolve(empty);
+  const refresh=async()=>{
+   const token=++revision;
+   try{
+    const [manifest,localRecords]=await Promise.all([getManifest(state),local]);
+    if(canceled||token!==revision)return;
+    setSources(manifest.sources);
+    const keys=visibleKeys(map,manifest);
+    const nextKey=keys.join(',');
+    const target=map.getSource(source) as GeoJSONSource|undefined;
+    if(!target)return;
+    if(nextKey===currentKey)return;
+    if(!keys.length){
+     target.setData(localRecords);currentKey=nextKey;
+     setNotice(map.getZoom()<7.5?'Zoom in to see roads and trails.':'');
+     return;
+    }
+    const shards=await Promise.all(keys.map(key=>getTile(state,key)));
+    if(canceled||token!==revision)return;
+    const records=new Map<string,Road>();
+    for(const shard of shards)for(const road of shard){
+     const {kind,source_id}=road.properties??{};
+     records.set(`${kind}:${source_id}`,road);
+    }
+    target.setData({type:'FeatureCollection',features:[...records.values(),...localRecords.features]});
+    currentKey=nextKey;
+    setNotice('');
+   }catch{
+    if(!canceled&&token===revision)setNotice('Road layers could not be loaded. Pan or zoom to retry.');
+   }
+  };
+  map.on('moveend',refresh);
+  void refresh();
+  return()=>{canceled=true;map.off('moveend',refresh);};
+ },[map,state,source,enabled,localUrl]);
+ return {notice,sources};
+}

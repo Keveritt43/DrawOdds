@@ -11,7 +11,7 @@ export function WashingtonUnitExplorerMap({unit,nr,savedUnits,signedIn}:{unit:st
  const grid=(grids as Record<string,ExplorerGrid>)[unit];
  return <StateProvider code="WA">
   {grid?<IdahoOverlapExplorer unit={unit} state="WA" gridOverride={grid} sharedMap={map} open={open} onOpenChange={setOpen}/>:<p className="small muted">Terrain and wildfire layers are not yet available for this unit.</p>}
-  {['328','329','334','340'].includes(unit)&&<WashingtonAccessRoutes map={map} unit={unit} open={open}/>}
+  <WashingtonAccessRoutes map={map} unit={unit} open={open}/>
   <div className="card" style={{padding:0,overflow:'hidden',minHeight:480}}><UnitMap nr={nr} focus={unit} savedUnits={savedUnits} signedIn={signedIn} height="480px" bare isolateBoundary onMapReady={setMap} exploring={open}/></div>
  </StateProvider>;
 }

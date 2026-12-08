@@ -11,7 +11,7 @@ export const roadClasses = [
 ];
 
 const stateRoads = ['itd_highway','wsdot_state_1','wsdot_state_2','wsdot_state_3','wsdot_state_4','mdt_0','mdt_1','mdt_2'];
-const localRoads = ['itd_road','county_road','county_private','county','wsdot','wa_county_public'];
+const localRoads = ['itd_road','county_road','county_private','county','wsdot','wa_county_public','mt_private'];
 const otherRoads = ['usgs_road','usgs_interstate','usgs_us_highway','usgs_state_highway','dnr','mt_road','dnrc_road'];
 
 const roadSources = [
@@ -22,7 +22,7 @@ const roadSources = [
  {label: 'Other road inventories', kinds: otherRoads},
 ];
 const privateRoad = ['any',
- ['in',['get','kind'],['literal',['county_private']]],
+ ['in',['get','kind'],['literal',['county_private','mt_private']]],
  ['==',['downcase',['to-string',['get','OWNEDBY']]],'private'],
  ['==',['downcase',['to-string',['get','local_roadclass']]],'private road'],
  ['==',['downcase',['to-string',['get','local_roadclass']]],'private driveway'],
@@ -51,7 +51,7 @@ const idLocal = ['any',
  ]],
 ];
 export const waClosedRoad: FilterSpecification = ['all',
- ['==',['get','kind'],'dnr'],
+ ['in',['get','kind'],['literal',['dnr','dnr_closure']]],
  ['==',['get','ROAD_STATUS_LBL'],'Closed'],
  ['!=',['get','ROAD_PUBLIC_ACCESS_LBL'],'Year-Round'],
 ];
