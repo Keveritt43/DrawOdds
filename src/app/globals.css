@@ -818,3 +818,19 @@ html[data-finder-busy] .f-list, html[data-finder-busy] .f-map { opacity: .55; tr
 .map-control-group > summary { padding: 10px 0; cursor: pointer; font-weight: 700; }
 .map-control-group > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .map-control-group + .map-control-group { border-top: 1px solid var(--line); }
+
+.wa-access-marker {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #154e40;
+  color: #fff;
+  font-weight: 800;
+  font-size: 18px;
+  cursor: pointer;
+  box-shadow: 0 1px 4px #000a;
+}
+.wa-access-marker:focus-visible { outline: 3px solid #65d9ff; outline-offset: 2px; }
