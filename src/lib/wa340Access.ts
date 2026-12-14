@@ -12,6 +12,9 @@ export const wa340AccessPoints = [
  {name:'Taneum Sno-Park', coordinates:[-120.8538332,47.10533159] as [number,number],
   type:'Parking', agency:'Washington State Parks', url:'https://parks.wa.gov/find-sno-parks/taneum-sno-park',
   detail:'State Parks lists 25 parking spaces and a seasonal closure advisory. Check the agency page before using this approach.'},
+ {name:'Manastash Sno-Park', coordinates:[-120.7879955,46.95948845] as [number,number],
+  type:'Parking', agency:'Washington State Parks', url:'https://parks.wa.gov/find-sno-parks/manastash-sno-park',
+  detail:'State Parks lists 15 roadside parking spaces on the county right-of-way. Check current Sno-Park permit requirements and seasonal access.'},
 ];
 
 const localDate = new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',month:'numeric',day:'numeric'});
