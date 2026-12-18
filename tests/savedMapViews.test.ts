@@ -26,13 +26,14 @@ test('map views are state-scoped, named, and keep the settings from the explorer
 test('editing retains view identity, rejects a stale update and removes only the chosen view', () => {
  const a = changeSavedMapViews([],parseMapViewChange({action:'create',state:'ID',name:'Roadless',settings},first)!);
  assert.ok(a.views);
- const edit = parseMapViewChange({action:'update',id:first,version:1,state:'ID',name:'Fire and slope',settings},second)!;
+ const edit = parseMapViewChange({action:'update',id:first,version:1,state:'ID',name:'Fire and slope',settings},second);
+ assert.equal(edit?.action,'update');
  const b = changeSavedMapViews(a.views,edit);
  assert.ok(b.views&&b.saved);
  assert.equal(b.saved.id,first);
  assert.equal(b.saved.version,2);
  assert.ok(changeSavedMapViews(b.views,edit).error);
- assert.ok(changeSavedMapViews(b.views,{...edit,state:'CO'}).error);
+ assert.equal(changeSavedMapViews(b.views,{...edit,version:2,state:'CO'}).error,'A saved view belongs to one state.');
  assert.deepEqual(changeSavedMapViews(b.views,{action:'delete',id:first,version:2}).views,[]);
 });
 
