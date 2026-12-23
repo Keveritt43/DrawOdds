@@ -1,9 +1,11 @@
 import {readFileSync, readdirSync, writeFileSync} from 'node:fs';
 import {createRequire} from 'node:module';
+import type {StateCode} from '../src/lib/states';
 import {filterSet} from '../src/components/RoadConfidence';
 
-const state=process.argv[2];
-if(state!=='ID'&&state!=='MT'&&state!=='WA')throw new Error('Expected ID, MT or WA');
+const STATE_CODES:StateCode[]=['ID','MT','WA','CO','WY','UT','NM','OR','NV','AZ'];
+const state=process.argv[2] as StateCode;
+if(!STATE_CODES.includes(state))throw new Error('Expected one of '+STATE_CODES.join(', '));
 const requireFromMapLibre=createRequire(require.resolve('maplibre-gl'));
 const {featureFilter}=requireFromMapLibre('@maplibre/maplibre-gl-style-spec');
 const filters=filterSet(state).map(expression=>featureFilter(expression));

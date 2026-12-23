@@ -1,0 +1,45 @@
+import assert from 'node:assert/strict';
+import { readdirSync, readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { test } from 'node:test';
+import { gunzipSync } from 'node:zlib';
+import { filterSet, roadClasses } from '../src/components/RoadConfidence';
+import type { StateCode } from '../src/lib/states';
+
+const requireFromMapLibre = createRequire(require.resolve('maplibre-gl'));
+const { featureFilter } = requireFromMapLibre('@maplibre/maplibre-gl-style-spec');
+const root = 'public/access-road-tiles';
+const states = readdirSync(root).map(name => name.toUpperCase() as StateCode);
+const classify = (state: StateCode) => {
+ const filters = filterSet(state).map(filter => featureFilter(filter));
+ return (properties: Record<string, unknown>) =>
+  filters.flatMap((filter, i) => filter.filter({ zoom: 12 }, { type: 2, properties }) ? [i] : []);
+};
+
+test('every road matches one access class at most, and each state has a filter per class', () => {
+ for (const state of states) {
+  const match = classify(state);
+  assert.equal(filterSet(state).length, roadClasses.length, state);
+  assert.deepEqual(match({ kind: 'usgs_highway' }), [0], state);
+  assert.deepEqual(match({ kind: 'usgs_road' }), [1], state);
+  assert.deepEqual(match({ kind: 'usgs_private' }), [2], state);
+  assert.deepEqual(match({ kind: 'usgs_county' }), [3], state);
+ }
+});
+
+test('stored access classes agree with the map filters in every state', () => {
+ for (const state of states) {
+  const match = classify(state);
+  const { tiles, counts } = JSON.parse(readFileSync(`${root}/${state.toLowerCase()}/index.json`, 'utf8'));
+  for (const kind of ['usgs_highway', 'usgs_county', 'usgs_private', 'usgs_road'])
+   assert.ok(counts[kind] > 500, `${state} ${kind}`);
+  for (const key of tiles.filter((_: string, i: number) => i % 40 === 0)) {
+   const roads = JSON.parse(gunzipSync(readFileSync(`${root}/${state.toLowerCase()}/${key}.json.gz`)).toString());
+   for (const { properties } of roads) {
+    if (properties.kind === 'usgs_trail') continue;
+    assert.deepEqual(match(properties), properties.accessClass < 0 ? [] : [properties.accessClass],
+     `${state} ${properties.kind}:${properties.source_id}`);
+   }
+  }
+ }
+});

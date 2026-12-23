@@ -18,9 +18,9 @@ if len(sys.argv) < 3:
     raise SystemExit('Usage: nm-terrain-pilot.py <cached-mt-gis-directory> <area key> [area key ...]')
 inputs = pathlib.Path(sys.argv[1])
 root = pathlib.Path('out/nm-terrain-pilot'); root.mkdir(parents=True, exist_ok=True)
-manifest={name:hashlib.sha256(path.read_bytes()).hexdigest() for name,path in [('nm-gis-5070.json',inputs/'nm-gis-5070.json'),('gmu-areas-5070.json',pathlib.Path('data/nm/source/gmu-areas-5070.json')),('transportation-2026-02.zip',pathlib.Path('out/nm-national-transport.zip'))]}
+manifest={name:hashlib.sha256(path.read_bytes()).hexdigest() for name,path in [('nm-gis-5070.json',inputs/'nm-gis-5070.json'),('gmu-areas-5070.json',pathlib.Path('data/nm/source/gmu-areas-5070.json')),('transportation-2026-02.zip',pathlib.Path('out/state-road-archives/New_Mexico.zip'))]}
 (root/'source-manifest.json').write_text(json.dumps(manifest,indent=2),encoding='utf8')
-road_archive=RoadArchive('out/nm-transport')
+road_archive=RoadArchive('out/state-road-archives/New_Mexico')
 session = requests.Session()
 elevation_semaphore=threading.Semaphore(1)
 to_wgs84=Transformer.from_crs(5070,4326,always_xy=True)

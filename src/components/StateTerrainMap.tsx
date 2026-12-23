@@ -146,7 +146,7 @@ export function StateTerrainMap(props: Parameters<typeof UnitMap>[0]) {
 
  const selected=(view.terrain.remote?1:0)|(view.terrain.high?2:0)|(view.terrain.steep?4:0);
  return <main>
-  <section className="wrap" style={{margin:'16px auto'}}>
+  <section className="wrap card" style={{margin:'16px auto',padding:20}}>
    <h1>{name} Terrain Map</h1>
    <p className="small muted">Open a unit for finer detail and local access layers.</p>
    <SavedMapViews key={code} state={code} enabled settings={view} onApply={setView}/>
@@ -177,7 +177,7 @@ export function StateTerrainMap(props: Parameters<typeof UnitMap>[0]) {
     </div>}
    </details>
    {view.terrain.remote&&hasRoadTerrain(code,'state')&&<RoadTerrainKey partial/>}
-   {(code==='ID'||code==='MT')&&<RegionalRoads state={code} map={ready?map:null} open/>}
+   {code!=='WA'&&<RegionalRoads state={code} map={ready?map:null} open/>}
    {code==='WA'&&<WashingtonAccessRoutes unit="state" map={ready?map:null} open/>}
    <details className="map-control-group"><summary>Map layer details and sources</summary>
     <p className="small muted">The statewide overview combines available agency unit snapshots at a coarser resolution. Fire records cover {snapshot.fireCoverage}. Terrain colors show public-managed cells. Data coverage and legal access vary. The <a href={snowServer}>NOAA snowpack layer</a> shows modeled water in snow.</p>

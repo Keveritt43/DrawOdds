@@ -2,9 +2,10 @@
 
 import {useEffect, useState} from 'react';
 import type {Feature, FeatureCollection, GeoJsonProperties, Geometry} from 'geojson';
+import type {StateCode} from '@/lib/states';
 import type {GeoJSONSource, Map as MlMap} from 'maplibre-gl';
 
-type State = 'ID' | 'MT' | 'WA';
+type State = StateCode;
 type Manifest = {tiles:string[]; tileScale:number; sources:Record<string,string>};
 type Road = Feature<Geometry, GeoJsonProperties>;
 type RoadCollection = FeatureCollection<Geometry, GeoJsonProperties>;

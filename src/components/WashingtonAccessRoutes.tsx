@@ -27,7 +27,7 @@ function naneumClosureActive(){
 }
 const source='wa-access-roads';
 const defaultSheet:Record<string,MapName>={'328':'naneum','329':'quilomene','334':'quilomene','340':'murray','342':'oakcreek','368':'ahtanum'};
-const label:Record<string,string>={county:'Kittitas County road record',county_private:'Kittitas County private road record',wsdot:'Washington transportation road record',dnr:'DNR road record',dnr_gate:'DNR gate or road barrier record',fs_road:'Forest Service motor vehicle map road',fs_trail:'Forest Service motor vehicle map trail',usgs_road:'USGS mapped road',usgs_trail:'USGS mapped trail',easement:'BLM access record',green_2022:'Historical DNR Green Dot record (2022)'};
+const label:Record<string,string>={county:'Kittitas County road record',county_private:'Kittitas County private road record',wsdot:'Washington transportation road record',dnr:'DNR road record',dnr_gate:'DNR gate or road barrier record',fs_road:'Forest Service motor vehicle map road',fs_trail:'Forest Service motor vehicle map trail',usgs_road:'USGS mapped road',usgs_highway:'Signed highway',usgs_county:'Numbered county road · likely public',usgs_private:'Private road on Census maps · not a legal ruling',usgs_trail:'USGS mapped trail',easement:'BLM access record',green_2022:'Historical DNR Green Dot record (2022)'};
 const txt=(v:unknown)=>typeof v==='string'||typeof v==='number'?String(v).trim():'';
 export function WashingtonAccessRoutes({map,unit,open}:{map:MapLibreMap|null;unit:string;open:boolean}) {
  const pilot=metadata[unit];

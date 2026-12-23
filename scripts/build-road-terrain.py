@@ -6,6 +6,7 @@ import json
 import math
 from pathlib import Path
 import sys
+import gzip
 
 sys.path.insert(0, str(Path("out/geodeps").resolve()))
 import numpy as np
@@ -17,13 +18,16 @@ from rasterio.transform import from_bounds, from_gcps
 from rasterio.warp import reproject, Resampling
 from scipy.ndimage import distance_transform_edt
 from shapely.geometry import box, shape
-from shapely.ops import transform
+import shapely
 from shapely.strtree import STRtree
 
 PILOTS = {
     "id": ("idaho", ["36","48","49","50","54"]),
     "wa": ("washington", ["328","329","334","340"]),
     "mt": ("montana", ["a620"]),
+    # No unit pilots: these use the statewide verified roads only.
+    "co": ("colorado", []), "wy": ("wyoming", []), "ut": ("utah", []), "nm": ("newmexico", []),
+    "or": ("oregon", []), "nv": ("nevada", []), "az": ("arizona", []),
 }
 INPUT = Path("out/road-terrain")
 OUTPUT = Path("public/road-terrain")
@@ -44,6 +48,20 @@ def save_shade(mask, file):
     pixels = np.full((*mask.shape,4), (255,170,52,0), dtype=np.uint8)
     pixels[:,:,3] = np.where(mask, 160, 0)
     Image.fromarray(pixels).save(file, optimize=True)
+
+def tile_roads(state):
+    """Verified roads plus numbered county roads, from the published road tiles.
+
+    County roads are only likely public, but leaving them out would shade land
+    beside an ordinary county road as potentially remote.
+    """
+    roads = {}
+    for tile in sorted(Path(f"public/access-road-tiles/{state}").glob("*.json.gz")):
+        for road in json.loads(gzip.decompress(tile.read_bytes())):
+            props = road["properties"]
+            if props["accessClass"] in (0, 3):
+                roads[props["kind"], props["source_id"]] = road["geometry"]
+    return [shape(geometry) for geometry in roads.values()]
 
 def road_geometries(code, units, target):
     # Idaho and Montana inventories stop at their pilot boundaries. Where Idaho
@@ -80,7 +98,7 @@ def build_unit(code, folder, target, grid, overview_transform, road_index, green
     display_transform = extent(corners,grid["width"],grid["height"])
     # Keep the entire displayed cell outside the one-mile exclusion area.
     # Mercator pixel sizes overstate ground distances in the pilot states.
-    sampling_margin = math.hypot(SAMPLE_SPACING,SAMPLE_SPACING) + (100 if code=="wa" else 5)
+    sampling_margin = math.hypot(SAMPLE_SPACING,SAMPLE_SPACING) + (100 if code=="wa" else 10)
     fine_limit = METERS_PER_MILE + sampling_margin + math.hypot(display_transform.a,display_transform.e)/2
     coarse_limit = fine_limit + math.hypot(overview_transform.a,overview_transform.e)/2
     width = math.ceil((right-left+2*coarse_limit)/SAMPLE_SPACING)
@@ -90,7 +108,9 @@ def build_unit(code, folder, target, grid, overview_transform, road_index, green
     local_transform = from_bounds(left,bottom,left+width*SAMPLE_SPACING,bottom+height*SAMPLE_SPACING,width,height)
     nearby = box(west-0.07,south-0.05,east+0.07,north+0.05)
     segments = [road_index.geometries[index] for index in road_index.query(nearby, predicate="intersects")]
-    roads = rasterize(((transform(projection.transform,g),1) for g in segments),
+    local_roads = shapely.transform(np.array(segments,dtype=object),
+        lambda xy: np.column_stack(projection.transform(xy[:,0],xy[:,1]))) if segments else []
+    roads = rasterize(((g,1) for g in local_roads),
                       out_shape=(height,width), transform=local_transform,all_touched=True,dtype="uint8") \
         if segments else np.zeros((height,width),dtype=np.uint8)
     for bounds, alpha, source_transform in green_dot:
@@ -124,7 +144,7 @@ if __name__ == "__main__":
     for code in args.states:
         folder, pilots = PILOTS[code]
         grids = read(f"data/{code}-fire-grid.json")
-        statewide_roads = [shape(record) for record in read(f"out/state-road-sources/{code.upper()}-verified.json")]
+        statewide_roads = tile_roads(code)
         for unit in pilots:
             statewide_roads.extend(road_geometries(code, [unit], unit))
         road_index = STRtree([g for g in statewide_roads if not g.is_empty])
@@ -147,3 +167,6 @@ if __name__ == "__main__":
             print(code,unit,int(mask.sum()),protected,flush=True)
         save_shade(overview!=0,path/"state.png")
     metadata_path.write_text(json.dumps(metadata,indent=2)+"\n",encoding="utf-8")
+    # The map only needs unit names; the counts and hashes stay out of the page bundle.
+    metadata_path.with_name("road-terrain-units.json").write_text(
+        json.dumps({state:list(units) for state,units in metadata.items()},separators=(",",":"))+"\n",encoding="utf-8")

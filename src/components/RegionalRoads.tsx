@@ -2,9 +2,10 @@
 
 import {useEffect, useState} from 'react';
 import maplibregl, {type Map as MlMap, type MapMouseEvent} from 'maplibre-gl';
+import type {StateCode} from '@/lib/states';
 import {onStyleReady} from '@/lib/basemap';
 import {mvumVehicleStatus} from '@/lib/mvumSeason';
-import {appendRoadSource, removeRoadConfidence, RoadConfidence, roadConfidenceIds} from './RoadConfidence';
+import {appendRoadSource, removeRoadConfidence, RoadConfidence, roadClasses, roadConfidenceIds} from './RoadConfidence';
 import {useStateRoadTiles} from './useStateRoadTiles';
 
 const source='regional-road-network';
@@ -19,14 +20,19 @@ const propertyPoints='regional-access-points';
 const fullSize=['passengervehicle','highclearancevehicle'];
 const validName=['name','RoadName','ROUTE_NAME','ROAD_NM','ROUTE_PRMRY_NM','FULLNAME','FEATURE_NAME','NAME','Name','BMANAME'];
 const validId=['id','RouteID','RouteId','ROUTE_ID','StateRouteNumber','ROAD_NO','RoadNumber','SHSNumber'];
-const classes=['Verified public vehicle access','Vehicle access unknown','Agency-listed private road'];
+const timeZones:Partial<Record<StateCode,string>>={WA:'America/Los_Angeles',OR:'America/Los_Angeles',NV:'America/Los_Angeles',AZ:'America/Phoenix'};
+const evidence:Record<string,string>={
+ usgs_highway:'Signed Interstate, U.S. or state highway.',
+ usgs_county:'Has a county road number. The county has not been checked, so confirm before relying on it.',
+ usgs_private:'The Census Bureau maps this as a private road. That is not a legal ruling; ask the county or landowner.',
+};
 
-function monthDay(state:'ID'|'MT'|'WA', now:Date) {
- const parts=new Intl.DateTimeFormat('en-US',{timeZone:state==='WA'?'America/Los_Angeles':'America/Denver',month:'numeric',day:'numeric'}).formatToParts(now);
+function monthDay(state:StateCode, now:Date) {
+ const parts=new Intl.DateTimeFormat('en-US',{timeZone:timeZones[state]??'America/Denver',month:'numeric',day:'numeric'}).formatToParts(now);
  return [Number(parts.find(p=>p.type==='month')?.value),Number(parts.find(p=>p.type==='day')?.value)];
 }
 
-export function RegionalRoads({map,open,state}:{map:MlMap|null;open:boolean;state:'ID'|'MT'|'WA'}) {
+export function RegionalRoads({map,open,state}:{map:MlMap|null;open:boolean;state:StateCode}) {
  const [ready,setReady]=useState(false),[trails,setTrails]=useState(false),[easements,setEasements]=useState(false),[closures,setClosures]=useState(true);
  const [otherTrails,setOtherTrails]=useState(false),[access,setAccess]=useState(state==='MT');
  const [clock,setClock]=useState(()=>new Date());
@@ -133,8 +139,8 @@ export function RegionalRoads({map,open,state}:{map:MlMap|null;open:boolean;stat
    const roadStatus=mvumVehicleStatus(p,fullSize,month,day);
    const caption=feature.layer.id===closure?'Closed to vehicles under published rules':p.kind.startsWith('bma_')?'FWP Block Management · property rules apply':
     p.kind.startsWith('access_')?'Idaho access agreement · property rules apply':feature.layer.id===trail?'Smaller motorized trail':
-    feature.layer.id===mappedTrail?'Mapped trail · check travel rules':classes[p.accessClass]??'Recorded access easement';
-   content.textContent=[name,caption,p.CLASS,
+    feature.layer.id===mappedTrail?'Mapped trail · check travel rules':roadClasses[p.accessClass]?.label??'Recorded access easement';
+   content.textContent=[name,caption,evidence[p.kind],p.CLASS,
     roadStatus==='closed'?'Outside published open dates for full-size vehicles today.':'',p.mvum_symbol_name,p.RESTRICTIONS].filter(Boolean).join('\n');
    let propertyUrl='';
    if(p.kind==='access_yes'&&/^\d+$/.test(String(p.ID)))propertyUrl=`https://idfg.idaho.gov/ifwis/huntplanner/yes/property/${p.ID}`;
@@ -162,16 +168,15 @@ export function RegionalRoads({map,open,state}:{map:MlMap|null;open:boolean;stat
   <details className="map-control-group">
    <summary>Roads, trails and access</summary>
    <RoadConfidence map={map} ready={ready} source={source} state={state}/>
-   <p className="small muted">Tap a route for its source. Red Xs mark documented vehicle closures.</p>
    <div style={{display:'grid',gap:6}}>
-    {state!=='WA'&&<label><input type="checkbox" checked={access} onChange={event=>setAccess(event.target.checked)}/> {state==='MT'?'FWP Block Management routes, access points and property rules':'Access Yes! and IDFG access agreements'}</label>}
+    {(state==='ID'||state==='MT')&&<label><input type="checkbox" checked={access} onChange={event=>setAccess(event.target.checked)}/> {state==='MT'?'FWP Block Management routes, access points and property rules':'Access Yes! and IDFG access agreements'}</label>}
     <label><input type="checkbox" checked={trails} onChange={event=>setTrails(event.target.checked)}/> Smaller motorized trails · ATV / motorcycle</label>
     <label><input type="checkbox" checked={otherTrails} onChange={event=>setOtherTrails(event.target.checked)}/> Mapped trails · check hiking, bike and motorized rules</label>
     <label><input type="checkbox" checked={easements} onChange={event=>setEasements(event.target.checked)}/> BLM access easements</label>
     <label><input type="checkbox" checked={closures} onChange={event=>setClosures(event.target.checked)}/> Red X · documented vehicle closures</label>
    </div>
    <details className="small"><summary>Agency sources and coverage</summary>
-    <p>Verified roads use published routes and vehicle designations. Unknown roads are inventory records. The private layer shows explicit private-road records where the agency supplies them. Routes and closures can vary by date, vehicle and location.</p>
+    <p>Verified roads are signed highways and routes an agency has published as open to vehicles. County roads carry a county road number. Private roads come from agency records, or from Census private-road codes that no public record contradicts. Many private roads are not marked in any source, so an unknown road may be private. Routes and closures can vary by date, vehicle and location.</p>
    </details>
   </details>
   {notice&&<p className="small muted" role="status">{notice}</p>}

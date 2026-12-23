@@ -2,17 +2,20 @@
 
 import {useEffect, useState} from 'react';
 import type {Map as MapLibreMap, FilterSpecification} from 'maplibre-gl';
+import type {StateCode} from '@/lib/states';
 
-type State = 'ID' | 'WA' | 'MT';
+type State = StateCode;
+/** Order matters: road tiles store the index as accessClass. Append, don't reorder. */
 export const roadClasses = [
  {color: '#00d1e9', label: 'Verified public vehicle access'},
  {color: '#b5b9c5', label: 'Vehicle access unknown'},
- {color: '#ee6375', label: 'Agency-listed private road'},
+ {color: '#ee6375', label: 'Listed private road'},
+ {color: '#7f9cff', label: 'County road · likely public'},
 ];
 
-const stateRoads = ['itd_highway','wsdot_state_1','wsdot_state_2','wsdot_state_3','wsdot_state_4','mdt_0','mdt_1','mdt_2'];
-const localRoads = ['itd_road','county_road','county_private','county','wsdot','wa_county_public','mt_private'];
-const otherRoads = ['usgs_road','usgs_interstate','usgs_us_highway','usgs_state_highway','dnr','mt_road','dnrc_road'];
+const stateRoads = ['itd_highway','wsdot_state_1','wsdot_state_2','wsdot_state_3','wsdot_state_4','mdt_0','mdt_1','mdt_2','usgs_highway'];
+const localRoads = ['itd_road','county_road','county_private','county','wsdot','wa_county_public','mt_private','usgs_county'];
+const otherRoads = ['usgs_road','usgs_private','usgs_interstate','usgs_us_highway','usgs_state_highway','dnr','mt_road','dnrc_road'];
 
 const roadSources = [
  {label: 'Forest Service', kinds: ['fs_road','fs_trail']},
@@ -22,7 +25,7 @@ const roadSources = [
  {label: 'Other road inventories', kinds: otherRoads},
 ];
 const privateRoad = ['any',
- ['in',['get','kind'],['literal',['county_private','mt_private']]],
+ ['in',['get','kind'],['literal',['county_private','mt_private','usgs_private']]],
  ['==',['downcase',['to-string',['get','OWNEDBY']]],'private'],
  ['==',['downcase',['to-string',['get','local_roadclass']]],'private road'],
  ['==',['downcase',['to-string',['get','local_roadclass']]],'private driveway'],
@@ -30,6 +33,9 @@ const privateRoad = ['any',
 ];
 const kind = (...values: string[]) => ['in',['get','kind'],['literal',values]];
 const eq = (key: string, value: string) => ['==',['coalesce',['get',key],''],value];
+// Numbered county roads in the national road file. Likely public, but no agency
+// inventory confirms them, so they stay out of the verified class.
+const countyRoad = kind('usgs_county');
 const fsFull = ['all',kind('fs_road','fs_trail'),
  ['any',eq('passengervehicle','open'),eq('highclearancevehicle','open')]];
 // The BLM public motorized roads layer designates open OHV road use, which includes
@@ -63,8 +69,9 @@ export const filterSet = (state: State): FilterSpecification[] => {
  const roadRecord = kind(...stateRoads,...localRoads,...otherRoads,'fs_road','blm_public_road','blm_limited_road','blm_road');
  return [
   publicFilter,
-  ['all',roadRecord,['!',publicFilter],['!',privateRoad],...(state === 'WA' ? [['!',waClosedRoad]] : [])],
+  ['all',roadRecord,['!',publicFilter],['!',privateRoad],['!',countyRoad],...(state === 'WA' ? [['!',waClosedRoad]] : [])],
   ['all',roadRecord,privateRoad,['!',publicFilter]],
+  countyRoad,
  ] as FilterSpecification[];
 };
 
@@ -89,7 +96,7 @@ export function RoadConfidence({map,ready,source,state,onPublicChange,onPublicLa
  onPublicChange?: (on: boolean) => void; onPublicLayerChange?: (on: boolean) => void;
  onAnyChange?: (on: boolean) => void; showInventory?: boolean; officialGreenDot?: boolean;
 }) {
- const [enabled, setEnabled] = useState([true,false,false]);
+ const [enabled, setEnabled] = useState([true,false,true,true]);
  const [sources, setSources] = useState(() => roadSources.map(() => true));
  const [greenDot, setGreenDot] = useState(true);
  useEffect(() => {
@@ -97,10 +104,10 @@ export function RoadConfidence({map,ready,source,state,onPublicChange,onPublicLa
   const ids = roadConfidenceIds(state);
   const filters = filterSet(state);
   // Draw verified access over all other inventories.
-  for (const i of [1,2,0]) {
+  for (const i of [1,3,2,0]) {
    const id = ids[i];
    if (!map.getLayer(id)) map.addLayer({id,type:'line',source,filter:filters[i],
-    paint:{'line-color':roadClasses[i].color,'line-width':i===0?5:2.5},layout:{visibility:'none'}},'units-line');
+    paint:{'line-color':roadClasses[i].color,'line-width':i===0?5:i===1?2.5:3.5},layout:{visibility:'none'}},'units-line');
   }
   for (const id of ['idaho-closed-roads','idaho-closed-trails','mt620-closed-x','wa-dnr-closed-road'])
    if (map.getLayer(id)) map.moveLayer(id,'units-line');
@@ -126,7 +133,7 @@ export function RoadConfidence({map,ready,source,state,onPublicChange,onPublicLa
 
  return <div aria-label="Road access evidence layers">
   <div style={{display:'flex',flexWrap:'wrap',gap:12}}>
-   {roadClasses.map(({color,label},i)=><label key={label}>
+   {[0,3,2,1].map(i=>({...roadClasses[i],i})).map(({color,label,i})=><label key={label}>
     <input type="checkbox" disabled={!showInventory&&i!==0} checked={enabled[i]&&(showInventory||i===0)}
       onChange={e=>{const checked=e.currentTarget.checked;setEnabled(old=>old.map((value,j)=>i===j?checked:value));}}/> <span aria-hidden="true" style={{color}}>━━</span> {label}
    </label>)}

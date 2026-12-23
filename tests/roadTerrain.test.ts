@@ -3,14 +3,23 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import coverage from '../data/road-terrain-coverage.json';
+import coveredUnits from '../data/road-terrain-units.json';
 import idGrids from '../data/id-fire-grid.json';
 import mtGrids from '../data/mt-fire-grid.json';
 import waGrids from '../data/wa-fire-grid.json';
+import coGrids from '../data/co-fire-grid.json';
+import wyGrids from '../data/wy-fire-grid.json';
+import utGrids from '../data/ut-fire-grid.json';
+import nmGrids from '../data/nm-fire-grid.json';
+import orGrids from '../data/or-fire-grid.json';
+import nvGrids from '../data/nv-fire-grid.json';
+import azGrids from '../data/az-fire-grid.json';
 
-test('verified-road remote overlays cover all Idaho, Montana and Washington terrain areas', () => {
- const grids = { ID: idGrids, MT: mtGrids, WA: waGrids };
- for (const state of ['ID','MT','WA'] as const) {
+test('verified-road remote overlays cover every terrain area in all ten states', () => {
+ const grids = { ID: idGrids, MT: mtGrids, WA: waGrids, CO: coGrids, WY: wyGrids, UT: utGrids, NM: nmGrids, OR: orGrids, NV: nvGrids, AZ: azGrids };
+ for (const state of ['ID','MT','WA','CO','WY','UT','NM','OR','NV','AZ'] as const) {
   assert.deepEqual(Object.keys(coverage[state]).sort(),Object.keys(grids[state]).sort(),state);
+  assert.deepEqual([...coveredUnits[state]].sort(),Object.keys(grids[state]).sort(),state);
  }
  for (const [state,units] of Object.entries(coverage)) {
   const folder = `public/road-terrain/${state.toLowerCase()}`;
