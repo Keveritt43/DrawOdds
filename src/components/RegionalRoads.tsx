@@ -168,7 +168,6 @@ export function RegionalRoads({map,open,state}:{map:MlMap|null;open:boolean;stat
   <details className="map-control-group">
    <summary>Roads, trails and access</summary>
    <RoadConfidence map={map} ready={ready} source={source} state={state}/>
-   <p className="small muted">Tap a route for its source. Red Xs mark documented vehicle closures.</p>
    <div style={{display:'grid',gap:6}}>
     {(state==='ID'||state==='MT')&&<label><input type="checkbox" checked={access} onChange={event=>setAccess(event.target.checked)}/> {state==='MT'?'FWP Block Management routes, access points and property rules':'Access Yes! and IDFG access agreements'}</label>}
     <label><input type="checkbox" checked={trails} onChange={event=>setTrails(event.target.checked)}/> Smaller motorized trails · ATV / motorcycle</label>

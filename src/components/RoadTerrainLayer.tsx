@@ -3,14 +3,13 @@
 import {useEffect} from 'react';
 import type {Map as MlMap} from 'maplibre-gl';
 import type {StateCode} from '@/lib/states';
-import coverage from '../../data/road-terrain-coverage.json';
+import coverage from '../../data/road-terrain-units.json';
 
 export const roadTerrainLayerId = (area: string) => 'terrain-road-proximity-'+area;
-const pilots: Partial<Record<StateCode, Record<string, unknown>>> = coverage;
+const covered: Record<StateCode, string[]> = coverage;
 
 export function hasRoadTerrain(state: StateCode, area: string) {
- const units = pilots[state];
- return !!units && (area === 'state' || Object.hasOwn(units, area));
+ return area === 'state' || covered[state].includes(area);
 }
 
 export function RoadTerrainLayer({map,state,area,corners,enabled}:{
@@ -20,7 +19,7 @@ export function RoadTerrainLayer({map,state,area,corners,enabled}:{
   if(!map||!enabled||!hasRoadTerrain(state,area))return;
   const id=roadTerrainLayerId(area);
   const before=map.getStyle()?.layers.find(layer=>layer.id.startsWith('road-confidence-')||layer.id==='overview-stations')?.id??'units-line';
-  map.addSource(id,{type:'image',url:`/road-terrain/${state.toLowerCase()}/${encodeURIComponent(area)}.png?v=2`,
+  map.addSource(id,{type:'image',url:`/road-terrain/${state.toLowerCase()}/${encodeURIComponent(area)}.png?v=3`,
    coordinates:corners as [[number,number],[number,number],[number,number],[number,number]]});
   map.addLayer({id,type:'raster',source:id,paint:{'raster-resampling':'nearest','raster-fade-duration':0}},map.getLayer(before)?before:undefined);
   return ()=>{
@@ -34,6 +33,6 @@ export function RoadTerrainLayer({map,state,area,corners,enabled}:{
 export function RoadTerrainKey({partial=false}:{partial?:boolean}) {
  return <p className="small" style={{margin:'6px 0'}}>
   <span aria-hidden="true" style={{color:'#ffaa34',fontWeight:700}}>■</span>{' '}
-  Potentially remote · more than 1 mile from verified roads{partial?' · areas with terrain data':''}
+  Potentially remote · more than 1 mile from verified and county roads{partial?' · areas with terrain data':''}
  </p>;
 }

@@ -1,4 +1,4 @@
-"""Build mobile road tiles and a verified-road index from the validated snapshots."""
+"""Build mobile road tiles from the validated snapshots."""
 import argparse
 from collections import Counter, defaultdict
 import gzip
@@ -96,7 +96,6 @@ def build(state, reuse_agency=False):
     path.mkdir(parents=True, exist_ok=True)
     bounds = list(map(float, BOUNDS[state].split(",")))
     output = defaultdict(list)
-    verified = []
     counts = Counter()
 
     def add(geometry, props, tolerance=0.000015, grid=0.000001):
@@ -106,8 +105,6 @@ def build(state, reuse_agency=False):
         if raw.is_empty:
             return
         counts[props["kind"]] += 1
-        if props["accessClass"] == 0:
-            verified.append(mapping(geometry))
         # Each feature stays intact across tile seams. Its stable ID deduplicates
         # it when the map joins adjacent tiles.
         line = {"type": "Feature", "geometry": mapping(raw), "properties": props}
@@ -130,7 +127,7 @@ def build(state, reuse_agency=False):
         add(geometry, props)
     # Census positions are good to several meters, so a 4 m tolerance loses nothing
     # visible and roughly halves the download.
-    agency_roads = [shape(geometry) for geometry in verified]
+    agency_roads = [geometry for geometry, props in official if props["accessClass"] == 0]
     for geometry, props in archive_roads(state, bounds, agency_roads):
         add(geometry, props, 0.00004, 0.00001)
     for geometry, props in archive_trails(state, bounds):
@@ -150,8 +147,7 @@ def build(state, reuse_agency=False):
         sources[kind] = sources["usgs_road"]
     manifest = {"tiles": tiles, "sources": sources, "counts": counts, "tileScale": TILE_SCALE}
     (path / "index.json").write_text(json.dumps(manifest, separators=(",", ":")) + "\n", encoding="utf-8")
-    (CACHE / f"{state}-verified.json").write_text(json.dumps(verified, separators=(",", ":")), encoding="utf-8")
-    print(state, len(tiles), len(verified), dict(counts), flush=True)
+    print(state, len(tiles), dict(counts), flush=True)
 
 
 if __name__ == "__main__":

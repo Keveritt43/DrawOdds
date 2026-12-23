@@ -146,7 +146,7 @@ export function StateTerrainMap(props: Parameters<typeof UnitMap>[0]) {
 
  const selected=(view.terrain.remote?1:0)|(view.terrain.high?2:0)|(view.terrain.steep?4:0);
  return <main>
-  <section className="wrap" style={{margin:'16px auto'}}>
+  <section className="wrap card" style={{margin:'16px auto',padding:20}}>
    <h1>{name} Terrain Map</h1>
    <p className="small muted">Open a unit for finer detail and local access layers.</p>
    <SavedMapViews key={code} state={code} enabled settings={view} onApply={setView}/>
