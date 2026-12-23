@@ -15,6 +15,14 @@ BOUNDS = {
     "ID": "-117.50,41.82,-110.85,49.19",
     "MT": "-116.30,44.21,-103.79,49.19",
     "WA": "-125.02,45.39,-116.69,49.20",
+    # Terrain-map extents plus about five miles, for approach roads.
+    "CO": "-109.30,36.80,-101.90,41.20",
+    "WY": "-111.33,40.75,-103.75,45.30",
+    "UT": "-115.42,36.25,-108.27,42.68",
+    "NM": "-109.39,31.14,-102.72,37.19",
+    "OR": "-124.92,41.62,-116.22,46.54",
+    "NV": "-120.44,34.86,-113.70,42.26",
+    "AZ": "-115.06,31.13,-108.79,37.25",
 }
 FS = "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_MVUM_02/MapServer"
 BLM = "https://gis.blm.gov/arcgis/rest/services/transportation/BLM_Natl_GTLF_Public_Display/MapServer"
@@ -63,6 +71,9 @@ SOURCES = {
          "ROAD_STATUS_LBL = 'Closed'", "ROAD_NM,ROAD_NO,ROAD_RESPONSIBILITY_LBL,ROAD_STATUS_LBL,ROAD_PUBLIC_ACCESS_LBL"),
         ("county_private", f"{KITTITAS}/18", "1=1", "FULLNAME,ROADCLASS,OWNEDBY,MAINTBY,ROADSURFACE"),
     ],
+    # Federal designations only. Numbered routes and private-road codes come from
+    # the national transportation archive (see census_road_class.py).
+    **{state: [] for state in ("CO", "WY", "UT", "NM", "OR", "NV", "AZ")},
 }
 
 

@@ -24,6 +24,9 @@ PILOTS = {
     "id": ("idaho", ["36","48","49","50","54"]),
     "wa": ("washington", ["328","329","334","340"]),
     "mt": ("montana", ["a620"]),
+    # No unit pilots: these use the statewide verified roads only.
+    "co": ("colorado", []), "wy": ("wyoming", []), "ut": ("utah", []), "nm": ("newmexico", []),
+    "or": ("oregon", []), "nv": ("nevada", []), "az": ("arizona", []),
 }
 INPUT = Path("out/road-terrain")
 OUTPUT = Path("public/road-terrain")
