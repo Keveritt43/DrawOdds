@@ -15,12 +15,21 @@ const empty: RoadCollection = {type:'FeatureCollection', features:[]};
 // cache so moving between neighboring units does not load a statewide inventory.
 const manifestCache = new Map<State,Promise<Manifest>>();
 const tileCache = new Map<string,Promise<Road[]>>();
-const MAX_CACHED_TILES = 32;
+const MAX_CACHED_TILES = 96;
 
-async function requireResponse(url:string) {
- const response=await fetch(url);
+async function requireResponse(url:string,cache:RequestCache='default') {
+ const response=await fetch(url,{cache});
  if(!response.ok)throw Error(`Road data HTTP ${response.status}`);
  return response;
+}
+
+// Unit detail files can exceed what a browser will cache, which fails the whole
+// download. Retry without the cache, then fall back to the statewide tiles alone.
+async function getLocal(url:string):Promise<RoadCollection> {
+ const load=async(cache:RequestCache)=>await (await requireResponse(url,cache)).json() as RoadCollection;
+ try{return await load('default');}catch{
+  try{return await load('no-store');}catch{return empty;}
+ }
 }
 
 function getManifest(state:State) {
@@ -73,8 +82,7 @@ export function useStateRoadTiles(map:MlMap|null,state:State, source:string, ena
   if(!map||!enabled)return;
   let canceled=false, revision=0, currentKey:string|undefined;
   const local=localUrl
-   ? requireResponse(localUrl).then(async response=>{
-      const collection=await response.json() as RoadCollection;
+   ? getLocal(localUrl).then(collection=>{
       if(!canceled)(map.getSource(source) as GeoJSONSource|undefined)?.setData(collection);
       return collection;
      })
