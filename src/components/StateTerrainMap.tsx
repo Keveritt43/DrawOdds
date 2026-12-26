@@ -176,7 +176,7 @@ export function StateTerrainMap(props: Parameters<typeof UnitMap>[0]) {
       <span key={label}><i aria-hidden="true" style={{width:12,height:12,background:terrainColors[i]}}/>{label}</span>)}
     </div>}
    </details>
-   {view.terrain.remote&&hasRoadTerrain(code,'state')&&<RoadTerrainKey partial/>}
+   {view.terrain.remote&&hasRoadTerrain(code,'state')&&<RoadTerrainKey state={code} partial/>}
    {code!=='WA'&&<RegionalRoads state={code} map={ready?map:null} open/>}
    {code==='WA'&&<WashingtonAccessRoutes unit="state" map={ready?map:null} open/>}
    <details className="map-control-group"><summary>Map layer details and sources</summary>

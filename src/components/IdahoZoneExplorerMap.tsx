@@ -106,7 +106,7 @@ export function IdahoZoneExplorerMap({zone,units,returnHunt,nr,savedUnits,signed
     <label style={{display:'block'}}>Within a mapped wildfire perimeter <select value={options.fire} onChange={e=>setOptions({...options,fire:e.target.value as IdahoFirePeriod|'none'})}><option value="none">Any fire history</option>{(Object.entries(FIRE_PERIODS) as [IdahoFirePeriod,string][]).map(([k,label])=><option key={k} value={k}>{label}</option>)}</select></label>
     {hasTerrain&&<><div className="small" aria-label="Terrain conditions legend" style={{display:'flex',flexWrap:'wrap',gap:10,margin:'8px 0'}}>{visible.map(id=><span key={id}><span aria-hidden="true" style={{display:'inline-block',background:colors[id],width:12,height:12,marginRight:4}}/>{labels[id]}</span>)}</div><p className="small muted">Colors show selected conditions on public-managed cells; combined colors show overlap. {options.matchAll?'Only areas meeting every selected terrain condition are shown.':'Areas meeting any selected terrain condition are shown.'} Terrain colors are translucent and can blend with other layers.</p></>}
    </details>
-   {options.remote&&units.some(u=>hasRoadTerrain('ID',u))&&<RoadTerrainKey partial/>}
+   {options.remote&&units.some(u=>hasRoadTerrain('ID',u))&&<RoadTerrainKey state="ID" partial/>}
    {failed.length>0&&<p role="alert">Map data could not be loaded for units {failed.join(', ')}. Other units are still shown.</p>}
    {hasTerrain&&Object.keys(pixels).length+failed.length<units.length&&<p className="small muted">Loading terrain data for the zone…</p>}
    {hasTerrain&&matched===0&&failed.length===0&&<p className="small muted">No mapped areas meet these settings in this zone.</p>}

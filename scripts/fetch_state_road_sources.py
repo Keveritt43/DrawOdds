@@ -45,6 +45,10 @@ FWP_ACCESS = "https://fwp-gis.mt.gov/arcgis/rest/services/wild/hpNewBMA_MIL/MapS
 DNRC_ROADS = "https://gis.dnrc.mt.gov/arcgis/rest/services/DNRALL/Statewide_Roads/FeatureServer/2"
 SOURCES = {
     "ID": [
+        ("ada_private", "https://services2.arcgis.com/dgGjZc6xAH5m5JyP/arcgis/rest/services/Road_Centerline/FeatureServer/19",
+         "Private='Y' AND Unplatted='N'", "StrtConcat,Private,Unplatted"),
+        ("ada_local", "https://services2.arcgis.com/dgGjZc6xAH5m5JyP/arcgis/rest/services/Road_Centerline/FeatureServer/19",
+         "Private='N' AND Unplatted='N'", "StrtConcat,Private,Unplatted"),
         ("itd_highway", f"{ITD}/RoadNetwork_Primary/MapServer/6", "ToDate IS NULL", "RouteId,SHSNumber,Travelway,RoadType"),
         ("itd_road", f"{ITD}/LocalRoadInventory/MapServer/1", "1=1", "RouteID,RoadStatus,SurfaceType,IsLRI,LRI_Jurisdiction_Primary,LRI_Jurisdiction_Secondary"),
         ("county_private", BLAINE, "local_roadclass IN ('Private Road','Private Driveway')", "local_roadclass,maintby"),
@@ -53,6 +57,8 @@ SOURCES = {
         ("access_agreement", f"{IDFG_ACCESS}/5", "1=1", "Name"),
     ],
     "MT": [
+        ("mt_local", "https://gis.mtmdt.us/server/rest/services/MDTGIS/MT_Statewide_Routes/MapServer/0",
+         "SYSTEM IN ('Off System','Urban') AND ROUTE_CATG='Road' AND SEASONAL IS NULL", "ROUTE_ID,ROUTE_NAME,SYSTEM,CITY,COUNTY"),
         *[(f"mdt_{i}", f"{MDT}/{i}", "1=1", "ROUTE_ID,ROUTE_NAME,SIGN_ROUTE,SYSTEM") for i in range(3)],
         ("mt_private", "https://gisservice.mt.gov/ArcGIS/rest/services/msdi_transportation_map_v1/MapServer/0",
          "UPPER(Ownership) = 'PRIVATE'", "St_Name,St_PosTyp,RoadClass,Ownership,Access,SurfaceType"),
@@ -64,6 +70,10 @@ SOURCES = {
         ("bma_area", f"{FWP_ACCESS}/5", "1=1", "BMANUM,BMANAME,PTYPE,REGION,PDFMAP"),
     ],
     "WA": [
+        ("skamania", "https://services3.arcgis.com/uKh72TYBlxpm42Cm/arcgis/rest/services/Skamania_County_Road_Centerlines_General_Purpose/FeatureServer/0",
+         "RdPubPvt IN ('Public','Private')", "RdPubPvt,RdOwner,RdCntyNumb"),
+        ("wa_dnr_public", "https://gis.dnr.wa.gov/site3/rest/services/Transportation/Public_Forest_Roads/FeatureServer/8",
+         "ROAD_PUBLIC_ACCESS_LBL = 'Year-Round' AND ROAD_STATUS_LBL = 'Active'", "ROAD_NM,ROAD_NO,ROAD_PUBLIC_ACCESS_LBL,ROAD_STATUS_LBL"),
         *[(f"wsdot_state_{i}", f"{WSDOT}/WSDOTPublicRoads/MapServer/{i}", "1=1", "RouteID,StateRouteNumber,DISPLAY") for i in (1, 2, 3, 4)],
         ("wa_county_public", f"{WSDOT}/CRABRoutes/MapServer/0", "1=1", "RoadNumber,RouteIdentifier,LRSDate"),
         ("wsdot", f"{WSDOT}/WSDOTPublicRoads/MapServer/6", "1=1", "RoadName,Jurisdiction,CityName"),
@@ -75,6 +85,15 @@ SOURCES = {
     # the national transportation archive (see census_road_class.py).
     **{state: [] for state in ("CO", "WY", "UT", "NM", "OR", "NV", "AZ")},
 }
+
+
+# Keep supplemental records separate so raw batches never bypass cross-checks.
+EXTRA = {"ID": ["ada_private","ada_local"], "WA": ["skamania","wa_dnr_public"],
+         "MT": ["mt_local"]}
+SUPPLEMENTS = {state: [spec for spec in SOURCES[state] if spec[0] in kinds]
+               for state, kinds in EXTRA.items()}
+for state, kinds in EXTRA.items():
+    SOURCES[state] = [spec for spec in SOURCES[state] if spec[0] not in kinds]
 
 
 def query(url, **params):
@@ -147,7 +166,7 @@ if __name__ == "__main__":
     parser.add_argument("kinds", nargs="*")
     args = parser.parse_args()
     with ThreadPoolExecutor(max_workers=4) as pool:
-        futures = [pool.submit(fetch_source, args.state, spec) for spec in COMMON + SOURCES[args.state]
+        futures = [pool.submit(fetch_source, args.state, spec) for spec in COMMON + SOURCES[args.state] + SUPPLEMENTS.get(args.state, [])
                    if not args.kinds or spec[0] in args.kinds]
         for future in futures:
             future.result()
