@@ -46,7 +46,7 @@ test('stored access classes agree with the map filters in every state', () => {
 
 test('supplemental access follows the cross-check and fails closed on missing evidence', () => {
  for (const [state,kinds] of [
-  ['ID',['ada_local','ada_private']],['WA',['wa_dnr_public','skamania']],['MT',['mt_local']],
+  ['ID',['ada_local','ada_private','bannock_public','bannock_private']],['WA',['wa_dnr_public','skamania']],['MT',['mt_local']],
  ] as const) {
   const match = classify(state);
   const {sources,counts} = JSON.parse(readFileSync(`${root}/${state.toLowerCase()}/index.json`,'utf8'));
