@@ -18,12 +18,17 @@ const properties='regional-access-properties';
 const propertyRoutes='regional-access-routes';
 const propertyPoints='regional-access-points';
 const fullSize=['passengervehicle','highclearancevehicle'];
-const validName=['name','RoadName','ROUTE_NAME','ROAD_NM','ROUTE_PRMRY_NM','FULLNAME','FEATURE_NAME','NAME','Name','BMANAME'];
+const validName=['StrtConcat','name','RoadName','ROUTE_NAME','ROAD_NM','ROUTE_PRMRY_NM','FULLNAME','FEATURE_NAME','NAME','Name','BMANAME'];
 const validId=['id','RouteID','RouteId','ROUTE_ID','StateRouteNumber','ROAD_NO','RoadNumber','SHSNumber'];
 const timeZones:Partial<Record<StateCode,string>>={WA:'America/Los_Angeles',OR:'America/Los_Angeles',NV:'America/Los_Angeles',AZ:'America/Phoenix'};
 const evidence:Record<string,string>={
+ ada_local:'Ada County platted street. Blue requires a matching public route.',
+ ada_private:'Ada County private-road record. Gray indicates conflicting evidence.',
+ wa_dnr_public:'Washington DNR year-round route. Gray indicates a conflict or possible Green Dot restrictions.',
+ skamania:'Skamania County public or private road inventory.',
+ mt_local:'Montana DOT local road. Blue requires matching public ownership in the state road file. Check posted restrictions.',
  usgs_highway:'Signed Interstate, U.S. or state highway.',
- usgs_county:'Has a county road number. The county has not been checked, so confirm before relying on it.',
+ usgs_county:'Has a county road number. A number alone does not verify access.',
  usgs_private:'The Census Bureau maps this as a private road. That is not a legal ruling; ask the county or landowner.',
 };
 
@@ -176,7 +181,7 @@ export function RegionalRoads({map,open,state}:{map:MlMap|null;open:boolean;stat
     <label><input type="checkbox" checked={closures} onChange={event=>setClosures(event.target.checked)}/> Red X · documented vehicle closures</label>
    </div>
    <details className="small"><summary>Agency sources and coverage</summary>
-    <p>Verified roads are signed highways and routes an agency has published as open to vehicles. County roads carry a county road number. Private roads come from agency records, or from Census private-road codes that no public record contradicts. Many private roads are not marked in any source, so an unknown road may be private. Routes and closures can vary by date, vehicle and location.</p>
+    <p>Blue includes signed highways and routes supported by public road inventories. Local records can be incomplete. Periwinkle marks numbered county roads without a verified designation. Private roads come from agency records, or from Census private-road codes that no public record contradicts. Many private roads are not marked in any source, so an unknown road may be private. Routes and closures can vary by date, vehicle and location.</p>
    </details>
   </details>
   {notice&&<p className="small muted" role="status">{notice}</p>}

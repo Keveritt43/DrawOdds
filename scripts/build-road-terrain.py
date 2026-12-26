@@ -50,16 +50,12 @@ def save_shade(mask, file):
     Image.fromarray(pixels).save(file, optimize=True)
 
 def tile_roads(state):
-    """Verified roads plus numbered county roads, from the published road tiles.
-
-    County roads are only likely public, but leaving them out would shade land
-    beside an ordinary county road as potentially remote.
-    """
+    """Only verified routes in audited states. Keep legacy states unchanged."""
     roads = {}
     for tile in sorted(Path(f"public/access-road-tiles/{state}").glob("*.json.gz")):
         for road in json.loads(gzip.decompress(tile.read_bytes())):
             props = road["properties"]
-            if props["accessClass"] in (0, 3):
+            if props["accessClass"] == 0 or (state not in ("id","wa","mt") and props["accessClass"] == 3):
                 roads[props["kind"], props["source_id"]] = road["geometry"]
     return [shape(geometry) for geometry in roads.values()]
 

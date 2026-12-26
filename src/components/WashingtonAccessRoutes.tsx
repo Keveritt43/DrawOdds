@@ -27,7 +27,7 @@ function naneumClosureActive(){
 }
 const source='wa-access-roads';
 const defaultSheet:Record<string,MapName>={'328':'naneum','329':'quilomene','334':'quilomene','340':'murray','342':'oakcreek','368':'ahtanum'};
-const label:Record<string,string>={county:'Kittitas County road record',county_private:'Kittitas County private road record',wsdot:'Washington transportation road record',dnr:'DNR road record',dnr_gate:'DNR gate or road barrier record',fs_road:'Forest Service motor vehicle map road',fs_trail:'Forest Service motor vehicle map trail',usgs_road:'USGS mapped road',usgs_highway:'Signed highway',usgs_county:'Numbered county road · likely public',usgs_private:'Private road on Census maps · not a legal ruling',usgs_trail:'USGS mapped trail',easement:'BLM access record',green_2022:'Historical DNR Green Dot record (2022)'};
+const label:Record<string,string>={wa_dnr_public:'Washington DNR year-round road · check Green Dot restrictions',skamania:'Skamania County road inventory',county:'Kittitas County road record',county_private:'Kittitas County private road record',wsdot:'Washington transportation road record',dnr:'DNR road record',dnr_gate:'DNR gate or road barrier record',fs_road:'Forest Service motor vehicle map road',fs_trail:'Forest Service motor vehicle map trail',usgs_road:'USGS mapped road',usgs_highway:'Signed highway',usgs_county:'Numbered county road · likely public',usgs_private:'Private road on Census maps · not a legal ruling',usgs_trail:'USGS mapped trail',easement:'BLM access record',green_2022:'Historical DNR Green Dot record (2022)'};
 const txt=(v:unknown)=>typeof v==='string'||typeof v==='number'?String(v).trim():'';
 export function WashingtonAccessRoutes({map,unit,open}:{map:MapLibreMap|null;unit:string;open:boolean}) {
  const pilot=metadata[unit];
@@ -65,7 +65,7 @@ export function WashingtonAccessRoutes({map,unit,open}:{map:MapLibreMap|null;uni
    const title=kind.startsWith('murray_')?'L.T. Murray Green Dot map · May 2026':label[kind]??(kind.startsWith('wsdot_state_')?'WSDOT State Highway System':kind==='wa_county_public'?'Washington County Road Administration Board public road':kind.startsWith('usgs_')?'USGS mapped road':'Agency map record');
    const status=manastash?wa340RoadStatus(p,hit.layer.id):undefined;
    if(status){const heading=document.createElement('strong');heading.textContent=status;content.append(heading,document.createElement('br'));}
-   content.append([title,...lines,'Check current agency maps, orders and posted signs.'].join('\n'));
+   content.append([title,p.RdPubPvt,...lines,'Check current agency maps, orders and posted signs.'].join('\n'));
    appendRoadSource(content,kind.startsWith('murray_')?maps.murray.url:pilot?.sources[kind]??regionalSources.current[kind],p.source_id);
    const street=document.createElement('a');street.href=`https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${e.lngLat.lat},${e.lngLat.lng}`;street.target='_blank';street.rel='noopener noreferrer';street.textContent='View Google Street View';content.append(document.createElement('br'),street,document.createTextNode(' (coverage varies; imagery does not establish access).'));
    activePopup.current?.remove();
