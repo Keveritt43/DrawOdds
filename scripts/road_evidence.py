@@ -93,8 +93,10 @@ def supplement(state):
                 limited = supported(projected, restricted)
             for i, (line, feature) in enumerate(zip(lines,batch)):
                 p = feature["properties"]
-                if k == "ada_private" or p.get("RdPubPvt") == "Private":
+                if k in ("ada_private","bannock_private") or p.get("RdPubPvt") == "Private":
                     cls = 1 if pub[i] else 2
+                elif k == "bannock_public":
+                    cls = 0 if p.get("PublicAccess") == "Yes" and not priv[i] else 1
                 elif k == "ada_local":
                     cls = 0 if pub[i] and not priv[i] else 1
                 elif k == "wa_dnr_public":

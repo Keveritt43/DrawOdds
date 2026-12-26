@@ -45,6 +45,10 @@ FWP_ACCESS = "https://fwp-gis.mt.gov/arcgis/rest/services/wild/hpNewBMA_MIL/MapS
 DNRC_ROADS = "https://gis.dnrc.mt.gov/arcgis/rest/services/DNRALL/Statewide_Roads/FeatureServer/2"
 SOURCES = {
     "ID": [
+        ("bannock_public", "https://maps.bannockcounty.us/server/rest/services/Roads/FeatureServer/3",
+         "PublicAccess='Yes' AND LifeCycleStatus='Active' AND Vacated IS NULL", "FullName,PublicAccess,PublicAccessNotes,LifeCycleStatus"),
+        ("bannock_private", "https://maps.bannockcounty.us/server/rest/services/Roads/FeatureServer/2",
+         "PublicAccess='No' AND Ownership='Private' AND LifeCycleStatus='Active' AND Vacated IS NULL", "FullName,PublicAccess,Ownership,LifeCycleStatus"),
         ("ada_private", "https://services2.arcgis.com/dgGjZc6xAH5m5JyP/arcgis/rest/services/Road_Centerline/FeatureServer/19",
          "Private='Y' AND Unplatted='N'", "StrtConcat,Private,Unplatted"),
         ("ada_local", "https://services2.arcgis.com/dgGjZc6xAH5m5JyP/arcgis/rest/services/Road_Centerline/FeatureServer/19",
@@ -88,7 +92,7 @@ SOURCES = {
 
 
 # Keep supplemental records separate so raw batches never bypass cross-checks.
-EXTRA = {"ID": ["ada_private","ada_local"], "WA": ["skamania","wa_dnr_public"],
+EXTRA = {"ID": ["ada_private","ada_local","bannock_public","bannock_private"], "WA": ["skamania","wa_dnr_public"],
          "MT": ["mt_local"]}
 SUPPLEMENTS = {state: [spec for spec in SOURCES[state] if spec[0] in kinds]
                for state, kinds in EXTRA.items()}
@@ -102,7 +106,10 @@ def query(url, **params):
             total=4, backoff_factor=0.75, status_forcelist=[429, 500, 502, 503, 504]
         )))
         # POST keeps batch IDs out of URL-length limits.
-        response = session.post(f"{url}/query", data=params, timeout=(20, 90))
+        if url.startswith("https://maps.bannockcounty.us/"):
+            response = session.get(f"{url}/query", params=params, timeout=(20,90))
+        else:
+            response = session.post(f"{url}/query", data=params, timeout=(20, 90))
         response.raise_for_status()
         result = response.json()
     if "error" in result:
@@ -131,7 +138,7 @@ def fetch_source(state, spec):
     meta = json.loads(index.read_bytes())
     ids, oid = meta["ids"], meta["oid"]
     print(state, kind, len(ids), flush=True)
-    size = 300
+    size = 100 if kind == "bannock_private" else 300
 
     def fetch_batch(offset):
         path = folder / f"{offset:07}.json"

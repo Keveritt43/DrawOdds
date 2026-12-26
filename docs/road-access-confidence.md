@@ -45,11 +45,23 @@ Numbered county roads match a verified public road 88% of the time in Idaho and 
 
 The [Idaho](roads-id.csv), [Washington](roads-wa.csv) and [Montana](roads-mt.csv) tables cover the mapped terrain areas and all 139 counties. The county search used ArcGIS public feature-service titles and descriptions for road and street centerlines. Results included duplicate services, planning layers, unofficial copies and inventories without access attributes. A catalog search cannot cover every municipal record, county resolution, easement, gate or temporary order. Unresolved mileage remains in the reports. The map inventory is not a legal route planner.
 
-- Idaho uses the [ITD local inventory](https://itd.idaho.gov/gis-maps/), highway and Blaine layers plus [Ada County platted roads](https://services2.arcgis.com/dgGjZc6xAH5m5JyP/arcgis/rest/services/Road_Centerline/FeatureServer/19). A negative private flag requires a matching agency public route for blue. A conflicting private flag stays gray in the supplement. The statewide Idaho address centerlines have no public-access field.
+- Idaho uses the [ITD local inventory](https://itd.idaho.gov/gis-maps/), highway and Blaine layers plus [Ada County platted roads](https://services2.arcgis.com/dgGjZc6xAH5m5JyP/arcgis/rest/services/Road_Centerline/FeatureServer/19). A negative private flag requires a matching agency public route for blue. A conflicting private flag stays gray in the supplement. In Bannock County, check the [public access layer](https://maps.bannockcounty.us/server/rest/services/Roads/FeatureServer/3) separately from [centerline ownership](https://maps.bannockcounty.us/server/rest/services/Roads/FeatureServer/2). Require active records without a vacation entry. Use pink only for private ownership with an explicit negative public-access flag and no matching public record. The statewide Idaho address centerlines have no public-access field.
 - Washington adds [Skamania County classifications](https://services3.arcgis.com/uKh72TYBlxpm42Cm/arcgis/rest/services/Skamania_County_Road_Centerlines_General_Purpose/FeatureServer/0) and [active DNR roads marked year-round](https://gis.dnr.wa.gov/site3/rest/services/Transportation/Public_Forest_Roads/FeatureServer/8) to the WSDOT, CRAB and Kittitas layers. Hold back new DNR designations touching any of the six Green Dot sheet footprints. The sheet edge is not a management boundary. The BLM national public and limited motorized road layers both returned zero records in the Washington query envelope. That is a coverage gap.
 - Montana compares [MDT local and urban routes](https://gis.mtmdt.us/server/rest/services/MDTGIS/MT_Statewide_Routes/MapServer/0) without a seasonal flag against the [Montana State Library transportation framework](https://msl.mt.gov/geoinfo/msdi/transportation/). Require a matching city, county or public road with no listed limitation. Hold back matching private or restricted routes. All 4,931 DNRC passenger-vehicle results came from USFS GTAC Gap Roads and are excluded as independent authorization.
 
 Agency matches for the added local lines require a route at least 25 m long with every vertex and samples at most 30 m apart within 10 m of corroborating geometry. This allows for shifted linework. It can miss short or partial overlaps and confuse parallel roads. Public and private sources remain separately inspectable. Green Dot raster routes and individual pilot overlays enter the terrain build separately. In these three states only blue vehicle inventory and designated Green Dot routes affect orange. Numbered county roads alone, unknown roads and private roads do not. The original blue terrain mask stays unchanged.
+
+### Mileage by state
+
+The table uses county totals rounded to whole miles. Changed masks count unit images that differ from the previous release. All unit and statewide images were rebuilt.
+
+| State | Areas | Changed masks | Counties | Sampled mi | Public match | Private match | Conflict | Signed only | Private code only | County number only | Unknown |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| [ID](roads-id.csv) | 100 | 99 | 44 | 132,099 | 48,253 | 281 | 18 | 74 | 2,147 | 100 | 81,226 |
+| [WA](roads-wa.csv) | 222 | 178 | 39 | 147,164 | 76,291 | 396 | 27 | 78 | 2,047 | 42 | 68,283 |
+| [MT](roads-mt.csv) | 204 | 202 | 56 | 175,395 | 27,275 | 1,078 | 129 | 1,132 | 6,002 | 2,058 | 137,721 |
+
+Washington 203, 417, 699, EA5058 and EA5065 and Montana 150 and 280 have no national-road sample in their polygons. Nearby agency records may still affect the one-mile buffer.
 
 ### Reading the mileage audit
 

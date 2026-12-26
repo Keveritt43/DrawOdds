@@ -18,10 +18,12 @@ const properties='regional-access-properties';
 const propertyRoutes='regional-access-routes';
 const propertyPoints='regional-access-points';
 const fullSize=['passengervehicle','highclearancevehicle'];
-const validName=['StrtConcat','name','RoadName','ROUTE_NAME','ROAD_NM','ROUTE_PRMRY_NM','FULLNAME','FEATURE_NAME','NAME','Name','BMANAME'];
+const validName=['FullName','StrtConcat','name','RoadName','ROUTE_NAME','ROAD_NM','ROUTE_PRMRY_NM','FULLNAME','FEATURE_NAME','NAME','Name','BMANAME'];
 const validId=['id','RouteID','RouteId','ROUTE_ID','StateRouteNumber','ROAD_NO','RoadNumber','SHSNumber'];
 const timeZones:Partial<Record<StateCode,string>>={WA:'America/Los_Angeles',OR:'America/Los_Angeles',NV:'America/Los_Angeles',AZ:'America/Phoenix'};
 const evidence:Record<string,string>={
+ bannock_public:'Bannock County public access road. Check any recorded conditions.',
+ bannock_private:'Bannock County lists private ownership and no public access. Check for conflicting records.',
  ada_local:'Ada County platted street. Blue requires a matching public route.',
  ada_private:'Ada County private-road record. Gray indicates conflicting evidence.',
  wa_dnr_public:'Washington DNR year-round route. Gray indicates a conflict or possible Green Dot restrictions.',
@@ -145,7 +147,7 @@ export function RegionalRoads({map,open,state}:{map:MlMap|null;open:boolean;stat
    const caption=feature.layer.id===closure?'Closed to vehicles under published rules':p.kind.startsWith('bma_')?'FWP Block Management · property rules apply':
     p.kind.startsWith('access_')?'Idaho access agreement · property rules apply':feature.layer.id===trail?'Smaller motorized trail':
     feature.layer.id===mappedTrail?'Mapped trail · check travel rules':roadClasses[p.accessClass]?.label??'Recorded access easement';
-   content.textContent=[name,caption,evidence[p.kind],p.CLASS,
+   content.textContent=[name,caption,evidence[p.kind],p.PublicAccessNotes,p.CLASS,
     roadStatus==='closed'?'Outside published open dates for full-size vehicles today.':'',p.mvum_symbol_name,p.RESTRICTIONS].filter(Boolean).join('\n');
    let propertyUrl='';
    if(p.kind==='access_yes'&&/^\d+$/.test(String(p.ID)))propertyUrl=`https://idfg.idaho.gov/ifwis/huntplanner/yes/property/${p.ID}`;
