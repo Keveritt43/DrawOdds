@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {ownershipWarning,mvumRoadQuery} from '../src/lib/roadReview';
+import {ownershipWarning,mvumRoadQuery,highwayQuery} from '../src/lib/roadReview';
 import pairs from '../data/mt-road-overlaps.json';
 
 test('reviewed Montana warnings need both snapshot and route identity',()=>{
@@ -25,4 +25,18 @@ test('MVUM links use the tapped area and route rather than rotated object IDs',(
  assert.equal(mvumRoadQuery({...p,kind:'mt_private'},point),null);
  assert.equal(mvumRoadQuery({...p,id:''},point),null);
  assert.equal(mvumRoadQuery({...p,id:"A'1"},point)?.get('where'),"id = 'A''1'");
+});
+
+test('Idaho notes follow identity across pilot and regional road records',()=>{
+ const p={kind:'fs_road',id:'70035',name:'KEYSTONE GULCH'};
+ for(const source_id of ['21171182','20869608']){
+  assert.match(ownershipWarning('ID',{...p,source_id}),/driveway/);
+ }
+ assert.equal(ownershipWarning('ID',{...p,name:'OTHER'}),'');
+ const local={kind:'itd_road',RouteID:'26005AOH000',LRI_Jurisdiction_Primary:840};
+ assert.match(ownershipWarning('ID',local),/N Plano Ln/);
+ assert.equal(ownershipWarning('ID',{...local,LRI_Jurisdiction_Primary:70}),'');
+ const highway={kind:'itd_highway',RouteId:'02070AUS020',source_id:'40472'};
+ assert.equal(highwayQuery(highway)?.get('where'),"RouteId = '02070AUS020'");
+ assert.equal(highwayQuery({...highway,RouteId:"'"}),null);
 });

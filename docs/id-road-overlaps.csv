@@ -1,0 +1,13 @@
+source,snapshot_id,route,name,private_inventory,private_id,local_name,private_m_within_5m,private_m_within_10m,review
+itd_highway,40472,02070AUS020,US 20,ada_private,138341,W Chinden Ridge Dr,10,660,Parallel US 20 and local lane. Keep separate
+fs_road,21171182,70035,KEYSTONE GULCH,county_private,2131,Keystone St,280,473,Keep seasonal MVUM and warn about county driveway classification
+itd_road,651547,26005AOH000,N Piano Ln,ada_private,145190,N Plano Ln,293,298,Show both inventories and avoid implying permission on private continuation
+fs_road,21065690,70914,BILLY'S BRIDGE CAMPING AREA,county_private,2992,ITD Maintenance Rd,235,267,Keep seasonal MVUM and warn about county driveway classification
+fs_road,21171774,70172,BOULDERVIEW S H AREA,county_private,2409,Boulder View Rd,238,238,Keep seasonal MVUM and warn about county driveway classification
+itd_road,647526,24338AOH000,Payne Rd,county_private,1732,Payne Rd,220,220,Show both inventories and avoid implying permission on private continuation
+itd_road,658460,25716AOH000,US 20,ada_private,137438,E Plexi Dr,185,206,Show both inventories and avoid implying permission on private continuation
+fs_road,21171774,70172,BOULDERVIEW S H AREA,county_private,691,Boulder View Rd,129,129,Keep seasonal MVUM and warn about county driveway classification
+fs_road,21171774,70172,BOULDERVIEW S H AREA,county_private,2171,Boulder View Rd,76,76,Keep seasonal MVUM and warn about county driveway classification
+county_road,87,,Muldoon Canyon Rd,county_private,3578,Muldoon Canyon Ext Rd,38,84,Short boundary overlap. Keep records separate
+itd_road,637296,00776AOH000,Muldoon Canyon Rd,county_private,3578,Muldoon Canyon Ext Rd,20,56,Short boundary overlap. Keep records separate
+itd_road,654118,25054AOH000,Overlake View Rd,bonner,672,Overlake View Road,22,27,Short boundary overlap. Keep records separate

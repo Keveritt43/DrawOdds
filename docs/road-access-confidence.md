@@ -202,3 +202,9 @@ Remove only the overlapping ends of ITD 03936AOH000 and 03918AOH000 and the over
 - 16 pairs involve nine state or secondary highway records. MDT lists state responsibility and maintenance on all nine. Preserve designation and show the ownership caution for these and the MVUM records. Match source, snapshot ID, route ID and name. Recheck the lookup after any manual refresh.
 - Five off-system pairings have different names and less than 65 m of private line within 10 m of the blue road, under a quarter of each private line. Keep their own classifications. There is insufficient evidence to transfer access in either direction.
 - The two distance columns give the length of the private record inside a 5 or 10 m buffer of the designated record in EPSG:5070. They are screening measurements, not additive mileage. No verified geometry changed.
+
+### Idaho overlaps · 2026-12-27
+
+The [12-pair review](id-road-overlaps.csv) covers 21 records. The ITD local and state highway object numbers were all stale. Requery by RouteID and confirm geometry. ITD [US 20](https://gisp.itd.idaho.gov/server/rest/services/GDWarehouse/RoadNetwork_Primary/MapServer/6) and W Chinden Ridge Dr run alongside each other, with only 10 m of the private record within 5 m of US 20. Leave each on its own alignment.
+
+Three ITD local records overlap county private classifications on N Plano Ln (ITD spells it Piano), Payne Rd and E Plexi Dr. The map now calls these out explicitly. Five pairings involve seasonal MVUM routes and Blaine County driveway classifications. Keep the MVUM dates and flag the conflicting driveway records on all three affected Forest Service routes. The Muldoon Canyon and Overlake View contacts are short relative to the private records. Do not extend public access down those continuations. The statewide classification and orange masks remain unchanged. County private flags alone do not settle whether an easement exists.
