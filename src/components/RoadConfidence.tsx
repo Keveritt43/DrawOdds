@@ -1,6 +1,7 @@
 'use client';
 
 import {kittitasQuery,mvumRoadQuery,highwayQuery} from '@/lib/roadReview';
+import {removeSeasonalLayer} from './useSeasonalLayer';
 import {addAdminRoads,showAdminRoads,removeAdminRoads} from './forestAdminRoads';
 import {itdQuery,owyheeInventory,owyheeNotice} from '@/lib/roadAccessNotes';
 import {useEffect, useState} from 'react';
@@ -139,6 +140,7 @@ export function appendRoadSource(content: HTMLElement, source: string | undefine
 }
 
 export function removeRoadConfidence(map: MapLibreMap, state: State) {
+ removeSeasonalLayer(map);
  if(state==='ID'||state==='MT')removeAdminRoads(map);
  for (const id of roadConfidenceIds(state)) if (map.getLayer(id)) map.removeLayer(id);
 }
@@ -182,7 +184,7 @@ export function RoadConfidence({map,ready,source,state,onPublicChange,onPublicLa
    const unknownLayer = roadConfidenceIds(state)[1];
    if (map.getLayer(unknownLayer)) map.setPaintProperty(unknownLayer,'line-width',officialGreenDot?1.5:2.5);
   }
-  onPublicChange?.(enabled[0] && sources[0]);
+  onPublicChange?.(showInventory && enabled[0] && sources[0]);
   onPublicLayerChange?.(enabled[0] && greenDot);
   onAnyChange?.(showInventory && enabled.some(Boolean));
  },[map,ready,state,enabled,sources,admin,hasAdmin,greenDot,onPublicChange,onPublicLayerChange,onAnyChange,showInventory,officialGreenDot]);

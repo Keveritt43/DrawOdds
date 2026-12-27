@@ -1,4 +1,5 @@
 'use client';
+import {useRoadDate} from './useRoadDate';
 import {goldCreekClosure,goldCreekOrder,ownershipWarning} from '@/lib/roadReview';
 import {adminRoadPopup} from './forestAdminRoads';
 
@@ -62,15 +63,9 @@ function monthDay(state:StateCode, now:Date) {
 export function RegionalRoads({map,open,state}:{map:MlMap|null;open:boolean;state:StateCode}) {
  const [ready,setReady]=useState(false),[trails,setTrails]=useState(false),[easements,setEasements]=useState(false),[closures,setClosures]=useState(true);
  const [otherTrails,setOtherTrails]=useState(false),[access,setAccess]=useState(state==='MT');
- const [clock,setClock]=useState(()=>new Date());
+ const [fsRoads,setFsRoads]=useState(true);
+ const {clock,control}=useRoadDate(map,open,state);
  const {notice,sources}=useStateRoadTiles(map,state,source,open&&ready);
-
- useEffect(()=>{
-  if(!open)return;
-  setClock(new Date());
-  const timer=window.setInterval(()=>setClock(new Date()),60_000);
-  return()=>window.clearInterval(timer);
- },[open]);
  useEffect(()=>{
   if(!map||!open)return;
   let canceled=false;
@@ -130,7 +125,9 @@ export function RegionalRoads({map,open,state}:{map:MlMap|null;open:boolean;stat
    for(const feature of map.querySourceFeatures(source)){
     const p=feature.properties;
     if(goldCreekClosure(state,p,clock)==='approach')closedRoads.add(String(p.source_id));
-    if((p.kind==='fs_road'||p.kind==='fs_trail')&&p.accessClass===0&&mvumVehicleStatus(p,fullSize,month,day)==='closed')
+    if(p.kind!=='fs_road'&&p.kind!=='fs_trail')continue;
+    const vehicle=p.accessClass===0;
+    if((vehicle?fsRoads:trails)&&mvumVehicleStatus(p,vehicle?fullSize:['motorcycle','atv'],month,day)==='closed')
      (p.kind==='fs_road'?closedRoads:closedTrails).add(String(p.source_id));
    }
    const filter:maplibregl.FilterSpecification=['any',
@@ -150,9 +147,9 @@ export function RegionalRoads({map,open,state}:{map:MlMap|null;open:boolean;stat
   const onSource=(event:{sourceId?:string;sourceDataType?:string})=>{
    if(event.sourceId===source&&event.sourceDataType==='content')updateClosure();
   };
-  updateClosure();map.on('sourcedata',onSource);
-  return()=>{map.off('sourcedata',onSource);};
- },[map,ready,state,trails,otherTrails,easements,closures,access,clock]);
+  updateClosure();map.on('sourcedata',onSource);map.on('moveend',updateClosure);
+  return()=>{map.off('sourcedata',onSource);map.off('moveend',updateClosure);};
+ },[map,ready,state,trails,otherTrails,easements,closures,access,clock,fsRoads]);
  useEffect(()=>{
   if(!map||!ready)return;
   const click=(event:MapMouseEvent)=>{
@@ -226,7 +223,8 @@ export function RegionalRoads({map,open,state}:{map:MlMap|null;open:boolean;stat
  return <section className="card" style={{margin:'12px 0'}}>
   <details className="map-control-group">
    <summary>Roads, trails and access</summary>
-   <RoadConfidence map={map} ready={ready} source={source} state={state}/>
+   {control}
+   <RoadConfidence map={map} ready={ready} source={source} state={state} onPublicChange={setFsRoads}/>
    <div style={{display:'grid',gap:6}}>
     {(state==='ID'||state==='MT')&&<label><input type="checkbox" checked={access} onChange={event=>setAccess(event.target.checked)}/> {state==='MT'?'FWP Block Management routes, access points and property rules':'Access Yes! and timber agreements'}</label>}
     <label><input type="checkbox" checked={trails} onChange={event=>setTrails(event.target.checked)}/> Smaller motorized trails · ATV / motorcycle</label>

@@ -36,8 +36,8 @@ export function wa340RoadStatus(p:Record<string,unknown>,layer:string,now=new Da
   const [month,day]=localDate.format(now).split('/').map(Number);
   const fullSize=layer==='road-confidence-WA-0';
   const status=mvumVehicleStatus(p,fullSize?['passengervehicle','highclearancevehicle']:['atv','motorcycle'],month,day);
-  if(status==='closed')return 'Outside published vehicle open dates today';
-  if(status==='open')return 'Within published vehicle open dates today · check current orders';
+  if(status==='closed')return 'Outside published vehicle open dates for this day';
+  if(status==='open')return 'Within published vehicle open dates for this day · check current orders';
   if(fullSize)return 'Forest Service vehicle designation · check dates and current orders';
   if(layer==='wa-access-trail')return 'Forest Service trail · check permitted vehicle types and dates';
  }

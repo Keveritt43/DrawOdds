@@ -1,4 +1,6 @@
 'use client';
+import {useRoadDate} from './useRoadDate';
+import {useSeasonalLayer} from './useSeasonalLayer';
 import signs from '../../data/king-private-signs.json';
 import {goldCreekClosure,goldCreekOrder,ownershipWarning} from '@/lib/roadReview';
 import {mvumWindowNote,localMonthDay} from '@/lib/mvumSeason';
@@ -24,8 +26,8 @@ const seasonalLayer='wa-naneum-seasonal-closure';
 const jeepMaps=['murray','oakcreek','ahtanum'] as const;
 const jeepLayer=(sheet: MapName)=>`wa-green-jeep-${sheet}`;
 const washingtonDate=new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',month:'numeric',day:'numeric'});
-function naneumClosureActive(){
- const [month,day]=washingtonDate.format(new Date()).split('/').map(Number);
+function naneumClosureActive(date:Date){
+ const [month,day]=washingtonDate.format(date).split('/').map(Number);
  return month===3||(month===4&&day<=15);
 }
 const source='wa-access-roads';
@@ -42,18 +44,11 @@ export function WashingtonAccessRoutes({map,unit,open}:{map:MapLibreMap|null;uni
  const [roads,setRoads]=useState(false),[greenRoads,setGreenRoads]=useState(false),[trails,setTrails]=useState(false),[gates,setGates]=useState(false),[easements,setEasements]=useState(false),[historic,setHistoric]=useState(false),[ready,setReady]=useState(false),[error,setError]=useState('');
  const [inventory,setInventory]=useState(true),[jeep,setJeep]=useState(true),[closures,setClosures]=useState(true);
  const [showSigns,setShowSigns]=useState(true);
- const [winterActive,setWinterActive]=useState(false);
- const [seasonalActive,setSeasonalActive]=useState(false);
- useEffect(()=>{
-  if(!open)return;
-  const update=()=>{
-   setSeasonalActive(naneumClosureActive());
-   setWinterActive(Boolean(goldCreekClosure('WA',goldApproach,new Date())));
-  };
-  update();
-  const timer=window.setInterval(update,60_000);
-  return()=>window.clearInterval(timer);
- },[open]);
+ const {clock,control,current}=useRoadDate(map,open,'WA');
+ const seasonalActive=naneumClosureActive(clock);
+ const winterActive=Boolean(goldCreekClosure('WA',goldApproach,clock));
+ const [fsRoads,setFsRoads]=useState(true);
+ useSeasonalLayer(map,ready,source,closureIcon,clock,closures&&fsRoads,closures&&trails);
  const [mapName,setMapName]=useState<MapName|'none'>(defaultSheet[unit]??'none');
  const regional=useStateRoadTiles(map,'WA',source,open&&ready,pilot?`/washington-access/${unit}.geojson`:undefined);
  const regionalSources=useRef(regional.sources);
@@ -85,11 +80,11 @@ export function WashingtonAccessRoutes({map,unit,open}:{map:MapLibreMap|null;uni
    const p=hit?.properties;if(!p)return;
    const kind=txt(p.kind),fields:Record<string,string>={oper_maint_level:'Vehicle suitability',FULLNAME:'Road',RoadName:'Road',StateRouteNumber:'State route',RouteID:'Route',RoadNumber:'County road number',ROAD_NM:'Road',name:'Name',id:'Route',ROAD_NO:'Route',ROAD_STATUS_LBL:'DNR condition',ROAD_PUBLIC_ACCESS_LBL:'DNR access',RDBARR_LBL:'Barrier type',RDBARR_STATUS_LBL:'Barrier status',GATE_OWN_NM:'Barrier owner',ROADCLASS:'County road class',OWNEDBY:'County owner',MAINTBY:'Maintained by',ROADSURFACE:'Surface',Jurisdiction:'Jurisdiction',mvum_symbol_name:'Forest Service designation',passengervehicle_datesopen:'Passenger vehicle open dates',highclearancevehicle_datesopen:'High-clearance open dates',motorcycle_datesopen:'Motorcycle open dates',atv_datesopen:'ATV open dates',RESTRICTIONS:'Easement restrictions',RECORDING_LOCATION:'Recorded at',RECORDING_NUMBER:'Record number',SEASONAL:'Seasonal flag'};
    const content=document.createElement('div');content.style.whiteSpace='pre-line';content.style.color='#222';
-   const winter=goldCreekClosure('WA',p,new Date());
-   const dates=winter?'':mvumWindowNote(p,...localMonthDay(new Date(),'America/Los_Angeles'));
+   const winter=goldCreekClosure('WA',p,current.current);
+   const dates=winter?'':mvumWindowNote(p,...localMonthDay(current.current,'America/Los_Angeles'));
    const lines=Object.entries(fields).filter(([key])=>!dates||!key.endsWith('_datesopen')||String(p[key.replace('_datesopen','')]).toLowerCase()!=='open').map(([key,name])=>txt(p[key])?`${name}: ${txt(p[key])}`:'').filter(Boolean);
    const title=p.ownershipConflict?'Ownership record overlaps a public vehicle route. Check access and signs.':kind==='kittitas_log'?'Kittitas County road log':kind.startsWith('murray_')?'L.T. Murray Green Dot map · May 2026':label[kind]??(kind.startsWith('wsdot_state_')?'WSDOT State Highway System':kind==='wa_county_public'?'Washington County Road Administration Board public road':kind.startsWith('usgs_')?'USGS mapped road':'Agency map record');
-   const status=manastash?wa340RoadStatus(p,hit.layer.id):undefined;
+   const status=manastash?wa340RoadStatus(p,hit.layer.id,current.current):undefined;
    if(status){const heading=document.createElement('strong');heading.textContent=status;content.append(heading,document.createElement('br'));}
    if(winter){
     content.textContent='Gold Creek Pond closed to visitors · Dec 1, 2026 through Mar 31, 2027. The winter order overrides normal road dates. Limited exemptions apply.';
@@ -195,7 +190,8 @@ export function WashingtonAccessRoutes({map,unit,open}:{map:MapLibreMap|null;uni
    {mapName==='ahtanum'&&<p className="small muted"><a href="https://dnr.wa.gov/forest-and-trust-lands/ahtanum-state-forest" target="_blank" rel="noreferrer">Ahtanum closures and seasonal gates</a></p>}
    {mapName!=='none'&&<label><input type="checkbox" checked={inventory} onChange={e=>setInventory(e.currentTarget.checked)}/> Show additional road inventory</label>}
    {jeepMaps.some(sheet=>sheet===mapName)&&<label style={{display:'block'}}><input type="checkbox" checked={jeep} onChange={e=>setJeep(e.currentTarget.checked)}/> <span style={{color:'#e16cfa'}}>━━</span> Designated Green Dot Jeep trails</label>}
-   <RoadConfidence map={map} ready={ready} source={source} state="WA" onAnyChange={setRoads} onPublicLayerChange={setGreenRoads} showInventory={mapName==='none'||inventory} officialGreenDot={mapName!=='none'}/>
+   {control}
+   <RoadConfidence map={map} ready={ready} source={source} state="WA" onAnyChange={setRoads} onPublicChange={setFsRoads} onPublicLayerChange={setGreenRoads} showInventory={mapName==='none'||inventory} officialGreenDot={mapName!=='none'}/>
    <label><input type="checkbox" checked={showSigns} onChange={e=>setShowSigns(e.target.checked)}/> <span style={{color:'#ee6375'}} aria-hidden="true">●</span> King County private road signs · zoom in</label>
    <div style={{display:'flex',flexWrap:'wrap',gap:12,marginTop:12}}>
     {manastash&&<label><input type="checkbox" checked={showPoints} onChange={e=>setShowPoints(e.currentTarget.checked)}/> Documented parking and access points</label>}
