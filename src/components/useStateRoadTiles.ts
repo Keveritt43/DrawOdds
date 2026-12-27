@@ -1,5 +1,6 @@
 'use client';
 
+import disputed from '../../data/wa-road-ownership-conflicts.json';
 import {useEffect, useState} from 'react';
 import type {Feature, FeatureCollection, GeoJsonProperties, Geometry} from 'geojson';
 import type {StateCode} from '@/lib/states';
@@ -35,7 +36,7 @@ async function getLocal(url:string):Promise<RoadCollection> {
 function getManifest(state:State) {
  let request=manifestCache.get(state);
  if(!request){
-  request=requireResponse(`/access-road-tiles/${state.toLowerCase()}/index.json?v=4`)
+  request=requireResponse(`/access-road-tiles/${state.toLowerCase()}/index.json?v=5`)
    .then(response=>response.json() as Promise<Manifest>)
    .catch(error=>{manifestCache.delete(state);throw error;});
   manifestCache.set(state,request);
@@ -44,7 +45,7 @@ function getManifest(state:State) {
 }
 
 function getTile(state:State,key:string) {
- const url=`/access-road-tiles/${state.toLowerCase()}/${key}.json.gz?v=4`;
+ const url=`/access-road-tiles/${state.toLowerCase()}/${key}.json.gz?v=5`;
  let request=tileCache.get(url);
  if(request){tileCache.delete(url);tileCache.set(url,request);return request;}
  request=requireResponse(url).then(async response=>{
@@ -83,6 +84,15 @@ export function useStateRoadTiles(map:MlMap|null,state:State, source:string, ena
   let canceled=false, revision=0, currentKey:string|undefined;
   const local=localUrl
    ? getLocal(localUrl).then(collection=>{
+      // Pilot files contain clipped copies of county records. Match both keys
+      // so a recycled agency ID alone cannot change a different road.
+      if(state==='WA')for(const {properties:p} of collection.features){
+       if(p?.kind==='county_private' && p.FULLNAME &&
+          (disputed as Record<string,string>)[p.source_id]===p.FULLNAME){
+        p.ownershipConflict=true;
+        p.accessClass=1;
+       }
+      }
       if(!canceled)(map.getSource(source) as GeoJSONSource|undefined)?.setData(collection);
       return collection;
      })
