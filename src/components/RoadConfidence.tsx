@@ -1,7 +1,7 @@
 'use client';
 
 import {useEffect, useState} from 'react';
-import type {Map as MapLibreMap, FilterSpecification} from 'maplibre-gl';
+import type {Map as MapLibreMap, FilterSpecification, ExpressionSpecification} from 'maplibre-gl';
 import type {StateCode} from '@/lib/states';
 
 type State = StateCode;
@@ -14,7 +14,7 @@ export const roadClasses = [
 ];
 
 const stateRoads = ['itd_highway','wsdot_state_1','wsdot_state_2','wsdot_state_3','wsdot_state_4','mdt_0','mdt_1','mdt_2','usgs_highway'];
-const countyEvidence = ['bannock_public','bannock_private','ada_private','ada_local','skamania','mt_local'];
+const countyEvidence = ['itd_hpms','mt_travel','kittitas_log','bannock_public','bannock_private','ada_private','ada_local','skamania','mt_local'];
 const forestEvidence = ['wa_dnr_public'];
 const localRoads = [...countyEvidence,'itd_road','county_road','county_private','county','wsdot','wa_county_public','mt_private','usgs_county'];
 const otherRoads = [...forestEvidence,'usgs_road','usgs_private','usgs_interstate','usgs_us_highway','usgs_state_highway','dnr','mt_road','dnrc_road'];
@@ -27,14 +27,14 @@ const roadSources = [
  {label: 'Other road inventories', kinds: otherRoads},
 ];
 const supplement = ['in',['get','kind'],['literal',[...countyEvidence,...forestEvidence]]];
-const privateRoad = ['any',
+const privateRoad = ['all',['!=',['get','ownershipConflict'],true],['any',
  ['all',supplement,['==',['get','accessClass'],2]],
  ['in',['get','kind'],['literal',['county_private','mt_private','usgs_private']]],
  ['==',['downcase',['to-string',['get','OWNEDBY']]],'private'],
  ['==',['downcase',['to-string',['get','local_roadclass']]],'private road'],
  ['==',['downcase',['to-string',['get','local_roadclass']]],'private driveway'],
  ['==',['downcase',['to-string',['get','RoadClass']]],'private'],
-];
+]];
 const kind = (...values: string[]) => ['in',['get','kind'],['literal',values]];
 const eq = (key: string, value: string) => ['==',['coalesce',['get',key],''],value];
 // Numbered county roads in the national road file. Likely public, but no agency
@@ -42,13 +42,16 @@ const eq = (key: string, value: string) => ['==',['coalesce',['get',key],''],val
 const countyRoad = kind('usgs_county');
 const fsFull = ['all',kind('fs_road','fs_trail'),
  ['any',eq('passengervehicle','open'),eq('highclearancevehicle','open')]];
-// The BLM public motorized roads layer designates open OHV road use, which includes
-// full-size four-wheel drive. Limited-use layers and observation-only records are separate.
-const blmFull = ['all',kind('blm_public_road','blm_road'),
+const motorized = ['all',kind('blm_public_road','blm_road'),
  ['==',['downcase',['to-string',['get','PLAN_OHV_ROUTE_DSGNTN']]],'open'],
  ['==',['downcase',['to-string',['get','PLAN_ACCESS_RSTRCT']]],'none'],
  ['==',['downcase',['to-string',['get','PLAN_SEASON_RSTRCT_CODE']]],'no'],
 ];
+const smallMode = ['in',['get','PLAN_ALLOW_MODE_TRNSPRT'],['literal',[
+ 'MTC_ATV_UTV_SHARED','MTC_ATV_SHARED','MTC_ONLY','MTC_SHARED','MTC_ATV_ONLY','MTC_ATV_UTV_ONLY',
+]]];
+export const blmSmall = ['all',motorized,smallMode] as unknown as ExpressionSpecification;
+export const conflictNote = 'This ownership or Census record overlaps a public vehicle route. Check the agency record and signs before driving.';
 const idLocal = ['any',
  ['all',kind('itd_road'),['==',['get','IsLRI'],1],['>',['number',['get','LRI_Jurisdiction_Primary'],0],0]],
  ['all',kind('county_road'),['any',
@@ -68,12 +71,14 @@ export const waClosedRoad: FilterSpecification = ['all',
 export const roadConfidenceIds = (state: State) => roadClasses.map((_, i) => `road-confidence-${state}-${i}`);
 
 export const filterSet = (state: State): FilterSpecification[] => {
+ const reviewed = ['ID','MT','WA'].includes(state);
+ const blmFull = reviewed ? ['all',motorized,['!',smallMode]] : motorized;
  const publicFilter = ['any',['all',supplement,['==',['get','accessClass'],0]],kind(...stateRoads,'wsdot','wa_county_public'),fsFull,blmFull,
   ...(state === 'ID' ? [idLocal] : [])];
  const roadRecord = kind(...stateRoads,...localRoads,...otherRoads,'fs_road','blm_public_road','blm_limited_road','blm_road');
  return [
   publicFilter,
-  ['all',roadRecord,['!',publicFilter],['!',privateRoad],['!',countyRoad],...(state === 'WA' ? [['!',waClosedRoad]] : [])],
+  ['all',roadRecord,...(reviewed?[['!',blmSmall]]:[]),['!',publicFilter],['!',privateRoad],['!',countyRoad],...(state === 'WA' ? [['!',waClosedRoad]] : [])],
   ['all',roadRecord,privateRoad,['!',publicFilter]],
   countyRoad,
  ] as FilterSpecification[];

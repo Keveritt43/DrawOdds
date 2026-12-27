@@ -51,15 +51,25 @@ The [Idaho](roads-id.csv), [Washington](roads-wa.csv) and [Montana](roads-mt.csv
 
 Agency matches for the added local lines require a route at least 25 m long with every vertex and samples at most 30 m apart within 10 m of corroborating geometry. This allows for shifted linework. It can miss short or partial overlaps and confuse parallel roads. Public and private sources remain separately inspectable. Green Dot raster routes and individual pilot overlays enter the terrain build separately. In these three states only blue vehicle inventory and designated Green Dot routes affect orange. Numbered county roads alone, unknown roads and private roads do not. The original blue terrain mask stays unchanged.
 
+### County cross-check following release 341
+
+The four priority counties went from 90.90 to 12.91 sampled miles with competing classifications. Chouteau changed from 37.81 to 5.53, Custer MT from 32.53 to 0.29, Rosebud from 14.76 to 5.26 and Kittitas from 5.80 to 1.83. These measure map disagreements. They do not count legally adjudicated rights of way.
+
+- In Montana, [MDT travel mileage](https://gis.mtmdt.us/server/rest/services/MDTGIS/Fuel_Tax/MapServer/3) is checked against the state library public ownership inventory and restrictions. [MDT explains the limitations](https://mdt.mt.gov/business/fueltax/docs/open-to-public-travel-routes.pdf). Only 49 additional records passed. Names alone are unreliable, as on Trail Creek Road and RD 428 in Custer.
+- In Washington, [Kittitas road log](https://gis.co.kittitas.wa.us/kcgis/rest/services/OpenData/Transportation/FeatureServer/0) records require matching local owner and maintainer and at least 99.5% public-route overlap. Strande Road and parts of Parke Creek Road illustrate why ownership and access must be shown separately.
+- In Idaho the [ITD HPMS inventory](https://gisp.itd.idaho.gov/server/rest/services/GDWarehouse/HPMS/MapServer/12) adds state, county, township and city highway agency records with no reported location error. Exclude private ownership, missing geometry and substantial overlap with agency restrictions. These records are evidence of highway jurisdiction, not a guarantee that the road is currently passable. Broader coverage exposed more partial conflicts, particularly in Kootenai and Bannock.
+- Census private codes and Kittitas private ownership records at least 30 m long with at least 95% of length matching blue agency lines are shown as disputed in gray, preserving source IDs and the independent public layer. The match uses both ends of sections up to 25 m long within 10 m of agency geometry. The conflict column reflects remaining disagreements after this adjustment. Gray annotations do not create new blue roads. Partial disagreements remain unresolved.
+- 105 Idaho and 26 Montana BLM records designated for smaller vehicles moved out of blue and the orange exclusion buffer. The smaller motorized layer carries them. Technical routes explicitly including four-wheel drive remain eligible.
+
 ### Mileage by state
 
 The table uses county totals rounded to whole miles. Changed masks count unit images that differ from the previous release. All unit and statewide images were rebuilt.
 
 | State | Areas | Changed masks | Counties | Sampled mi | Public match | Private match | Conflict | Signed only | Private code only | County number only | Unknown |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| [ID](roads-id.csv) | 100 | 99 | 44 | 132,099 | 48,253 | 281 | 18 | 74 | 2,147 | 100 | 81,226 |
-| [WA](roads-wa.csv) | 222 | 178 | 39 | 147,164 | 76,291 | 396 | 27 | 78 | 2,047 | 42 | 68,283 |
-| [MT](roads-mt.csv) | 204 | 202 | 56 | 175,395 | 27,275 | 1,078 | 129 | 1,132 | 6,002 | 2,058 | 137,721 |
+| [ID](roads-id.csv) | 100 | 86 | 44 | 132,099 | 61,211 | 280 | 59 | 50 | 2,020 | 96 | 68,382 |
+| [WA](roads-wa.csv) | 222 | 3 | 39 | 147,164 | 76,299 | 396 | 21 | 78 | 2,047 | 42 | 68,282 |
+| [MT](roads-mt.csv) | 204 | 27 | 56 | 175,395 | 27,426 | 1,078 | 27 | 1,132 | 6,000 | 2,055 | 137,677 |
 
 Washington 203, 417, 699, EA5058 and EA5065 and Montana 150 and 280 have no national-road sample in their polygons. Nearby agency records may still affect the one-mile buffer.
 

@@ -5,7 +5,7 @@ import maplibregl, {type Map as MlMap, type MapMouseEvent} from 'maplibre-gl';
 import type {StateCode} from '@/lib/states';
 import {onStyleReady} from '@/lib/basemap';
 import {mvumVehicleStatus} from '@/lib/mvumSeason';
-import {appendRoadSource, removeRoadConfidence, RoadConfidence, roadClasses, roadConfidenceIds} from './RoadConfidence';
+import {blmSmall, conflictNote, appendRoadSource, removeRoadConfidence, RoadConfidence, roadClasses, roadConfidenceIds} from './RoadConfidence';
 import {useStateRoadTiles} from './useStateRoadTiles';
 
 const source='regional-road-network';
@@ -22,6 +22,9 @@ const validName=['FullName','StrtConcat','name','RoadName','ROUTE_NAME','ROAD_NM
 const validId=['id','RouteID','RouteId','ROUTE_ID','StateRouteNumber','ROAD_NO','RoadNumber','SHSNumber'];
 const timeZones:Partial<Record<StateCode,string>>={WA:'America/Los_Angeles',OR:'America/Los_Angeles',NV:'America/Los_Angeles',AZ:'America/Phoenix'};
 const evidence:Record<string,string>={
+ itd_hpms:'Idaho highway inventory · public highway agency. Check current restrictions.',
+ mt_travel:'Montana travel inventory matched to public road ownership. Check access and seasonal limits.',
+ kittitas_log:'Kittitas road log matched to public vehicle routes.',
  bannock_public:'Bannock County public access road. Check any recorded conditions.',
  bannock_private:'Bannock County lists private ownership and no public access. Check for conflicting records.',
  ada_local:'Ada County platted street. Blue requires a matching public route.',
@@ -67,8 +70,8 @@ export function RegionalRoads({map,open,state}:{map:MlMap|null;open:boolean;stat
    map.addLayer({id:propertyPoints,source,type:'circle',minzoom:9,filter:['==',['get','kind'],'bma_point'],
     paint:{'circle-radius':5,'circle-color':['match',['get','CLASS'],['Sign-in Box','Parking Sign-in Box'],'#ffcc52','Parking Area','#5fd1ff','#dfadff'],
      'circle-stroke-color':'#222','circle-stroke-width':1.5},layout:{visibility:'none'}},anchor);
-   map.addLayer({id:trail,source,type:'line',minzoom:9,filter:['all',['==',['get','kind'],'fs_trail'],
-    ['!=',['get','accessClass'],0],['any',['==',['get','atv'],'open'],['==',['get','motorcycle'],'open']]],
+   map.addLayer({id:trail,source,type:'line',minzoom:9,filter:['any',...(['ID','MT'].includes(state)?[blmSmall]:[]),['all',['==',['get','kind'],'fs_trail'],
+    ['!=',['get','accessClass'],0],['any',['==',['get','atv'],'open'],['==',['get','motorcycle'],'open']]]],
     paint:{'line-width':2.5,'line-color':'#d998f4','line-dasharray':[2,1]},layout:{visibility:'none'}},anchor);
    map.addLayer({id:mappedTrail,source,type:'line',minzoom:9,filter:['==',['get','kind'],'usgs_trail'],
     paint:{'line-width':1.5,'line-color':'#eee2aa','line-dasharray':[2,1]},layout:{visibility:'none'}},anchor);
@@ -147,7 +150,7 @@ export function RegionalRoads({map,open,state}:{map:MlMap|null;open:boolean;stat
    const caption=feature.layer.id===closure?'Closed to vehicles under published rules':p.kind.startsWith('bma_')?'FWP Block Management · property rules apply':
     p.kind.startsWith('access_')?'Idaho access agreement · property rules apply':feature.layer.id===trail?'Smaller motorized trail':
     feature.layer.id===mappedTrail?'Mapped trail · check travel rules':roadClasses[p.accessClass]?.label??'Recorded access easement';
-   content.textContent=[name,caption,evidence[p.kind],p.PublicAccessNotes,p.CLASS,
+   content.textContent=[name,caption,p.ownershipConflict?conflictNote:evidence[p.kind],p.PLAN_ALLOW_MODE_TRNSPRT,p.PublicAccessNotes,p.CLASS,
     roadStatus==='closed'?'Outside published open dates for full-size vehicles today.':'',p.mvum_symbol_name,p.RESTRICTIONS].filter(Boolean).join('\n');
    let propertyUrl='';
    if(p.kind==='access_yes'&&/^\d+$/.test(String(p.ID)))propertyUrl=`https://idfg.idaho.gov/ifwis/huntplanner/yes/property/${p.ID}`;

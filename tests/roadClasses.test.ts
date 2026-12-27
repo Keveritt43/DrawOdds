@@ -58,3 +58,17 @@ test('supplemental access follows the cross-check and fails closed on missing ev
   }
  }
 });
+
+test('a conflicting ownership annotation stays gray and small OHVs never become full-size routes', () => {
+ for(const state of ['ID','WA','MT'] as const){
+  const match=classify(state);
+  assert.deepEqual(match({kind:'usgs_private',ownershipConflict:true}),[1]);
+  assert.deepEqual(match({kind:'county_private',OWNEDBY:'PRIVATE',ownershipConflict:true}),[1]);
+  assert.deepEqual(match({kind:'county_private',OWNEDBY:'PRIVATE'}),[2]);
+  if(state==='WA')continue;
+  const base={kind:'blm_public_road',PLAN_OHV_ROUTE_DSGNTN:'Open',PLAN_ACCESS_RSTRCT:'NONE',PLAN_SEASON_RSTRCT_CODE:'NO'};
+  assert.deepEqual(match({...base,PLAN_ALLOW_MODE_TRNSPRT:'MTC_ATV_UTV_SHARED'}),[]);
+  assert.deepEqual(match({...base,PLAN_ALLOW_MODE_TRNSPRT:'ALL_MOTO_VEH'}),[0]);
+  assert.deepEqual(match({...base,PLAN_ALLOW_MODE_TRNSPRT:'TECH_VEH_SHARED'}),[0]);
+ }
+});
