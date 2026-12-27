@@ -25,7 +25,7 @@ export function wa340RoadStatus(p:Record<string,unknown>,layer:string,now=new Da
   case 'murray_public': return 'Public access road on the L.T. Murray map · street-legal vehicles';
   case 'murray_jeep': return 'Designated Green Dot Jeep trail · check vehicle and seasonal rules';
   case 'dnr_gate': return 'Agency-recorded gate or barrier · check posted access rules';
-  case 'easement': case 'easement_line': return 'Recorded access easement · check permitted use';
+  case 'fs_access': case 'easement': case 'easement_line': return 'Recorded access easement · check permitted use';
   case 'green_2022': return 'Current vehicle access unverified · historical Green Dot record';
   case 'usgs_trail': return 'Motor vehicle access unverified · mapped trail';
  }

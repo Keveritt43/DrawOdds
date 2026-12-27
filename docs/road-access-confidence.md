@@ -74,6 +74,27 @@ Unknown mileage fell by 3,442.45 miles in Montana and 21.55 miles in Washington.
 
 To check for positional errors, run `python scripts/profile_unmatched_roads.py MT WA`. This separate diagnostic samples one in 40 generic national road features across the tile extent with a fixed seed. It measures distance to any combination of blue and listed private agency lines at three points per section. Among sampled miles failing the 10 m test, only 105.52 of 3,375.84 miles in MT and 76.98 of 1,757.47 in WA passed at 30 m. Even at 100 m, 3,167.86 miles in MT and 1,525.43 in WA still failed. This is a coverage diagnostic only. Widening the radius risks confusing neighboring roads.
 
+### Forest and county review following release 344
+
+Only in [districts without digital motor vehicle road coverage](https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_MVUM_02/MapServer/13), the map supplements the existing layers with [Forest Service roads](https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RoadBasic_01/MapServer/0) explicitly marked ALL or PUBLIC with existing status and operational maintenance levels 2 through 5. Level 2 can require high clearance. Blue describes recorded vehicle access. Check current district travel maps, special orders, dates and signs before driving.
+
+- Screen against [closed Forest Service roads](https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RoadBasic_01/MapServer/1), private and restricted records and smaller vehicle routes using the preceding 10 m corridor and 25 m or half-length threshold. Withhold new blue lines touching any Washington Green Dot sheet. Missing MVUM data alone never qualifies a road.
+- [Lincoln County](https://services.arcgis.com/M8seqoJdDgYgyFge/arcgis/rest/services/NG911_Core_Data_VIEWER/FeatureServer/2) contributed 1,948 government-owned lines matching MDT local roads throughout and 29 private lines screened against public routes. [Beaverhead County](https://services6.arcgis.com/4Q5KtBdRdkRWZXQ9/arcgis/rest/services/ActiveCountyRoads/FeatureServer/0) contributed 123 active or open county road records.
+- [Forest Service easements](https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_MAPLandEasement_01/MapServer/0) join the optional BLM access layer. Check terms by recording number. An easement alone never changes the orange buffer.
+- [Okanogan County](https://www.okanogancounty.gov/457/Available-Digital-Data) publishes Dispatch/2026-09-14_roads.zip on okgis.ddns.net. Save as out/okro.zip and run `python scripts/audit_okanogan.py`. Of 2,367 C-coded lines, 2,095 were at least 25 m long with at least 95% overlap with blue agency records. Even 72 P-coded lines met that test. Dispatch codes alone were excluded from access decisions. [King local streets](https://gismaps.kingcounty.gov/arcgis/rest/services/Roads/KingCo_Roads/MapServer/6) and [Yakima functional classes](https://maps.yakimacounty.us/server/rest/services/CountyRoads/Road_Functional_Classifications/MapServer/0) also lack explicit vehicle permission.
+
+| County | Forest roads added | Forest easement areas | Fewer unknown miles |
+|---|---:|---:|---:|
+| Lincoln | 0 | 874 | 135.53 |
+| Beaverhead | 149 | 162 | 677.10 |
+| King | 4 | 339 | 0.40 |
+| Yakima | 289 | 34 | 225.99 |
+| Okanogan | 962 | 253 | 1,156.14 |
+
+Record counts include any intersection with a county. Lincoln already had 1,625 MVUM road records. Okanogan had two. Sampled conflicts rose by 0.12 mile in Montana and 0.04 mile in Washington. State tile extents include approach routes across state lines.
+
+For a manual rebuild run `python scripts/forest_sources.py` with a fresh source cache and `python scripts/merge_forest_roads.py WA MT` after merge_local_roads.py and before the mileage and terrain steps below.
+
 ### Mileage by state
 
 The table uses county totals rounded to whole miles. Changed masks count unit images that differ from the previous release. Montana and Washington were rebuilt. Idaho is unchanged.
@@ -81,8 +102,8 @@ The table uses county totals rounded to whole miles. Changed masks count unit im
 | State | Areas | Changed masks | Counties | Sampled mi | Public match | Private match | Conflict | Signed only | Private code only | County number only | Unknown |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | [ID](roads-id.csv) | 100 | 0 | 44 | 132,099 | 61,211 | 280 | 59 | 50 | 2,020 | 96 | 68,382 |
-| [WA](roads-wa.csv) | 222 | 6 | 39 | 147,164 | 76,321 | 396 | 21 | 78 | 2,047 | 41 | 68,260 |
-| [MT](roads-mt.csv) | 204 | 17 | 56 | 175,395 | 29,407 | 2,711 | 30 | 1,115 | 5,888 | 2,010 | 134,234 |
+| [WA](roads-wa.csv) | 222 | 47 | 39 | 147,164 | 79,265 | 396 | 21 | 78 | 2,047 | 41 | 65,315 |
+| [MT](roads-mt.csv) | 204 | 41 | 56 | 175,395 | 30,419 | 2,711 | 30 | 1,110 | 5,888 | 1,978 | 133,259 |
 
 Washington 203, 417, 699, EA5058 and EA5065 and Montana 150 and 280 have no national-road sample in their polygons. Nearby agency records may still affect the one-mile buffer.
 
