@@ -1,4 +1,5 @@
 'use client';
+import {adminRoadPopup} from './forestAdminRoads';
 
 import {lincolnSheets} from '@/lib/lincolnAtlas';
 import {blockManagementNote,districtNote,timberNote,vehicleNote} from '@/lib/roadAccessNotes';
@@ -154,6 +155,7 @@ export function RegionalRoads({map,open,state}:{map:MlMap|null;open:boolean;stat
  useEffect(()=>{
   if(!map||!ready)return;
   const click=(event:MapMouseEvent)=>{
+   if(adminRoadPopup(map,event))return;
    const visible=[closure,propertyPoints,propertyRoutes,...roadConfidenceIds(state),trail,mappedTrail,easement,easementArea,properties]
     .filter(id=>map.getLayer(id)&&map.getLayoutProperty(id,'visibility')!=='none');
    const hits=visible.length?map.queryRenderedFeatures(event.point,{layers:visible}):[];
@@ -219,7 +221,7 @@ export function RegionalRoads({map,open,state}:{map:MlMap|null;open:boolean;stat
     <label><input type="checkbox" checked={trails} onChange={event=>setTrails(event.target.checked)}/> Smaller motorized trails · ATV / motorcycle</label>
     <label><input type="checkbox" checked={otherTrails} onChange={event=>setOtherTrails(event.target.checked)}/> Mapped trails · check hiking, bike and motorized rules</label>
     <label><input type="checkbox" checked={easements} onChange={event=>setEasements(event.target.checked)}/> {state==='ID'?'BLM, Forest Service and Forest Legacy areas':state==='MT'?'BLM, Forest Service and trust land easements':state==='WA'?'BLM and Forest Service access easements':'BLM access easements'}</label>
-    <label><input type="checkbox" checked={closures} onChange={event=>setClosures(event.target.checked)}/> Red X · documented vehicle closures</label>
+    <label><input type="checkbox" checked={closures} onChange={event=>setClosures(event.target.checked)}/> Red X · seasonal and other vehicle closures</label>
    </div>
    <details className="small"><summary>Agency sources and coverage</summary>
     {(state==='ID'||state==='MT')&&<p>Gray BLM roads may be open to off-highway vehicles without a confirmed full-size vehicle designation. They do not reduce the orange remote area unless another verified route overlaps.</p>}

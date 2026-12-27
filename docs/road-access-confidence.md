@@ -152,6 +152,14 @@ The [November 2026 county notice](https://owyheecounty.net/wp-content/uploads/20
 
 After building fresh Idaho road tiles and applying the earlier supplements, run `python scripts/fetch_itd_names.py` with a fresh manual cache, then `python scripts/reconcile_itd_names.py` to preview and repeat with `--write` after review. Rebuild road mileage and orange layers. Use the original inventory snapshot to reintroduce a previously excluded segment if ITD later confirms construction.
 
+### Administrative roads following release 354
+
+The [Forest Service closed-road inventory](https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RoadBasic_01/MapServer/1) contains existing roads with mixed open-for-use values. Require an explicit ADMIN designation. Exclude nulls, ALL and any record without usable geometry. Short segments under 25 meters are withheld. Check against verified and likely public roads, MVUM routes including motorized trails, private roads, restricted records and pilot lines. Withhold a candidate if overlap in the 10-meter corridor reaches 25 meters or half the candidate length, whichever is smaller.
+
+The [segment review](forest-admin-review.csv) covers 652 Idaho and 1,062 Montana mapped records. One additional Idaho record and 12 Montana records lacked geometry. Idaho retained 576, with 11 short and 65 overlapping. Montana retained 885, with 29 short and 148 overlapping. The Forest Service filter and administrative roads switch control the gray lines and red Xs starting at zoom 10. This does not identify foot access or change the verified road distances. The release audit compared every preexisting record in the changed tiles and found no edits to those records.
+
+After the other Idaho and Montana supplements, use `python scripts/fetch_forest_admin.py` with fresh manual caches, then `python scripts/merge_forest_admin.py` to preview. Repeat the latter with `--write` after reviewing the counts. All sources remain manual.
+
 ### Mileage by state
 
 The table uses county totals rounded to whole miles. Changed masks count unit images that differ from the previous release. Idaho was rebuilt. Washington and Montana are unchanged.

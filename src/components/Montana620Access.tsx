@@ -1,4 +1,5 @@
 'use client';
+import {adminRoadPopup} from './forestAdminRoads';
 import {blockManagementNote,vehicleNote,timberNote} from '@/lib/roadAccessNotes';
 import {useEffect,useRef,useState} from 'react';
 import maplibregl,{type Map as MapLibreMap} from 'maplibre-gl';
@@ -25,6 +26,7 @@ export function Montana620Access({map,open}:{map:MapLibreMap|null;open:boolean})
   if(!open||!map)return;let cancelled=false;
   const onError=(e:maplibregl.ErrorEvent)=>{if((e as maplibregl.ErrorEvent&{sourceId?:string}).sourceId===source)setError('Montana access map data could not be loaded.');};
   const click=(e:maplibregl.MapMouseEvent)=>{
+   if(adminRoadPopup(map,e))return;
    const ids=[...layers,...roadConfidenceIds('MT')].reverse().filter(id=>map.getLayer(id)&&map.getLayoutProperty(id,'visibility')!=='none');
    const p=ids.length?map.queryRenderedFeatures(e.point,{layers:ids})[0]?.properties:null;if(!p)return;
    const kind=value(p.kind),name=value(p.BMANAME),type=value(p.PTYPE),klass=value(p.CLASS);

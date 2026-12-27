@@ -1,4 +1,5 @@
 'use client';
+import {adminRoadPopup} from './forestAdminRoads';
 import {districtNote,vehicleNote} from '@/lib/roadAccessNotes';
 import {useEffect,useRef,useState} from 'react';
 import maplibregl,{type Map as MapLibreMap} from 'maplibre-gl';
@@ -40,6 +41,7 @@ export function IdahoAccessRoutes({map,open,unit}:{map:MapLibreMap|null;open:boo
   const onError=(event:maplibregl.ErrorEvent)=>{if((event as maplibregl.ErrorEvent&{sourceId?:string}).sourceId===source)setError('Road and trail data could not be loaded.');};
   map.on('error',onError);
   const click=(event:maplibregl.MapMouseEvent)=>{
+   if(adminRoadPopup(map,event))return;
    const available=[layers[9],layers[8],layers[2],layers[3],...layers.slice(4,8),layers[11],...layers.slice(12),layers[0],...roadConfidenceIds('ID')].filter(id=>map.getLayer(id)&&map.getLayoutProperty(id,'visibility')!=='none');
    const hits=available.length?map.queryRenderedFeatures(event.point,{layers:available}):[];
    const hit=hits[0];const p=hit?.properties;if(!p)return;
