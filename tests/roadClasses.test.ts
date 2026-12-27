@@ -93,3 +93,29 @@ test('a conflicting ownership annotation stays gray and small OHVs never become 
   assert.deepEqual(match({...base,kind:'id_blm_full',PLAN_ALLOW_MODE_TRNSPRT:'STRT_LGL_VEH'}),[0]);
  }
 });
+
+test('Silver Valley uses the signed Idaho BLM map and only reviewed vehicle paths', () => {
+ const match = classify('ID');
+ const kind = 'id_silver_valley';
+ assert.deepEqual(match({kind, accessClass: 1}), [1]);
+ assert.deepEqual(classify('MT')({kind, accessClass: 0}), [1]);
+ const dir = root + '/id';
+ const meta = JSON.parse(readFileSync(dir + '/index.json', 'utf8'));
+ assert.match(meta.sources[kind], /^https:\/\/www\.blm\.gov\/.*Silver%20Valley.*signed\.pdf$/);
+ const ids = new Set<string>();
+ for (const key of ['-465_189', '-466_189', '-466_190']) {
+  const rows = JSON.parse(gunzipSync(readFileSync(dir + '/' + key + '.json.gz')).toString());
+  for (const {properties: p, geometry} of rows) {
+   if (p.kind !== kind) continue;
+   assert.deepEqual(match(p), [0]);
+   assert.equal(p.accessClass, 0);
+   assert.equal(geometry.type, 'LineString');
+   for (const [lon,lat] of geometry.coordinates)
+    assert.ok(lon > -116.55 && lon < -116 && lat > 47.3 && lat < 47.6);
+   ids.add(p.source_id);
+  }
+ }
+ assert.equal(ids.size, 40);
+ assert.equal(ids.size, meta.counts[kind]);
+ assert.ok(!ids.has('SV4-58'));
+});

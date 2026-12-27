@@ -116,15 +116,23 @@ The Montana property notes are pinned to the linked 2026 editions. Check [Green 
 
 After the trust pass, run `python scripts/district_sources.py`, `python scripts/audit_districts.py` and `python scripts/verify_vehicle_modes.py ID MT`. Reselect the pilot features before rebuilding terrain. All fetches remain manual.
 
+### Silver Valley following release 347
+
+The [signed 2026 BLM Silver Valley Map 4](https://www.blm.gov/sites/default/files/docs/2026-03/04%20Motorized%20Route%20Designation%20Silver%20Valley%20Map%202026%20Updated%20GEO12a_signed.pdf) identifies routes and easements open year-round to all motor vehicles. After the vehicle pass, run `python scripts/merge_silver_valley.py <downloaded-pdf>` with PyMuPDF installed, then rebuild Idaho mileage and terrain. A different PDF requires fresh legend and viewport review.
+
+The import uses the 60 all-vehicle paths in the Travel Route Designation layer. It ignores other drawing layers, checks control points in NAD83 UTM zone 11N, and skips very short, substantially duplicated or conflicting paths. The 80 restricted and four non-mechanized paths serve only as exclusions. They do not establish blanket closures or resolve discrepancies with other inventories. The 40 retained paths may overlap existing lines. SV4 numbers identify drawing paths, not agency road numbers. Keep checking posted orders. Units 4 and 6 lost 370 and five orange cells respectively, with original remote counts preserved.
+
+The [Montana BLM map catalog](https://www.blm.gov/maps/georeferenced-PDFs/montana-dakotas) still lists Muddy Creek and Sage Creek. Both maps print an expiration date of December 31, 2016. Neither is used to verify current access.
+
 ### Mileage by state
 
-The table uses county totals rounded to whole miles. Changed masks count unit images that differ from the previous release. Idaho and Montana were rebuilt. Washington is unchanged.
+The table uses county totals rounded to whole miles. Changed masks count unit images that differ from the previous release. Idaho was rebuilt. Washington and Montana are unchanged.
 
 | State | Areas | Changed masks | Counties | Sampled mi | Public match | Private match | Conflict | Signed only | Private code only | County number only | Unknown |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| [ID](roads-id.csv) | 100 | 9 | 44 | 132,099 | 61,626 | 638 | 60 | 50 | 1,999 | 92 | 67,634 |
+| [ID](roads-id.csv) | 100 | 2 | 44 | 132,099 | 61,628 | 638 | 60 | 50 | 1,999 | 92 | 67,632 |
 | [WA](roads-wa.csv) | 222 | 0 | 39 | 147,164 | 79,265 | 396 | 21 | 78 | 2,047 | 41 | 65,315 |
-| [MT](roads-mt.csv) | 204 | 75 | 56 | 175,395 | 29,552 | 2,713 | 26 | 1,110 | 5,891 | 1,980 | 134,124 |
+| [MT](roads-mt.csv) | 204 | 0 | 56 | 175,395 | 29,552 | 2,713 | 26 | 1,110 | 5,891 | 1,980 | 134,124 |
 
 Washington 203, 417, 699, EA5058 and EA5065 and Montana 150 and 280 have no national-road sample in their polygons. Nearby agency records may still affect the one-mile buffer.
 
