@@ -1,0 +1,38 @@
+source,snapshot_id,route,name,private_id,ownership_name,private_m_within_5m,private_m_within_10m,private_length_m,designation,review
+fs_road,21166654,265,SAGE CREEK,199600,Bear Park,2727,6653,9566,"Roads open to highway legal vehicles only, Yearlong",Keep MVUM designation and private ownership warning
+fs_road,21057410,8842,SHONKIN,190539,Shonkin,1014,1736,3863,"Roads open to highway legal vehicles only, Yearlong",Keep MVUM designation and private ownership warning
+mdt_1,52193,C051302A,RODEO DR,160657,Rodeo,952,952,952,State Highway,Keep state designation and private ownership warning
+mdt_1,48480,C044122A,WYANT RD,163708,Wyant Coulee,769,774,3224,State Highway,Keep state designation and private ownership warning
+fs_road,21166654,265,SAGE CREEK,198328,Bear Park,416,781,979,"Roads open to highway legal vehicles only, Yearlong",Keep MVUM designation and private ownership warning
+mdt_1,48480,C044122A,WYANT RD,163222,Wyant Coulee,677,677,677,State Highway,Keep state designation and private ownership warning
+fs_road,21071430,6472,BUFFALO SPRINGS,22823,Bingham,136,541,1784,"Roads open to highway legal vehicles only, Yearlong",Keep MVUM designation and private ownership warning
+fs_road,21070538,34,GILBERT CREEK,156869,Valley Of The Moon,510,510,510,"Roads open to highway legal vehicles only, Yearlong",Keep MVUM designation and private ownership warning
+fs_road,21071429,6472,BUFFALO SPRINGS,22823,Bingham,53,407,1784,"Roads open to highway legal vehicles only, Yearlong",Keep MVUM designation and private ownership warning
+mdt_1,48599,C044304A,X CROSS RANCH RD,163409,Wright,328,333,635,State Highway,Keep state designation and private ownership warning
+fs_road,21175306,583-126,GRASSY MOUNTAIN SPUR 126,22778,Hidden,321,336,1482,"Roads open to highway legal vehicles only, Seasonal",Keep MVUM designation and private ownership warning
+fs_road,21172764,581,CASTLE CHECKERBOARD,22567,Forest,258,261,261,"Roads open to highway legal vehicles only, Yearlong",Keep MVUM designation and private ownership warning
+fs_road,21070077,4293,WAHLQUIST BRIDGE,155846,Trouthaven,224,224,224,"Roads open to highway legal vehicles only, Yearlong",Keep MVUM designation and private ownership warning
+fs_road,21069681,34,GILBERT CREEK,154737,Valley Of The Moon,127,127,127,"Roads open to highway legal vehicles only, Yearlong",Keep MVUM designation and private ownership warning
+fs_road,21173072,487-A,BLOSSUM CABIN,194663,Camp Creek,92,122,122,"Roads open to highway legal vehicles only, Seasonal",Keep MVUM designation and private ownership warning
+fs_road,21173073,487-A1,BLOSSUM DISPERSED,196275,Camp Creek,103,133,252,"Roads open to highway legal vehicles only, Seasonal",Keep MVUM designation and private ownership warning
+mdt_1,52193,C051302A,RODEO DR,160716,Rodeo,116,116,116,State Highway,Keep state designation and private ownership warning
+mdt_0,7471,C000236A,MAIN ST,194341,Main,121,124,124,Secondary,Keep state designation and private ownership warning
+mdt_0,7469,C000236A,MAIN ST,194720,Main,115,115,115,Secondary,Keep state designation and private ownership warning
+mdt_0,7469,C000236A,MAIN ST,194765,Main,117,117,117,Secondary,Keep state designation and private ownership warning
+mdt_0,7469,C000236A,MAIN ST,194280,Main,109,109,109,Secondary,Keep state designation and private ownership warning
+mdt_1,52191,C051302A,RODEO DR,160925,Rodeo,111,111,111,State Highway,Keep state designation and private ownership warning
+mdt_0,7470,C000236A,MAIN ST,193300,Main,96,96,96,Secondary,Keep state designation and private ownership warning
+mdt_1,52191,C051302A,RODEO DR,161130,Rodeo,97,102,188,State Highway,Keep state designation and private ownership warning
+mdt_0,7469,C000236A,MAIN ST,194141,Main,108,112,112,Secondary,Keep state designation and private ownership warning
+fs_road,21057462,8842,SHONKIN,190539,Shonkin,29,107,3863,"Roads open to highway legal vehicles only, Seasonal",Keep MVUM designation and private ownership warning
+fs_road,21070077,4293,WAHLQUIST BRIDGE,155290,Trouthaven,89,89,89,"Roads open to highway legal vehicles only, Yearlong",Keep MVUM designation and private ownership warning
+mdt_1,28492,C009009A,DIAMOND RING,187448,Diamond Ring,97,102,3235,State Highway,Keep state designation and private ownership warning
+fs_road,21070538,34,GILBERT CREEK,155288,Valley Of The Moon,69,69,69,"Roads open to highway legal vehicles only, Yearlong",Keep MVUM designation and private ownership warning
+mdt_1,52193,C051302A,RODEO DR,161130,Rodeo,68,73,188,State Highway,Keep state designation and private ownership warning
+mt_local,124584,C473057A,CASTLE TOWN RD,22929,Grande,32,61,2823,Off System,"Short approach to different road. Keep separate, no access transfer"
+fs_road,21070538,34,GILBERT CREEK,155638,Valley Of The Moon,48,54,106,"Roads open to highway legal vehicles only, Yearlong",Keep MVUM designation and private ownership warning
+mt_local,77770,C108430A,VIRGELLE FERRY RD N,189987,Terry,31,42,410,Off System,"Short approach to different road. Keep separate, no access transfer"
+mt_local,60154,C068072A,HORSE PRAIRIE RD,22948,Whitetail,28,57,3594,Off System,"Short approach to different road. Keep separate, no access transfer"
+mdt_1,52192,C051302A,RODEO DR,161130,Rodeo,43,53,188,State Highway,Keep state designation and private ownership warning
+mt_local,31086,C014023A,NORTH KENDALL RD,195600,Cutacross,20,31,145,Off System,"Short approach to different road. Keep separate, no access transfer"
+mt_local,27469,C008304A,VIRGELLE FERRY RD N,190681,Chipman,33,43,3169,Off System,"Short approach to different road. Keep separate, no access transfer"

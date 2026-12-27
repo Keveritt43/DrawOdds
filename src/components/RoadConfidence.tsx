@@ -1,5 +1,6 @@
 'use client';
 
+import {mvumRoadQuery} from '@/lib/roadReview';
 import {addAdminRoads,showAdminRoads,removeAdminRoads} from './forestAdminRoads';
 import {itdQuery,owyheeInventory,owyheeNotice} from '@/lib/roadAccessNotes';
 import {useEffect, useState} from 'react';
@@ -87,7 +88,7 @@ export const filterSet = (state: State): FilterSpecification[] => {
  ] as FilterSpecification[];
 };
 
-export function appendRoadSource(content: HTMLElement, source: string | undefined, sourceId: unknown, road?:Record<string,unknown>) {
+export function appendRoadSource(content: HTMLElement, source: string | undefined, sourceId: unknown, road?:Record<string,unknown>, point?:{lng:number,lat:number}) {
  if (!source) return;
  const link = document.createElement('a');
  if(road?.kind==='itd_road'){
@@ -100,6 +101,14 @@ export function appendRoadSource(content: HTMLElement, source: string | undefine
   const query=itdQuery(road.RouteID,road.LRI_Jurisdiction_Primary);
   link.href=query?source+'/query?'+query:source;
   link.textContent=query?'ITD inventory · route '+road.RouteID:'ITD road inventory';
+  link.target='_blank';link.rel='noopener noreferrer';
+  content.append(document.createElement('br'),link);
+  return;
+ }
+ if(road?.kind==='fs_road'){
+  const lookup=point && mvumRoadQuery(road,point);
+  link.href=lookup?source+'/query?'+lookup:source;
+  link.textContent=lookup?'Forest Service · nearby segments of route '+road.id:'Forest Service road inventory';
   link.target='_blank';link.rel='noopener noreferrer';
   content.append(document.createElement('br'),link);
   return;
