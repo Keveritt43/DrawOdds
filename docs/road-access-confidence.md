@@ -185,3 +185,11 @@ Each national road record is counted once across tile seams. Split each edge int
 5. Extract the existing local pilot data with `npm exec -- tsx scripts/select-road-terrain-features.ts`. Run `python scripts/build-road-terrain.py` to rebuild the unit and statewide orange layers and their coverage manifest.
 
 6. Run `python scripts/check_road_shading.py ID WA MT` to check pixel eligibility and sampled distances. All refreshes are manual.
+
+### Bannock County endpoint review, December 27, 2026
+
+Run `python scripts/reconcile_bannock.py` after the Idaho name and unbuilt pass on a fresh snapshot. Review the three cuts before repeating with `--write`, then refresh the road mileage audit and Idaho orange masks. The script expects the untrimmed input. A changed name, missing case or shifted alignment needs fresh review.
+
+[Bannock County roads](https://maps.bannockcounty.us/server/rest/services/Roads/FeatureServer/2) lists active private segments with PublicAccess=No for Lower Rock Creek Road (7261), Toler Road (3995) and Yago Creek Trail (11929). The [commissioners' April 1 minutes, pp. 2–3](https://www.bannockcounty.gov/wp-content/uploads/2025/04/20250401-Minutes-Final.pdf) separately record denial of validation for the Lower Rock Creek dogleg. Use the county linework to locate the restriction. The vote alone does not establish ownership.
+
+Remove only the overlapping ends of ITD 03936AOH000 and 03918AOH000 and the overlapping 409 m record on 03863AOH000. Keep all county records. In each reviewed case the entire removed stretch follows the county line within 15 m and at least 95% is within 10 m. No restriction follows from a road name, an ownership field alone, or a nearby line alone. Other counties need separate review.
