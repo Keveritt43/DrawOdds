@@ -36,3 +36,13 @@ test('ITD inventory links follow the route and district across object ID changes
  assert.equal(owyheeInventory({kind:'itd_road',LRI_Jurisdiction_Primary:400}),false);
  assert.deepEqual(owyheeUnits,['40','41','42']);
 });
+
+test('ITD surface and improvement codes describe the inventory independently of permission',()=>{
+ const p={kind:'itd_road',IsLRI:1,RoadStatus:0,SurfaceType:5};
+ assert.match(districtNote(p),/Gravel · Unimproved/);
+ assert.match(districtNote({...p,RoadStatus:1,SurfaceType:4}),/Hot-mix asphalt · Improved/);
+ assert.doesNotMatch(districtNote({...p,RoadStatus:null,SurfaceType:null}),/Earth|Improved|Unimproved/);
+ const special={...p,RouteID:'22081AOH000',itdName:'Private Dr',LRI_Jurisdiction_Primary:90};
+ assert.match(districtNote(special),/county ownership/);
+ assert.doesNotMatch(districtNote({...special,RouteID:'other'}),/county ownership/);
+});

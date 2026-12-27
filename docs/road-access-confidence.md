@@ -144,13 +144,21 @@ The [ITD local road inventory](https://gisp.itd.idaho.gov/server/rest/services/G
 
 The [November 2026 county notice](https://owyheecounty.net/wp-content/uploads/2026/12/2026-ROAD-CLOSURE-PUBLIC-NOTICE.pdf) lists ten roads. [ITD road names](https://gisp.itd.idaho.gov/server/rest/services/GDWarehouse/RoadNetwork_Other/MapServer/3) and local road geometries put candidate routes in Units 40, 41 and 42. Jordan Street was not accepted as Jordan Creek Road. The notice lacks complete segment descriptions and a reopening date. Use a dated advisory and a county verification link. No whole-road closure marks, ownership changes or distance adjustments follow from this notice. Review manually when the county publishes a change.
 
+### Idaho road labels and unbuilt sections following release 353
+
+[ITD road names](https://gisp.itd.idaho.gov/server/rest/services/GDWarehouse/RoadNetwork_Other/MapServer/3) cover multiple named sections on some route IDs. A label requires a single primary name covering the full local inventory line within three meters, on the same route ID. Lines shorter than ten meters and ambiguous matches stay unlabeled. This supplies 18,289 names among 22,317 retained inventory records. The remaining 4,028 keep their route identifiers. The [ITD inventory](https://gisp.itd.idaho.gov/server/rest/services/GDWarehouse/LocalRoadInventory/MapServer/1) and [surface legend](https://apps.itd.idaho.gov/apps/GIS/maps/LocalRoads/SurfaceType/ShoshoneCoRbCurrentRdSurfaceMap.pdf) explain the surface and improvement codes. These describe recorded construction, separate from permission and present driving conditions.
+
+[ITD Future Facility](https://gisp.itd.idaho.gov/server/rest/services/GDWarehouse/RoadNetwork_Other/MapServer/0) identifies unbuilt sections. Match the same route ID and remove overlap longer than four meters within a half meter of the unbuilt centerline. [The audit](id-unbuilt.csv) shows seven whole records and four partial records removed from this source. Independent agency records remain. Rebuilding all Idaho orange layers changed no mask pixels. Private Drive in Bonner County is an actual road name. The county lists both ownership (record 240) and maintenance (record 92) over the same 457 meters.
+
+After building fresh Idaho road tiles and applying the earlier supplements, run `python scripts/fetch_itd_names.py` with a fresh manual cache, then `python scripts/reconcile_itd_names.py` to preview and repeat with `--write` after review. Rebuild road mileage and orange layers. Use the original inventory snapshot to reintroduce a previously excluded segment if ITD later confirms construction.
+
 ### Mileage by state
 
 The table uses county totals rounded to whole miles. Changed masks count unit images that differ from the previous release. Idaho was rebuilt. Washington and Montana are unchanged.
 
 | State | Areas | Changed masks | Counties | Sampled mi | Public match | Private match | Conflict | Signed only | Private code only | County number only | Unknown |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| [ID](roads-id.csv) | 100 | 2 | 44 | 132,099 | 61,628 | 638 | 60 | 50 | 1,999 | 92 | 67,632 |
+| [ID](roads-id.csv) | 100 | 0 | 44 | 132,099 | 61,627 | 638 | 60 | 50 | 1,999 | 92 | 67,633 |
 | [WA](roads-wa.csv) | 222 | 0 | 39 | 147,164 | 79,265 | 396 | 21 | 78 | 2,047 | 41 | 65,315 |
 | [MT](roads-mt.csv) | 204 | 0 | 56 | 175,395 | 29,552 | 2,713 | 26 | 1,110 | 5,891 | 1,980 | 134,124 |
 
