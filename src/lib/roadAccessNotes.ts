@@ -50,3 +50,16 @@ export function blockManagementNote(p:Props, now=new Date()) {
  return today>end.getTime() ? 'FWP record ended '+p.ENDDATE+'. Confirm renewed permission before entry.' :
   permission+' FWP lists an end date of '+p.ENDDATE+'. Check season dates separately.';
 }
+export const owyheeNotice='https://owyheecounty.net/wp-content/uploads/2026/12/2026-ROAD-CLOSURE-PUBLIC-NOTICE.pdf';
+export const owyheeRoads='https://owyheecounty.net/road-bridge/';
+export const owyheeUnits=['40','41','42'];
+export function owyheeInventory(p:Props) {
+ return p.kind==='itd_road'&&String(p.LRI_Jurisdiction_Primary)==='370';
+}
+
+// ITD republishes object IDs. A route can include several inventory sections.
+export function itdQuery(route:unknown,district:unknown) {
+ if(typeof route!=='string'||!/^[A-Za-z0-9_-]+$/.test(route))return null;
+ const clause=/^[1-9]\d*$/.test(String(district))?' AND LRI_Jurisdiction_Primary='+district:'';
+ return new URLSearchParams({where:"RouteID='"+route+"'"+clause,outFields:'*',returnGeometry:'false',f:'pjson'});
+}

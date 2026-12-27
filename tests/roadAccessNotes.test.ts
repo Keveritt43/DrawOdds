@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {blockManagementNote,districtNote,timberNote,vehicleNote} from '../src/lib/roadAccessNotes';
+import {itdQuery,owyheeInventory,owyheeUnits,blockManagementNote,districtNote,timberNote,vehicleNote} from '../src/lib/roadAccessNotes';
 
 test('Idaho district names and unknown inventory status stay separate',()=>{
  const p={kind:'itd_road',LRI_Jurisdiction_Primary:1460};
@@ -24,4 +24,15 @@ test('Montana permission notices use local end dates and do not imply open seaso
  assert.match(blockManagementNote({...point,PTYPE:'2',ENDDATE:null}),/Type 2 .*Get permission/);
  assert.doesNotMatch(blockManagementNote({...point,ENDDATE:'2/30/2026'}),/ended/);
  assert.equal(blockManagementNote({kind:'fs_road'}),'');
+});
+
+test('ITD inventory links follow the route and district across object ID changes',()=>{
+ const q=itdQuery('00355AOH000',370);
+ assert.equal(q?.get('where'),"RouteID='00355AOH000' AND LRI_Jurisdiction_Primary=370");
+ assert.equal(q?.has('objectIds'),false);
+ assert.equal(itdQuery('00355AOH000',0)?.get('where'),"RouteID='00355AOH000'");
+ assert.equal(itdQuery("not'a route",370),null);
+ assert.equal(owyheeInventory({kind:'itd_road',LRI_Jurisdiction_Primary:370}),true);
+ assert.equal(owyheeInventory({kind:'itd_road',LRI_Jurisdiction_Primary:400}),false);
+ assert.deepEqual(owyheeUnits,['40','41','42']);
 });
