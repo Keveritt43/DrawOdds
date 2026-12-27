@@ -22,6 +22,10 @@ const validName=['FullName','StrtConcat','name','RoadName','ROUTE_NAME','ROAD_NM
 const validId=['id','RouteID','RouteId','ROUTE_ID','StateRouteNumber','ROAD_NO','RoadNumber','SHSNumber'];
 const timeZones:Partial<Record<StateCode,string>>={WA:'America/Los_Angeles',OR:'America/Los_Angeles',NV:'America/Los_Angeles',AZ:'America/Phoenix'};
 const evidence:Record<string,string>={
+ king:'King County public street or right of way maintained by Road Services.',
+ yakima:'Yakima County road log matched to a public vehicle route.',
+ flathead:'Flathead County road designation. Check posted restrictions.',
+ missoula:'Missoula County road access record. Check posted restrictions.',
  itd_hpms:'Idaho highway inventory · public highway agency. Check current restrictions.',
  mt_travel:'Montana travel inventory matched to public road ownership. Check access and seasonal limits.',
  kittitas_log:'Kittitas road log matched to public vehicle routes.',
@@ -150,7 +154,7 @@ export function RegionalRoads({map,open,state}:{map:MlMap|null;open:boolean;stat
    const caption=feature.layer.id===closure?'Closed to vehicles under published rules':p.kind.startsWith('bma_')?'FWP Block Management · property rules apply':
     p.kind.startsWith('access_')?'Idaho access agreement · property rules apply':feature.layer.id===trail?'Smaller motorized trail':
     feature.layer.id===mappedTrail?'Mapped trail · check travel rules':roadClasses[p.accessClass]?.label??'Recorded access easement';
-   content.textContent=[name,caption,p.ownershipConflict?conflictNote:evidence[p.kind],p.PLAN_ALLOW_MODE_TRNSPRT,p.PublicAccessNotes,p.CLASS,
+   content.textContent=[name,caption,p.ownershipConflict?conflictNote:evidence[p.kind],p.PLAN_ALLOW_MODE_TRNSPRT,p.PublicAccessNotes,p.Designation,p.access,p.jurisdiction,p.CLASS,
     roadStatus==='closed'?'Outside published open dates for full-size vehicles today.':'',p.mvum_symbol_name,p.RESTRICTIONS].filter(Boolean).join('\n');
    let propertyUrl='';
    if(p.kind==='access_yes'&&/^\d+$/.test(String(p.ID)))propertyUrl=`https://idfg.idaho.gov/ifwis/huntplanner/yes/property/${p.ID}`;

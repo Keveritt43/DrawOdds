@@ -61,15 +61,28 @@ The four priority counties went from 90.90 to 12.91 sampled miles with competing
 - Census private codes and Kittitas private ownership records at least 30 m long with at least 95% of length matching blue agency lines are shown as disputed in gray, preserving source IDs and the independent public layer. The match uses both ends of sections up to 25 m long within 10 m of agency geometry. The conflict column reflects remaining disagreements after this adjustment. Gray annotations do not create new blue roads. Partial disagreements remain unresolved.
 - 105 Idaho and 26 Montana BLM records designated for smaller vehicles moved out of blue and the orange exclusion buffer. The smaller motorized layer carries them. Technical routes explicitly including four-wheel drive remain eligible.
 
+### Direct county evidence following release 343
+
+A centerline records where a road is mapped. Of 257,956 records in the Montana State Library RoadCenterLine file, 201,921 have blank Access and Ownership fields. The county records below carry more information in some places. Counts include corroboration of existing routes and should never be treated as unique new miles.
+
+- [Missoula County](https://gis.missoulacounty.us/arcgis/rest/services/Base/Base/MapServer/21) contributed 6,946 active public city, county and state segments and 8,965 private segments. Exclude public driveways, neighboring counties and ambiguous jurisdictions from blue.
+- [Flathead County](https://maps.flathead.mt.gov/server/rest/services/IMA/Transportation/MapServer/7) contributed 3,482 public and 4,619 private designations. Exclude Forest Service roads from this pass to preserve vehicle restrictions.
+- [King County](https://gismaps.kingcounty.gov/arcgis/rest/services/Roads/KingCo_Roads/MapServer/3) contributed 12,140 records for publicly owned streets and rights of way maintained by Road Services. [Yakima County](https://maps.yakimacounty.us/server/rest/services/CountyRoads/RoadSegments/MapServer/0) contributed 1,643 road log records at least 25 meters long with at least 99.5% public-route overlap. A log number alone does not qualify.
+- Exclude new blue records touching Green Dot sheet footprints. Withhold new public lines where mapped private or restricted evidence overlaps at least 25 meters or half the line, whichever is shorter. Apply the same threshold to withhold new private lines overlapping existing blue routes. Check both ends of intervals up to 25 meters long within 10 meters of the other record. Partial overlaps, rights of way and seasonal orders still require review.
+
+Unknown mileage fell by 3,442.45 miles in Montana and 21.55 miles in Washington. Most of the Washington county records corroborated existing blue routes. Sampled conflict mileage increased by 2.74 miles in Montana and 0.01 mile in Washington. County totals are rounded and include boundary effects.
+
+To check for positional errors, run `python scripts/profile_unmatched_roads.py MT WA`. This separate diagnostic samples one in 40 generic national road features across the tile extent with a fixed seed. It measures distance to any combination of blue and listed private agency lines at three points per section. Among sampled miles failing the 10 m test, only 105.52 of 3,375.84 miles in MT and 76.98 of 1,757.47 in WA passed at 30 m. Even at 100 m, 3,167.86 miles in MT and 1,525.43 in WA still failed. This is a coverage diagnostic only. Widening the radius risks confusing neighboring roads.
+
 ### Mileage by state
 
-The table uses county totals rounded to whole miles. Changed masks count unit images that differ from the previous release. All unit and statewide images were rebuilt.
+The table uses county totals rounded to whole miles. Changed masks count unit images that differ from the previous release. Montana and Washington were rebuilt. Idaho is unchanged.
 
 | State | Areas | Changed masks | Counties | Sampled mi | Public match | Private match | Conflict | Signed only | Private code only | County number only | Unknown |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| [ID](roads-id.csv) | 100 | 86 | 44 | 132,099 | 61,211 | 280 | 59 | 50 | 2,020 | 96 | 68,382 |
-| [WA](roads-wa.csv) | 222 | 3 | 39 | 147,164 | 76,299 | 396 | 21 | 78 | 2,047 | 42 | 68,282 |
-| [MT](roads-mt.csv) | 204 | 27 | 56 | 175,395 | 27,426 | 1,078 | 27 | 1,132 | 6,000 | 2,055 | 137,677 |
+| [ID](roads-id.csv) | 100 | 0 | 44 | 132,099 | 61,211 | 280 | 59 | 50 | 2,020 | 96 | 68,382 |
+| [WA](roads-wa.csv) | 222 | 6 | 39 | 147,164 | 76,321 | 396 | 21 | 78 | 2,047 | 41 | 68,260 |
+| [MT](roads-mt.csv) | 204 | 17 | 56 | 175,395 | 29,407 | 2,711 | 30 | 1,115 | 5,888 | 2,010 | 134,234 |
 
 Washington 203, 417, 699, EA5058 and EA5065 and Montana 150 and 280 have no national-road sample in their polygons. Nearby agency records may still affect the one-mile buffer.
 
@@ -81,7 +94,7 @@ Each national road record is counted once across tile seams. Split each edge int
 
 1. For a fresh statewide snapshot, use a fresh cache directory at `out/state-road-sources`. Run `python scripts/fetch_state_road_sources.py ID` (then each other state code). Interrupted fetches can reuse the same snapshot cache and complete missing batches.
 2. Run `python scripts/download_terrain_roads.py Idaho Montana Washington Colorado Wyoming Utah New_Mexico Oregon Nevada Arizona` to prepare the USGS inputs. Run `npm exec -- tsx scripts/classify-state-roads.ts ID` for each state, then `python scripts/build-state-road-tiles.py ID MT WA CO WY UT NM OR NV AZ`. `--reuse-agency` keeps the agency records already in the published tiles and refreshes only the national road file. Manifests record source counts and URLs.
-3. For ID, WA and MT download the [Montana shapefile](https://ftpgeoinfo.msl.mt.gov/Data/Spatial/MSDI/Transportation/TransportationFramework_SHP.zip) to `out/mt-roads.zip`. Run `python scripts/road_evidence.py ID WA MT` after the base tile build. Use [Census 2024 county polygons](https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_us_county_500k.zip) in `out/road-county.zip` and the public `/api/units?state=ID` response in `out/road-id.json`. Run `python scripts/reconcile_county_roads.py ID WA MT` after the supplements and before `python scripts/audit_road_miles.py ID WA MT`. This final pass also regenerates the Kittitas pilot annotations.
+3. For ID, WA and MT download the [Montana shapefile](https://ftpgeoinfo.msl.mt.gov/Data/Spatial/MSDI/Transportation/TransportationFramework_SHP.zip) to `out/mt-roads.zip`. Run `python scripts/road_evidence.py ID WA MT` after the base tile build. Use [Census 2024 county polygons](https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_us_county_500k.zip) in `out/road-county.zip` and the public `/api/units?state=ID` response in `out/road-id.json`. Run `python scripts/reconcile_county_roads.py ID WA MT` after the supplements to regenerate the Kittitas pilot annotations. Then run `python scripts/local_road_sources.py` for fresh county extracts (use `--resume` only for interrupted downloads), `python scripts/merge_local_roads.py MT WA` and `python scripts/audit_road_miles.py ID WA MT`.
 4. Place the six official PDFs in `out/wa-green-dot/<sheet>-current.pdf`, render them with `python scripts/render-wa-green-dot.py`, and run `node scripts/extract-wa-green-dot.mjs`. Review the edition and georeferencing before publishing changes.
 5. Extract the existing local pilot data with `npm exec -- tsx scripts/select-road-terrain-features.ts`. Run `python scripts/build-road-terrain.py` to rebuild the unit and statewide orange layers and their coverage manifest.
 
