@@ -22,6 +22,12 @@ const validName=['FullName','StrtConcat','name','RoadName','ROUTE_NAME','ROAD_NM
 const validId=['id','RouteID','RouteId','ROUTE_ID','StateRouteNumber','ROAD_NO','RoadNumber','SHSNumber'];
 const timeZones:Partial<Record<StateCode,string>>={WA:'America/Los_Angeles',OR:'America/Los_Angeles',NV:'America/Los_Angeles',AZ:'America/Phoenix'};
 const evidence:Record<string,string>={
+ id_timber_road:'IDFG Large Tracts road on private timberland. Follow the agreement, posted signs and current closures.',
+ id_timber_area:'IDFG Large Tracts property. Motor vehicles must stay on designated routes.',
+ id_legacy:'Forest Legacy conservation area. Verify entry and vehicle permission separately.',
+ mt_trust:'DNRC lists access by easement to this tract. The road location and permitted vehicle use must be checked separately.',
+ lincoln_old:'Lincoln County road petition record matched to county ownership. Check current signs and travel rules.',
+ bonner:'Bonner County street ownership. Blue requires matching county maintenance.',
  fs_basic:'Forest Service inventory lists public vehicle use. No digital motor vehicle map here. Check district travel rules and closures before driving.',
  fs_access:'Forest Service easement. Check the recorded terms with the district before entering. Vehicle use is not established.',
  lincoln:'Lincoln County road ownership. Blue requires a matching Montana DOT road.',
@@ -69,7 +75,7 @@ export function RegionalRoads({map,open,state}:{map:MlMap|null;open:boolean;stat
    if(canceled)return;
    const anchor=map.getLayer('units-line')?'units-line':undefined;
    map.addSource(source,{type:'geojson',data:{type:'FeatureCollection',features:[]}});
-   const accessKinds=state==='MT'?['bma_area','bma_restricted','bma_closed']:['access_yes','access_agreement'];
+   const accessKinds=state==='MT'?['bma_area','bma_restricted','bma_closed']:['access_yes','access_agreement','id_timber_area'];
    map.addLayer({id:properties,source,type:'fill',minzoom:8,filter:['in',['get','kind'],['literal',accessKinds]],
     paint:{'fill-color':['match',['get','kind'],'bma_restricted','#e7794a','bma_closed','#de4343','#ac73f1'],
      'fill-opacity':['match',['get','kind'],'bma_restricted',0.45,'bma_closed',0.45,0.2]},layout:{visibility:'none'}},anchor);
@@ -78,14 +84,14 @@ export function RegionalRoads({map,open,state}:{map:MlMap|null;open:boolean;stat
    map.addLayer({id:propertyPoints,source,type:'circle',minzoom:9,filter:['==',['get','kind'],'bma_point'],
     paint:{'circle-radius':5,'circle-color':['match',['get','CLASS'],['Sign-in Box','Parking Sign-in Box'],'#ffcc52','Parking Area','#5fd1ff','#dfadff'],
      'circle-stroke-color':'#222','circle-stroke-width':1.5},layout:{visibility:'none'}},anchor);
-   map.addLayer({id:trail,source,type:'line',minzoom:9,filter:['any',...(['ID','MT'].includes(state)?[blmSmall]:[]),['all',['==',['get','kind'],'fs_trail'],
+   map.addLayer({id:trail,source,type:'line',minzoom:9,filter:['any',['all',['==',['get','kind'],'id_timber_road'],['==',['get','ACCESSSTAT'],'ATV Only']],...(['ID','MT'].includes(state)?[blmSmall]:[]),['all',['==',['get','kind'],'fs_trail'],
     ['!=',['get','accessClass'],0],['any',['==',['get','atv'],'open'],['==',['get','motorcycle'],'open']]]],
     paint:{'line-width':2.5,'line-color':'#d998f4','line-dasharray':[2,1]},layout:{visibility:'none'}},anchor);
    map.addLayer({id:mappedTrail,source,type:'line',minzoom:9,filter:['==',['get','kind'],'usgs_trail'],
     paint:{'line-width':1.5,'line-color':'#eee2aa','line-dasharray':[2,1]},layout:{visibility:'none'}},anchor);
    map.addLayer({id:easement,source,type:'line',minzoom:9,filter:['==',['get','kind'],'easement_line'],
     paint:{'line-width':3,'line-color':'#39e180','line-dasharray':[1,1]},layout:{visibility:'none'}},anchor);
-   map.addLayer({id:easementArea,source,type:'fill',minzoom:9,filter:['in',['get','kind'],['literal',['easement_area','fs_access']]],
+   map.addLayer({id:easementArea,source,type:'fill',minzoom:9,filter:['in',['get','kind'],['literal',['easement_area','fs_access','id_legacy','mt_trust']]],
     paint:{'fill-opacity':0.24,'fill-color':'#39e180'},layout:{visibility:'none'}},anchor);
    const canvas=document.createElement('canvas');
    canvas.width=20;canvas.height=20;
@@ -126,6 +132,7 @@ export function RegionalRoads({map,open,state}:{map:MlMap|null;open:boolean;stat
    const filter:maplibregl.FilterSpecification=['any',
     ['all',['==',['get','kind'],'dnr_closure'],['!=',['get','ROAD_PUBLIC_ACCESS_LBL'],'Year-Round']],
     ['==',['get','kind'],'dnrc_closure'],
+    ['all',['==',['get','kind'],'id_timber_road'],['==',['get','ACCESSSTAT'],'Closed']],
     ['all',['==',['get','kind'],'bma_route'],['==',['get','CLASS'],'Closed Road'],['literal',access]],
     ['all',['==',['get','kind'],'fs_road'],['in',['get','source_id'],['literal',[...closedRoads].sort()]]],
     ['all',['==',['get','kind'],'fs_trail'],['in',['get','source_id'],['literal',[...closedTrails].sort()]]],
@@ -155,12 +162,12 @@ export function RegionalRoads({map,open,state}:{map:MlMap|null;open:boolean;stat
    content.style.color='#222';content.style.whiteSpace='pre-line';
    const [month,day]=monthDay(state,clock);
    const roadStatus=mvumVehicleStatus(p,fullSize,month,day);
-   const caption=feature.layer.id===closure?'Closed to vehicles under published rules':p.kind.startsWith('bma_')?'FWP Block Management · property rules apply':
-    p.kind.startsWith('access_')?'Idaho access agreement · property rules apply':feature.layer.id===trail?'Smaller motorized trail':
+   const caption=p.kind==='id_legacy'?'Conservation easement · check permission':p.kind==='mt_trust'?'Trust parcel · easement route not shown':feature.layer.id===closure?'Closed to vehicles under published rules':p.kind.startsWith('bma_')?'FWP Block Management · property rules apply':
+    (p.kind.startsWith('access_')||p.kind==='id_timber_area')?'Idaho access agreement · property rules apply':feature.layer.id===trail?'Smaller motorized trail':
     feature.layer.id===mappedTrail?'Mapped trail · check travel rules':roadClasses[p.accessClass]?.label??'Recorded access easement';
-   content.textContent=[name,caption,p.ownershipConflict?conflictNote:evidence[p.kind],p.PLAN_ALLOW_MODE_TRNSPRT,p.PublicAccessNotes,p.oper_maint_level,p.RECORDING_NUMBER,p.Ownership,p.Designation,p.access,p.jurisdiction,p.CLASS,
+   content.textContent=[name,caption,p.ownershipConflict?conflictNote:evidence[p.kind],p.PLAN_ALLOW_MODE_TRNSPRT,p.PublicAccessNotes,p.ACCESSSTAT,p.Rd_Petitio && 'Petition reference '+p.Rd_Petitio,p.Rd_Petit_1,p.owned_by,p.oper_maint_level,p.RECORDING_NUMBER,p.Ownership,p.Designation,p.access,p.jurisdiction,p.CLASS,
     roadStatus==='closed'?'Outside published open dates for full-size vehicles today.':'',p.mvum_symbol_name,p.RESTRICTIONS].filter(Boolean).join('\n');
-   let propertyUrl='';
+   let propertyUrl=p.kind.startsWith('id_timber_')?'https://idfg.idaho.gov/access/large-tracts/maps':'';
    if(p.kind==='access_yes'&&/^\d+$/.test(String(p.ID)))propertyUrl=`https://idfg.idaho.gov/ifwis/huntplanner/yes/property/${p.ID}`;
    if(p.kind.startsWith('bma_')&&typeof p.PDFMAP==='string'){
     try{const url=new URL(p.PDFMAP);if(url.protocol==='https:'&&url.hostname==='fwp.mt.gov'&&url.pathname.toLowerCase().endsWith('.pdf'))propertyUrl=url.href;}catch{}
@@ -187,13 +194,16 @@ export function RegionalRoads({map,open,state}:{map:MlMap|null;open:boolean;stat
    <summary>Roads, trails and access</summary>
    <RoadConfidence map={map} ready={ready} source={source} state={state}/>
    <div style={{display:'grid',gap:6}}>
-    {(state==='ID'||state==='MT')&&<label><input type="checkbox" checked={access} onChange={event=>setAccess(event.target.checked)}/> {state==='MT'?'FWP Block Management routes, access points and property rules':'Access Yes! and IDFG access agreements'}</label>}
+    {(state==='ID'||state==='MT')&&<label><input type="checkbox" checked={access} onChange={event=>setAccess(event.target.checked)}/> {state==='MT'?'FWP Block Management routes, access points and property rules':'Access Yes! and timber agreements'}</label>}
     <label><input type="checkbox" checked={trails} onChange={event=>setTrails(event.target.checked)}/> Smaller motorized trails · ATV / motorcycle</label>
     <label><input type="checkbox" checked={otherTrails} onChange={event=>setOtherTrails(event.target.checked)}/> Mapped trails · check hiking, bike and motorized rules</label>
-    <label><input type="checkbox" checked={easements} onChange={event=>setEasements(event.target.checked)}/> {state==='MT'||state==='WA'?'BLM and Forest Service access easements':'BLM access easements'}</label>
+    <label><input type="checkbox" checked={easements} onChange={event=>setEasements(event.target.checked)}/> {state==='ID'?'BLM, Forest Service and Forest Legacy areas':state==='MT'?'BLM, Forest Service and trust land easements':state==='WA'?'BLM and Forest Service access easements':'BLM access easements'}</label>
     <label><input type="checkbox" checked={closures} onChange={event=>setClosures(event.target.checked)}/> Red X · documented vehicle closures</label>
    </div>
    <details className="small"><summary>Agency sources and coverage</summary>
+    {state==='ID'&&<p>Blue includes private timber roads IDFG marks open by agreement. Check <a href="https://idfg.idaho.gov/access/large-tracts/maps">Large Tracts travel rules</a>. Forest Legacy areas alone do not grant entry.</p>}
+    {state==='WA'&&<p>For road dedications and surveys, check the <a href="https://kingcounty.gov/en/dept/local-services/transit-transportation-roads/roads-and-bridges/maps-and-records">King County Map and Record Center</a>. Check for later changes before using a historic right of way.</p>}
+    {state==='MT'&&<p>Trust areas show parcels with recorded access by road easement. Check <a href="https://gis.dnrc.mt.gov/images/TLMD/FAQ.pdf">DNRC travel rules</a> before driving. Confirm older petition references with <a href="https://lincolncountymt.us/road-crew-home/road-crew-home-2/">Lincoln County Roads</a>.</p>}
     {(state==='WA'||state==='MT')&&<p>Where the digital motor vehicle map is missing, blue can include roads the Forest Service lists for public vehicles. Check district travel rules and current signs. Green easements can have separate conditions on entry and driving.</p>}
     <p>Blue includes signed highways and routes supported by public road inventories. Local records can be incomplete. Periwinkle marks numbered county roads without a verified designation. Private roads come from agency records, or from Census private-road codes that no public record contradicts. Many private roads are not marked in any source, so an unknown road may be private. Routes and closures can vary by date, vehicle and location.</p>
    </details>
