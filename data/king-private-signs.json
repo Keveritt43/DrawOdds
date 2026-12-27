@@ -1,0 +1,492 @@
+[
+  {
+    "id": 7705,
+    "sign": "PRIVATE DRIVEWAY",
+    "street": "NE Woodinville Duvall Rd",
+    "lng": -122.061853,
+    "lat": 47.754989
+  },
+  {
+    "id": 15660,
+    "sign": "PRIVATE ROAD",
+    "street": "156th Ave ",
+    "lng": -122.133937,
+    "lat": 47.26835
+  },
+  {
+    "id": 23691,
+    "sign": "PRIVATE ROAD",
+    "street": "SE 132nd St",
+    "lng": -122.063436,
+    "lat": 47.484298
+  },
+  {
+    "id": 44506,
+    "sign": "PRIVATE ROAD",
+    "street": "115th Ave SW",
+    "lng": -122.48189,
+    "lat": 47.44362
+  },
+  {
+    "id": 50504,
+    "sign": "PRIVATE DRIVEWAY",
+    "street": "55th Ave NE",
+    "lng": -122.269595,
+    "lat": 47.7706
+  },
+  {
+    "id": 58097,
+    "sign": "PRIVATE DRIVEWAY",
+    "street": "NE Woodinville Duvall ",
+    "lng": -122.052547,
+    "lat": 47.75365
+  },
+  {
+    "id": 59086,
+    "sign": "PRIVATE ROAD",
+    "street": "119th Pl SE",
+    "lng": -122.181435,
+    "lat": 47.535403
+  },
+  {
+    "id": 73906,
+    "sign": "PRIVATE ROAD",
+    "street": "SE 63rd St",
+    "lng": -121.968292,
+    "lat": 47.544472
+  },
+  {
+    "id": 81521,
+    "sign": "PRIVATE ROAD",
+    "street": "S 146th St",
+    "lng": -122.327469,
+    "lat": 47.472291
+  },
+  {
+    "id": 91795,
+    "sign": "PRIVATE ROAD (PLACARD)",
+    "street": "SE Mount Si Rd",
+    "lng": -121.700575,
+    "lat": 47.485825
+  },
+  {
+    "id": 92047,
+    "sign": "PRIVATE ROAD (PLACARD)",
+    "street": "172nd Ave NE",
+    "lng": -122.110201,
+    "lat": 47.731624
+  },
+  {
+    "id": 94852,
+    "sign": "PRIVATE ROAD (PLACARD)",
+    "street": "204th Ave SE",
+    "lng": -122.069878,
+    "lat": 47.386904
+  },
+  {
+    "id": 95263,
+    "sign": "PRIVATE ROAD (PLACARD)",
+    "street": "Vashon Hwy SW",
+    "lng": -122.46059,
+    "lat": 47.416526
+  },
+  {
+    "id": 95658,
+    "sign": "PRIVATE ROAD (PLACARD)",
+    "street": "NE 89th St",
+    "lng": -122.062523,
+    "lat": 47.681283
+  },
+  {
+    "id": 96837,
+    "sign": "PRIVATE ROAD",
+    "street": "54th Ave S",
+    "lng": -122.267443,
+    "lat": 47.289777
+  },
+  {
+    "id": 97637,
+    "sign": "PRIVATE ROAD (PLACARD)",
+    "street": "SE Cougar Mountain Dr",
+    "lng": -122.105387,
+    "lat": 47.544672
+  },
+  {
+    "id": 99621,
+    "sign": "PRIVATE ROAD (PLACARD)",
+    "street": "166th Pl NE",
+    "lng": -122.118007,
+    "lat": 47.737287
+  },
+  {
+    "id": 100145,
+    "sign": "PRIVATE ROAD (PLACARD)",
+    "street": "42nd Ave S",
+    "lng": -122.281327,
+    "lat": 47.355122
+  },
+  {
+    "id": 100342,
+    "sign": "PRIVATE ROAD (PLACARD)",
+    "street": "48th Ave S",
+    "lng": -122.273342,
+    "lat": 47.357668
+  },
+  {
+    "id": 100969,
+    "sign": "PRIVATE ROAD (PLACARD)",
+    "street": "NE Tolt Hill Rd",
+    "lng": -121.931082,
+    "lat": 47.63796
+  },
+  {
+    "id": 101348,
+    "sign": "PRIVATE ROAD (PLACARD)",
+    "street": "209th Ave NE",
+    "lng": -122.057846,
+    "lat": 47.747639
+  },
+  {
+    "id": 103217,
+    "sign": "PRIVATE DRIVEWAY",
+    "street": "272nd Ave SE",
+    "lng": -121.978277,
+    "lat": 47.425618
+  },
+  {
+    "id": 103654,
+    "sign": "PRIVATE ROAD (PLACARD)",
+    "street": "87th Ave S",
+    "lng": -122.222978,
+    "lat": 47.495035
+  },
+  {
+    "id": 107755,
+    "sign": "PRIVATE DRIVEWAY",
+    "street": "55th Ave NE",
+    "lng": -122.269849,
+    "lat": 47.770464
+  },
+  {
+    "id": 114848,
+    "sign": "PRIVATE ROAD (PLACARD)",
+    "street": "S 138th St",
+    "lng": -122.300283,
+    "lat": 47.479776
+  },
+  {
+    "id": 114967,
+    "sign": "PRIVATE DRIVEWAY",
+    "street": "S 170th St",
+    "lng": -122.274116,
+    "lat": 47.451252
+  },
+  {
+    "id": 115184,
+    "sign": "PRIVATE ROAD (PLACARD)",
+    "street": "35th Ln S",
+    "lng": -122.287798,
+    "lat": 47.424293
+  },
+  {
+    "id": 115195,
+    "sign": "PRIVATE ROAD (PLACARD)",
+    "street": "63rd Pl NE",
+    "lng": -122.257812,
+    "lat": 47.770719
+  },
+  {
+    "id": 115985,
+    "sign": "PRIVATE ROAD (PLACARD)",
+    "street": "Des Moines Memorial Dr S",
+    "lng": -122.323315,
+    "lat": 47.46098
+  },
+  {
+    "id": 117626,
+    "sign": "PRIVATE ROAD (PLACARD)",
+    "street": "302nd Ave NE",
+    "lng": -121.935212,
+    "lat": 47.692604
+  },
+  {
+    "id": 117653,
+    "sign": "PRIVATE ROAD (PLACARD)",
+    "street": "248th Ave NE",
+    "lng": -122.006913,
+    "lat": 47.686882
+  },
+  {
+    "id": 121744,
+    "sign": "PRIVATE ROAD (PLACARD)",
+    "street": "S Star Lake Rd",
+    "lng": -122.29193,
+    "lat": 47.352961
+  },
+  {
+    "id": 122729,
+    "sign": "PRIVATE ROAD (PLACARD)",
+    "street": "24th Ave S",
+    "lng": -122.302042,
+    "lat": 47.487389
+  },
+  {
+    "id": 123752,
+    "sign": "PRIVATE DRIVEWAY",
+    "street": "NE 180th St",
+    "lng": -122.27666,
+    "lat": 47.759138
+  },
+  {
+    "id": 123995,
+    "sign": "PRIVATE ROAD (PLACARD)",
+    "street": "81st Pl S",
+    "lng": -122.230284,
+    "lat": 47.492076
+  },
+  {
+    "id": 124139,
+    "sign": "PRIVATE ROAD (PLACARD)",
+    "street": "S 146th St",
+    "lng": -122.297668,
+    "lat": 47.472405
+  },
+  {
+    "id": 124866,
+    "sign": "PRIVATE DRIVEWAY",
+    "street": "SE 134th St",
+    "lng": -122.11144,
+    "lat": 47.48246
+  },
+  {
+    "id": 125327,
+    "sign": "PRIVATE DRIVEWAY",
+    "street": "55th Ave NE",
+    "lng": -122.270342,
+    "lat": 47.776493
+  },
+  {
+    "id": 125477,
+    "sign": "PRIVATE ROAD (PLACARD)",
+    "street": "NE 193rd St",
+    "lng": -122.267099,
+    "lat": 47.768396
+  },
+  {
+    "id": 126217,
+    "sign": "PRIVATE DRIVEWAY",
+    "street": "S 173rd St",
+    "lng": -122.278796,
+    "lat": 47.447912
+  },
+  {
+    "id": 127455,
+    "sign": "PRIVATE ROAD (PLACARD)",
+    "street": "35th Ln S",
+    "lng": -122.287809,
+    "lat": 47.422803
+  },
+  {
+    "id": 129177,
+    "sign": "PRIVATE DRIVEWAY",
+    "street": "195th Ave NE & N",
+    "lng": -122.080206,
+    "lat": 47.685619
+  },
+  {
+    "id": 129847,
+    "sign": "PRIVATE ROAD (PLACARD)",
+    "street": "SE 284th St",
+    "lng": -122.053725,
+    "lat": 47.347252
+  },
+  {
+    "id": 129853,
+    "sign": "PRIVATE ROAD (PLACARD)",
+    "street": "SE 286th Pl",
+    "lng": -122.053733,
+    "lat": 47.345169
+  },
+  {
+    "id": 139037,
+    "sign": "PRIVATE ROAD (PLACARD)",
+    "street": "NE 198th St",
+    "lng": -122.258576,
+    "lat": 47.772618
+  },
+  {
+    "id": 139883,
+    "sign": "PRIVATE ROAD (PLACARD)",
+    "street": "81st Ave NE",
+    "lng": -122.233063,
+    "lat": 47.734897
+  },
+  {
+    "id": 140241,
+    "sign": "PRIVATE ROAD (PLACARD)",
+    "street": "26th Ave SW",
+    "lng": -122.365976,
+    "lat": 47.514418
+  },
+  {
+    "id": 142257,
+    "sign": "PRIVATE ROAD (PLACARD)",
+    "street": "Cedar Grove Rd SE",
+    "lng": -122.024696,
+    "lat": 47.465871
+  },
+  {
+    "id": 146543,
+    "sign": "PRIVATE ROAD (PLACARD)",
+    "street": "SE 258th St",
+    "lng": -122.051556,
+    "lat": 47.37069
+  },
+  {
+    "id": 146627,
+    "sign": "PRIVATE ROAD (PLACARD)",
+    "street": "215th Pl SE",
+    "lng": -122.055971,
+    "lat": 47.373071
+  },
+  {
+    "id": 147473,
+    "sign": "PRIVATE ROAD (PLACARD)",
+    "street": "82nd Ave NE",
+    "lng": -122.230697,
+    "lat": 47.763626
+  },
+  {
+    "id": 150533,
+    "sign": "PRIVATE DRIVEWAY",
+    "street": "SE Lake Dorothy Rd & P",
+    "lng": -121.681048,
+    "lat": 47.467875
+  },
+  {
+    "id": 153613,
+    "sign": "PRIVATE ROAD (PLACARD)",
+    "street": "S 175th St",
+    "lng": -122.27316,
+    "lat": 47.44615
+  },
+  {
+    "id": 154517,
+    "sign": "PRIVATE ROAD (PLACARD)",
+    "street": "37th Ave S",
+    "lng": -122.286982,
+    "lat": 47.433981
+  },
+  {
+    "id": 156449,
+    "sign": "PRIVATE ROAD (PLACARD)",
+    "street": "209th Ave NE",
+    "lng": -122.057897,
+    "lat": 47.745878
+  },
+  {
+    "id": 157435,
+    "sign": "PRIVATE ROAD (PLACARD)",
+    "street": "SW 220th St",
+    "lng": -122.476538,
+    "lat": 47.407367
+  },
+  {
+    "id": 160449,
+    "sign": "PRIVATE ROAD (PLACARD)",
+    "street": "51st Ave S",
+    "lng": -122.270455,
+    "lat": 47.449724
+  },
+  {
+    "id": 161461,
+    "sign": "PRIVATE ROAD (PLACARD)",
+    "street": "294th Ave NE",
+    "lng": -121.945835,
+    "lat": 47.63271
+  },
+  {
+    "id": 163365,
+    "sign": "PRIVATE ROAD (PLACARD)",
+    "street": "SE 92nd St",
+    "lng": -121.761439,
+    "lat": 47.517767
+  },
+  {
+    "id": 163561,
+    "sign": "PRIVATE ROAD",
+    "street": "308th Pl ",
+    "lng": -121.931277,
+    "lat": 47.54365
+  },
+  {
+    "id": 166149,
+    "sign": "PRIVATE ROAD",
+    "street": "NE 140th St",
+    "lng": -122.021687,
+    "lat": 47.724539
+  },
+  {
+    "id": 170227,
+    "sign": "PRIVATE ROAD",
+    "street": "247th Pl NE & 24",
+    "lng": -122.00901,
+    "lat": 47.621024
+  },
+  {
+    "id": 172635,
+    "sign": "PRIVATE ROAD (PLACARD)",
+    "street": "Camelot Dr",
+    "lng": -122.298614,
+    "lat": 47.336875
+  },
+  {
+    "id": 173933,
+    "sign": "PRIVATE ROAD (PLACARD)",
+    "street": "NE Woodinville Duvall Rd",
+    "lng": -122.060487,
+    "lat": 47.754995
+  },
+  {
+    "id": 177210,
+    "sign": "PRIVATE ROAD (PLACARD)",
+    "street": "NE 45th St",
+    "lng": -121.897534,
+    "lat": 47.647625
+  },
+  {
+    "id": 177454,
+    "sign": "PRIVATE ROAD (PLACARD)",
+    "street": "316th Ave NE",
+    "lng": -121.917087,
+    "lat": 47.651621
+  },
+  {
+    "id": 180127,
+    "sign": "PRIVATE DRIVEWAY",
+    "street": "NE 203rd St",
+    "lng": -122.230741,
+    "lat": 47.775067
+  },
+  {
+    "id": 180245,
+    "sign": "PRIVATE ROAD (PLACARD)",
+    "street": "S 148th St",
+    "lng": -122.292906,
+    "lat": 47.470724
+  },
+  {
+    "id": 181652,
+    "sign": "PRIVATE ROAD (PLACARD)",
+    "street": "SE 246th St",
+    "lng": -122.048172,
+    "lat": 47.381482
+  },
+  {
+    "id": 181695,
+    "sign": "PRIVATE DRIVEWAY",
+    "street": "NE 155th Pl",
+    "lng": -122.248724,
+    "lat": 47.741356
+  }
+]

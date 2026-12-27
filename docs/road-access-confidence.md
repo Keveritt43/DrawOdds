@@ -216,3 +216,9 @@ The [62-pair audit](wa-road-overlaps.csv) rechecked 98 mapped records. The [Kitt
 Show a caution for substantial overlaps with [Skamania](https://services3.arcgis.com/uKh72TYBlxpm42Cm/arcgis/rest/services/Skamania_County_Road_Centerlines_General_Purpose/FeatureServer/0) and Kittitas records (at least 100 m within 10 m, including 50 m within 5 m, rounded to meters). This screen selects records for a warning only. Proximity does not grant or revoke vehicle access. Keep each source separate and preserve existing designations.
 
 [Forest order 06-17-03-2026-49 and Exhibit A](https://nfs.fs2c.usda.gov/r06/okanogan-wenatchee/alerts/gold-creek-area-winter-closure-cle-elum-ranger-district) supersede normal year-round travel at Gold Creek Pond, Dec 1, 2026 through Mar 31, 2027. The roads paragraph says 4835-142. Exhibit A, the area description, resident exception and MVUM identify 4832-142. Use the mapped approach from 4832 toward 146 for vehicle marks. Show the area warning on the day use spur. Do not infer restrictions on the entire through road or every private continuation. This is a dated order with exemptions, not a change to permanent road geometry or remote shading.
+
+### King County signs and Washington map wiring
+
+The Washington map has its own click and closure layers. Check Gold Creek on /units/wa-335, including both the order link and red Xs. The generic regional layer alone does not run on this unit.
+
+[King County sign inventory](https://gismaps.kingcounty.gov/arcgis/rest/services/Roads/KingCo_Roads/MapServer/2) yielded 70 fixed private road and driveway signs. The optional pink dots are points only at zoom 12 and closer. A sign may face a spur. The road name in this inventory can be the host road. No changes to road linework, inferred public rights or orange shading. Refresh manually with scripts/king_private_signs.py. Mobile signs, transient closure signs and no-outlet signs are excluded.
