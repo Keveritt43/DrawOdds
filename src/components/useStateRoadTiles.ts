@@ -36,7 +36,7 @@ async function getLocal(url:string):Promise<RoadCollection> {
 function getManifest(state:State) {
  let request=manifestCache.get(state);
  if(!request){
-  request=requireResponse(`/access-road-tiles/${state.toLowerCase()}/index.json?v=5`)
+  request=requireResponse(`/access-road-tiles/${state.toLowerCase()}/index.json?v=6`)
    .then(response=>response.json() as Promise<Manifest>)
    .catch(error=>{manifestCache.delete(state);throw error;});
   manifestCache.set(state,request);
@@ -45,7 +45,7 @@ function getManifest(state:State) {
 }
 
 function getTile(state:State,key:string) {
- const url=`/access-road-tiles/${state.toLowerCase()}/${key}.json.gz?v=5`;
+ const url=`/access-road-tiles/${state.toLowerCase()}/${key}.json.gz?v=6`;
  let request=tileCache.get(url);
  if(request){tileCache.delete(url);tileCache.set(url,request);return request;}
  request=requireResponse(url).then(async response=>{
