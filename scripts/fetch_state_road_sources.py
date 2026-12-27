@@ -106,7 +106,8 @@ def query(url, **params):
             total=4, backoff_factor=0.75, status_forcelist=[429, 500, 502, 503, 504]
         )))
         # POST keeps batch IDs out of URL-length limits.
-        if url.startswith("https://maps.bannockcounty.us/"):
+        if url.startswith("https://maps.bannockcounty.us/") or (
+                url == ITD + "/HPMS/MapServer/12" and params.get("returnIdsOnly")):
             response = session.get(f"{url}/query", params=params, timeout=(20,90))
         else:
             response = session.post(f"{url}/query", data=params, timeout=(20, 90))
@@ -129,8 +130,12 @@ def fetch_source(state, spec):
     folder.mkdir(parents=True, exist_ok=True)
     index = folder / "source.json"
     if not index.exists():
-        result = query(url, where=where, geometry=BOUNDS[state], geometryType="esriGeometryEnvelope",
-                       inSR=4326, spatialRel="esriSpatialRelIntersects", returnIdsOnly="true", f="json")
+        # ITD already scopes the ownership service to Idaho. Its full extent
+        # spatial query times out. Use the same statewide ID list as the audit.
+        extent = {} if kind == "itd_hpms" else dict(
+            geometry=BOUNDS[state], geometryType="esriGeometryEnvelope",
+            inSR=4326, spatialRel="esriSpatialRelIntersects")
+        result = query(url, where=where, **extent, returnIdsOnly="true", f="json")
         ids = sorted(result["objectIds"] or [])
         if len(ids) != len(set(ids)):
             raise ValueError((state, kind, "duplicate source IDs"))
