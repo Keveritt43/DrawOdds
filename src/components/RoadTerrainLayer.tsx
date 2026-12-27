@@ -19,7 +19,7 @@ export function RoadTerrainLayer({map,state,area,corners,enabled}:{
   if(!map||!enabled||!hasRoadTerrain(state,area))return;
   const id=roadTerrainLayerId(area);
   const before=map.getStyle()?.layers.find(layer=>layer.id.startsWith('road-confidence-')||layer.id==='overview-stations')?.id??'units-line';
-  map.addSource(id,{type:'image',url:`/road-terrain/${state.toLowerCase()}/${encodeURIComponent(area)}.png?v=10`,
+  map.addSource(id,{type:'image',url:`/road-terrain/${state.toLowerCase()}/${encodeURIComponent(area)}.png?v=12`,
    coordinates:corners as [[number,number],[number,number],[number,number],[number,number]]});
   map.addLayer({id,type:'raster',source:id,paint:{'raster-resampling':'nearest','raster-fade-duration':0}},map.getLayer(before)?before:undefined);
   return ()=>{

@@ -2,10 +2,20 @@ import districts from '../../data/id-road-jurisdictions.json';
 
 type Props = Record<string, unknown>;
 const agencies: Record<string,string> = districts;
+// ITD Local Road Inventory surface domain and road surface map legend.
+const surfaces: Record<string,string> = {
+ '1':'Earth', '2':'Oil or asphalt-treated gravel', '3':'Road or cold-mix asphalt',
+ '4':'Hot-mix asphalt', '5':'Gravel', '6':'Other surface',
+};
 export function districtNote(p:Props) {
  if (p.kind !== 'itd_road') return '';
  const agency=agencies[String(p.LRI_Jurisdiction_Primary)];
- return [agency || 'Local jurisdiction unknown',p.IsLRI===1?'Idaho local road inventory':'Local inventory status unconfirmed'].join(' · ');
+ const condition=p.RoadStatus===1?'Improved':p.RoadStatus===0?'Unimproved':'';
+ const surface=surfaces[String(p.SurfaceType)];
+ const special=p.RouteID==='22081AOH000' && p.LRI_Jurisdiction_Primary===90 && p.itdName==='Private Dr'
+  ? 'The road is named Private Drive. Bonner County lists county ownership and maintenance.' : '';
+ return [[agency || 'Local jurisdiction unknown',p.IsLRI===1?'Idaho local road inventory':'Local inventory status unconfirmed'].join(' · '),
+  [surface,condition].filter(Boolean).join(' · '),special].filter(Boolean).join('\n');
 }
 
 // Each note follows the specific edition of the FWP property map linked in the popup.
