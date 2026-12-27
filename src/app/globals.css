@@ -834,3 +834,32 @@ html[data-finder-busy] .f-list, html[data-finder-busy] .f-map { opacity: .55; tr
   box-shadow: 0 1px 4px #000a;
 }
 .wa-access-marker:focus-visible { outline: 3px solid #65d9ff; outline-offset: 2px; }
+
+/* Keep road details above map controls while the popup is open. */
+.maplibregl-map .maplibregl-popup.road-popup { z-index: 12; }
+.road-popup .maplibregl-popup-content { padding: 0; border-radius: 9px; }
+.road-popup .maplibregl-popup-content > div {
+  padding: 14px 36px 14px 14px;
+  overflow: auto;
+  max-height: min(220px, 50dvh);
+  overflow-wrap: anywhere;
+  overscroll-behavior: contain;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.road-popup .maplibregl-popup-close-button {
+  width: 36px; height: 40px; font-size: 24px; color: #333;
+}
+.road-popup summary { cursor: pointer; padding: 9px 0; font-weight: 600; }
+.road-popup details a { display: inline-block; padding: 8px 0; }
+@media (max-width: 700px) {
+  /* Dock above the attribution strip. Anchored content can otherwise grow off the map. */
+  .maplibregl-map .maplibregl-popup.road-popup {
+    transform: none !important;
+    inset: auto 10px 62px;
+    width: auto; max-width: none !important;
+    flex-direction: column;
+  }
+  .road-popup .maplibregl-popup-tip { display: none; }
+  .road-popup .maplibregl-popup-content > div { max-height: min(300px, 55dvh); }
+}

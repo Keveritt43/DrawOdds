@@ -69,7 +69,7 @@ export function WashingtonAccessRoutes({map,unit,open}:{map:MapLibreMap|null;uni
    appendRoadSource(content,kind.startsWith('murray_')?maps.murray.url:pilot?.sources[kind]??regionalSources.current[kind],p.source_id);
    const street=document.createElement('a');street.href=`https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${e.lngLat.lat},${e.lngLat.lng}`;street.target='_blank';street.rel='noopener noreferrer';street.textContent='View Google Street View';content.append(document.createElement('br'),street,document.createTextNode(' (coverage varies; imagery does not establish access).'));
    activePopup.current?.remove();
-   activePopup.current=new maplibregl.Popup({maxWidth:'280px'}).setLngLat(e.lngLat).setDOMContent(content).addTo(map);
+   activePopup.current=new maplibregl.Popup({className:'road-popup',maxWidth:'280px'}).setLngLat(e.lngLat).setDOMContent(content).addTo(map);
   };
   const onError=(e:maplibregl.ErrorEvent)=>{const id=(e as maplibregl.ErrorEvent&{sourceId?:string}).sourceId;if(id===source||id===seasonalLayer||id?.startsWith('wa-official-')||id?.startsWith('wa-green-'))setError('An access map or road layer could not be loaded.');};map.on('error',onError);
   onStyleReady(map,()=>{if(cancelled)return;try{
@@ -129,7 +129,7 @@ export function WashingtonAccessRoutes({map,unit,open}:{map:MapLibreMap|null;uni
    content.append(heading,detail,sourceLink,' · ',directions);
    marker.addEventListener('click',event=>{
     event.stopPropagation();activePopup.current?.remove();
-    activePopup.current=new maplibregl.Popup({offset:18,maxWidth:'280px'}).setLngLat(point.coordinates).setDOMContent(content).addTo(map);
+    activePopup.current=new maplibregl.Popup({className:'road-popup',offset:18,maxWidth:'280px'}).setLngLat(point.coordinates).setDOMContent(content).addTo(map);
    });
    return new maplibregl.Marker({element:marker}).setLngLat(point.coordinates).addTo(map);
   });

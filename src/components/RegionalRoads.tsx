@@ -204,7 +204,7 @@ export function RegionalRoads({map,open,state}:{map:MlMap|null;open:boolean;stat
     street.target='_blank';street.rel='noopener noreferrer';street.textContent='View location in Google Street View';
     content.append(document.createElement('br'),street);
    }
-   new maplibregl.Popup({maxWidth:'320px'}).setLngLat(event.lngLat).setDOMContent(content).addTo(map);
+   new maplibregl.Popup({className:'road-popup',maxWidth:'320px'}).setLngLat(event.lngLat).setDOMContent(content).addTo(map);
   };
   map.on('click',click);
   return()=>{map.off('click',click);};
