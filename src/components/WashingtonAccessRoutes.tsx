@@ -49,9 +49,9 @@ export function WashingtonAccessRoutes({map,unit,open}:{map:MapLibreMap|null;uni
  const seasonalActive=naneumClosureActive(clock);
  const winterActive=Boolean(goldCreekClosure('WA',goldApproach,clock));
  const [fsRoads,setFsRoads]=useState(true);
- useSeasonalLayer(map,ready,source,closureIcon,clock,closures&&fsRoads,closures&&trails);
  const [mapName,setMapName]=useState<MapName|'none'>(defaultSheet[unit]??'none');
  const regional=useStateRoadTiles(map,'WA',source,open&&ready,pilot?`/washington-access/${unit}.geojson`:undefined);
+ useSeasonalLayer(map,ready,source,closureIcon,clock,closures&&fsRoads,closures&&trails,regional.seasonal);
  const regionalSources=useRef(regional.sources);
  regionalSources.current=regional.sources;
  useEffect(()=>{setMapName(defaultSheet[unit]??'none');},[unit]);

@@ -39,8 +39,8 @@ export function IdahoAccessRoutes({map,open,unit}:{map:MapLibreMap|null;open:boo
  const [roads,setRoads]=useState(true),[trails,setTrails]=useState(false),[nonmotorized,setNonmotorized]=useState(false),[unknown,setUnknown]=useState(false),[blm,setBlm]=useState(false),[blmClosed,setBlmClosed]=useState(false),[agreements,setAgreements]=useState(false),[easements,setEasements]=useState(false),[ready,setReady]=useState(false),[error,setError]=useState('');
  const {clock,control,current}=useRoadDate(map,open,'ID');
  const icon=useIdahoClosureIcon(map,ready);
- useSeasonalLayer(map,ready,source,icon,clock,roads,trails);
  const regional=useStateRoadTiles(map,'ID',source,open&&ready,`/idaho-access/${unit}.geojson`);
+ useSeasonalLayer(map,ready,source,icon,clock,roads,trails,regional.seasonal);
  const regionalSources=useRef(regional.sources);
  regionalSources.current=regional.sources;
  useEffect(()=>{
