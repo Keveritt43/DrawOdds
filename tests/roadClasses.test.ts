@@ -88,5 +88,8 @@ test('a conflicting ownership annotation stays gray and small OHVs never become 
   assert.deepEqual(match({...base,PLAN_ALLOW_MODE_TRNSPRT:'MTC_ATV_UTV_SHARED'}),[]);
   assert.deepEqual(match({...base,PLAN_ALLOW_MODE_TRNSPRT:'ALL_MOTO_VEH'}),[0]);
   assert.deepEqual(match({...base,PLAN_ALLOW_MODE_TRNSPRT:'TECH_VEH_SHARED'}),[0]);
+  assert.deepEqual(match({...base,PLAN_ALLOW_MODE_TRNSPRT:'UNK'}),[1]);
+  assert.deepEqual(match(base),[1]);
+  assert.deepEqual(match({...base,kind:'id_blm_full',PLAN_ALLOW_MODE_TRNSPRT:'STRT_LGL_VEH'}),[0]);
  }
 });

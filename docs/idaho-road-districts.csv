@@ -1,0 +1,98 @@
+jurisdiction_id,jurisdiction,district_county,inventory_records,inventory_line_miles,other_records,other_line_miles
+,Unknown,,0,0,2,1.89
+20,Adams County,Adams,228,401.7,4,2.67
+30,Bannock County,Bannock,456,471.26,20,11.83
+40,Bear Lake County,Bear Lake,519,479.29,12,5.2
+50,Benewah County,Benewah,310,332.18,0,0
+60,Bingham County,Bingham,892,1215.5,41,13.63
+70,Blaine County,Blaine,317,432.31,3,1.46
+80,Boise County,Boise,102,284.8,1,0.09
+90,Bonner County,Bonner,644,680.3,6,3.99
+100,Bonneville County,Bonneville,1202,1069.09,60,20.06
+110,Boundary County,Boundary,351,337.53,25,4.29
+120,Butte County,Butte,154,406.78,1,0.83
+130,Camas County,,150,408.5,5,2.25
+150,Caribou County,Caribou,347,763.24,20,8.49
+160,Cassia County,Cassia,60,93.22,0,0
+170,Clark County,Clark,139,403.16,0,0
+180,Clearwater County,Clearwater,151,220.76,1,0.26
+190,Custer County,Custer,96,334.26,2,0.72
+210,Franklin County,Franklin,310,409.62,0,0
+220,Fremont County,Fremont,411,702.56,6,7.79
+230,Gem County,Gem,258,343.83,6,0.55
+240,Gooding County,Gooding,8,20.83,0,0
+250,Idaho County,Idaho,214,397.5,2,0.44
+260,Jefferson County,Jefferson,848,767.96,0,0
+300,Lemhi County,Lemhi,302,411.9,5,0.96
+330,Madison County,Madison,325,483.89,0,0
+350,Nez Perce County,Nez Perce,382,602.84,19,4.68
+360,Oneida County,Oneida,416,576.12,4,1.61
+370,Owyhee County,Owyhee,190,609.6,0,0
+380,Payette County,Payette,135,180.04,1,0.12
+400,Shoshone County,Shoshone,329,365.88,6,1.51
+410,Teton County,Teton,273,345.19,6,1.88
+430,Valley County,Valley,503,734.06,21,29.01
+440,Washington County,Washington,245,480.09,10,4.44
+840,Ada County HD,Ada,1511,595.43,206,44.65
+850,Albion HD,Cassia,58,95.69,0,0
+855,Atlanta HD,Elmore,26,52.46,0,0
+860,Bliss HD #2,Gooding,48,92.96,3,1.35
+870,Buhl HD,Twin Falls,155,278.14,0,0
+880,Burley HD,Cassia,292,500.88,1,0.04
+890,Canyon HD #4,Canyon,612,316.96,98,42.97
+900,Central HD,Lewis,156,166.0,0,0
+910,Clarkia Better Roads HD,Shoshone,17,15.59,0,0
+920,Clearwater HD,Clearwater,162,113.48,0,0
+930,Cottonwood HD,Idaho,89,56.35,0,0
+940,Deer Creek HD,Idaho,20,58.72,0,0
+950,Dietrich HD #5,Lincoln,64,100.82,0,0
+960,Doumecq HD,Idaho,17,71.32,0,0
+970,Downey-Swan Lake HD,"Bannock, Franklin",148,167.27,0,0
+980,Eastside HD #3,Kootenai,276,241.26,20,2.54
+990,Evergreen HD,Lewis,67,91.98,1,0.27
+1000,Fenn HD,Idaho,24,48.82,0,0
+1010,Ferdinand HD,Idaho,46,71.52,0,0
+1020,Filer HD,Twin Falls,96,140.62,0,0
+1030,Gem HD #3,Owyhee,49,59.87,0,0
+1040,Glenns Ferry HD,Elmore,183,461.02,4,1.45
+1050,Golden Gate HD,Canyon,161,225.63,2,0.84
+1060,Gooding HD #1,Gooding,108,162.89,0,0
+1080,Grangeville HD,Idaho,114,121.7,0,0
+1090,Greencreek HD,Idaho,30,50.23,0,0
+1100,Hagerman HD,Gooding,55,56.28,0,0
+1110,Highway District #1,Payette,108,112.56,1,0.13
+1120,Hillsdale HD,Jerome,128,240.13,0,0
+1130,Homedale HD,Owyhee,56,90.57,0,0
+1135,Independent,,55,22.05,0,0
+1140,Jerome HD,Jerome,271,330.88,6,2.0
+1150,Kamiah HD,Lewis,35,17.64,1,0.98
+1160,Keuterville HD,Idaho,29,47.19,0,0
+1170,Kidder-Harris HD,Idaho,71,155.84,0,0
+1180,Kimama HD,Lincoln,45,89.57,0,0
+1190,Lakes HD,Kootenai,362,296.0,28,6.82
+1210,Lost River HD,Custer,128,302.44,4,0.77
+1220,Minidoka HD,Minidoka,271,623.61,2,1.29
+1230,Mountain Home HD,Elmore,184,463.56,0,0
+1240,Murtaugh HD,"Cassia, Twin Falls",86,107.38,2,0.57
+1250,Nampa HD #1,Canyon,439,359.45,45,13.05
+1260,North HD,Lewis,39,71.11,0,0
+1270,North Latah HD,Latah,461,596.05,1,0.03
+1280,Notus-Parma HD #2,Canyon,161,198.56,1,0.33
+1290,Oakley HD,Cassia,123,253.05,0,0
+1300,Plummer-Gateway HD,Benewah,65,98.45,5,0.94
+1310,Post Falls HD,Kootenai,325,176.73,49,16.86
+1320,Power County HD,Power,626,720.03,4,1.64
+1330,Prairie HD,Lewis,57,141.41,0,0
+1340,Raft River HD,Cassia,126,270.79,1,0.66
+1360,Richfield HD #1,Lincoln,56,120.97,0,0
+1380,Shoshone HD #2,Lincoln,100,130.05,1,0.48
+1390,South Latah HD,"Latah, Nez Perce",210,246.71,2,0.04
+1400,Three Creek Good Road HD,Owyhee,49,252.96,0,0
+1410,Twinfalls HD,Twin Falls,584,780.76,21,4.05
+1420,Union Independent HD,Idaho,44,68.59,0,0
+1430,Weiser Valley HD,Washington,29,63.3,1,0.32
+1440,Wendell HD,Gooding,72,115.71,0,0
+1450,West Point HD,Gooding,20,39.76,1,0.65
+1460,White Bird HD,Idaho,46,89.31,0,0
+1470,Winona HD,Idaho,41,28.7,0,0
+1480,Worley HD,Kootenai,181,193.24,0,0
