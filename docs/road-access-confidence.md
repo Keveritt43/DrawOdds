@@ -138,6 +138,12 @@ The review checked permission types on 26 FWP sheets. It corrected links for 21 
 
 After the Lincoln petition pass, run `python scripts/lincoln_atlas.py <atlas-pdf>` with PyMuPDF installed. The script checks the edition, excludes locator maps and converts printed sheet numbers to PDF pages by adding four.
 
+### Idaho route references following release 350
+
+The [ITD local road inventory](https://gisp.itd.idaho.gov/server/rest/services/GDWarehouse/LocalRoadInventory/MapServer/1) returned 190 Owyhee County records with the same distribution across 131 route IDs as the stored snapshot, but no shared object IDs. Local inventory taps now link to the route and district so the current agency result can show multiple sections. All 22,334 cached local records had usable route identifiers.
+
+The [November 2026 county notice](https://owyheecounty.net/wp-content/uploads/2026/12/2026-ROAD-CLOSURE-PUBLIC-NOTICE.pdf) lists ten roads. [ITD road names](https://gisp.itd.idaho.gov/server/rest/services/GDWarehouse/RoadNetwork_Other/MapServer/3) and local road geometries put candidate routes in Units 40, 41 and 42. Jordan Street was not accepted as Jordan Creek Road. The notice lacks complete segment descriptions and a reopening date. Use a dated advisory and a county verification link. No whole-road closure marks, ownership changes or distance adjustments follow from this notice. Review manually when the county publishes a change.
+
 ### Mileage by state
 
 The table uses county totals rounded to whole miles. Changed masks count unit images that differ from the previous release. Idaho was rebuilt. Washington and Montana are unchanged.

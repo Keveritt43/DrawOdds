@@ -1,5 +1,6 @@
 'use client';
 
+import {itdQuery,owyheeInventory,owyheeNotice} from '@/lib/roadAccessNotes';
 import {useEffect, useState} from 'react';
 import type {Map as MapLibreMap, FilterSpecification, ExpressionSpecification} from 'maplibre-gl';
 import type {StateCode} from '@/lib/states';
@@ -85,9 +86,23 @@ export const filterSet = (state: State): FilterSpecification[] => {
  ] as FilterSpecification[];
 };
 
-export function appendRoadSource(content: HTMLElement, source: string | undefined, sourceId: unknown) {
+export function appendRoadSource(content: HTMLElement, source: string | undefined, sourceId: unknown, road?:Record<string,unknown>) {
  if (!source) return;
  const link = document.createElement('a');
+ if(road?.kind==='itd_road'){
+  if(owyheeInventory(road)){
+   const warning=document.createElement('a');
+   warning.href=owyheeNotice;warning.target='_blank';warning.rel='noopener noreferrer';
+   warning.textContent='Owyhee County winter closures · Nov 2026 notice (PDF). Check affected sections before driving.';
+   content.append(document.createElement('br'),warning);
+  }
+  const query=itdQuery(road.RouteID,road.LRI_Jurisdiction_Primary);
+  link.href=query?source+'/query?'+query:source;
+  link.textContent=query?'ITD inventory · route '+road.RouteID:'ITD road inventory';
+  link.target='_blank';link.rel='noopener noreferrer';
+  content.append(document.createElement('br'),link);
+  return;
+ }
  const recordId = typeof sourceId === 'string' && /^\d+$/.test(sourceId) ? sourceId : null;
  const query = new URLSearchParams({objectIds: recordId ?? '', outFields: '*', returnGeometry: 'false', f: 'pjson'});
  link.href = recordId ? `${source}/query?${query}` : source;

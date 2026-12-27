@@ -181,7 +181,7 @@ export function RegionalRoads({map,open,state}:{map:MlMap|null;open:boolean;stat
     const link=document.createElement('a');link.href=propertyUrl;link.target='_blank';link.rel='noopener noreferrer';
     link.textContent='Open property map and rules';content.append(document.createElement('br'),link);
    }
-   appendRoadSource(content,sources[p.kind],p.source_id);
+   appendRoadSource(content,sources[p.kind],p.source_id,p);
    if(state==='MT'&&hits.some(hit=>['lincoln','lincoln_old'].includes(hit.properties.kind))){
     const sheets=lincolnSheets(event.lngLat.lng,event.lngLat.lat);
     if(sheets.length){
