@@ -1,5 +1,5 @@
 'use client';
-import {ownershipWarning} from '@/lib/roadReview';
+import {goldCreekClosure,goldCreekOrder,ownershipWarning} from '@/lib/roadReview';
 import {adminRoadPopup} from './forestAdminRoads';
 
 import {lincolnSheets} from '@/lib/lincolnAtlas';
@@ -129,6 +129,7 @@ export function RegionalRoads({map,open,state}:{map:MlMap|null;open:boolean;stat
    const closedRoads=new Set<string>(),closedTrails=new Set<string>();
    for(const feature of map.querySourceFeatures(source)){
     const p=feature.properties;
+    if(goldCreekClosure(state,p,clock)==='approach')closedRoads.add(String(p.source_id));
     if((p.kind==='fs_road'||p.kind==='fs_trail')&&p.accessClass===0&&mvumVehicleStatus(p,fullSize,month,day)==='closed')
      (p.kind==='fs_road'?closedRoads:closedTrails).add(String(p.source_id));
    }
@@ -167,12 +168,22 @@ export function RegionalRoads({map,open,state}:{map:MlMap|null;open:boolean;stat
    const content=document.createElement('div');
    content.style.color='#222';content.style.whiteSpace='pre-line';
    const [month,day]=monthDay(state,clock);
-   const dates=mvumWindowNote(p,month,day);
-   const caption=p.kind==='id_legacy'?'Conservation easement · check permission':p.kind==='mt_trust'?'Trust parcel · easement route not shown':feature.layer.id===closure?'Closed to vehicles under published rules':p.kind.startsWith('bma_')?'FWP Block Management · property rules apply':
+   const winter=goldCreekClosure(state,p,clock);
+   const warning=ownershipWarning(state,p);
+   const dates=winter?'':mvumWindowNote(p,month,day);
+   const caption=winter?'Gold Creek Pond closed to visitors · Dec 1, 2026 through Mar 31, 2027':
+    feature.layer.id===closure?'Closed to vehicles under published rules':
+    warning?'Check vehicle access':p.kind==='id_legacy'?'Conservation easement · check permission':p.kind==='mt_trust'?'Trust parcel · easement route not shown':p.kind.startsWith('bma_')?'FWP Block Management · property rules apply':
     (p.kind.startsWith('access_')||p.kind==='id_timber_area')?'Idaho access agreement · property rules apply':feature.layer.id===trail?'Smaller motorized trail':
     feature.layer.id===mappedTrail?'Mapped trail · check travel rules':roadClasses[p.accessClass]?.label??'Recorded access easement';
-   content.textContent=[name,caption,ownershipWarning(state,p),blockManagementNote(p,clock),districtNote(p),vehicleNote(p),timber && timberNote(timber.properties),p.ownershipConflict?conflictNote:evidence[p.kind],vehicleNote(p)?'':p.PLAN_ALLOW_MODE_TRNSPRT,p.PublicAccessNotes,p.ACCESSSTAT,p.Rd_Petitio && 'Petition reference '+p.Rd_Petitio,p.Rd_Petit_1,p.owned_by,p.oper_maint_level,p.RECORDING_NUMBER,p.Ownership,p.Designation,p.access,p.jurisdiction,p.CLASS,
-    p.mvum_symbol_name,dates,dates?'Check posted signs and current orders.':'',p.RESTRICTIONS].filter(Boolean).join('\n');
+   content.textContent=[name,caption,warning,blockManagementNote(p,clock),districtNote(p),vehicleNote(p),timber && timberNote(timber.properties),p.ownershipConflict?conflictNote:evidence[p.kind],vehicleNote(p)?'':p.PLAN_ALLOW_MODE_TRNSPRT,p.PublicAccessNotes,p.ACCESSSTAT,p.Rd_Petitio && 'Petition reference '+p.Rd_Petitio,p.Rd_Petit_1,p.owned_by,p.oper_maint_level,p.RECORDING_NUMBER,p.Ownership,p.Designation,p.access,p.jurisdiction,p.CLASS,
+    winter?'The winter order overrides normal vehicle dates. Stay out of the closed area. Limited exemptions apply.':p.mvum_symbol_name,dates,dates?'Check posted signs and current orders.':'',p.RESTRICTIONS].filter(Boolean).join('\n');
+   if(winter){
+    const link=document.createElement('a');
+    link.href=goldCreekOrder;link.target='_blank';link.rel='noopener noreferrer';
+    link.textContent='Closure map and exemptions · 06-17-03-2026-49';
+    content.append(document.createElement('br'),link);
+   }
    let propertyUrl=p.kind.startsWith('id_timber_')?'https://idfg.idaho.gov/access/large-tracts/maps':'';
    if(p.kind==='access_yes'&&/^\d+$/.test(String(p.ID)))propertyUrl=`https://idfg.idaho.gov/ifwis/huntplanner/yes/property/${p.ID}`;
    const pdf=p.kind.startsWith('bma_')?p.PDFMAP:timber?.properties.PDFMAP??p.PDFMAP;

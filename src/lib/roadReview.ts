@@ -1,9 +1,16 @@
+import waPairs from '../../data/wa-road-overlaps.json';
 import overlaps from '../../data/mt-road-overlaps.json';
 
 type Road = Record<string,unknown>;
 const reviewed: Record<string,string[]> = overlaps;
 
 export function ownershipWarning(state:string,p:Road){
+ if(state==='WA'){
+  const pair=(waPairs as Record<string,string[]>)[String(p.kind)+':'+String(p.source_id)];
+  if(pair && String(p[pair[0]]??'')===pair[1]){
+   return pair[2]+' County maps a private road along part of this alignment. Confirm access before driving beyond posted signs or gates.';
+  }
+ }
  if(state==='ID'){
   if(p.kind==='fs_road'&&[
    '70035:KEYSTONE GULCH',"70914:BILLY'S BRIDGE CAMPING AREA",'70172:BOULDERVIEW S H AREA',
@@ -43,4 +50,17 @@ export function mvumRoadQuery(p:Road,point:{lng:number,lat:number}){
   geometryType:'esriGeometryEnvelope',inSR:'4326',spatialRel:'esriSpatialRelIntersects',
   outFields:'*',returnGeometry:'false',f:'pjson',
  });
+}
+
+export function kittitasQuery(p:Road){
+ if(typeof p.FULLNAME!=='string'||!p.FULLNAME.trim())return null;
+ return new URLSearchParams({where:"FULLNAME = '"+p.FULLNAME.replaceAll("'","''")+"'",outFields:'*',returnGeometry:'false',f:'pjson'});
+}
+
+export const goldCreekOrder='https://nfs.fs2c.usda.gov/r06/okanogan-wenatchee/alerts/gold-creek-area-winter-closure-cle-elum-ranger-district';
+export function goldCreekClosure(state:string,p:Road,now:Date){
+ if(state!=='WA'||p.kind!=='fs_road'||p.id!=='4832142'||p.name!=='GOLD CREEK POND RD')return null;
+ // The dated order expires, unlike a recurring MVUM season. Offsets reflect Pacific time on each date.
+ if(now.getTime()<Date.parse('2026-12-01T00:00:00-08:00')||now.getTime()>=Date.parse('2027-04-01T00:00:00-07:00'))return null;
+ return p.source_id==='21096859'?'approach':'area';
 }

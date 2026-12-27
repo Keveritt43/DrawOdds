@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {ownershipWarning,mvumRoadQuery,highwayQuery} from '../src/lib/roadReview';
+import {goldCreekClosure,kittitasQuery,ownershipWarning,mvumRoadQuery,highwayQuery} from '../src/lib/roadReview';
 import pairs from '../data/mt-road-overlaps.json';
 
 test('reviewed Montana warnings need both snapshot and route identity',()=>{
@@ -39,4 +39,19 @@ test('Idaho notes follow identity across pilot and regional road records',()=>{
  const highway={kind:'itd_highway',RouteId:'02070AUS020',source_id:'40472'};
  assert.equal(highwayQuery(highway)?.get('where'),"RouteId = '02070AUS020'");
  assert.equal(highwayQuery({...highway,RouteId:"'"}),null);
+});
+test('Washington local records and Gold Creek order are scoped to the road and date',()=>{
+ const county={kind:'wsdot',source_id:'21865',RoadName:'Sneider-Barks Rd'};
+ assert.match(ownershipWarning('WA',county),/Skamania/);
+ assert.equal(ownershipWarning('WA',{...county,RoadName:'Other'}),'');
+ assert.equal(kittitasQuery({FULLNAME:"O'NEIL RD"})?.get('where'),"FULLNAME = 'O''NEIL RD'");
+ const p={kind:'fs_road',name:'GOLD CREEK POND RD',id:'4832142',source_id:'21096859'};
+ const first=new Date('2026-12-01T08:00:00Z');
+ assert.equal(goldCreekClosure('WA',p,new Date(first.getTime()-1)),null);
+ assert.equal(goldCreekClosure('WA',p,first),'approach');
+ assert.equal(goldCreekClosure('WA',{...p,source_id:'21096922'},first),'area');
+ assert.equal(goldCreekClosure('WA',p,new Date('2027-04-01T06:59:59Z')),'approach');
+ assert.equal(goldCreekClosure('WA',p,new Date('2027-04-01T07:00:00Z')),null);
+ assert.equal(goldCreekClosure('WA',p,new Date('2027-12-20T12:00:00Z')),null);
+ assert.equal(goldCreekClosure('ID',p,first),null);
 });
