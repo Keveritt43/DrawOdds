@@ -124,6 +124,12 @@ The import uses the 60 all-vehicle paths in the Travel Route Designation layer. 
 
 The [Montana BLM map catalog](https://www.blm.gov/maps/georeferenced-PDFs/montana-dakotas) still lists Muddy Creek and Sage Creek. Both maps print an expiration date of December 31, 2016. Neither is used to verify current access.
 
+### Montana Block Management following release 348
+
+FWP publishes multiple maps for some region and BMA number pairs. Match region, number, exact property name and permission type together. Only one distinct sheet may match. The raw points and restrictions lack their own PDF links. Run `python scripts/bma_sheets.py` for a preview and add `--write` to repair those links. Preserve agency route PDFs.
+
+The review checked permission types on 26 FWP sheets. It corrected links for 21 points and five restrictions. For example, Swenson North is Type 1 and Swenson is Type 2. Both are Region 6, number 66. No route geometry or access classification changed, so orange distances remain unchanged. The popup uses the FWP feature end date where available and Montana local time. Always check property season dates separately.
+
 ### Mileage by state
 
 The table uses county totals rounded to whole miles. Changed masks count unit images that differ from the previous release. Idaho was rebuilt. Washington and Montana are unchanged.

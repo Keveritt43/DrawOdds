@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {districtNote,timberNote,vehicleNote} from '../src/lib/roadAccessNotes';
+import {blockManagementNote,districtNote,timberNote,vehicleNote} from '../src/lib/roadAccessNotes';
 
 test('Idaho district names and unknown inventory status stay separate',()=>{
  const p={kind:'itd_road',LRI_Jurisdiction_Primary:1460};
@@ -15,4 +15,13 @@ test('timber guidance requires a matching property document and year',()=>{
  assert.equal(timberNote({...p,PDFMAP:p.PDFMAP.replace('2026','2027')}),'');
  assert.match(timberNote({...p,PDFMAP:url+'100_sppmt_north_2026.pdf'}),/written permission/);
  assert.match(vehicleNote({kind:'blm_public_road',PLAN_ALLOW_MODE_TRNSPRT:'UNK'}),/unconfirmed/);
+});
+
+test('Montana permission notices use local end dates and do not imply open seasons',()=>{
+ const point={kind:'bma_point',PTYPE:1,ENDDATE:'1/1/2027'};
+ assert.match(blockManagementNote(point,new Date('2027-01-02T06:59:59Z')),/Type 1 .*Check season/);
+ assert.match(blockManagementNote(point,new Date('2027-01-02T07:00:00Z')),/record ended/);
+ assert.match(blockManagementNote({...point,PTYPE:'2',ENDDATE:null}),/Type 2 .*Get permission/);
+ assert.doesNotMatch(blockManagementNote({...point,ENDDATE:'2/30/2026'}),/ended/);
+ assert.equal(blockManagementNote({kind:'fs_road'}),'');
 });
