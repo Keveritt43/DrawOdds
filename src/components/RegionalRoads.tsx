@@ -9,7 +9,7 @@ import {useEffect, useState} from 'react';
 import maplibregl, {type Map as MlMap, type MapMouseEvent} from 'maplibre-gl';
 import type {StateCode} from '@/lib/states';
 import {onStyleReady} from '@/lib/basemap';
-import {mvumVehicleStatus,mvumWindowNote,localMonthDay} from '@/lib/mvumSeason';
+import {mvumClosureLabel,mvumVehicleStatus,mvumWindowNote,localMonthDay} from '@/lib/mvumSeason';
 import {blmSmall, conflictNote, appendRoadSource, removeRoadConfidence, RoadConfidence, roadClasses, roadConfidenceIds} from './RoadConfidence';
 import {useStateRoadTiles} from './useStateRoadTiles';
 
@@ -168,8 +168,9 @@ export function RegionalRoads({map,open,state}:{map:MlMap|null;open:boolean;stat
    const winter=goldCreekClosure(state,p,clock);
    const warning=ownershipWarning(state,p);
    const dates=winter?'':mvumWindowNote(p,month,day);
+   const datedClosure=mvumClosureLabel(p,month,day);
    const caption=winter?'Gold Creek Pond closed to visitors · Dec 1, 2026 through Mar 31, 2027':
-    feature.layer.id===closure?'Closed to vehicles under published rules':
+    datedClosure?datedClosure:feature.layer.id===closure?'Closed to vehicles under published rules':
     warning?'Check vehicle access':p.kind==='id_legacy'?'Conservation easement · check permission':p.kind==='mt_trust'?'Trust parcel · easement route not shown':p.kind.startsWith('bma_')?'FWP Block Management · property rules apply':
     (p.kind.startsWith('access_')||p.kind==='id_timber_area')?'Idaho access agreement · property rules apply':feature.layer.id===trail?'Smaller motorized trail':
     feature.layer.id===mappedTrail?'Mapped trail · check travel rules':roadClasses[p.accessClass]?.label??'Recorded access easement';

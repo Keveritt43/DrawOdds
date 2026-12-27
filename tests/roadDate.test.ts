@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {selectedRoadDate,roadCalendarDay} from '../src/lib/roadDate';
-import {idahoMonthDay,mvumVehicleStatus} from '../src/lib/mvumSeason';
+import {mvumClosureLabel,idahoMonthDay,mvumVehicleStatus} from '../src/lib/mvumSeason';
 import {goldCreekClosure} from '../src/lib/roadReview';
 
 test('today follows the map time zone and selected dates survive DST',()=>{
@@ -23,4 +23,12 @@ test('route 72257 planning dates and dated Gold Creek order',()=>{
  const gold={id:'4832142',name:'GOLD CREEK POND RD',source_id:'21096859',kind:'fs_road'};
  assert.equal(goldCreekClosure('WA',gold,selectedRoadDate('2027-03-31',now)),'approach');
  assert.equal(goldCreekClosure('WA',gold,selectedRoadDate('2027-04-01',now)),null);
+});
+
+test('closure headline follows the selected vehicle class and respects missing dates',()=>{
+ const road={kind:'fs_road',passengervehicle:'open',passengervehicle_datesopen:'11/01-09/30'};
+ assert.match(mvumClosureLabel(road,10,2),/Full-size vehicles.*10\/2/);
+ assert.equal(mvumClosureLabel(road,12,3),'');
+ assert.equal(mvumClosureLabel({...road,highclearancevehicle:'open'},10,2),'');
+ assert.match(mvumClosureLabel({kind:'fs_trail',atv:'open',atv_datesopen:'04/01-07/31'},8,1),/ATVs/);
 });
