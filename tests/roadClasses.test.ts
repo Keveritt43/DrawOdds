@@ -37,6 +37,18 @@ test('stored access classes agree with the map filters in every state', () => {
    const roads = JSON.parse(gunzipSync(readFileSync(`${root}/${state.toLowerCase()}/${key}.json.gz`)).toString());
    for (const { properties } of roads) {
     if (properties.kind === 'usgs_trail') continue;
+    if (properties.kind === 'fs_access') assert.equal(properties.accessClass, -1);
+    if (properties.kind === 'fs_basic') {
+     assert.equal(properties.accessClass, 0);
+     assert.ok(['ALL','PUBLIC'].includes(properties.openforuseto));
+     assert.match(properties.oper_maint_level, /^[2345] - /);
+     assert.equal(properties.route_status, 'EX - EXISTING');
+    }
+    if (properties.kind === 'lincoln') {
+     assert.equal(properties.accessClass, properties.Ownership === 'Private' ? 2 : 0);
+     assert.ok(!properties.Access);
+    }
+    if (properties.kind === 'beaverhead') assert.ok(['OPEN','ACTIVE'].includes(properties.STATUS));
     assert.deepEqual(match(properties), properties.accessClass < 0 ? [] : [properties.accessClass],
      `${state} ${properties.kind}:${properties.source_id}`);
    }
@@ -46,9 +58,10 @@ test('stored access classes agree with the map filters in every state', () => {
 
 test('supplemental access follows the cross-check and fails closed on missing evidence', () => {
  for (const [state,kinds] of [
-  ['ID',['ada_local','ada_private','bannock_public','bannock_private']],['WA',['wa_dnr_public','skamania','king','yakima']],['MT',['mt_local','flathead','missoula']],
+  ['ID',['ada_local','ada_private','bannock_public','bannock_private']],['WA',['wa_dnr_public','skamania','king','yakima','fs_basic']],['MT',['mt_local','flathead','missoula','lincoln','beaverhead','fs_basic']],
  ] as const) {
   const match = classify(state);
+  assert.deepEqual(match({kind:'fs_access',accessClass:-1}),[]);
   const {sources,counts} = JSON.parse(readFileSync(`${root}/${state.toLowerCase()}/index.json`,'utf8'));
   for(const kind of kinds){
    assert.ok(counts[kind] > 0, kind);
