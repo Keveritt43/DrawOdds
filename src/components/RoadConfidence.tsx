@@ -1,5 +1,6 @@
 'use client';
 
+import {addAdminRoads,showAdminRoads,removeAdminRoads} from './forestAdminRoads';
 import {itdQuery,owyheeInventory,owyheeNotice} from '@/lib/roadAccessNotes';
 import {useEffect, useState} from 'react';
 import type {Map as MapLibreMap, FilterSpecification, ExpressionSpecification} from 'maplibre-gl';
@@ -113,6 +114,7 @@ export function appendRoadSource(content: HTMLElement, source: string | undefine
 }
 
 export function removeRoadConfidence(map: MapLibreMap, state: State) {
+ if(state==='ID'||state==='MT')removeAdminRoads(map);
  for (const id of roadConfidenceIds(state)) if (map.getLayer(id)) map.removeLayer(id);
 }
 
@@ -123,6 +125,8 @@ export function RoadConfidence({map,ready,source,state,onPublicChange,onPublicLa
 }) {
  const [enabled, setEnabled] = useState([true,false,true,true]);
  const [sources, setSources] = useState(() => roadSources.map(() => true));
+ const hasAdmin=state==='MT'||state==='ID';
+ const [admin,setAdmin]=useState(true);
  const [greenDot, setGreenDot] = useState(true);
  useEffect(() => {
   if (!map || !ready || !map.getSource(source)) return;
@@ -136,8 +140,9 @@ export function RoadConfidence({map,ready,source,state,onPublicChange,onPublicLa
   }
   for (const id of ['idaho-closed-roads','idaho-closed-trails','mt620-closed-x','wa-dnr-closed-road'])
    if (map.getLayer(id)) map.moveLayer(id,'units-line');
+  if(hasAdmin)addAdminRoads(map,source,ids[0]);
   return () => removeRoadConfidence(map,state);
- },[map,ready,source,state]);
+ },[map,ready,source,state,hasAdmin]);
 
  useEffect(() => {
   if (map && ready) {
@@ -148,13 +153,14 @@ export function RoadConfidence({map,ready,source,state,onPublicChange,onPublicLa
     map.setFilter(id,['all',filters[i],['in',['get','kind'],['literal',kinds]]] as FilterSpecification);
     map.setLayoutProperty(id,'visibility',enabled[i] && showInventory ? 'visible' : 'none');
    });
+   if(hasAdmin)showAdminRoads(map,admin && sources[0] && showInventory);
    const unknownLayer = roadConfidenceIds(state)[1];
    if (map.getLayer(unknownLayer)) map.setPaintProperty(unknownLayer,'line-width',officialGreenDot?1.5:2.5);
   }
   onPublicChange?.(enabled[0] && sources[0]);
   onPublicLayerChange?.(enabled[0] && greenDot);
   onAnyChange?.(showInventory && enabled.some(Boolean));
- },[map,ready,state,enabled,sources,greenDot,onPublicChange,onPublicLayerChange,onAnyChange,showInventory,officialGreenDot]);
+ },[map,ready,state,enabled,sources,admin,hasAdmin,greenDot,onPublicChange,onPublicLayerChange,onAnyChange,showInventory,officialGreenDot]);
 
  return <div aria-label="Road access evidence layers">
   <div style={{display:'flex',flexWrap:'wrap',gap:12}}>
@@ -163,6 +169,8 @@ export function RoadConfidence({map,ready,source,state,onPublicChange,onPublicLa
       onChange={e=>{const checked=e.currentTarget.checked;setEnabled(old=>old.map((value,j)=>i===j?checked:value));}}/> <span aria-hidden="true" style={{color}}>━━</span> {label}
    </label>)}
   </div>
+  {hasAdmin&&<label><input type="checkbox" checked={admin&&sources[0]} disabled={!sources[0]}
+    onChange={e=>setAdmin(e.target.checked)}/> <span style={{color:'#e12941'}} aria-hidden="true">✕</span> Forest Service roads · administrative vehicles only</label>}
   <details className="small" style={{marginTop:8}}>
    <summary style={{cursor:'pointer',fontWeight:600}}>Filter road sources</summary>
    <div style={{display:'flex',flexWrap:'wrap',gap:12,marginTop:8}}>

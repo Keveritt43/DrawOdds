@@ -3,6 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { test } from 'node:test';
 import { gunzipSync } from 'node:zlib';
+import { adminFilter } from '../src/components/forestAdminRoads';
 import { filterSet, roadClasses } from '../src/components/RoadConfidence';
 import type { StateCode } from '../src/lib/states';
 
@@ -37,6 +38,12 @@ test('stored access classes agree with the map filters in every state', () => {
    const roads = JSON.parse(gunzipSync(readFileSync(`${root}/${state.toLowerCase()}/${key}.json.gz`)).toString());
    for (const { properties } of roads) {
     if (properties.kind === 'usgs_trail') continue;
+    if (properties.kind === 'fs_admin') {
+     assert.ok(state==='ID'||state==='MT');
+     assert.equal(properties.accessClass,-1);
+     assert.equal(properties.openforuseto,'ADMIN');
+     assert.equal(properties.route_status,'EX - EXISTING');
+    }
     if (properties.kind === 'id_timber_road') assert.equal(properties.accessClass, properties.ACCESSSTAT === 'Open' ? 0 : -1);
     if (properties.kind === 'lincoln_old') {
      assert.equal(properties.STATUS,'OPEN');
@@ -118,4 +125,16 @@ test('Silver Valley uses the signed Idaho BLM map and only reviewed vehicle path
  assert.equal(ids.size, 40);
  assert.equal(ids.size, meta.counts[kind]);
  assert.ok(!ids.has('SV4-58'));
+});
+
+test('Forest Service administrative restrictions require explicit evidence',()=>{
+ const feature=featureFilter(adminFilter);
+ const matches=(properties:Record<string,unknown>)=>feature.filter({zoom:13},{type:2,properties});
+ const p={kind:'fs_admin',accessClass:-1,openforuseto:'ADMIN',route_status:'EX - EXISTING'};
+ assert.ok(matches(p));
+ for(const openforuseto of [null,'','ALL','PUBLIC'])assert.ok(!matches({...p,openforuseto}));
+ assert.ok(!matches({...p,kind:'fs_road'}));
+ assert.ok(!matches({...p,accessClass:0}));
+ assert.ok(!matches({...p,route_status:null}));
+ for(const state of ['ID','MT'] as const)assert.deepEqual(classify(state)(p),[]);
 });
