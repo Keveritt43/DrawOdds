@@ -23,6 +23,29 @@ export function mvumVehicleStatus(properties:Record<string,unknown>, classes:str
  return results.includes('open')?'open':results.every(x=>x==='closed')?'closed':'unknown';
 }
 export function idahoMonthDay(now:Date):[number,number] {
- const parts=new Intl.DateTimeFormat('en-US',{timeZone:'America/Boise',month:'numeric',day:'numeric'}).formatToParts(now);
+ return localMonthDay(now,'America/Boise');
+}
+export function localMonthDay(now:Date,timeZone:string):[number,number] {
+ const parts=new Intl.DateTimeFormat('en-US',{timeZone,month:'numeric',day:'numeric'}).formatToParts(now);
  return [Number(parts.find(p=>p.type==='month')?.value),Number(parts.find(p=>p.type==='day')?.value)];
+}
+
+/** Display each vehicle's own recurring schedule, including when the other class is open. */
+export function mvumWindowNote(p:Record<string,unknown>,month:number,day:number){
+ if(p.kind!=='fs_road'&&p.kind!=='fs_trail')return '';
+ const lines:string[]=[];
+ for(const [key,label] of [['passengervehicle','Passenger car'],['highclearancevehicle','High clearance'],['atv','ATV'],['motorcycle','Motorcycle']]){
+  if(String(p[key]??'').toLowerCase()!=='open')continue;
+  const dates=p[key+'_datesopen'];
+  const status=mvumDateStatus(dates,month,day);
+  if(status==='unknown'){
+   lines.push(label+' · dates unconfirmed'+(typeof dates==='string'&&dates.trim()?' ('+dates+')':''));
+   continue;
+  }
+  lines.push(label+' · '+(status==='open'?'within dates':'outside dates')+' ('+dates+')');
+ }
+ if(!lines.length)return '';
+ if(String(p.highclearancevehicle).toLowerCase()==='open'&&String(p.passengervehicle).toLowerCase()!=='open')
+  lines.unshift('Passenger car access is unconfirmed.');
+ return ['Published motor vehicle dates · '+month+'/'+day,...lines].join('\n');
 }

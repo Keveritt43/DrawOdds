@@ -7,7 +7,7 @@ import {useEffect, useState} from 'react';
 import maplibregl, {type Map as MlMap, type MapMouseEvent} from 'maplibre-gl';
 import type {StateCode} from '@/lib/states';
 import {onStyleReady} from '@/lib/basemap';
-import {mvumVehicleStatus} from '@/lib/mvumSeason';
+import {mvumVehicleStatus,mvumWindowNote,localMonthDay} from '@/lib/mvumSeason';
 import {blmSmall, conflictNote, appendRoadSource, removeRoadConfidence, RoadConfidence, roadClasses, roadConfidenceIds} from './RoadConfidence';
 import {useStateRoadTiles} from './useStateRoadTiles';
 
@@ -55,8 +55,7 @@ const evidence:Record<string,string>={
 };
 
 function monthDay(state:StateCode, now:Date) {
- const parts=new Intl.DateTimeFormat('en-US',{timeZone:timeZones[state]??'America/Denver',month:'numeric',day:'numeric'}).formatToParts(now);
- return [Number(parts.find(p=>p.type==='month')?.value),Number(parts.find(p=>p.type==='day')?.value)];
+ return localMonthDay(now,timeZones[state]??'America/Denver');
 }
 
 export function RegionalRoads({map,open,state}:{map:MlMap|null;open:boolean;state:StateCode}) {
@@ -167,12 +166,12 @@ export function RegionalRoads({map,open,state}:{map:MlMap|null;open:boolean;stat
    const content=document.createElement('div');
    content.style.color='#222';content.style.whiteSpace='pre-line';
    const [month,day]=monthDay(state,clock);
-   const roadStatus=mvumVehicleStatus(p,fullSize,month,day);
+   const dates=mvumWindowNote(p,month,day);
    const caption=p.kind==='id_legacy'?'Conservation easement · check permission':p.kind==='mt_trust'?'Trust parcel · easement route not shown':feature.layer.id===closure?'Closed to vehicles under published rules':p.kind.startsWith('bma_')?'FWP Block Management · property rules apply':
     (p.kind.startsWith('access_')||p.kind==='id_timber_area')?'Idaho access agreement · property rules apply':feature.layer.id===trail?'Smaller motorized trail':
     feature.layer.id===mappedTrail?'Mapped trail · check travel rules':roadClasses[p.accessClass]?.label??'Recorded access easement';
    content.textContent=[name,caption,blockManagementNote(p,clock),districtNote(p),vehicleNote(p),timber && timberNote(timber.properties),p.ownershipConflict?conflictNote:evidence[p.kind],vehicleNote(p)?'':p.PLAN_ALLOW_MODE_TRNSPRT,p.PublicAccessNotes,p.ACCESSSTAT,p.Rd_Petitio && 'Petition reference '+p.Rd_Petitio,p.Rd_Petit_1,p.owned_by,p.oper_maint_level,p.RECORDING_NUMBER,p.Ownership,p.Designation,p.access,p.jurisdiction,p.CLASS,
-    roadStatus==='closed'?'Outside published open dates for full-size vehicles today.':'',p.mvum_symbol_name,p.RESTRICTIONS].filter(Boolean).join('\n');
+    p.mvum_symbol_name,dates,dates?'Check posted signs and current orders.':'',p.RESTRICTIONS].filter(Boolean).join('\n');
    let propertyUrl=p.kind.startsWith('id_timber_')?'https://idfg.idaho.gov/access/large-tracts/maps':'';
    if(p.kind==='access_yes'&&/^\d+$/.test(String(p.ID)))propertyUrl=`https://idfg.idaho.gov/ifwis/huntplanner/yes/property/${p.ID}`;
    const pdf=p.kind.startsWith('bma_')?p.PDFMAP:timber?.properties.PDFMAP??p.PDFMAP;

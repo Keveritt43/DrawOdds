@@ -1,4 +1,5 @@
 'use client';
+import {mvumWindowNote,localMonthDay} from '@/lib/mvumSeason';
 import {useEffect,useRef,useState} from 'react';
 import maplibregl,{type Map as MapLibreMap} from 'maplibre-gl';
 import {onStyleReady} from '@/lib/basemap';
@@ -61,11 +62,12 @@ export function WashingtonAccessRoutes({map,unit,open}:{map:MapLibreMap|null;uni
    const p=hit?.properties;if(!p)return;
    const kind=txt(p.kind),fields:Record<string,string>={oper_maint_level:'Vehicle suitability',FULLNAME:'Road',RoadName:'Road',StateRouteNumber:'State route',RouteID:'Route',RoadNumber:'County road number',ROAD_NM:'Road',name:'Name',id:'Route',ROAD_NO:'Route',ROAD_STATUS_LBL:'DNR condition',ROAD_PUBLIC_ACCESS_LBL:'DNR access',RDBARR_LBL:'Barrier type',RDBARR_STATUS_LBL:'Barrier status',GATE_OWN_NM:'Barrier owner',ROADCLASS:'County road class',OWNEDBY:'County owner',MAINTBY:'Maintained by',ROADSURFACE:'Surface',Jurisdiction:'Jurisdiction',mvum_symbol_name:'Forest Service designation',passengervehicle_datesopen:'Passenger vehicle open dates',highclearancevehicle_datesopen:'High-clearance open dates',motorcycle_datesopen:'Motorcycle open dates',atv_datesopen:'ATV open dates',RESTRICTIONS:'Easement restrictions',RECORDING_LOCATION:'Recorded at',RECORDING_NUMBER:'Record number',SEASONAL:'Seasonal flag'};
    const content=document.createElement('div');content.style.whiteSpace='pre-line';content.style.color='#222';
-   const lines=Object.entries(fields).map(([key,name])=>txt(p[key])?`${name}: ${txt(p[key])}`:'').filter(Boolean);
+   const dates=mvumWindowNote(p,...localMonthDay(new Date(),'America/Los_Angeles'));
+   const lines=Object.entries(fields).filter(([key])=>!dates||!key.endsWith('_datesopen')||String(p[key.replace('_datesopen','')]).toLowerCase()!=='open').map(([key,name])=>txt(p[key])?`${name}: ${txt(p[key])}`:'').filter(Boolean);
    const title=p.ownershipConflict?'Ownership record overlaps a public vehicle route. Check access and signs.':kind==='kittitas_log'?'Kittitas County road log':kind.startsWith('murray_')?'L.T. Murray Green Dot map · May 2026':label[kind]??(kind.startsWith('wsdot_state_')?'WSDOT State Highway System':kind==='wa_county_public'?'Washington County Road Administration Board public road':kind.startsWith('usgs_')?'USGS mapped road':'Agency map record');
    const status=manastash?wa340RoadStatus(p,hit.layer.id):undefined;
    if(status){const heading=document.createElement('strong');heading.textContent=status;content.append(heading,document.createElement('br'));}
-   content.append([title,p.RdPubPvt,...lines,'Check current agency maps, orders and posted signs.'].filter(Boolean).join('\n'));
+   content.append([title,p.RdPubPvt,...lines,dates,'Check current agency maps, orders and posted signs.'].filter(Boolean).join('\n'));
    appendRoadSource(content,kind.startsWith('murray_')?maps.murray.url:pilot?.sources[kind]??regionalSources.current[kind],p.source_id);
    const street=document.createElement('a');street.href=`https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${e.lngLat.lat},${e.lngLat.lng}`;street.target='_blank';street.rel='noopener noreferrer';street.textContent='View Google Street View';content.append(document.createElement('br'),street,document.createTextNode(' (coverage varies; imagery does not establish access).'));
    activePopup.current?.remove();
