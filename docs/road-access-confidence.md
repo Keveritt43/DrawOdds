@@ -106,15 +106,25 @@ For a manual rebuild run `python scripts/forest_sources.py` with a fresh source 
 
 For this manual pass use a fresh cache for new source snapshots. Run `python scripts/trust_sources.py` then `python scripts/merge_trust_roads.py ID MT` after the forest pass and before the mileage and terrain builds. The latter also generates the Lincoln review list.
 
+### District and timber review following release 346
+
+The [Idaho district audit](idaho-road-districts.csv) joins the [ITD Local Road Inventory](https://gisp.itd.idaho.gov/server/rest/services/GDWarehouse/LocalRoadInventory/MapServer/1) to its jurisdiction domain and [district index](https://gisp.itd.idaho.gov/server/rest/services/GDWarehouse/LocalRoadInventory/MapServer/3). The county column identifies the agency's district. Distances are summed inventory lines in EPSG:5070, so they may overlap and are separate from the national baseline below. In Idaho, Owyhee, Shoshone and Clearwater counties, 21 jurisdictions account for 1,788 included lines and nine additional records without affirmative inventory flags. A district name or an improved road surface alone does not verify access.
+
+The [BLM Idaho state layer](https://gis.blm.gov/idarcgis/rest/services/transportation/BLM_ID_Ground_Transportation_Linear_Features_GTLF/MapServer/0) supplied 86 supplemental lines with specific public full-size designations after overlap checks. A national OHV designation alone was previously sufficient to turn an unspecified vehicle class blue. Following the [BLM field definitions](https://www.blm.gov/sites/blm.gov/files/uploads/IM2015-061_att3.pdf), full-size access now requires an explicit all-motor, street-legal or technical vehicle mode as well as open status and no access or seasonal restriction. Technical roads can require specialized vehicles. 2,450 Idaho and 3,651 Montana lines moved to unknown. Independently verified overlapping roads remain blue. Net unknown mileage increased 23.77 miles in Idaho and 864.10 in Montana.
+
+The Montana property notes are pinned to the linked 2026 editions. Check [Green Diamond](https://fwp.mt.gov/binaries/content/assets/fwp/gisresources/hunting/hunteraccess/blockman/region1/maps/103_greendiamond_2026.pdf), [Stimson Region 1](https://fwp.mt.gov/binaries/content/assets/fwp/gisresources/hunting/hunteraccess/blockman/region1/maps/15_stimson_2026.pdf), [Stimson Region 2](https://fwp.mt.gov/binaries/content/assets/fwp/gisresources/hunting/hunteraccess/blockman/region2/maps/102_stimson_lumber_co_2026.pdf), [SPP North](https://fwp.mt.gov/binaries/content/assets/fwp/gisresources/hunting/hunteraccess/blockman/region1/maps/100_sppmt_north_2026.pdf), [Ashley Lake](https://fwp.mt.gov/binaries/content/assets/fwp/gisresources/hunting/hunteraccess/blockman/region1/maps/104_spp_ashleylake_2026.pdf) and [McGinnis](https://fwp.mt.gov/binaries/content/assets/fwp/gisresources/hunting/hunteraccess/blockman/region1/maps/105_spp_mcginnis_2026.pdf) for entry and vehicle conditions. No general timberland permission was inferred.
+
+After the trust pass, run `python scripts/district_sources.py`, `python scripts/audit_districts.py` and `python scripts/verify_vehicle_modes.py ID MT`. Reselect the pilot features before rebuilding terrain. All fetches remain manual.
+
 ### Mileage by state
 
 The table uses county totals rounded to whole miles. Changed masks count unit images that differ from the previous release. Idaho and Montana were rebuilt. Washington is unchanged.
 
 | State | Areas | Changed masks | Counties | Sampled mi | Public match | Private match | Conflict | Signed only | Private code only | County number only | Unknown |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| [ID](roads-id.csv) | 100 | 11 | 44 | 132,099 | 61,650 | 638 | 60 | 50 | 1,999 | 92 | 67,610 |
+| [ID](roads-id.csv) | 100 | 9 | 44 | 132,099 | 61,626 | 638 | 60 | 50 | 1,999 | 92 | 67,634 |
 | [WA](roads-wa.csv) | 222 | 0 | 39 | 147,164 | 79,265 | 396 | 21 | 78 | 2,047 | 41 | 65,315 |
-| [MT](roads-mt.csv) | 204 | 0 | 56 | 175,395 | 30,419 | 2,711 | 30 | 1,110 | 5,888 | 1,978 | 133,259 |
+| [MT](roads-mt.csv) | 204 | 75 | 56 | 175,395 | 29,552 | 2,713 | 26 | 1,110 | 5,891 | 1,980 | 134,124 |
 
 Washington 203, 417, 699, EA5058 and EA5065 and Montana 150 and 280 have no national-road sample in their polygons. Nearby agency records may still affect the one-mile buffer.
 

@@ -1,0 +1,35 @@
+import districts from '../../data/id-road-jurisdictions.json';
+
+type Props = Record<string, unknown>;
+const agencies: Record<string,string> = districts;
+export function districtNote(p:Props) {
+ if (p.kind !== 'itd_road') return '';
+ const agency=agencies[String(p.LRI_Jurisdiction_Primary)];
+ return [agency || 'Local jurisdiction unknown',p.IsLRI===1?'Idaho local road inventory':'Local inventory status unconfirmed'].join(' · ');
+}
+
+// Each note follows the specific edition of the FWP property map linked in the popup.
+const stimson='Use open public roads only. Stay out from behind gates, barriers and restriction signs, even if a gate is open.';
+const spp='Get season-long permission before entry and display the required vehicle hang tag. Drive only on open public roads. Check the map for hunting restrictions.';
+const rules:Record<string,string>={
+ 'region1/maps/15_stimson_2026.pdf':stimson,
+ 'region2/maps/102_stimson_lumber_co_2026.pdf':stimson,
+ 'region1/maps/103_greendiamond_2026.pdf':'No off-road driving. An open gate alone is insufficient. Beyond a gate, look for an open designation or a seasonal sticker valid today.',
+ 'region1/maps/100_sppmt_north_2026.pdf':'Get written permission, notify ranch staff before each visit and display permission on the dashboard. Drive only on open public roads.',
+ 'region1/maps/104_spp_ashleylake_2026.pdf':spp,
+ 'region1/maps/105_spp_mcginnis_2026.pdf':spp,
+};
+
+export function timberNote(p:Props) {
+ const url=String(p.PDFMAP??'');
+ const base='https://fwp.mt.gov/binaries/content/assets/fwp/gisresources/hunting/hunteraccess/blockman/';
+ if(!url.startsWith(base))return '';
+ const rule=rules[url.slice(base.length)];
+ return rule ? String(p.BMANAME)+' · 2026 property rules\n'+rule : '';
+}
+
+export function vehicleNote(p:Props) {
+ if (!['blm_public_road','blm_road','id_blm_full'].includes(String(p.kind)))return '';
+ if(p.PLAN_ALLOW_MODE_TRNSPRT==='UNK'||!p.PLAN_ALLOW_MODE_TRNSPRT)return 'Full-size vehicle access unconfirmed. The OHV designation does not specify a vehicle type.';
+ return '';
+}

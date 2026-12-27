@@ -1,5 +1,6 @@
 'use client';
 
+import {districtNote,timberNote,vehicleNote} from '@/lib/roadAccessNotes';
 import {useEffect, useState} from 'react';
 import maplibregl, {type Map as MlMap, type MapMouseEvent} from 'maplibre-gl';
 import type {StateCode} from '@/lib/states';
@@ -154,7 +155,9 @@ export function RegionalRoads({map,open,state}:{map:MlMap|null;open:boolean;stat
   const click=(event:MapMouseEvent)=>{
    const visible=[closure,propertyPoints,propertyRoutes,...roadConfidenceIds(state),trail,mappedTrail,easement,easementArea,properties]
     .filter(id=>map.getLayer(id)&&map.getLayoutProperty(id,'visibility')!=='none');
-   const feature=visible.length?map.queryRenderedFeatures(event.point,{layers:visible})[0]:null;
+   const hits=visible.length?map.queryRenderedFeatures(event.point,{layers:visible}):[];
+   const feature=hits[0];
+   const timber=state==='MT'?hits.find(hit=>hit.properties.kind==='bma_area'&&timberNote(hit.properties)):undefined;
    if(!feature)return;
    const p=feature.properties;
    const name=validName.map(key=>p[key]).find(Boolean)??validId.map(key=>p[key]).find(Boolean)??'Mapped route';
@@ -165,12 +168,13 @@ export function RegionalRoads({map,open,state}:{map:MlMap|null;open:boolean;stat
    const caption=p.kind==='id_legacy'?'Conservation easement · check permission':p.kind==='mt_trust'?'Trust parcel · easement route not shown':feature.layer.id===closure?'Closed to vehicles under published rules':p.kind.startsWith('bma_')?'FWP Block Management · property rules apply':
     (p.kind.startsWith('access_')||p.kind==='id_timber_area')?'Idaho access agreement · property rules apply':feature.layer.id===trail?'Smaller motorized trail':
     feature.layer.id===mappedTrail?'Mapped trail · check travel rules':roadClasses[p.accessClass]?.label??'Recorded access easement';
-   content.textContent=[name,caption,p.ownershipConflict?conflictNote:evidence[p.kind],p.PLAN_ALLOW_MODE_TRNSPRT,p.PublicAccessNotes,p.ACCESSSTAT,p.Rd_Petitio && 'Petition reference '+p.Rd_Petitio,p.Rd_Petit_1,p.owned_by,p.oper_maint_level,p.RECORDING_NUMBER,p.Ownership,p.Designation,p.access,p.jurisdiction,p.CLASS,
+   content.textContent=[name,caption,districtNote(p),vehicleNote(p),timber && timberNote(timber.properties),p.ownershipConflict?conflictNote:evidence[p.kind],vehicleNote(p)?'':p.PLAN_ALLOW_MODE_TRNSPRT,p.PublicAccessNotes,p.ACCESSSTAT,p.Rd_Petitio && 'Petition reference '+p.Rd_Petitio,p.Rd_Petit_1,p.owned_by,p.oper_maint_level,p.RECORDING_NUMBER,p.Ownership,p.Designation,p.access,p.jurisdiction,p.CLASS,
     roadStatus==='closed'?'Outside published open dates for full-size vehicles today.':'',p.mvum_symbol_name,p.RESTRICTIONS].filter(Boolean).join('\n');
    let propertyUrl=p.kind.startsWith('id_timber_')?'https://idfg.idaho.gov/access/large-tracts/maps':'';
    if(p.kind==='access_yes'&&/^\d+$/.test(String(p.ID)))propertyUrl=`https://idfg.idaho.gov/ifwis/huntplanner/yes/property/${p.ID}`;
-   if(p.kind.startsWith('bma_')&&typeof p.PDFMAP==='string'){
-    try{const url=new URL(p.PDFMAP);if(url.protocol==='https:'&&url.hostname==='fwp.mt.gov'&&url.pathname.toLowerCase().endsWith('.pdf'))propertyUrl=url.href;}catch{}
+   const pdf=timber?.properties.PDFMAP??p.PDFMAP;
+   if(state==='MT'&&typeof pdf==='string'){
+    try{const url=new URL(pdf);if(url.protocol==='https:'&&url.hostname==='fwp.mt.gov'&&url.pathname.toLowerCase().endsWith('.pdf'))propertyUrl=url.href;}catch{}
    }
    if(propertyUrl){
     const link=document.createElement('a');link.href=propertyUrl;link.target='_blank';link.rel='noopener noreferrer';
@@ -201,6 +205,7 @@ export function RegionalRoads({map,open,state}:{map:MlMap|null;open:boolean;stat
     <label><input type="checkbox" checked={closures} onChange={event=>setClosures(event.target.checked)}/> Red X · documented vehicle closures</label>
    </div>
    <details className="small"><summary>Agency sources and coverage</summary>
+    {(state==='ID'||state==='MT')&&<p>Gray BLM roads may be open to off-highway vehicles without a confirmed full-size vehicle designation. They do not reduce the orange remote area unless another verified route overlaps.</p>}
     {state==='ID'&&<p>Blue includes private timber roads IDFG marks open by agreement. Check <a href="https://idfg.idaho.gov/access/large-tracts/maps">Large Tracts travel rules</a>. Forest Legacy areas alone do not grant entry.</p>}
     {state==='WA'&&<p>For road dedications and surveys, check the <a href="https://kingcounty.gov/en/dept/local-services/transit-transportation-roads/roads-and-bridges/maps-and-records">King County Map and Record Center</a>. Check for later changes before using a historic right of way.</p>}
     {state==='MT'&&<p>Trust areas show parcels with recorded access by road easement. Check <a href="https://gis.dnrc.mt.gov/images/TLMD/FAQ.pdf">DNRC travel rules</a> before driving. Confirm older petition references with <a href="https://lincolncountymt.us/road-crew-home/road-crew-home-2/">Lincoln County Roads</a>.</p>}

@@ -21,7 +21,7 @@ const otherRoads = [...forestEvidence,'usgs_road','usgs_private','usgs_interstat
 
 const roadSources = [
  {label: 'Forest Service', kinds: ['fs_road','fs_trail','fs_basic']},
- {label: 'BLM', kinds: ['blm_public_road','blm_limited_road','blm_road']},
+ {label: 'BLM', kinds: ['blm_public_road','blm_limited_road','blm_road','id_blm_full']},
  {label: 'State highways', kinds: stateRoads},
  {label: 'County and city roads', kinds: localRoads},
  {label: 'Other road inventories', kinds: [...otherRoads,'id_timber_road']},
@@ -42,7 +42,7 @@ const eq = (key: string, value: string) => ['==',['coalesce',['get',key],''],val
 const countyRoad = kind('usgs_county');
 const fsFull = ['all',kind('fs_road','fs_trail'),
  ['any',eq('passengervehicle','open'),eq('highclearancevehicle','open')]];
-const motorized = ['all',kind('blm_public_road','blm_road'),
+const motorized = ['all',kind('blm_public_road','blm_road','id_blm_full'),
  ['==',['downcase',['to-string',['get','PLAN_OHV_ROUTE_DSGNTN']]],'open'],
  ['==',['downcase',['to-string',['get','PLAN_ACCESS_RSTRCT']]],'none'],
  ['==',['downcase',['to-string',['get','PLAN_SEASON_RSTRCT_CODE']]],'no'],
@@ -72,10 +72,11 @@ export const roadConfidenceIds = (state: State) => roadClasses.map((_, i) => `ro
 
 export const filterSet = (state: State): FilterSpecification[] => {
  const reviewed = ['ID','MT','WA'].includes(state);
- const blmFull = reviewed ? ['all',motorized,['!',smallMode]] : motorized;
+ const blmFull = reviewed ? ['all',motorized,['in',['get','PLAN_ALLOW_MODE_TRNSPRT'],
+  ['literal',['ALL_MOTO_VEH','STRT_LGL_VEH','TECH_VEH_SHARED']]]] : motorized;
  const publicFilter = ['any',['all',kind('id_timber_road'),eq('ACCESSSTAT','Open'),['==',['get','accessClass'],0]],['all',supplement,['==',['get','accessClass'],0]],kind(...stateRoads,'wsdot','wa_county_public'),fsFull,blmFull,
   ...(state === 'ID' ? [idLocal] : [])];
- const roadRecord = kind(...stateRoads,...localRoads,...otherRoads,'fs_basic','fs_road','blm_public_road','blm_limited_road','blm_road');
+ const roadRecord = kind(...stateRoads,...localRoads,...otherRoads,'fs_basic','fs_road','id_blm_full','blm_public_road','blm_limited_road','blm_road');
  return [
   publicFilter,
   ['all',roadRecord,...(reviewed?[['!',blmSmall]]:[]),['!',publicFilter],['!',privateRoad],['!',countyRoad],...(state === 'WA' ? [['!',waClosedRoad]] : [])],
