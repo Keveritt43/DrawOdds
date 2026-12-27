@@ -1,0 +1,162 @@
+{
+  "fs_road:21104807": [
+    "name",
+    "WIND RIVER RANGER STATION",
+    "Skamania"
+  ],
+  "wa_county_public:14504": [
+    "RoadNumber",
+    "12990",
+    "Skamania"
+  ],
+  "wa_county_public:16293": [
+    "RoadNumber",
+    "6937",
+    "Kittitas"
+  ],
+  "wa_county_public:2730": [
+    "RoadNumber",
+    "12980",
+    "Skamania"
+  ],
+  "wa_county_public:31108": [
+    "RoadNumber",
+    "33760",
+    "Skamania"
+  ],
+  "wa_county_public:44012": [
+    "RoadNumber",
+    "34850",
+    "Skamania"
+  ],
+  "wa_county_public:45408": [
+    "RoadNumber",
+    "75040",
+    "Kittitas"
+  ],
+  "wa_county_public:47833": [
+    "RoadNumber",
+    "20460",
+    "Skamania"
+  ],
+  "wa_county_public:48278": [
+    "RoadNumber",
+    "23150",
+    "Skamania"
+  ],
+  "wa_county_public:49858": [
+    "RoadNumber",
+    "22620",
+    "Skamania"
+  ],
+  "wa_county_public:5199": [
+    "RoadNumber",
+    "12140",
+    "Skamania"
+  ],
+  "wa_dnr_public:784823855": [
+    "ROAD_NM",
+    "Wauna Rd",
+    "Skamania"
+  ],
+  "wa_dnr_public:784868829": [
+    "ROAD_NM",
+    "Tall Timber Trail",
+    "Kittitas"
+  ],
+  "wa_dnr_public:784869208": [
+    "ROAD_NM",
+    "",
+    "Kittitas"
+  ],
+  "wa_dnr_public:785022801": [
+    "ROAD_NM",
+    "S-0020 ",
+    "Skamania"
+  ],
+  "wa_dnr_public:785024915": [
+    "ROAD_NM",
+    "AM-1000",
+    "Skamania"
+  ],
+  "wa_dnr_public:785028863": [
+    "ROAD_NM",
+    "S-0020 ",
+    "Skamania"
+  ],
+  "wa_dnr_public:785029799": [
+    "ROAD_NM",
+    "AM-1000",
+    "Skamania"
+  ],
+  "wa_dnr_public:785064546": [
+    "ROAD_NM",
+    "S-0020 ",
+    "Skamania"
+  ],
+  "wa_dnr_public:785182895": [
+    "ROAD_NM",
+    "L-1500",
+    "Skamania"
+  ],
+  "wsdot:100853": [
+    "RoadName",
+    "Laurel Ln S",
+    "Skamania"
+  ],
+  "wsdot:113626": [
+    "RoadName",
+    "Shaddox Springs Rd",
+    "Skamania"
+  ],
+  "wsdot:123718": [
+    "RoadName",
+    "Rock Creek Park Rd",
+    "Skamania"
+  ],
+  "wsdot:130175": [
+    "RoadName",
+    "Myers Rd",
+    "Skamania"
+  ],
+  "wsdot:132600": [
+    "RoadName",
+    "Major St",
+    "Skamania"
+  ],
+  "wsdot:153684": [
+    "RoadName",
+    "Summer Rd",
+    "Skamania"
+  ],
+  "wsdot:156602": [
+    "RoadName",
+    "NE 412th Ave",
+    "Skamania"
+  ],
+  "wsdot:21504": [
+    "RoadName",
+    "Parke Creek Rd",
+    "Kittitas"
+  ],
+  "wsdot:21865": [
+    "RoadName",
+    "Sneider-Barks Rd",
+    "Skamania"
+  ],
+  "wsdot:36091": [
+    "RoadName",
+    "Huntzinger Rd",
+    "Kittitas"
+  ],
+  "wsdot:36997": [
+    "RoadName",
+    "Windsong Cir",
+    "Skamania"
+  ],
+  "wsdot:37492": [
+    "RoadName",
+    "Laurel Ln",
+    "Skamania"
+  ]
+}

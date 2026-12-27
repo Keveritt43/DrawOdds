@@ -1,0 +1,63 @@
+designation,label,length_m,private_inventory,local_name,private_length_m,within_5m,within_10m,review
+wa_dnr_public:784823855,Wauna Rd,969,skamania:1115,Wauna Lake Rd (Private),1148,688,981,Warn about competing local record. Retain separate designations
+wsdot:21865,Sneider-Barks Rd,959,skamania:904,Sneider Barks Rd,964,741,939,Warn about competing local record. Retain separate designations
+wa_county_public:5199,12140,959,skamania:904,Sneider Barks Rd,964,741,939,Warn about competing local record. Retain separate designations
+wsdot:153684,Summer Rd,744,skamania:972,Summer Rd,750,706,748,Warn about competing local record. Retain separate designations
+wa_county_public:48278,23150,744,skamania:972,Summer Rd,750,706,748,Warn about competing local record. Retain separate designations
+wa_dnr_public:785024915,AM-1000,724,skamania:262,Dimrill Dale Dr (Private),1620,679,744,Warn about competing local record. Retain separate designations
+wsdot:156602,NE 412th Ave,600,skamania:508,Larch Mt Rd (Private),1007,396,582,Warn about competing local record. Retain separate designations
+wa_county_public:44012,34850,600,skamania:508,Larch Mt Rd (Private),1007,396,582,Warn about competing local record. Retain separate designations
+wsdot:37492,Laurel Ln,550,skamania:513,Laurel Ln,547,280,543,Warn about competing local record. Retain separate designations
+wa_county_public:2730,12980,550,skamania:513,Laurel Ln,547,280,543,Warn about competing local record. Retain separate designations
+wsdot:21504,Parke Creek Rd,6994,county_private:6438,PARKE CREEK RD,2507,485,502,Warn about competing local record. Retain separate designations
+wa_county_public:16293,6937,6994,county_private:6438,PARKE CREEK RD,2507,485,502,Warn about competing local record. Retain separate designations
+wa_dnr_public:785182895,L-1500,392,skamania:508,Larch Mt Rd (Private),1007,401,411,Warn about competing local record. Retain separate designations
+fs_road:21096859,GOLD CREEK POND RD,757,county_private:8165,HUCKLEBERRY PEAK RD,1484,288,503,Gold Creek winter closure. See dated order and map
+wsdot:100853,Laurel Ln S,406,skamania:515,Laurel Ln,406,273,358,Warn about competing local record. Retain separate designations
+wa_county_public:14504,12990,406,skamania:515,Laurel Ln,406,273,358,Warn about competing local record. Retain separate designations
+wa_dnr_public:785022801,S-0020 ,277,skamania:983,Swift Dam Rd,1144,287,297,Warn about competing local record. Retain separate designations
+wsdot:36091,Huntzinger Rd,9124,county_private:8588,AUVIL RD,669,119,280,Warn about competing local record. Retain separate designations
+wa_county_public:45408,75040,17353,county_private:8588,AUVIL RD,669,119,280,Warn about competing local record. Retain separate designations
+wa_dnr_public:784868829,Tall Timber Trail,255,county_private:7000,TALL TIMBER TR,402,90,229,Warn about competing local record. Retain separate designations
+wsdot:130175,Myers Rd,709,skamania:626,Napali Rd (Private),553,139,181,Warn about competing local record. Retain separate designations
+wa_county_public:49858,22620,709,skamania:626,Napali Rd (Private),553,139,181,Warn about competing local record. Retain separate designations
+wa_dnr_public:784869208,,157,county_private:8844,JENKINS DRIVE,3002,146,162,Warn about competing local record. Retain separate designations
+wsdot:132600,Major St,140,skamania:661,NE Major St,159,143,149,Warn about competing local record. Retain separate designations
+wa_county_public:47833,20460,140,skamania:661,NE Major St,159,143,149,Warn about competing local record. Retain separate designations
+wa_dnr_public:785028863,S-0020 ,116,skamania:983,Swift Dam Rd,1144,119,125,Warn about competing local record. Retain separate designations
+wsdot:123718,Rock Creek Park Rd,343,skamania:310,Fairgrounds (Private),219,109,119,Warn about competing local record. Retain separate designations
+wa_dnr_public:785029799,AM-1000,104,skamania:262,Dimrill Dale Dr (Private),1620,114,124,Warn about competing local record. Retain separate designations
+wa_dnr_public:785064546,S-0020 ,103,skamania:983,Swift Dam Rd,1144,106,111,Warn about competing local record. Retain separate designations
+wsdot:36997,Windsong Cir,100,skamania:1145,SW Windsong Ct,159,108,118,Warn about competing local record. Retain separate designations
+wsdot:113626,Shaddox Springs Rd,177,skamania:870,Shaddox Springs Rd (Private),540,95,129,Warn about competing local record. Retain separate designations
+wa_county_public:31108,33760,177,skamania:870,Shaddox Springs Rd (Private),540,95,129,Warn about competing local record. Retain separate designations
+wa_dnr_public:784862218,Tall Timber Trail,230,county_private:7580,TALL TIMBER TR,219,0,125,Short or offset proximity only. Do not transfer access
+wsdot:95348,N Montgomery Ave,353,county_private:6721,DEER CREEK RD,1049,88,93,Short or offset proximity only. Do not transfer access
+wa_county_public:41831,87108,353,county_private:6721,DEER CREEK RD,1049,88,93,Short or offset proximity only. Do not transfer access
+wa_dnr_public:785128119,Loping Ln,124,county_private:8807,LOPING LN,913,93,98,Short or offset proximity only. Do not transfer access
+fs_road:21104807,WIND RIVER RANGER STATION,350,skamania:182,Chapman Ave (Private),568,82,119,Warn about competing local record. Retain separate designations
+wsdot:30959,Ruellen Rd,95,skamania:840,Ruellen Rd (Private),358,77,96,Short or offset proximity only. Do not transfer access
+wsdot:32440,Fir St,78,skamania:654,NE Fir St,96,83,88,Short or offset proximity only. Do not transfer access
+wsdot:117014,Lambert Rd,4292,county_private:6832,LAMBERT RD (PRIVATE),4230,77,82,Short or offset proximity only. Do not transfer access
+wa_county_public:51534,22512,4292,county_private:6832,LAMBERT RD (PRIVATE),4230,77,82,Short or offset proximity only. Do not transfer access
+wsdot:143987,Windsong Dr,142,skamania:1146,SW Windsong Ct,155,74,85,Short or offset proximity only. Do not transfer access
+skamania:219,Cook Underwood Rd,23033,skamania:1113,Water Tank Rd (Private),408,5,74,Short or offset proximity only. Do not transfer access
+wsdot:76202,Naneum Rd,10214,county_private:6664,NANEUM CAMP LN,234,54,62,Short or offset proximity only. Do not transfer access
+wa_county_public:49467,42000,10214,county_private:6664,NANEUM CAMP LN,234,54,62,Short or offset proximity only. Do not transfer access
+wsdot:137821,Little Rd,405,skamania:1005,Tiny Dr (Private),69,62,67,Short or offset proximity only. Do not transfer access
+wa_county_public:42023,10170,405,skamania:1005,Tiny Dr (Private),69,62,67,Short or offset proximity only. Do not transfer access
+wsdot:128576,Cook-Underwood Rd,23046,skamania:1113,Water Tank Rd (Private),408,5,82,Short or offset proximity only. Do not transfer access
+wa_county_public:2540,93041,23046,skamania:1113,Water Tank Rd (Private),408,5,82,Short or offset proximity only. Do not transfer access
+wsdot:11581,Kaynor Rd,1219,county_private:7834,BILTMORE DR,1873,40,45,Short or offset proximity only. Do not transfer access
+wa_county_public:52774,64186,1219,county_private:7834,BILTMORE DR,1873,40,45,Short or offset proximity only. Do not transfer access
+wa_county_public:22408,62705,1622,county_private:5146,PERRY RD,933,2,69,Short or offset proximity only. Do not transfer access
+wsdot:51206,Bushlach Rd,423,skamania:1130,White Dog Rd (Private),892,11,35,Short or offset proximity only. Do not transfer access
+wa_county_public:44499,11040,423,skamania:1130,White Dog Rd (Private),892,11,35,Short or offset proximity only. Do not transfer access
+wsdot:94089,Emerick Rd,1132,county_private:9605,EMERICK RD,4638,45,50,Short or offset proximity only. Do not transfer access
+wa_county_public:43424,29001,1132,county_private:9605,EMERICK RD,4638,45,50,Short or offset proximity only. Do not transfer access
+wsdot:124604,Ranch Rd,1100,county_private:7216,MOUNTAIN CREEK DR,142,38,44,Short or offset proximity only. Do not transfer access
+wa_county_public:5100,29600,1100,county_private:7216,MOUNTAIN CREEK DR,142,38,44,Short or offset proximity only. Do not transfer access
+wsdot:11610,Mallicott Rd,49,skamania:557,Mallicott Rd (Private),1746,28,36,Short or offset proximity only. Do not transfer access
+wa_county_public:14354,21430,541,skamania:557,Mallicott Rd (Private),1746,28,36,Short or offset proximity only. Do not transfer access
+wsdot:13509,West Rd,245,skamania:489,Kingfisher Ln (Private),127,22,41,Short or offset proximity only. Do not transfer access
+wa_county_public:43959,11130,245,skamania:489,Kingfisher Ln (Private),127,22,41,Short or offset proximity only. Do not transfer access
