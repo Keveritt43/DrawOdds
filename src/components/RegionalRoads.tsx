@@ -1,4 +1,5 @@
 'use client';
+import {roadHits} from '@/lib/roadHits';
 import {useRoadDate} from './useRoadDate';
 import {goldCreekClosure,goldCreekOrder,ownershipWarning} from '@/lib/roadReview';
 import {adminRoadPopup} from './forestAdminRoads';
@@ -156,7 +157,7 @@ export function RegionalRoads({map,open,state}:{map:MlMap|null;open:boolean;stat
    if(adminRoadPopup(map,event))return;
    const visible=[closure,propertyPoints,propertyRoutes,...roadConfidenceIds(state),trail,mappedTrail,easement,easementArea,properties]
     .filter(id=>map.getLayer(id)&&map.getLayoutProperty(id,'visibility')!=='none');
-   const hits=visible.length?map.queryRenderedFeatures(event.point,{layers:visible}):[];
+   const hits=visible.length?roadHits(map,event.point,visible):[];
    const feature=hits[0];
    const timber=state==='MT'?hits.find(hit=>hit.properties.kind==='bma_area'&&timberNote(hit.properties)):undefined;
    if(!feature)return;

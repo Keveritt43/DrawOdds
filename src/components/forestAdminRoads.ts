@@ -1,3 +1,4 @@
+import {roadHits} from '@/lib/roadHits';
 import maplibregl, {type Map as MlMap, type MapMouseEvent, type FilterSpecification} from 'maplibre-gl';
 
 const line='fs-admin-line',mark='fs-admin-mark';
@@ -39,7 +40,7 @@ export function removeAdminRoads(map:MlMap){
 
 export function adminRoadPopup(map:MlMap,event:MapMouseEvent) {
  if(!map.getLayer(line)||map.getLayoutProperty(line,'visibility')!=='visible')return false;
- const p=map.queryRenderedFeatures(event.point,{layers:[mark,line]})[0]?.properties;
+ const p=roadHits(map,event.point,[mark,line])[0]?.properties;
  if(!p)return false;
  const content=document.createElement('div');
  content.style.whiteSpace='pre-line';content.style.color='#222';

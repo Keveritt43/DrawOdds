@@ -1,4 +1,5 @@
 'use client';
+import {roadHits} from '@/lib/roadHits';
 import {useRoadDate} from './useRoadDate';
 import {useSeasonalLayer} from './useSeasonalLayer';
 import {ownershipWarning} from '@/lib/roadReview';
@@ -49,7 +50,7 @@ export function IdahoAccessRoutes({map,open,unit}:{map:MapLibreMap|null;open:boo
   const click=(event:maplibregl.MapMouseEvent)=>{
    if(adminRoadPopup(map,event))return;
    const available=[layers[9],layers[8],layers[2],layers[3],...layers.slice(4,8),layers[11],...layers.slice(12),layers[0],...roadConfidenceIds('ID')].filter(id=>map.getLayer(id)&&map.getLayoutProperty(id,'visibility')!=='none');
-   const hits=available.length?map.queryRenderedFeatures(event.point,{layers:available}):[];
+   const hits=available.length?roadHits(map,event.point,available):[];
    const hit=hits[0];const p=hit?.properties;if(!p)return;
    const kind=text(p.kind);const extra:Record<string,string>={id_blm_full:'Idaho BLM vehicle route',fs_access:'Forest Service easement · check terms',id_legacy:'Forest Legacy area · verify access',bonner:'Bonner County street record',id_timber_area:'IDFG Large Tracts agreement · designated routes only',id_timber_road:'IDFG timber road · check posted restrictions'};
    const title=extra[kind]??(p.ownershipConflict?conflictNote:kind==='itd_hpms'?'Idaho highway agency inventory':kind.startsWith('bannock_')?'Bannock County road record':kind==='ada_private'?'Ada County private road record':kind==='ada_local'?'Ada County platted street':kind==='fs_road'?'Forest Service MVUM road':kind==='fs_trail'?'Forest Service MVUM motorized trail':kind.startsWith('blm_')?'BLM managed road':kind==='blm'?'BLM route record':kind==='county_road'?'Blaine County road record':kind==='county_private'?'County record: private road or driveway':kind==='itd_highway'?'ITD State Highway System':kind==='itd_road'?'ITD Local Road Inventory':kind==='usgs_private'?'Census-mapped private road':kind==='usgs_county'?'Numbered county road':kind==='usgs_highway'?'Signed highway':kind.startsWith('usgs_')?'USGS mapped '+(kind==='usgs_trail'?'trail':'road'):kind.startsWith('easement_')?'BLM public-land access record':kind==='access_yes'?'Access Yes! property':'Idaho access agreement');
