@@ -222,3 +222,7 @@ Show a caution for substantial overlaps with [Skamania](https://services3.arcgis
 The Washington map has its own click and closure layers. Check Gold Creek on /units/wa-335, including both the order link and red Xs. The generic regional layer alone does not run on this unit.
 
 [King County sign inventory](https://gismaps.kingcounty.gov/arcgis/rest/services/Roads/KingCo_Roads/MapServer/2) yielded 70 fixed private road and driveway signs. The optional pink dots are points only at zoom 12 and closer. A sign may face a spur. The road name in this inventory can be the host road. No changes to road linework, inferred public rights or orange shading. Refresh manually with scripts/king_private_signs.py. Mobile signs, transient closure signs and no-outlet signs are excluded.
+
+### Seasonal travel date
+
+All road panels start on Today. Select a calendar day to preview recurring MVUM vehicle windows, Washington Naneum seasonal marks, the dated Gold Creek order and available Montana agreement end dates. Today uses the same state time zones as the road panels. A chosen date is a local calendar day, independent of the device time zone. At a date change, dismiss old popups and recompute closure marks against loaded map features without a data refresh. Published dates cannot predict the condition of gates, weather or temporary closures. Road ownership and orange remoteness use the permanent network and do not vary by day.

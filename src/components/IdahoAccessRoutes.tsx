@@ -1,11 +1,13 @@
 'use client';
+import {useRoadDate} from './useRoadDate';
+import {useSeasonalLayer} from './useSeasonalLayer';
 import {ownershipWarning} from '@/lib/roadReview';
 import {adminRoadPopup} from './forestAdminRoads';
 import {districtNote,vehicleNote} from '@/lib/roadAccessNotes';
 import {useEffect,useRef,useState} from 'react';
 import maplibregl,{type Map as MapLibreMap} from 'maplibre-gl';
 import {onStyleReady} from '@/lib/basemap';
-import {IdahoSeasonalMarkers} from './IdahoSeasonalMarkers';
+import {useIdahoClosureIcon} from './IdahoSeasonalMarkers';
 import {blmSmall,conflictNote,RoadConfidence,appendRoadSource,roadClasses,roadConfidenceIds,removeRoadConfidence} from './RoadConfidence';
 import {useStateRoadTiles} from './useStateRoadTiles';
 import {idahoMonthDay,mvumWindowNote} from '@/lib/mvumSeason';
@@ -34,6 +36,9 @@ const yesNo=(v:unknown)=>v===1?'Yes':v===0?'No':text(v);
 export function IdahoAccessRoutes({map,open,unit}:{map:MapLibreMap|null;open:boolean;unit:string}) {
  const meta=metadata[unit];
  const [roads,setRoads]=useState(true),[trails,setTrails]=useState(false),[nonmotorized,setNonmotorized]=useState(false),[unknown,setUnknown]=useState(false),[blm,setBlm]=useState(false),[blmClosed,setBlmClosed]=useState(false),[agreements,setAgreements]=useState(false),[easements,setEasements]=useState(false),[ready,setReady]=useState(false),[error,setError]=useState('');
+ const {clock,control,current}=useRoadDate(map,open,'ID');
+ const icon=useIdahoClosureIcon(map,ready);
+ useSeasonalLayer(map,ready,source,icon,clock,roads,trails);
  const regional=useStateRoadTiles(map,'ID',source,open&&ready,`/idaho-access/${unit}.geojson`);
  const regionalSources=useRef(regional.sources);
  regionalSources.current=regional.sources;
@@ -53,7 +58,7 @@ export function IdahoAccessRoutes({map,open,unit}:{map:MapLibreMap|null;open:boo
    const details=kind.startsWith('easement_')?[["Name",p.FEATURE_NAME],["Map label",p.MAP_LABEL],["Restrictions",p.RESTRICTIONS],["Recorded at",p.RECORDING_LOCATION],["Record number",p.RECORDING_NUMBER],["Agency unit",p.AGENCY_UNIT]]:kind==='county_road'||kind==='county_private'?[["Name",p.full_stname],["Maintained by",managers[text(p.maintby)]??text(p.maintby)],["Road class",p.local_roadclass],["Surface",p.surface],["Use restriction",p.use_res],["Local restriction",p.local_restriction],["Notes",p.comments]]:fields;
    const roadName=kind==='itd_road' ? p.itdName??hits.find(h=>h.properties.kind==='itd_road'&&h.properties.RouteID===p.RouteID&&h.properties.itdName)?.properties.itdName : undefined;
    const additional=kind==='itd_highway'?[["Route",p.RouteId],["Highway",p.SHSNumber],["Road type",p.RoadType]]:kind==='itd_road'?[["ITD road name",roadName],["Route",p.RouteID]]:kind.startsWith('usgs_')?[["Name",p.name],["Trail number",p.trailnumber],["Route type",p.trailtype],["Season",p.seasonopen],["Source",p.source_originator??p.sourceoriginator]]:details;
-   const [month,day]=idahoMonthDay(new Date());
+   const [month,day]=idahoMonthDay(current.current);
    const lines=extra[kind]?[p.name,p.ACCESSSTAT,p.RECORDING_NUMBER,p.owned_by].filter(Boolean):additional.map(([k,v])=>text(v)?`${k}: ${text(v)}`:'').filter(Boolean);
    const content=document.createElement('div');content.style.whiteSpace='pre-line';content.style.color='#222';
    const access=roadClasses[roadConfidenceIds('ID').indexOf(hit.layer.id)]?.label;
@@ -100,9 +105,9 @@ export function IdahoAccessRoutes({map,open,unit}:{map:MapLibreMap|null;open:boo
  useEffect(()=>{if(!map||!ready)return;for(const [id,on] of [[layers[0],agreements],[layers[1],agreements],[layers[2],false],[layers[3],trails],[layers[4],blm],[layers[5],blm],[layers[6],blm&&blmClosed],[layers[7],blm],[layers[8],easements],[layers[9],easements],[layers[10],false],[layers[11],false],[layers[12],false],[layers[13],false],[layers[14],unknown],[layers[15],false],[layers[16],false],[layers[17],false],[layers[18],false],[layers[19],false],[layers[20],trails],[layers[21],nonmotorized]] as [string,boolean][])if(map.getLayer(id))map.setLayoutProperty(id,'visibility',shown(on));},[map,ready,roads,trails,nonmotorized,unknown,blm,blmClosed,agreements,easements]);
  if(!open)return null;
  return <section className="card" aria-label={`Unit ${unit} roads, trails and access`} style={{margin:'12px 0'}}>
-  <IdahoSeasonalMarkers map={map} unit={unit} open={open} roads={roads} trails={trails}/>
   <details className="map-control-group">
    <summary>Roads, trails and access · Unit {unit}</summary>
+   {control}
    <RoadConfidence map={map} ready={ready} source={source} state="ID" onPublicChange={setRoads}/>
    <div style={{display:'flex',flexWrap:'wrap',gap:12}}>
     <label><input type="checkbox" checked={trails} onChange={e=>setTrails(e.target.checked)}/> <span style={{color:"#e16cfa"}}>┄┄</span> Smaller motorized routes · ATV / motorcycle</label>
@@ -117,7 +122,7 @@ export function IdahoAccessRoutes({map,open,unit}:{map:MapLibreMap|null;open:boo
    {blm&&<p className="small"><label><input type="checkbox" checked={blmClosed} onChange={e=>setBlmClosed(e.target.checked)}/> Show other BLM records marked closed to OHV use</label> <span className="muted">(off by default)</span></p>}
    <details className="small" style={{margin:'12px 0'}}><summary style={{cursor:'pointer',padding:'8px 0',fontWeight:600}}>Map legend</summary>
    <div aria-label="Road and access map legend" style={{display:'grid',gap:6,marginTop:8}}>
-    <div><span style={{color:"#ff5363",fontWeight:800}}>× × ×</span> Forest Service route outside published open dates for the displayed vehicle types today</div>
+    <div><span style={{color:"#ff5363",fontWeight:800}}>× × ×</span> Forest Service route outside published open dates for the displayed vehicle types on the selected date</div>
     {[...roadClasses.map(({color,label})=>[color,label]),["#e16cfa","Smaller motorized route (dashed)"],["#ffdc48","Observed non-motorized route (dashed)"],["#b7b7b7","Mapped trail · use unknown (dashed)"],["#39e180","Easement or Forest Legacy area (dotted)"],["#f6d04d","IDFG access agreement boundary (dashed)"]].map(([color,label])=><div key={label} style={{display:'flex',alignItems:'center',gap:10}}><span aria-hidden="true" style={{display:'inline-block',width:30,flex:'0 0 30px',height:0,borderTop:`4px ${label.includes('dashed')?'dashed':label.includes('dotted')?'dotted':'solid'} ${color}`}}/><span>{label}</span></div>)}
    </div>
    </details>
@@ -125,7 +130,7 @@ export function IdahoAccessRoutes({map,open,unit}:{map:MapLibreMap|null;open:boo
    <p className="small muted">Use Land layers for public and private ownership. Travel colors show the recorded vehicle type or trail use. Check individual routes for seasonal limits.</p>
    <p className="small muted">Check <a href="https://idfg.idaho.gov/access/large-tracts/maps">IDFG timber road rules</a> and posted signs. Forest Legacy areas alone do not grant entry.</p>
    <p className="small muted">Tap a line or area for agency details and a Google Street View link, where imagery is available. These are mapped records, not a guarantee of legal access or a connected public route. Roads can cross private land; seasonal rules, closures and posted signs apply.</p>
-   <p className="small muted">Red Xs mark Forest Service routes outside published motorized open dates today, using Idaho Mountain Time. Missing or unclear dates are not marked; temporary closures and current conditions are not included. Road lines include agency inventories, not a guaranteed drivable or publicly accessible network. Some require high clearance, are seasonally closed, cross private land or have restrictions. Gray unclassified BLM lines may be trails or closed to OHV use; truck access is unknown. BLM observed uses are grouped under the smaller motorized and non-motorized switches; observation does not determine legal use. Pink roads carry an agency private-road designation or a Census private-road code. Gray roads lack enough evidence to verify vehicle access. Tap a line for details. Mapped segments can stop at the unit boundary or where agency coverage ends; gaps are not automatically connected. Different records can overlap; the dashed trail style does not mean it is disconnected.</p>
+   <p className="small muted">Red Xs mark Forest Service routes outside published motorized open dates for the selected day. Missing or unclear dates are not marked; temporary closures and current conditions are not included. Road lines include agency inventories, not a guaranteed drivable or publicly accessible network. Some require high clearance, are seasonally closed, cross private land or have restrictions. Gray unclassified BLM lines may be trails or closed to OHV use; truck access is unknown. BLM observed uses are grouped under the smaller motorized and non-motorized switches; observation does not determine legal use. Pink roads carry an agency private-road designation or a Census private-road code. Gray roads lack enough evidence to verify vehicle access. Tap a line for details. Mapped segments can stop at the unit boundary or where agency coverage ends; gaps are not automatically connected. Different records can overlap; the dashed trail style does not mean it is disconnected.</p>
    </details>
    {unit==='48'&&agreements&&<p className="small muted">Draper Wood River Preserve and Colorado Gulch Preserve are fishing-only according to IDFG; hunting is not allowed. Check each property page for current rules and notification requirements.</p>}
    {unit==='49'&&agreements&&<p className="small muted">IDFG’s Unit 49 summary currently says no Access Yes! properties, but its active agreement map contains areas intersecting the unit. Tap an agreement for IDFG’s approximate driving directions and current rules. Exact gates and connecting routes are not verified.</p>}
