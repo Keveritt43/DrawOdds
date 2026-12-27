@@ -21,7 +21,7 @@ const otherRoads = [...forestEvidence,'usgs_road','usgs_private','usgs_interstat
 
 const roadSources = [
  {label: 'Forest Service', kinds: ['fs_road','fs_trail','fs_basic']},
- {label: 'BLM', kinds: ['blm_public_road','blm_limited_road','blm_road','id_blm_full']},
+ {label: 'BLM', kinds: ['blm_public_road','blm_limited_road','blm_road','id_blm_full','id_silver_valley']},
  {label: 'State highways', kinds: stateRoads},
  {label: 'County and city roads', kinds: localRoads},
  {label: 'Other road inventories', kinds: [...otherRoads,'id_timber_road']},
@@ -75,8 +75,8 @@ export const filterSet = (state: State): FilterSpecification[] => {
  const blmFull = reviewed ? ['all',motorized,['in',['get','PLAN_ALLOW_MODE_TRNSPRT'],
   ['literal',['ALL_MOTO_VEH','STRT_LGL_VEH','TECH_VEH_SHARED']]]] : motorized;
  const publicFilter = ['any',['all',kind('id_timber_road'),eq('ACCESSSTAT','Open'),['==',['get','accessClass'],0]],['all',supplement,['==',['get','accessClass'],0]],kind(...stateRoads,'wsdot','wa_county_public'),fsFull,blmFull,
-  ...(state === 'ID' ? [idLocal] : [])];
- const roadRecord = kind(...stateRoads,...localRoads,...otherRoads,'fs_basic','fs_road','id_blm_full','blm_public_road','blm_limited_road','blm_road');
+  ...(state === 'ID' ? [idLocal,['all',kind('id_silver_valley'),['==',['get','accessClass'],0]]] : [])];
+ const roadRecord = kind(...stateRoads,...localRoads,...otherRoads,'fs_basic','fs_road','id_blm_full','id_silver_valley','blm_public_road','blm_limited_road','blm_road');
  return [
   publicFilter,
   ['all',roadRecord,...(reviewed?[['!',blmSmall]]:[]),['!',publicFilter],['!',privateRoad],['!',countyRoad],...(state === 'WA' ? [['!',waClosedRoad]] : [])],
