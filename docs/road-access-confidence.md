@@ -130,6 +130,14 @@ FWP publishes multiple maps for some region and BMA number pairs. Match region, 
 
 The review checked permission types on 26 FWP sheets. It corrected links for 21 points and five restrictions. For example, Swenson North is Type 1 and Swenson is Type 2. Both are Region 6, number 66. No route geometry or access classification changed, so orange distances remain unchanged. The popup uses the FWP feature end date where available and Montana local time. Always check property season dates separately.
 
+### Lincoln County atlas following release 349
+
+[Lincoln County GIS](https://lincolncountymt.us/gis/) publishes a [2025 road atlas](https://lincolncountymt.us/wp-content/uploads/2025/07/Lincoln-County-Road-Atlas-2025.pdf). Its page 3 explains the limitations of right-of-way and maintenance records. Tap a Lincoln County road record and expand the atlas to open the sheets covering the tapped location. The viewer may require entering the PDF page manually. A sheet can include private streets or omit a road label.
+
+[Atlas review](lincoln-atlas.csv) joins the [42 historical records](lincoln-petitions.csv) to printed names and the geographic frames of the sheets. Lupus Lane record 4659 extends onto sheet 32 without an exact index entry there. This additional sheet is marked by extent only. The atlas does not resolve the 26 records lacking a full county inventory match or the 10 restricted or disputed overlaps. No road permission or terrain distance changed.
+
+After the Lincoln petition pass, run `python scripts/lincoln_atlas.py <atlas-pdf>` with PyMuPDF installed. The script checks the edition, excludes locator maps and converts printed sheet numbers to PDF pages by adding four.
+
 ### Mileage by state
 
 The table uses county totals rounded to whole miles. Changed masks count unit images that differ from the previous release. Idaho was rebuilt. Washington and Montana are unchanged.

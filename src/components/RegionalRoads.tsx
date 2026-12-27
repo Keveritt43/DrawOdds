@@ -1,5 +1,6 @@
 'use client';
 
+import {lincolnSheets} from '@/lib/lincolnAtlas';
 import {blockManagementNote,districtNote,timberNote,vehicleNote} from '@/lib/roadAccessNotes';
 import {useEffect, useState} from 'react';
 import maplibregl, {type Map as MlMap, type MapMouseEvent} from 'maplibre-gl';
@@ -181,6 +182,22 @@ export function RegionalRoads({map,open,state}:{map:MlMap|null;open:boolean;stat
     link.textContent='Open property map and rules';content.append(document.createElement('br'),link);
    }
    appendRoadSource(content,sources[p.kind],p.source_id);
+   if(state==='MT'&&hits.some(hit=>['lincoln','lincoln_old'].includes(hit.properties.kind))){
+    const sheets=lincolnSheets(event.lngLat.lng,event.lngLat.lat);
+    if(sheets.length){
+     const details=document.createElement('details');
+     const summary=document.createElement('summary');
+     summary.textContent='Lincoln County road atlas · 2025';
+     details.append(summary,document.createTextNode('Location reference only. Check access separately. PDF · 20 MB'));
+     for(const {sheet,url} of sheets){
+      const link=document.createElement('a');
+      link.href=url;link.target='_blank';link.rel='noopener noreferrer';
+      link.textContent='Sheet '+sheet+' (PDF page '+(sheet+4)+')';
+      details.append(document.createElement('br'),link);
+     }
+     content.append(details);
+    }
+   }
    if(!p.kind.startsWith('bma_')&&!p.kind.startsWith('access_')){
     const street=document.createElement('a');
     street.href=`https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${event.lngLat.lat},${event.lngLat.lng}`;
