@@ -33,3 +33,20 @@ export function vehicleNote(p:Props) {
  if(p.PLAN_ALLOW_MODE_TRNSPRT==='UNK'||!p.PLAN_ALLOW_MODE_TRNSPRT)return 'Full-size vehicle access unconfirmed. The OHV designation does not specify a vehicle type.';
  return '';
 }
+
+export function blockManagementNote(p:Props, now=new Date()) {
+ if (!String(p.kind).startsWith('bma_')) return '';
+ const match=/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(String(p.ENDDATE));
+ const type=String(p.PTYPE);
+ const permission=type==='1'?'Type 1 · Follow the property’s sign-in and permission rules.':
+  type==='2'?'Type 2 · Get permission from the landowner or FWP.':'Check the property permission rules.';
+ if(!match)return permission;
+ const [,m,d,y]=match;
+ const end=new Date(Date.UTC(+y,+m-1,+d));
+ if(end.getUTCMonth()+1!==+m||end.getUTCDate()!==+d)return permission;
+ const local=new Intl.DateTimeFormat('en-US',{timeZone:'America/Denver',month:'numeric',day:'numeric',year:'numeric'}).formatToParts(now);
+ const part=(key:string)=>Number(local.find(p=>p.type===key)?.value);
+ const today=Date.UTC(part('year'),part('month')-1,part('day'));
+ return today>end.getTime() ? 'FWP record ended '+p.ENDDATE+'. Confirm renewed permission before entry.' :
+  permission+' FWP lists an end date of '+p.ENDDATE+'. Check season dates separately.';
+}

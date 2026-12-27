@@ -112,15 +112,10 @@ def build(state, reuse_agency=False):
             output[key].append(line)
 
     official = list(published_roads(state) if reuse_agency else official_roads(state))
-    # Link points and restrictions by agency region and BMA number. A property
-    # name can occur in multiple regions.
-    bma_pdfs = {(p.get("REGION"),p.get("BMANUM")):p["PDFMAP"] for _, p in official
-                if p["kind"]=="bma_area" and p.get("PDFMAP")}
+    from bma_sheets import attach, sheets
+    links = sheets(p for _, p in official)
     for geometry, props in official:
-        if props["kind"].startswith("bma_") and not props.get("PDFMAP"):
-            pdf = bma_pdfs.get((props.get("REGION"),props.get("BMANUM")))
-            if pdf:
-                props["PDFMAP"] = pdf
+        attach(props, links)
         if props["kind"].startswith("access_"):
             props = {key:value for key,value in props.items() if key in
                      ("NAME","Name","ID","AccessBegin","AccessEnd","BigGame","Description","kind","source_id","accessClass")}

@@ -1,6 +1,6 @@
 'use client';
 
-import {districtNote,timberNote,vehicleNote} from '@/lib/roadAccessNotes';
+import {blockManagementNote,districtNote,timberNote,vehicleNote} from '@/lib/roadAccessNotes';
 import {useEffect, useState} from 'react';
 import maplibregl, {type Map as MlMap, type MapMouseEvent} from 'maplibre-gl';
 import type {StateCode} from '@/lib/states';
@@ -168,11 +168,11 @@ export function RegionalRoads({map,open,state}:{map:MlMap|null;open:boolean;stat
    const caption=p.kind==='id_legacy'?'Conservation easement · check permission':p.kind==='mt_trust'?'Trust parcel · easement route not shown':feature.layer.id===closure?'Closed to vehicles under published rules':p.kind.startsWith('bma_')?'FWP Block Management · property rules apply':
     (p.kind.startsWith('access_')||p.kind==='id_timber_area')?'Idaho access agreement · property rules apply':feature.layer.id===trail?'Smaller motorized trail':
     feature.layer.id===mappedTrail?'Mapped trail · check travel rules':roadClasses[p.accessClass]?.label??'Recorded access easement';
-   content.textContent=[name,caption,districtNote(p),vehicleNote(p),timber && timberNote(timber.properties),p.ownershipConflict?conflictNote:evidence[p.kind],vehicleNote(p)?'':p.PLAN_ALLOW_MODE_TRNSPRT,p.PublicAccessNotes,p.ACCESSSTAT,p.Rd_Petitio && 'Petition reference '+p.Rd_Petitio,p.Rd_Petit_1,p.owned_by,p.oper_maint_level,p.RECORDING_NUMBER,p.Ownership,p.Designation,p.access,p.jurisdiction,p.CLASS,
+   content.textContent=[name,caption,blockManagementNote(p,clock),districtNote(p),vehicleNote(p),timber && timberNote(timber.properties),p.ownershipConflict?conflictNote:evidence[p.kind],vehicleNote(p)?'':p.PLAN_ALLOW_MODE_TRNSPRT,p.PublicAccessNotes,p.ACCESSSTAT,p.Rd_Petitio && 'Petition reference '+p.Rd_Petitio,p.Rd_Petit_1,p.owned_by,p.oper_maint_level,p.RECORDING_NUMBER,p.Ownership,p.Designation,p.access,p.jurisdiction,p.CLASS,
     roadStatus==='closed'?'Outside published open dates for full-size vehicles today.':'',p.mvum_symbol_name,p.RESTRICTIONS].filter(Boolean).join('\n');
    let propertyUrl=p.kind.startsWith('id_timber_')?'https://idfg.idaho.gov/access/large-tracts/maps':'';
    if(p.kind==='access_yes'&&/^\d+$/.test(String(p.ID)))propertyUrl=`https://idfg.idaho.gov/ifwis/huntplanner/yes/property/${p.ID}`;
-   const pdf=timber?.properties.PDFMAP??p.PDFMAP;
+   const pdf=p.kind.startsWith('bma_')?p.PDFMAP:timber?.properties.PDFMAP??p.PDFMAP;
    if(state==='MT'&&typeof pdf==='string'){
     try{const url=new URL(pdf);if(url.protocol==='https:'&&url.hostname==='fwp.mt.gov'&&url.pathname.toLowerCase().endsWith('.pdf'))propertyUrl=url.href;}catch{}
    }

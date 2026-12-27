@@ -45,12 +45,10 @@ for kind,url,where,fields in sources:
    status=str(p.get('Status','')).upper();p['route_group']='restricted' if any(word in status for word in ('RESTRICT','PRIVATE','CLOSED','RESIDENTIAL')) else 'unverified'
   out.append({'type':'Feature','geometry':mapping(g),'properties':p});n+=1
  counts[kind]={'source_bbox':len(ids),'in_unit':n};print(kind,counts[kind],flush=True)
-pdfs={f"{f['properties'].get('REGION')}-{f['properties'].get('BMANUM')}":f['properties'].get('PDFMAP') for f in out if f['properties']['kind']=='bma_area' and f['properties'].get('PDFMAP')}
+from bma_sheets import attach, sheets
+links=sheets(f['properties'] for f in out)
 for f in out:
- p=f['properties']
- if p['kind'] in ('bma_point','bma_restricted') and not p.get('PDFMAP'):
-  pdf=pdfs.get(f"{p.get('REGION')}-{p.get('BMANUM')}")
-  if pdf:p['PDFMAP']=pdf
+ attach(f['properties'],links)
 raw=json.dumps({'type':'FeatureCollection','features':out},separators=(',',':')).encode();p=pathlib.Path('public/montana-access/a620.geojson');p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(raw)
 meta={'fetched':datetime.date.today().isoformat(),'districtYear':features[0]['properties']['REGYEAR'],'districtSource':unit,'sources':{kind:url for kind,url,_,_ in sources},'counts':counts,'sha256':hashlib.sha256(raw).hexdigest()}
 pathlib.Path('data/mt-a620-access-meta.json').write_text(json.dumps(meta,indent=2)+'\n',encoding='utf8')
