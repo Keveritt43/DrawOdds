@@ -60,7 +60,7 @@ export function IdahoAccessRoutes({map,open,unit}:{map:MapLibreMap|null;open:boo
    appendRoadSource(content,metadata[unit].sources[kind]??regionalSources.current[kind],p.source_id,p);
    const street=document.createElement('a');street.href=`https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${event.lngLat.lat},${event.lngLat.lng}`;street.target='_blank';street.rel='noopener noreferrer';street.textContent='View location in Google Street View';
    content.append(document.createElement('br'),street,document.createTextNode(' (coverage varies; imagery does not establish access).'));
-   new maplibregl.Popup({maxWidth:'320px'}).setLngLat(event.lngLat).setDOMContent(content).addTo(map);
+   new maplibregl.Popup({className:'road-popup',maxWidth:'320px'}).setLngLat(event.lngLat).setDOMContent(content).addTo(map);
   };
   onStyleReady(map,()=>{if(cancelled)return;
    try{

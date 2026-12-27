@@ -37,7 +37,7 @@ export function Montana620Access({map,open}:{map:MapLibreMap|null;open:boolean})
    const pdf=value(p.PDFMAP);if(isSafePdf(pdf)){const link=document.createElement('a');link.href=pdf;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Open FWP property map and rules (PDF)';content.append(document.createElement('br'),link);}
    appendRoadSource(content,(meta.sources as Record<string,string>)[kind]??regionalSources.current[kind],p.source_id);
    const street=document.createElement('a');street.href=`https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${e.lngLat.lat},${e.lngLat.lng}`;street.target='_blank';street.rel='noopener noreferrer';street.textContent='View location in Google Street View';content.append(document.createElement('br'),street,document.createTextNode(' (coverage varies; imagery does not establish access).'));
-   new maplibregl.Popup({maxWidth:'320px'}).setLngLat(e.lngLat).setDOMContent(content).addTo(map);
+   new maplibregl.Popup({className:'road-popup',maxWidth:'320px'}).setLngLat(e.lngLat).setDOMContent(content).addTo(map);
   };
   map.on('error',onError);
   onStyleReady(map,()=>{if(cancelled)return;try{
