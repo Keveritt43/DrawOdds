@@ -1,4 +1,5 @@
 'use client';
+import {roadHits} from '@/lib/roadHits';
 import {useRoadDate} from './useRoadDate';
 import {useSeasonalLayer} from './useSeasonalLayer';
 import {mvumClosureLabel,mvumWindowNote,localMonthDay} from '@/lib/mvumSeason';
@@ -34,7 +35,7 @@ export function Montana620Access({map,open}:{map:MapLibreMap|null;open:boolean})
   const click=(e:maplibregl.MapMouseEvent)=>{
    if(adminRoadPopup(map,e))return;
    const ids=[...layers,...roadConfidenceIds('MT')].reverse().filter(id=>map.getLayer(id)&&map.getLayoutProperty(id,'visibility')!=='none');
-   const p=ids.length?map.queryRenderedFeatures(e.point,{layers:ids})[0]?.properties:null;if(!p)return;
+   const p=ids.length?roadHits(map,e.point,ids)[0]?.properties:null;if(!p)return;
    const kind=value(p.kind),name=value(p.BMANAME),type=value(p.PTYPE),klass=value(p.CLASS);
    const county=kind==='missoula'||kind==='flathead';
    const extra:Record<string,string>={mt_trust:'DNRC trust tract · verify vehicle use separately',lincoln_old:'Lincoln County petition record',lincoln:'Lincoln County road ownership',beaverhead:'Beaverhead County active road',fs_basic:'Forest Service public vehicle inventory',fs_access:'Forest Service easement'};

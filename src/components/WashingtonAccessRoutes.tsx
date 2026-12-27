@@ -1,4 +1,5 @@
 'use client';
+import {roadHits} from '@/lib/roadHits';
 import {useRoadDate} from './useRoadDate';
 import {useSeasonalLayer} from './useSeasonalLayer';
 import signs from '../../data/king-private-signs.json';
@@ -58,7 +59,7 @@ export function WashingtonAccessRoutes({map,unit,open}:{map:MapLibreMap|null;uni
   if(!map||!open)return;let cancelled=false;
   const click=(e:maplibregl.MapMouseEvent)=>{
    const sign=map.getLayer(signLayer)&&map.getLayoutProperty(signLayer,'visibility')==='visible'
-     ?map.queryRenderedFeatures(e.point,{layers:[signLayer]})[0]?.properties:undefined;
+     ?roadHits(map,e.point,[signLayer])[0]?.properties:undefined;
    if(sign){
     const content=document.createElement('div');
     content.style.color='#222';content.style.whiteSpace='pre-line';
@@ -72,10 +73,10 @@ export function WashingtonAccessRoutes({map,unit,open}:{map:MapLibreMap|null;uni
     return;
    }
    const available=[...layers,...roadConfidenceIds('WA')].filter(id=>map.getLayer(id)&&map.getLayoutProperty(id,'visibility')!=='none');
-   const hits=available.length?map.queryRenderedFeatures(e.point,{layers:available}):[];
+   const hits=available.length?roadHits(map,e.point,available):[];
    const closed=manastash?hits.find(hit=>hit.layer.id===closureLayer||hit.layer.id===layers[4]):undefined;
    const official=manastash&&map.getLayer(murrayRoads)&&map.getLayoutProperty(murrayRoads,'visibility')!=='none'
-    ?map.queryRenderedFeatures(e.point,{layers:[murrayRoads]})[0]:undefined;
+    ?roadHits(map,e.point,[murrayRoads])[0]:undefined;
    const hit=closed??official??hits[0];
    const p=hit?.properties;if(!p)return;
    const kind=txt(p.kind),fields:Record<string,string>={oper_maint_level:'Vehicle suitability',FULLNAME:'Road',RoadName:'Road',StateRouteNumber:'State route',RouteID:'Route',RoadNumber:'County road number',ROAD_NM:'Road',name:'Name',id:'Route',ROAD_NO:'Route',ROAD_STATUS_LBL:'DNR condition',ROAD_PUBLIC_ACCESS_LBL:'DNR access',RDBARR_LBL:'Barrier type',RDBARR_STATUS_LBL:'Barrier status',GATE_OWN_NM:'Barrier owner',ROADCLASS:'County road class',OWNEDBY:'County owner',MAINTBY:'Maintained by',ROADSURFACE:'Surface',Jurisdiction:'Jurisdiction',mvum_symbol_name:'Forest Service designation',passengervehicle_datesopen:'Passenger vehicle open dates',highclearancevehicle_datesopen:'High-clearance open dates',motorcycle_datesopen:'Motorcycle open dates',atv_datesopen:'ATV open dates',RESTRICTIONS:'Easement restrictions',RECORDING_LOCATION:'Recorded at',RECORDING_NUMBER:'Record number',SEASONAL:'Seasonal flag'};

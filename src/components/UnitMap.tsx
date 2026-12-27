@@ -1,4 +1,5 @@
 'use client';
+import {roadHits} from '@/lib/roadHits';
 import { wyAreaBelongsToSpecies } from '@/lib/wyMapSpecies';
 import { CO_METHODS, CO_SEASONS, matchesCoMapFilters } from '@/lib/coMapFilters';
 
@@ -263,6 +264,7 @@ export function UnitMap({ nr, focus, focusUnits, returnHunt, height = '100%', sa
       bounds: st.bounds,
       fitBoundsOptions: { padding: { top: 96, bottom: 16, left: 16, right: 16 } },
       maxZoom: 15,
+      fadeDuration: 0,
       attributionControl: { compact: true },
     });
     map.current = m;
@@ -325,7 +327,7 @@ export function UnitMap({ nr, focus, focusUnits, returnHunt, height = '100%', sa
           if (boundsRef.current === 'zones') return;
           // The transparent unit fill also receives taps intended for access popups.
           const sources = ['regional-road-network','id49-access','mt-a620-access','wa-access-roads','king-private-signs'];
-          if (sources.some(id=>m.getSource(id)) && m.queryRenderedFeatures(e.point).some(hit=>sources.includes(hit.source))) {
+          if (sources.some(id=>m.getSource(id)) && roadHits(m,e.point).some(hit=>sources.includes(hit.source))) {
             if (prev) m.setFeatureState({ source: 'units', id: prev }, { sel: false });
             prev = null;
             setSel(null);
