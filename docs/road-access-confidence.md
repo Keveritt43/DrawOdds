@@ -95,15 +95,26 @@ Record counts include any intersection with a county. Lincoln already had 1,625 
 
 For a manual rebuild run `python scripts/forest_sources.py` with a fresh source cache and `python scripts/merge_forest_roads.py WA MT` after merge_local_roads.py and before the mileage and terrain steps below.
 
+### Timber agreements, trust land and county records following release 345
+
+- [Idaho Large Tracts travel rules](https://idfg.idaho.gov/access/large-tracts/maps) and [IDFG designated routes](https://gisportal-idfg.idaho.gov/hosting/rest/services/Access/Large_Tracts_Access_Agreements/MapServer/0) document conditional use of private timber roads. Of 997 open records, three were smaller than the coordinate precision and collapsed. The remaining 994 enter blue and the one-mile exclusion. The smaller motorized layer carries 314 ATV-only records. One closed record enters the closure layer. The 23 records with no designation supply no permissions. Check current terms and gates. An agreement does not grant travel throughout the surrounding land.
+- The optional Idaho layers include 738 timber agreement areas, 42 acquired [Forest Legacy records](https://gisportal-idfg.idaho.gov/hosting/rest/services/Access/Access/MapServer/4) and 6,838 Forest Service easement records. None of those polygons establishes a vehicle route.
+- [Bonner street ownership](https://cloudgisapps.bonnercountyid.gov/server/rest/services/Map_Services/Transportation_Public/MapServer/7) and [county maintenance](https://cloudgisapps.bonnercountyid.gov/server/rest/services/Map_Services/Transportation_Public/MapServer/4) agreed on 342 eligible county road records. Another 1,509 private ownership records passed the conflict screen. The general dispatch layer's publication permission was excluded. Across Idaho, unknown mileage fell 772.02 miles while conflict mileage rose 0.84 mile.
+- [Montana trust tracts](https://gis.dnrc.mt.gov/arcgis/rest/services/TLMD/AccessMap/MapServer/1) include 3,266 records marked verified with public access by eased road in the query extent. They show destination parcels. Consult the [DNRC travel rules](https://gis.dnrc.mt.gov/images/TLMD/FAQ.pdf) for motorized use. Timberland Block Management terms stay property-specific.
+- [Lincoln petition review](lincoln-petitions.csv) compares [historical road records](https://services.arcgis.com/M8seqoJdDgYgyFge/arcgis/rest/services/AddressRoadParcelESN/FeatureServer/1) with the newer county inventory. Select county ownership, open status and a petition field containing digits. Check for matching county ownership along the entire record and reject restricted overlaps. The six qualifying records corroborate existing routes. A reference may be a date, width or book entry and needs review of the original instrument. Unmatched references do not establish a closure.
+- [King County historical rights of way](https://kingcounty.gov/en/dept/executive-services/data-information-services/archives/find-it-in-archives/property-land-use/streets-roads) and the [Map Vault](https://kingcounty.gov/en/dept/local-services/transit-transportation-roads/roads-and-bridges/maps-and-records) include petitions, surveys and establishment documents. No Washington lines changed on this pass. Individual dedications still need acceptance, vacation and current-use checks.
+
+For this manual pass use a fresh cache for new source snapshots. Run `python scripts/trust_sources.py` then `python scripts/merge_trust_roads.py ID MT` after the forest pass and before the mileage and terrain builds. The latter also generates the Lincoln review list.
+
 ### Mileage by state
 
-The table uses county totals rounded to whole miles. Changed masks count unit images that differ from the previous release. Montana and Washington were rebuilt. Idaho is unchanged.
+The table uses county totals rounded to whole miles. Changed masks count unit images that differ from the previous release. Idaho and Montana were rebuilt. Washington is unchanged.
 
 | State | Areas | Changed masks | Counties | Sampled mi | Public match | Private match | Conflict | Signed only | Private code only | County number only | Unknown |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| [ID](roads-id.csv) | 100 | 0 | 44 | 132,099 | 61,211 | 280 | 59 | 50 | 2,020 | 96 | 68,382 |
-| [WA](roads-wa.csv) | 222 | 47 | 39 | 147,164 | 79,265 | 396 | 21 | 78 | 2,047 | 41 | 65,315 |
-| [MT](roads-mt.csv) | 204 | 41 | 56 | 175,395 | 30,419 | 2,711 | 30 | 1,110 | 5,888 | 1,978 | 133,259 |
+| [ID](roads-id.csv) | 100 | 11 | 44 | 132,099 | 61,650 | 638 | 60 | 50 | 1,999 | 92 | 67,610 |
+| [WA](roads-wa.csv) | 222 | 0 | 39 | 147,164 | 79,265 | 396 | 21 | 78 | 2,047 | 41 | 65,315 |
+| [MT](roads-mt.csv) | 204 | 0 | 56 | 175,395 | 30,419 | 2,711 | 30 | 1,110 | 5,888 | 1,978 | 133,259 |
 
 Washington 203, 417, 699, EA5058 and EA5065 and Montana 150 and 280 have no national-road sample in their polygons. Nearby agency records may still affect the one-mile buffer.
 

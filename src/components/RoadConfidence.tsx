@@ -14,7 +14,7 @@ export const roadClasses = [
 ];
 
 const stateRoads = ['itd_highway','wsdot_state_1','wsdot_state_2','wsdot_state_3','wsdot_state_4','mdt_0','mdt_1','mdt_2','usgs_highway'];
-const countyEvidence = ['lincoln','beaverhead','king','yakima','missoula','flathead','itd_hpms','mt_travel','kittitas_log','bannock_public','bannock_private','ada_private','ada_local','skamania','mt_local'];
+const countyEvidence = ['bonner','lincoln_old','lincoln','beaverhead','king','yakima','missoula','flathead','itd_hpms','mt_travel','kittitas_log','bannock_public','bannock_private','ada_private','ada_local','skamania','mt_local'];
 const forestEvidence = ['wa_dnr_public'];
 const localRoads = [...countyEvidence,'itd_road','county_road','county_private','county','wsdot','wa_county_public','mt_private','usgs_county'];
 const otherRoads = [...forestEvidence,'usgs_road','usgs_private','usgs_interstate','usgs_us_highway','usgs_state_highway','dnr','mt_road','dnrc_road'];
@@ -24,7 +24,7 @@ const roadSources = [
  {label: 'BLM', kinds: ['blm_public_road','blm_limited_road','blm_road']},
  {label: 'State highways', kinds: stateRoads},
  {label: 'County and city roads', kinds: localRoads},
- {label: 'Other road inventories', kinds: otherRoads},
+ {label: 'Other road inventories', kinds: [...otherRoads,'id_timber_road']},
 ];
 const supplement = ['in',['get','kind'],['literal',[...countyEvidence,...forestEvidence,'fs_basic']]];
 const privateRoad = ['all',['!=',['get','ownershipConflict'],true],['any',
@@ -73,7 +73,7 @@ export const roadConfidenceIds = (state: State) => roadClasses.map((_, i) => `ro
 export const filterSet = (state: State): FilterSpecification[] => {
  const reviewed = ['ID','MT','WA'].includes(state);
  const blmFull = reviewed ? ['all',motorized,['!',smallMode]] : motorized;
- const publicFilter = ['any',['all',supplement,['==',['get','accessClass'],0]],kind(...stateRoads,'wsdot','wa_county_public'),fsFull,blmFull,
+ const publicFilter = ['any',['all',kind('id_timber_road'),eq('ACCESSSTAT','Open'),['==',['get','accessClass'],0]],['all',supplement,['==',['get','accessClass'],0]],kind(...stateRoads,'wsdot','wa_county_public'),fsFull,blmFull,
   ...(state === 'ID' ? [idLocal] : [])];
  const roadRecord = kind(...stateRoads,...localRoads,...otherRoads,'fs_basic','fs_road','blm_public_road','blm_limited_road','blm_road');
  return [
