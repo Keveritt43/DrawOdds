@@ -1,5 +1,6 @@
 'use client';
-import {ownershipWarning} from '@/lib/roadReview';
+import signs from '../../data/king-private-signs.json';
+import {goldCreekClosure,goldCreekOrder,ownershipWarning} from '@/lib/roadReview';
 import {mvumWindowNote,localMonthDay} from '@/lib/mvumSeason';
 import {useEffect,useRef,useState} from 'react';
 import maplibregl,{type Map as MapLibreMap} from 'maplibre-gl';
@@ -28,6 +29,8 @@ function naneumClosureActive(){
  return month===3||(month===4&&day<=15);
 }
 const source='wa-access-roads';
+const signLayer='king-private-signs';
+const goldApproach={kind:'fs_road',id:'4832142',name:'GOLD CREEK POND RD',source_id:'21096859'};
 const defaultSheet:Record<string,MapName>={'328':'naneum','329':'quilomene','334':'quilomene','340':'murray','342':'oakcreek','368':'ahtanum'};
 const label:Record<string,string>={fs_basic:'Forest Service public vehicle inventory · check district travel rules and closures',fs_access:'Forest Service easement · check recorded terms before entering or driving',king:'King County maintained public road',yakima:'Yakima County road log matched to public vehicle routes',wa_dnr_public:'Washington DNR year-round road · check Green Dot restrictions',skamania:'Skamania County road inventory',county:'Kittitas County road record',county_private:'Kittitas County private road record',wsdot:'Washington transportation road record',dnr:'DNR road record',dnr_gate:'DNR gate or road barrier record',fs_road:'Forest Service motor vehicle map road',fs_trail:'Forest Service motor vehicle map trail',usgs_road:'USGS mapped road',usgs_highway:'Signed highway',usgs_county:'Numbered county road · likely public',usgs_private:'Private road on Census maps · not a legal ruling',usgs_trail:'USGS mapped trail',easement:'BLM access record',green_2022:'Historical DNR Green Dot record (2022)'};
 const txt=(v:unknown)=>typeof v==='string'||typeof v==='number'?String(v).trim():'';
@@ -38,10 +41,15 @@ export function WashingtonAccessRoutes({map,unit,open}:{map:MapLibreMap|null;uni
  const activePopup=useRef<maplibregl.Popup|null>(null);
  const [roads,setRoads]=useState(false),[greenRoads,setGreenRoads]=useState(false),[trails,setTrails]=useState(false),[gates,setGates]=useState(false),[easements,setEasements]=useState(false),[historic,setHistoric]=useState(false),[ready,setReady]=useState(false),[error,setError]=useState('');
  const [inventory,setInventory]=useState(true),[jeep,setJeep]=useState(true),[closures,setClosures]=useState(true);
+ const [showSigns,setShowSigns]=useState(true);
+ const [winterActive,setWinterActive]=useState(false);
  const [seasonalActive,setSeasonalActive]=useState(false);
  useEffect(()=>{
   if(!open)return;
-  const update=()=>setSeasonalActive(naneumClosureActive());
+  const update=()=>{
+   setSeasonalActive(naneumClosureActive());
+   setWinterActive(Boolean(goldCreekClosure('WA',goldApproach,new Date())));
+  };
   update();
   const timer=window.setInterval(update,60_000);
   return()=>window.clearInterval(timer);
@@ -54,6 +62,20 @@ export function WashingtonAccessRoutes({map,unit,open}:{map:MapLibreMap|null;uni
  useEffect(()=>{
   if(!map||!open)return;let cancelled=false;
   const click=(e:maplibregl.MapMouseEvent)=>{
+   const sign=map.getLayer(signLayer)&&map.getLayoutProperty(signLayer,'visibility')==='visible'
+     ?map.queryRenderedFeatures(e.point,{layers:[signLayer]})[0]?.properties:undefined;
+   if(sign){
+    const content=document.createElement('div');
+    content.style.color='#222';content.style.whiteSpace='pre-line';
+    content.textContent=[sign.sign,sign.street,'King County sign location. Check which entrance the sign faces. It does not mark the full road as private.'].filter(Boolean).join('\n');
+    const link=document.createElement('a');
+    link.href='https://gismaps.kingcounty.gov/arcgis/rest/services/Roads/KingCo_Roads/MapServer/2/query?'+new URLSearchParams({where:'SignID = '+Number(sign.id),outFields:'*',returnGeometry:'false',f:'pjson'});
+    link.target='_blank';link.rel='noopener noreferrer';link.textContent='King County sign '+sign.id;
+    content.append(document.createElement('br'),link);
+    activePopup.current?.remove();
+    activePopup.current=new maplibregl.Popup({className:'road-popup',maxWidth:'280px'}).setLngLat(e.lngLat).setDOMContent(content).addTo(map);
+    return;
+   }
    const available=[...layers,...roadConfidenceIds('WA')].filter(id=>map.getLayer(id)&&map.getLayoutProperty(id,'visibility')!=='none');
    const hits=available.length?map.queryRenderedFeatures(e.point,{layers:available}):[];
    const closed=manastash?hits.find(hit=>hit.layer.id===closureLayer||hit.layer.id===layers[4]):undefined;
@@ -63,12 +85,19 @@ export function WashingtonAccessRoutes({map,unit,open}:{map:MapLibreMap|null;uni
    const p=hit?.properties;if(!p)return;
    const kind=txt(p.kind),fields:Record<string,string>={oper_maint_level:'Vehicle suitability',FULLNAME:'Road',RoadName:'Road',StateRouteNumber:'State route',RouteID:'Route',RoadNumber:'County road number',ROAD_NM:'Road',name:'Name',id:'Route',ROAD_NO:'Route',ROAD_STATUS_LBL:'DNR condition',ROAD_PUBLIC_ACCESS_LBL:'DNR access',RDBARR_LBL:'Barrier type',RDBARR_STATUS_LBL:'Barrier status',GATE_OWN_NM:'Barrier owner',ROADCLASS:'County road class',OWNEDBY:'County owner',MAINTBY:'Maintained by',ROADSURFACE:'Surface',Jurisdiction:'Jurisdiction',mvum_symbol_name:'Forest Service designation',passengervehicle_datesopen:'Passenger vehicle open dates',highclearancevehicle_datesopen:'High-clearance open dates',motorcycle_datesopen:'Motorcycle open dates',atv_datesopen:'ATV open dates',RESTRICTIONS:'Easement restrictions',RECORDING_LOCATION:'Recorded at',RECORDING_NUMBER:'Record number',SEASONAL:'Seasonal flag'};
    const content=document.createElement('div');content.style.whiteSpace='pre-line';content.style.color='#222';
-   const dates=mvumWindowNote(p,...localMonthDay(new Date(),'America/Los_Angeles'));
+   const winter=goldCreekClosure('WA',p,new Date());
+   const dates=winter?'':mvumWindowNote(p,...localMonthDay(new Date(),'America/Los_Angeles'));
    const lines=Object.entries(fields).filter(([key])=>!dates||!key.endsWith('_datesopen')||String(p[key.replace('_datesopen','')]).toLowerCase()!=='open').map(([key,name])=>txt(p[key])?`${name}: ${txt(p[key])}`:'').filter(Boolean);
    const title=p.ownershipConflict?'Ownership record overlaps a public vehicle route. Check access and signs.':kind==='kittitas_log'?'Kittitas County road log':kind.startsWith('murray_')?'L.T. Murray Green Dot map · May 2026':label[kind]??(kind.startsWith('wsdot_state_')?'WSDOT State Highway System':kind==='wa_county_public'?'Washington County Road Administration Board public road':kind.startsWith('usgs_')?'USGS mapped road':'Agency map record');
    const status=manastash?wa340RoadStatus(p,hit.layer.id):undefined;
    if(status){const heading=document.createElement('strong');heading.textContent=status;content.append(heading,document.createElement('br'));}
-   content.append([title,ownershipWarning('WA',p),p.RdPubPvt,...lines,dates,'Check current agency maps, orders and posted signs.'].filter(Boolean).join('\n'));
+   if(winter){
+    content.textContent='Gold Creek Pond closed to visitors · Dec 1, 2026 through Mar 31, 2027. The winter order overrides normal road dates. Limited exemptions apply.';
+    const link=document.createElement('a');
+    link.href=goldCreekOrder;link.target='_blank';link.rel='noopener noreferrer';
+    link.textContent='Closure map and exemptions · 06-17-03-2026-49';
+    content.append(document.createElement('br'),link);
+   }else content.append([title,ownershipWarning('WA',p),p.RdPubPvt,...lines,dates,'Check current agency maps, orders and posted signs.'].filter(Boolean).join('\n'));
    appendRoadSource(content,kind.startsWith('murray_')?maps.murray.url:pilot?.sources[kind]??regionalSources.current[kind],p.source_id,p,e.lngLat);
    const street=document.createElement('a');street.href=`https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${e.lngLat.lat},${e.lngLat.lng}`;street.target='_blank';street.rel='noopener noreferrer';street.textContent='View Google Street View';content.append(document.createElement('br'),street,document.createTextNode(' (coverage varies; imagery does not establish access).'));
    activePopup.current?.remove();
@@ -100,12 +129,16 @@ export function WashingtonAccessRoutes({map,unit,open}:{map:MapLibreMap|null;uni
    ctx.lineCap='round';ctx.strokeStyle='#fff';ctx.lineWidth=5;ctx.stroke();
    ctx.strokeStyle='#be0018';ctx.lineWidth=3;ctx.stroke();
    if(!map.hasImage(closureIcon))map.addImage(closureIcon,ctx.getImageData(0,0,20,20),{pixelRatio:2});
+   map.addSource(signLayer,{type:'geojson',data:{type:'FeatureCollection',features:signs.map(({lng,lat,...properties})=>({
+    type:'Feature',properties,geometry:{type:'Point',coordinates:[lng,lat]},
+   }))}});
+   add({id:signLayer,type:'circle',source:signLayer,minzoom:12,paint:{'circle-radius':6,'circle-color':'#ee6375','circle-stroke-width':2,'circle-stroke-color':'#fff'}});
    add({id:closureLayer,type:'symbol',source,filter:waClosedRoad,minzoom:11,
     layout:{'symbol-placement':'line','symbol-spacing':65,'icon-image':closureIcon,'icon-allow-overlap':true,'icon-ignore-placement':true,visibility:'none'}});
    map.moveLayer(layers[1],'units-line');
    map.on('click',click);setReady(true);
   }catch{setError('Washington access layers could not be loaded.');}});
-  return()=>{cancelled=true;setReady(false);map.off('click',click);map.off('error',onError);activePopup.current?.remove();if(map.getLayer(murrayRoads))map.removeLayer(murrayRoads);if(map.getSource(murrayRoads))map.removeSource(murrayRoads);for(const id of [...layers].reverse())if(map.getLayer(id))map.removeLayer(id);for(const key of Object.keys(maps))for(const id of [`wa-official-${key}`,`wa-green-blue-${key}`]){if(map.getLayer(id))map.removeLayer(id);if(map.getSource(id))map.removeSource(id);}for(const sheet of jeepMaps){const id=jeepLayer(sheet);if(map.getLayer(id))map.removeLayer(id);if(map.getSource(id))map.removeSource(id);}if(map.getLayer(seasonalLayer))map.removeLayer(seasonalLayer);if(map.getSource(seasonalLayer))map.removeSource(seasonalLayer);removeRoadConfidence(map,'WA');if(map.getSource(source))map.removeSource(source);if(map.hasImage(closureIcon))map.removeImage(closureIcon);};
+  return()=>{cancelled=true;setReady(false);map.off('click',click);map.off('error',onError);activePopup.current?.remove();if(map.getLayer(signLayer))map.removeLayer(signLayer);if(map.getSource(signLayer))map.removeSource(signLayer);if(map.getLayer(murrayRoads))map.removeLayer(murrayRoads);if(map.getSource(murrayRoads))map.removeSource(murrayRoads);for(const id of [...layers].reverse())if(map.getLayer(id))map.removeLayer(id);for(const key of Object.keys(maps))for(const id of [`wa-official-${key}`,`wa-green-blue-${key}`]){if(map.getLayer(id))map.removeLayer(id);if(map.getSource(id))map.removeSource(id);}for(const sheet of jeepMaps){const id=jeepLayer(sheet);if(map.getLayer(id))map.removeLayer(id);if(map.getSource(id))map.removeSource(id);}if(map.getLayer(seasonalLayer))map.removeLayer(seasonalLayer);if(map.getSource(seasonalLayer))map.removeSource(seasonalLayer);removeRoadConfidence(map,'WA');if(map.getSource(source))map.removeSource(source);if(map.hasImage(closureIcon))map.removeImage(closureIcon);};
  },[map,open,pilot,manastash]);
  useEffect(()=>{
   if(!map||!ready||!manastash||!map.getLayer(murrayRoads))return;
@@ -141,12 +174,19 @@ export function WashingtonAccessRoutes({map,unit,open}:{map:MapLibreMap|null;uni
  useEffect(()=>{if(!map||!ready)return;for(const sheet of jeepMaps){const id=jeepLayer(sheet);if(map.getLayer(id)){map.setLayoutProperty(id,'visibility',mapName===sheet&&jeep?'visible':'none');if(mapName===sheet&&jeep)map.moveLayer(id,'units-line');}}for(const key of Object.keys(maps)){const id=`wa-official-${key}`,blue=`wa-green-blue-${key}`;if(map.getLayer(id))map.setLayoutProperty(id,'visibility',mapName===key?'visible':'none');if(map.getLayer(blue)){map.setLayoutProperty(blue,'visibility',mapName===key&&greenRoads?'visible':'none');if(mapName===key&&greenRoads)map.moveLayer(blue,'units-line');}}for(const [id,on] of [[layers[0],false],[layers[1],false],[layers[2],false],[layers[3],false],[layers[4],gates],[layers[5],false],[layers[6],trails],[layers[7],false],[layers[8],easements],[layers[9],historic],[layers[10],trails],[closureLayer,closures]] as [string,boolean][])if(map.getLayer(id))map.setLayoutProperty(id,'visibility',on?'visible':'none');},[map,ready,unit,pilot,mapName,greenRoads,roads,trails,gates,easements,historic,jeep,closures]);
  useEffect(()=>{
   if(!map||!ready)return;
-  if(map.getLayer(closureLayer))map.moveLayer(closureLayer,'units-line');
+  if(map.getLayer(closureLayer)){
+   map.setFilter(closureLayer,winterActive?['any',waClosedRoad,['all',['==',['get','kind'],'fs_road'],['==',['get','source_id'],goldApproach.source_id],['==',['get','id'],goldApproach.id],['==',['get','name'],goldApproach.name]]]:waClosedRoad);
+   map.moveLayer(closureLayer,'units-line');
+  }
+  if(map.getLayer(signLayer)){
+   map.setLayoutProperty(signLayer,'visibility',showSigns?'visible':'none');
+   map.moveLayer(signLayer,'units-line');
+  }
   if(map.getLayer(seasonalLayer)){
    map.setLayoutProperty(seasonalLayer,'visibility',mapName==='naneum'&&closures&&seasonalActive?'visible':'none');
    map.moveLayer(seasonalLayer,'units-line');
   }
- },[map,ready,mapName,greenRoads,roads,closures,seasonalActive]);
+ },[map,ready,mapName,greenRoads,roads,closures,seasonalActive,showSigns,winterActive]);
  if(!open)return null;
  return <section className="card" aria-label={`Washington ${unit==='state'?'statewide':unit} road access`} style={{margin:'12px 0'}}>
   <details className="map-control-group">
@@ -156,6 +196,7 @@ export function WashingtonAccessRoutes({map,unit,open}:{map:MapLibreMap|null;uni
    {mapName!=='none'&&<label><input type="checkbox" checked={inventory} onChange={e=>setInventory(e.currentTarget.checked)}/> Show additional road inventory</label>}
    {jeepMaps.some(sheet=>sheet===mapName)&&<label style={{display:'block'}}><input type="checkbox" checked={jeep} onChange={e=>setJeep(e.currentTarget.checked)}/> <span style={{color:'#e16cfa'}}>━━</span> Designated Green Dot Jeep trails</label>}
    <RoadConfidence map={map} ready={ready} source={source} state="WA" onAnyChange={setRoads} onPublicLayerChange={setGreenRoads} showInventory={mapName==='none'||inventory} officialGreenDot={mapName!=='none'}/>
+   <label><input type="checkbox" checked={showSigns} onChange={e=>setShowSigns(e.target.checked)}/> <span style={{color:'#ee6375'}} aria-hidden="true">●</span> King County private road signs · zoom in</label>
    <div style={{display:'flex',flexWrap:'wrap',gap:12,marginTop:12}}>
     {manastash&&<label><input type="checkbox" checked={showPoints} onChange={e=>setShowPoints(e.currentTarget.checked)}/> Documented parking and access points</label>}
     <label><input type="checkbox" checked={trails} onChange={e=>setTrails(e.target.checked)}/> Mapped trails · check hiking, bike and motorized rules</label>

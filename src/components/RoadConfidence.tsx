@@ -66,7 +66,7 @@ const idLocal = ['any',
    ]]]],
  ]],
 ];
-export const waClosedRoad: FilterSpecification = ['all',
+export const waClosedRoad: ExpressionSpecification = ['all',
  ['in',['get','kind'],['literal',['dnr','dnr_closure']]],
  ['==',['get','ROAD_STATUS_LBL'],'Closed'],
  ['!=',['get','ROAD_PUBLIC_ACCESS_LBL'],'Year-Round'],
