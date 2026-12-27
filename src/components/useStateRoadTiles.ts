@@ -76,12 +76,24 @@ function visibleKeys(map:MlMap,{tiles,tileScale}:Manifest) {
 }
 
 export function useStateRoadTiles(map:MlMap|null,state:State, source:string, enabled:boolean, localUrl?:string) {
+ // Derive dates before rendering. Querying tiles while MapLibre replaces their
+ // symbol index can leave the displayed geometry untappable after a zoom.
+ const [seasonal,setSeasonal]=useState<Record<string,unknown>[]>([]);
  const [notice,setNotice]=useState('');
  const [sources,setSources]=useState<Record<string,string>>({});
 
  useEffect(()=>{
   if(!map||!enabled)return;
   let canceled=false, revision=0, currentKey:string|undefined;
+  function publish(target:GeoJSONSource|undefined,collection:RoadCollection){
+   if(!target||canceled)return;
+   const next:Record<string,unknown>[]=[];
+   for(const {properties:p} of collection.features){
+    if(p&&(p.kind==='fs_road'||p.kind==='fs_trail'))next.push(p);
+   }
+   setSeasonal(next);
+   target.setData(collection);
+  }
   const local=localUrl
    ? getLocal(localUrl).then(collection=>{
       // Pilot files contain clipped copies of county records. Match both keys
@@ -93,7 +105,7 @@ export function useStateRoadTiles(map:MlMap|null,state:State, source:string, ena
         p.accessClass=1;
        }
       }
-      if(!canceled)(map.getSource(source) as GeoJSONSource|undefined)?.setData(collection);
+      publish(map.getSource(source) as GeoJSONSource|undefined,collection);
       return collection;
      })
    : Promise.resolve(empty);
@@ -109,7 +121,7 @@ export function useStateRoadTiles(map:MlMap|null,state:State, source:string, ena
     if(!target)return;
     if(nextKey===currentKey)return;
     if(!keys.length){
-     target.setData(localRecords);currentKey=nextKey;
+     publish(target,localRecords);currentKey=nextKey;
      setNotice(map.getZoom()<7.5?'Zoom in to see roads and trails.':'');
      return;
     }
@@ -120,7 +132,7 @@ export function useStateRoadTiles(map:MlMap|null,state:State, source:string, ena
      const {kind,source_id}=road.properties??{};
      records.set(`${kind}:${source_id}`,road);
     }
-    target.setData({type:'FeatureCollection',features:[...records.values(),...localRecords.features]});
+    publish(target,{type:'FeatureCollection',features:[...records.values(),...localRecords.features]});
     currentKey=nextKey;
     setNotice('');
    }catch{
@@ -131,5 +143,5 @@ export function useStateRoadTiles(map:MlMap|null,state:State, source:string, ena
   void refresh();
   return()=>{canceled=true;map.off('moveend',refresh);};
  },[map,state,source,enabled,localUrl]);
- return {notice,sources};
+ return {notice,sources,seasonal};
 }

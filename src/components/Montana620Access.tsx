@@ -25,8 +25,8 @@ export function Montana620Access({map,open}:{map:MapLibreMap|null;open:boolean})
  const [bma,setBma]=useState(true),[easements,setEasements]=useState(false),[ready,setReady]=useState(false),[error,setError]=useState('');
  const {clock,control,current}=useRoadDate(map,open,'MT');
  const [fsRoads,setFsRoads]=useState(true);
- useSeasonalLayer(map,ready,source,closedIcon,clock,fsRoads,small);
  const regional=useStateRoadTiles(map,'MT',source,open&&ready,'/montana-access/a620.geojson');
+ useSeasonalLayer(map,ready,source,closedIcon,clock,fsRoads,small,regional.seasonal);
  const regionalSources=useRef(regional.sources);
  regionalSources.current=regional.sources;
  useEffect(()=>{

@@ -66,7 +66,7 @@ export function RegionalRoads({map,open,state}:{map:MlMap|null;open:boolean;stat
  const [otherTrails,setOtherTrails]=useState(false),[access,setAccess]=useState(state==='MT');
  const [fsRoads,setFsRoads]=useState(true);
  const {clock,control}=useRoadDate(map,open,state);
- const {notice,sources}=useStateRoadTiles(map,state,source,open&&ready);
+ const {notice,sources,seasonal}=useStateRoadTiles(map,state,source,open&&ready);
  useEffect(()=>{
   if(!map||!open)return;
   let canceled=false;
@@ -123,8 +123,7 @@ export function RegionalRoads({map,open,state}:{map:MlMap|null;open:boolean;stat
    if(!map.getLayer(closure)||!closures)return;
    const [month,day]=monthDay(state,clock);
    const closedRoads=new Set<string>(),closedTrails=new Set<string>();
-   for(const feature of map.querySourceFeatures(source)){
-    const p=feature.properties;
+   for(const p of seasonal){
     if(goldCreekClosure(state,p,clock)==='approach')closedRoads.add(String(p.source_id));
     if(p.kind!=='fs_road'&&p.kind!=='fs_trail')continue;
     const vehicle=p.accessClass===0;
@@ -145,12 +144,8 @@ export function RegionalRoads({map,open,state}:{map:MlMap|null;open:boolean;stat
    map.setFilter(closure,filter);
    map.moveLayer(closure,map.getLayer('units-line')?'units-line':undefined);
   };
-  const onSource=(event:{sourceId?:string;sourceDataType?:string})=>{
-   if(event.sourceId===source&&event.sourceDataType==='content')updateClosure();
-  };
-  updateClosure();map.on('sourcedata',onSource);map.on('moveend',updateClosure);
-  return()=>{map.off('sourcedata',onSource);map.off('moveend',updateClosure);};
- },[map,ready,state,trails,otherTrails,easements,closures,access,clock,fsRoads]);
+  updateClosure();
+ },[map,ready,state,trails,otherTrails,easements,closures,access,clock,fsRoads,seasonal]);
  useEffect(()=>{
   if(!map||!ready)return;
   const click=(event:MapMouseEvent)=>{
