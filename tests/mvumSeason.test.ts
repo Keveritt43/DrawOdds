@@ -27,3 +27,17 @@ test('Unit 54 real road 72257 is open on December 3 and closed in October',()=>{
  assert.equal(mvumVehicleStatus(road.properties,['passengervehicle','highclearancevehicle'],12,3),'open');
  assert.equal(mvumVehicleStatus(road.properties,['passengervehicle','highclearancevehicle'],10,15),'closed');
 });
+
+import {mvumWindowNote,localMonthDay} from '../src/lib/mvumSeason';
+test('route popups keep passenger, high-clearance and smaller vehicle dates separate',()=>{
+ const p={kind:'fs_road',passengervehicle:'open',passengervehicle_datesopen:'05/01-09/30',highclearancevehicle:'open',highclearancevehicle_datesopen:'01/01-12/31'};
+ const note=mvumWindowNote(p,12,3);
+ assert.match(note,/Passenger car · outside dates/);
+ assert.match(note,/High clearance · within dates/);
+ assert.match(mvumWindowNote({...p,passengervehicle:null},12,3),/Passenger car access is unconfirmed/);
+ assert.match(mvumWindowNote({...p,passengervehicle_datesopen:null},12,3),/Passenger car · dates unconfirmed/);
+ assert.match(mvumWindowNote({kind:'fs_trail',atv:'open',atv_datesopen:'07/01-10/31'},10,31),/ATV · within dates/);
+ assert.equal(mvumWindowNote({...p,kind:'fs_basic'},12,3),'');
+ assert.deepEqual(localMonthDay(new Date('2026-10-01T06:30:00Z'),'America/Los_Angeles'),[9,30]);
+ assert.deepEqual(localMonthDay(new Date('2026-10-01T06:30:00Z'),'America/Denver'),[10,1]);
+});
