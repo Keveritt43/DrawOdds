@@ -10,7 +10,7 @@ import {onStyleReady} from '@/lib/basemap';
 import {useIdahoClosureIcon} from './IdahoSeasonalMarkers';
 import {blmSmall,conflictNote,RoadConfidence,appendRoadSource,roadClasses,roadConfidenceIds,removeRoadConfidence} from './RoadConfidence';
 import {useStateRoadTiles} from './useStateRoadTiles';
-import {idahoMonthDay,mvumWindowNote} from '@/lib/mvumSeason';
+import {mvumClosureLabel,idahoMonthDay,mvumWindowNote} from '@/lib/mvumSeason';
 import meta36 from '../../data/id36-access-meta.json';
 import meta49 from '../../data/id49-access-meta.json';
 import meta48 from '../../data/id48-access-meta.json';
@@ -61,8 +61,9 @@ export function IdahoAccessRoutes({map,open,unit}:{map:MapLibreMap|null;open:boo
    const [month,day]=idahoMonthDay(current.current);
    const lines=extra[kind]?[p.name,p.ACCESSSTAT,p.RECORDING_NUMBER,p.owned_by].filter(Boolean):additional.map(([k,v])=>text(v)?`${k}: ${text(v)}`:'').filter(Boolean);
    const content=document.createElement('div');content.style.whiteSpace='pre-line';content.style.color='#222';
-   const access=roadClasses[roadConfidenceIds('ID').indexOf(hit.layer.id)]?.label;
-   content.textContent=[title,access,ownershipWarning('ID',p),districtNote(p),vehicleNote(p)||p.PLAN_ALLOW_MODE_TRNSPRT,p.ROUTE_PRMRY_NM,p.FullName,p.PublicAccessNotes,p.StrtConcat,...lines,mvumWindowNote(p,month,day),...(kind==='blm'||kind.startsWith('blm_')?['BLM observed physical suitability describes conditions, not the legal travel designation. A non-mechanized observation is not evidence of a truck route; planned mode and allowed use can differ. Check current maps, orders and signs.']:[]),...(kind==='county_private'?['County classifies this as a private road or driveway. Public access has not been verified; do not assume permission.']:[]),...(kind==='access_yes'&&directions[text(p.ID)]?[`IDFG directions: ${directions[text(p.ID)]}`,'Directions are approximate; an exact gate is not verified.']:[]),'Check the current agency map, orders and posted signs.'].filter(Boolean).join('\n');
+   const warning=ownershipWarning('ID',p);
+   const access=mvumClosureLabel(p,month,day)||(warning?'Check vehicle access':roadClasses[roadConfidenceIds('ID').indexOf(hit.layer.id)]?.label);
+   content.textContent=[title,access,warning,districtNote(p),vehicleNote(p)||p.PLAN_ALLOW_MODE_TRNSPRT,p.ROUTE_PRMRY_NM,p.FullName,p.PublicAccessNotes,p.StrtConcat,...lines,mvumWindowNote(p,month,day),...(kind==='blm'||kind.startsWith('blm_')?['BLM observed physical suitability describes conditions, not the legal travel designation. A non-mechanized observation is not evidence of a truck route; planned mode and allowed use can differ. Check current maps, orders and signs.']:[]),...(kind==='county_private'?['County classifies this as a private road or driveway. Public access has not been verified; do not assume permission.']:[]),...(kind==='access_yes'&&directions[text(p.ID)]?[`IDFG directions: ${directions[text(p.ID)]}`,'Directions are approximate; an exact gate is not verified.']:[]),'Check the current agency map, orders and posted signs.'].filter(Boolean).join('\n');
    if(kind==='access_yes'&&/^\d+$/.test(text(p.ID))){const link=document.createElement('a');link.href=`https://idfg.idaho.gov/ifwis/huntplanner/yes/property/${text(p.ID)}`;link.target='_blank';link.rel='noopener noreferrer';link.textContent='View current property rules';content.append(document.createElement('br'),link);}
    appendRoadSource(content,metadata[unit].sources[kind]??regionalSources.current[kind],p.source_id,p,event.lngLat);
    const street=document.createElement('a');street.href=`https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${event.lngLat.lat},${event.lngLat.lng}`;street.target='_blank';street.rel='noopener noreferrer';street.textContent='View location in Google Street View';

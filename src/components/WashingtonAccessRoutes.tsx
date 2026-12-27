@@ -3,7 +3,7 @@ import {useRoadDate} from './useRoadDate';
 import {useSeasonalLayer} from './useSeasonalLayer';
 import signs from '../../data/king-private-signs.json';
 import {goldCreekClosure,goldCreekOrder,ownershipWarning} from '@/lib/roadReview';
-import {mvumWindowNote,localMonthDay} from '@/lib/mvumSeason';
+import {mvumClosureLabel,mvumWindowNote,localMonthDay} from '@/lib/mvumSeason';
 import {useEffect,useRef,useState} from 'react';
 import maplibregl,{type Map as MapLibreMap} from 'maplibre-gl';
 import {onStyleReady} from '@/lib/basemap';
@@ -84,7 +84,8 @@ export function WashingtonAccessRoutes({map,unit,open}:{map:MapLibreMap|null;uni
    const dates=winter?'':mvumWindowNote(p,...localMonthDay(current.current,'America/Los_Angeles'));
    const lines=Object.entries(fields).filter(([key])=>!dates||!key.endsWith('_datesopen')||String(p[key.replace('_datesopen','')]).toLowerCase()!=='open').map(([key,name])=>txt(p[key])?`${name}: ${txt(p[key])}`:'').filter(Boolean);
    const title=p.ownershipConflict?'Ownership record overlaps a public vehicle route. Check access and signs.':kind==='kittitas_log'?'Kittitas County road log':kind.startsWith('murray_')?'L.T. Murray Green Dot map · May 2026':label[kind]??(kind.startsWith('wsdot_state_')?'WSDOT State Highway System':kind==='wa_county_public'?'Washington County Road Administration Board public road':kind.startsWith('usgs_')?'USGS mapped road':'Agency map record');
-   const status=manastash?wa340RoadStatus(p,hit.layer.id,current.current):undefined;
+   const status=mvumClosureLabel(p,...localMonthDay(current.current,'America/Los_Angeles'))||
+    (manastash?wa340RoadStatus(p,hit.layer.id,current.current):undefined);
    if(status){const heading=document.createElement('strong');heading.textContent=status;content.append(heading,document.createElement('br'));}
    if(winter){
     content.textContent='Gold Creek Pond closed to visitors · Dec 1, 2026 through Mar 31, 2027. The winter order overrides normal road dates. Limited exemptions apply.';

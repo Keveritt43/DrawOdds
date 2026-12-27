@@ -49,3 +49,12 @@ export function mvumWindowNote(p:Record<string,unknown>,month:number,day:number)
   lines.unshift('Passenger car access is unconfirmed.');
  return ['Published motor vehicle dates · '+month+'/'+day,...lines].join('\n');
 }
+
+/** Put a closure ahead of the normal access label even if the X layer is hidden. */
+export function mvumClosureLabel(p:Record<string,unknown>,month:number,day:number){
+ if(p.kind!=='fs_road'&&p.kind!=='fs_trail')return '';
+ const full=['passengervehicle','highclearancevehicle'];
+ const isFull=p.kind==='fs_road'||full.some(k=>String(p[k]).toLowerCase()==='open');
+ if(mvumVehicleStatus(p,isFull?full:['atv','motorcycle'],month,day)!=='closed')return '';
+ return (isFull?'Full-size vehicles':'ATVs and motorcycles')+' · outside published dates on '+month+'/'+day;
+}
