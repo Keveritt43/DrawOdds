@@ -46,3 +46,11 @@ test('ITD surface and improvement codes describe the inventory independently of 
  assert.match(districtNote(special),/county ownership/);
  assert.doesNotMatch(districtNote({...special,RouteID:'other'}),/county ownership/);
 });
+
+test('Local agency connectors explain only matched ITD evidence',()=>{
+ const p={kind:'itd_hpms',Ownership:25,FunctionalClass:5,FacilityType:2,RouteID:'04620AOH000'};
+ assert.match(districtNote(p),/two-way major collector.*04620AOH000/);
+ assert.match(districtNote({...p,FunctionalClass:4}),/two-way arterial/);
+ for(const changed of [{FunctionalClass:7},{FacilityType:1},{Ownership:26},{kind:'usgs_road'}])
+  assert.equal(districtNote({...p,...changed}),'');
+});
