@@ -1,4 +1,5 @@
 'use client';
+import {facilityPopup} from './RoadFacilities';
 import {roadHits} from '@/lib/roadHits';
 import {useRoadDate} from './useRoadDate';
 import {goldCreekClosure,goldCreekOrder,ownershipWarning} from '@/lib/roadReview';
@@ -149,6 +150,7 @@ export function RegionalRoads({map,open,state}:{map:MlMap|null;open:boolean;stat
  useEffect(()=>{
   if(!map||!ready)return;
   const click=(event:MapMouseEvent)=>{
+   if(facilityPopup(map,event))return;
    if(adminRoadPopup(map,event))return;
    const visible=[closure,propertyPoints,propertyRoutes,...roadConfidenceIds(state),trail,mappedTrail,easement,easementArea,properties]
     .filter(id=>map.getLayer(id)&&map.getLayoutProperty(id,'visibility')!=='none');

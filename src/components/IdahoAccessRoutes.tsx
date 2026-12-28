@@ -1,4 +1,5 @@
 'use client';
+import {facilityPopup} from './RoadFacilities';
 import {roadHits} from '@/lib/roadHits';
 import {useRoadDate} from './useRoadDate';
 import {useSeasonalLayer} from './useSeasonalLayer';
@@ -48,6 +49,7 @@ export function IdahoAccessRoutes({map,open,unit}:{map:MapLibreMap|null;open:boo
   const onError=(event:maplibregl.ErrorEvent)=>{if((event as maplibregl.ErrorEvent&{sourceId?:string}).sourceId===source)setError('Road and trail data could not be loaded.');};
   map.on('error',onError);
   const click=(event:maplibregl.MapMouseEvent)=>{
+   if(facilityPopup(map,event))return;
    if(adminRoadPopup(map,event))return;
    const available=[layers[9],layers[8],layers[2],layers[3],...layers.slice(4,8),layers[11],...layers.slice(12),layers[0],...roadConfidenceIds('ID')].filter(id=>map.getLayer(id)&&map.getLayoutProperty(id,'visibility')!=='none');
    const hits=available.length?roadHits(map,event.point,available):[];

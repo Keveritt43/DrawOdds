@@ -1,4 +1,5 @@
 'use client';
+import {facilityPopup} from './RoadFacilities';
 import {roadHits} from '@/lib/roadHits';
 import {useRoadDate} from './useRoadDate';
 import {useSeasonalLayer} from './useSeasonalLayer';
@@ -58,6 +59,7 @@ export function WashingtonAccessRoutes({map,unit,open}:{map:MapLibreMap|null;uni
  useEffect(()=>{
   if(!map||!open)return;let cancelled=false;
   const click=(e:maplibregl.MapMouseEvent)=>{
+   if(facilityPopup(map,e))return;
    const sign=map.getLayer(signLayer)&&map.getLayoutProperty(signLayer,'visibility')==='visible'
      ?roadHits(map,e.point,[signLayer])[0]?.properties:undefined;
    if(sign){

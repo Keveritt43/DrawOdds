@@ -1,0 +1,39 @@
+import json
+import unittest
+from pathlib import Path
+from audit_road_connectivity import candidates, label, sh
+
+
+class RoadReview(unittest.TestCase):
+    def test_ends(self):
+        a=sh.LineString([(0,0),(100,0)])
+        b=sh.LineString([(150,0),(250,0)])
+        self.assertEqual(len(list(candidates([a,b]))),1)
+        for roads in ([],[a],[a,b,sh.LineString([(125,-30),(125,30)])],
+                      [a,b,sh.LineString([(100,0),(150,0)])],
+                      [a,sh.LineString([(150,0),(150,100)])]):
+            self.assertEqual(list(candidates(roads)),[])
+        self.assertEqual(label({'name':'  '}),'')
+        self.assertEqual(label({'name':' ','RouteID':' 12 '}),'12')
+
+    def test_snapshot(self):
+        for state in ('id','mt','wa'):
+            sites=json.loads(Path('public/road-facilities',state+'.geojson').read_bytes())['features']
+            expected=set()
+            for site in sites:
+                p=site['properties']
+                self.assertIn(p['kind'],('fs','parking','blm'))
+                self.assertEqual(site['geometry']['type'],'Point')
+                x,y=site['geometry']['coordinates']
+                self.assertTrue(-130<x<-100 and 30<y<51)
+                self.assertTrue(p['key'] and p['name'])
+                self.assertNotIn('accessClass',p)
+                expected.add((p['kind'],p['key']))
+            self.assertEqual(len(expected),len(sites))
+            self.assertEqual({k for k,_ in expected},{'fs','parking','blm'})
+            if state=='wa':
+                self.assertTrue(any(s['properties'].get('status')=='UNREACHABLE' for s in sites))
+
+
+if __name__=='__main__':
+    unittest.main()

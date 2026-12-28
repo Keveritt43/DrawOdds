@@ -1,4 +1,5 @@
 'use client';
+import {facilityPopup} from './RoadFacilities';
 import {roadHits} from '@/lib/roadHits';
 import {useRoadDate} from './useRoadDate';
 import {useSeasonalLayer} from './useSeasonalLayer';
@@ -33,6 +34,7 @@ export function Montana620Access({map,open}:{map:MapLibreMap|null;open:boolean})
   if(!open||!map)return;let cancelled=false;
   const onError=(e:maplibregl.ErrorEvent)=>{if((e as maplibregl.ErrorEvent&{sourceId?:string}).sourceId===source)setError('Montana access map data could not be loaded.');};
   const click=(e:maplibregl.MapMouseEvent)=>{
+   if(facilityPopup(map,e))return;
    if(adminRoadPopup(map,e))return;
    const ids=[...layers,...roadConfidenceIds('MT')].reverse().filter(id=>map.getLayer(id)&&map.getLayoutProperty(id,'visibility')!=='none');
    const p=ids.length?roadHits(map,e.point,ids)[0]?.properties:null;if(!p)return;
