@@ -9,7 +9,7 @@ import {blockManagementNote,vehicleNote,timberNote} from '@/lib/roadAccessNotes'
 import {useEffect,useRef,useState} from 'react';
 import maplibregl,{type Map as MapLibreMap} from 'maplibre-gl';
 import {onStyleReady} from '@/lib/basemap';
-import {blmSmall,conflictNote,RoadConfidence,appendRoadSource,roadClasses,roadConfidenceIds,removeRoadConfidence} from './RoadConfidence';
+import {blmSmall,conflictNote,RoadConfidence,appendAccessContext,appendRoadSource,roadClasses,roadConfidenceIds,removeRoadConfidence} from './RoadConfidence';
 import {useStateRoadTiles} from './useStateRoadTiles';
 import meta from '../../data/mt-a620-access-meta.json';
 
@@ -37,7 +37,8 @@ export function Montana620Access({map,open}:{map:MapLibreMap|null;open:boolean})
    if(facilityPopup(map,e))return;
    if(adminRoadPopup(map,e))return;
    const ids=[...layers,...roadConfidenceIds('MT')].reverse().filter(id=>map.getLayer(id)&&map.getLayoutProperty(id,'visibility')!=='none');
-   const p=ids.length?roadHits(map,e.point,ids)[0]?.properties:null;if(!p)return;
+   const hits=ids.length?roadHits(map,e.point,ids):[];
+   const p=hits[0]?.properties;if(!p)return;
    const kind=value(p.kind),name=value(p.BMANAME),type=value(p.PTYPE),klass=value(p.CLASS);
    const county=kind==='missoula'||kind==='flathead';
    const extra:Record<string,string>={mt_trust:'DNRC trust tract · verify vehicle use separately',lincoln_old:'Lincoln County petition record',lincoln:'Lincoln County road ownership',beaverhead:'Beaverhead County active road',fs_basic:'Forest Service public vehicle inventory',fs_access:'Forest Service easement'};
@@ -47,6 +48,7 @@ export function Montana620Access({map,open}:{map:MapLibreMap|null;open:boolean})
    const note=mvum?[mvumWindowNote(p,...localMonthDay(current.current,'America/Denver')),'Check posted signs and current orders.'].filter(Boolean).join('\n'):extra[kind]?'Check current travel rules and easement terms before driving.':p.ownershipConflict?'Check current agency records.':county||kind==='mt_travel'||kind==='mt_local'?(roadClasses[p.accessClass]?.label??'Check road access'):kind==='blm_public_road'?value(p.PLAN_ALLOW_MODE_TRNSPRT):kind.startsWith('mdt_')?'State-maintained route. Check current orders and posted signs.':kind.startsWith('bma_')?`${blockManagementNote(p,current.current)} Species, season and vehicle rules vary by property. Check the current property map and posted signs.`:kind==='mt_road'||kind==='dnrc_road'?'Road inventory only. Public access and connecting routes are unverified.':kind==='blm_road'?'Check the BLM designation and vehicle restrictions for this route.':'Easement conditions apply; the surrounding private land is not necessarily open.';
    const content=document.createElement('div');content.style.whiteSpace='pre-line';content.style.color='#222';content.textContent=[title,mvumClosureLabel(p,...localMonthDay(current.current,'America/Denver')),vehicleNote(p),timberNote(p),...fields.map(([k,v])=>value(v)?`${k}: ${value(v)}`:'').filter(Boolean),note].join('\n');
    const pdf=value(p.PDFMAP);if(isSafePdf(pdf)){const link=document.createElement('a');link.href=pdf;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Open FWP property map and rules (PDF)';content.append(document.createElement('br'),link);}
+   appendAccessContext(content,p,hits,{...regionalSources.current,...meta.sources});
    appendRoadSource(content,(meta.sources as Record<string,string>)[kind]??regionalSources.current[kind],p.source_id,p,e.lngLat);
    const street=document.createElement('a');street.href=`https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${e.lngLat.lat},${e.lngLat.lng}`;street.target='_blank';street.rel='noopener noreferrer';street.textContent='View location in Google Street View';content.append(document.createElement('br'),street,document.createTextNode(' (coverage varies; imagery does not establish access).'));
    new maplibregl.Popup({className:'road-popup',maxWidth:'320px'}).setLngLat(e.lngLat).setDOMContent(content).addTo(map);

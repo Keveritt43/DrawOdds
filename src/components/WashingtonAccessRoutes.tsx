@@ -9,7 +9,7 @@ import {mvumClosureLabel,mvumWindowNote,localMonthDay} from '@/lib/mvumSeason';
 import {useEffect,useRef,useState} from 'react';
 import maplibregl,{type Map as MapLibreMap} from 'maplibre-gl';
 import {onStyleReady} from '@/lib/basemap';
-import {RoadConfidence,appendRoadSource,roadConfidenceIds,removeRoadConfidence,waClosedRoad} from './RoadConfidence';
+import {RoadConfidence,appendAccessContext,appendRoadSource,roadConfidenceIds,removeRoadConfidence,waClosedRoad} from './RoadConfidence';
 import {useStateRoadTiles} from './useStateRoadTiles';
 import {wa340AccessPoints,wa340RoadStatus} from '@/lib/wa340Access';
 import maps from '../../data/wa-green-dot-sheets.json';
@@ -99,6 +99,7 @@ export function WashingtonAccessRoutes({map,unit,open}:{map:MapLibreMap|null;uni
     link.textContent='Closure map and exemptions · 06-17-03-2026-49';
     content.append(document.createElement('br'),link);
    }else content.append([title,ownershipWarning('WA',p),p.RdPubPvt,...lines,dates,'Check current agency maps, orders and posted signs.'].filter(Boolean).join('\n'));
+   appendAccessContext(content,p,hits,{...regionalSources.current,...pilot?.sources});
    appendRoadSource(content,kind==='dnr_gate'?barrierRecords:kind.startsWith('murray_')?maps.murray.url:pilot?.sources[kind]??regionalSources.current[kind],p.source_id,p,e.lngLat);
    const street=document.createElement('a');street.href=`https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${e.lngLat.lat},${e.lngLat.lng}`;street.target='_blank';street.rel='noopener noreferrer';street.textContent='View Google Street View';content.append(document.createElement('br'),street,document.createTextNode(' (coverage varies; imagery does not establish access).'));
    activePopup.current?.remove();

@@ -4,7 +4,7 @@ import {kittitasQuery,mvumRoadQuery,highwayQuery} from '@/lib/roadReview';
 import RoadFacilities from './RoadFacilities';
 import {removeSeasonalLayer} from './useSeasonalLayer';
 import {addAdminRoads,showAdminRoads,removeAdminRoads} from './forestAdminRoads';
-import {itdQuery,owyheeInventory,owyheeNotice} from '@/lib/roadAccessNotes';
+import {accessOverlaps,itdQuery,owyheeInventory,owyheeNotice} from '@/lib/roadAccessNotes';
 import {useEffect, useState} from 'react';
 import type {Map as MapLibreMap, FilterSpecification, ExpressionSpecification} from 'maplibre-gl';
 import type {StateCode} from '@/lib/states';
@@ -138,6 +138,26 @@ export function appendRoadSource(content: HTMLElement, source: string | undefine
  link.rel = 'noopener noreferrer';
  link.textContent = typeof sourceId === 'string' ? `View agency source · record ${sourceId}` : 'View agency source';
  content.append(document.createElement('br'), link);
+}
+
+export function appendAccessContext(content:HTMLElement, primary:Record<string,unknown>,
+ hits:{properties:Record<string,unknown>}[], sources:Record<string,string|undefined>){
+ const rows=accessOverlaps(primary,hits.map(hit=>hit.properties));
+ if(!rows.length)return;
+ const details=document.createElement('details');
+ const summary=document.createElement('summary');
+ summary.textContent='Other access records here ('+rows.length+')';
+ details.append(summary);
+ for(const {title,note,reference,record} of rows){
+  const entry=document.createElement('div');
+  const heading=document.createElement('strong');
+  heading.textContent=title;
+  entry.append(heading,document.createElement('br'),document.createTextNode(note));
+  if(reference)entry.append(document.createElement('br'),document.createTextNode('Recording '+reference));
+  appendRoadSource(entry,sources[String(record.kind)],record.source_id,record);
+  details.append(entry);
+ }
+ content.append(details);
 }
 
 export function removeRoadConfidence(map: MapLibreMap, state: State) {

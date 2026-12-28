@@ -77,3 +77,27 @@ export function itdQuery(route:unknown,district:unknown) {
  const clause=/^[1-9]\d*$/.test(String(district))?' AND LRI_Jurisdiction_Primary='+district:'';
  return new URLSearchParams({where:"RouteID='"+route+"'"+clause,outFields:'*',returnGeometry:'false',f:'pjson'});
 }
+
+const accessContext = {
+ fs_access: ['Forest Service easement','Check the recorded terms for permitted travel.'],
+ easement_area: ['BLM access area','The agreement may limit where and how you can travel.'],
+ easement_line: ['BLM access line','Check permitted uses and the exact extent of the grant.'],
+ mt_trust: ['Montana trust tract','The tract has recorded access. The boundary does not identify a vehicle route.'],
+ id_legacy: ['Forest Legacy area','A conservation easement alone does not establish public access.'],
+ id_timber_area: ['Timber agreement','Use only routes allowed by the current agreement.'],
+} as const;
+
+export function accessOverlaps(primary:Props, hits:Props[]){
+ const rows=new Map<string,{title:string,note:string,reference:string,record:Props}>();
+ for(const p of hits){
+  const kind=String(p.kind);
+  if(!Object.hasOwn(accessContext,kind)||p.source_id==null)continue;
+  const id=kind+'/'+p.source_id;
+  if(id===primary.kind+'/'+primary.source_id||rows.has(id))continue;
+  const [title,note]=accessContext[kind as keyof typeof accessContext];
+  const value=String(p.RECORDING_NUMBER??p.DocNo??'').trim();
+  const reference=value.length<=60&&/\d/.test(value)?value:'';
+  rows.set(id,{title,note,reference,record:p});
+ }
+ return [...rows.values()];
+}

@@ -1,0 +1,43 @@
+state,source1,id1,source2,id2,gap_m,counties,records,references,disposition
+ID,fs_road,21069763,fs_road,21069863,21.1,MT Mineral,fs_access 605065 full,2-100,hold - verify easement terms
+ID,itd_hpms,2592271,itd_hpms,2592272,24.6,ID Boise,fs_access 612484 full,212217,hold - verify easement terms
+ID,fs_road,21132198,itd_road,642371,38.6,ID Oneida,fs_access 616782 full,,hold - verify easement terms
+ID,id_timber_road,3397451,id_timber_road,3396977,20.7,ID Shoshone,id_legacy 94|id_timber_area 973851|id_timber_area 973884|id_timber_area 973962,,hold - conservation parcel only / motorized restrictions
+ID,fs_road,21107533,county_road,1173,21.6,ID Blaine,fs_access 600107,,hold - verify easement terms
+ID,id_timber_road,3396830,id_timber_road,3397180,23.8,ID Kootenai,id_timber_area 973909|id_timber_area 974164,,hold - motorized restrictions
+ID,fs_road,21149519,id_timber_road,3396818,24.5,ID Shoshone,id_timber_area 973629,,hold - motorized restrictions
+ID,fs_road,21062373,fs_road,21084170,27.7,MT Lincoln,fs_access 605425 full,134-607,hold - verify easement terms
+ID,id_timber_road,3396781,id_timber_road,3397006,28.3,ID Shoshone,fs_access 604869|id_timber_area 974234|id_timber_area 974293 full,,hold - motorized restrictions / verify easement terms
+ID,id_timber_road,3396740,id_timber_road,3396719,32.8,ID Kootenai,id_timber_area 974164,,hold - motorized restrictions
+ID,id_timber_road,3397858,id_timber_road,3397184,35.8,ID Benewah,id_timber_area 973926|id_timber_area 974104,,hold - motorized restrictions
+ID,fs_road,21174920,fs_road,21175069,38.9,MT Lewis and Clark,fs_access 603062,3445088,hold - verify easement terms
+ID,id_timber_road,3397137,id_timber_road,3397137,45.1,ID Shoshone,id_timber_area 973637 full,,hold - motorized restrictions
+ID,fs_road,21128631,itd_road,646911,45.5,ID Bonner,fs_access 606294,478943,hold - verify easement terms
+ID,fs_road,21182624,itd_road,640143,78.6,ID Valley,fs_access 615706 full,57803,hold - verify easement terms
+ID,id_timber_road,3396850,id_timber_road,3397063,84.0,ID Shoshone,id_timber_area 973942,,hold - motorized restrictions
+ID,id_timber_road,3397810,id_timber_road,3397810,99.7,ID Clearwater,fs_access 600051|id_timber_area 974001 full,28-80,hold - motorized restrictions / verify easement terms
+ID,id_timber_road,3397623,id_timber_road,3397623,109.2,ID Benewah,id_timber_area 974053 full|id_timber_area 974355 full,,hold - motorized restrictions
+ID,id_timber_road,3396971,id_timber_road,3396971,110.3,ID Kootenai,id_timber_area 973624 full,,hold - motorized restrictions
+ID,itd_road,643702,id_timber_road,3397283,189.0,ID Benewah,id_timber_area 973902,,hold - motorized restrictions
+ID,fs_road,21088254,fs_road,21174457,195.9,MT Lewis and Clark,fs_access 603062,3445088,hold - verify easement terms
+ID,fs_road,21113807,itd_hpms,2573098,204.1,ID Caribou,fs_access 611167 full,,hold - verify easement terms
+ID,fs_road,21162578,itd_road,638241,205.8,ID Latah,fs_access 613173,253117,hold - verify easement terms
+ID,fs_road,21110968,itd_road,651557,232.5,ID Fremont,fs_access 613530,,hold - verify easement terms
+ID,blm_public_road,203004,blm_public_road,203078,235.1,ID Custer,fs_access 605767,,hold - verify easement terms
+ID,id_timber_road,3397623,id_timber_road,3397623,246.1,ID Benewah,id_timber_area 974053 full|id_timber_area 974355,,hold - motorized restrictions
+ID,id_timber_road,3397425,id_timber_road,3397425,263.2,ID Shoshone,id_timber_area 974040 full,,hold - motorized restrictions
+ID,fs_road,21118874,itd_road,638783,288.9,ID Oneida,fs_access 618003,,hold - verify easement terms
+MT,fs_road,21069763,fs_road,21069863,21.1,MT Mineral,fs_access 605065 full|inventory_ALL 63530701,2-100,hold - verify easement terms
+MT,lincoln,4876,lincoln,4877,24.9,MT Lincoln,fs_access 611547 full,97-9,hold - verify easement terms
+MT,fs_road,21172763,fs_road,21172831,69.2,MT Meagher,fs_access 614531 full,973-981,hold - verify easement terms
+MT,usgs_highway,0-64255-0,usgs_highway,0-167621-0,78.2,MT Sanders,fs_access 602672 full|mt_trust 21327 full,1-71165|13509,hold - tract only - verify route and mode / verify easement terms
+MT,lincoln,192,lincoln,193,100.7,MT Lincoln,mt_trust 28049 full,,hold - tract only - verify route and mode
+MT,missoula,1044,missoula,1045,103.8,MT Missoula,fs_access 597410 full,216-230,hold - verify easement terms
+MT,fs_road,21051690,fs_road,21052315,215.0,MT Lake,mt_trust 21037,,hold - tract only - verify route and mode
+MT,missoula,9323,missoula,9324,279.9,MT Missoula,fs_access 616991 full,46-1309,hold - verify easement terms
+MT,fs_road,21062373,fs_road,21084170,27.7,MT Lincoln,fs_access 605425 full,134-607,hold - verify easement terms
+MT,fs_road,21174920,fs_road,21175069,38.9,MT Lewis and Clark,fs_access 603062,3445088,hold - verify easement terms
+MT,fs_road,21055284,fs_road,21088476,82.7,ID Custer,fs_access 618082 full,,hold - verify easement terms
+MT,blm_public_road,202868,blm_public_road,204019,180.0,ID Lemhi,easement_line 8107,INSTR #92628,hold - partial BLM line - verify grant
+MT,fs_road,21088254,fs_road,21174457,195.9,MT Lewis and Clark,fs_access 603062,3445088,hold - verify easement terms
+MT,blm_public_road,203004,blm_public_road,203078,235.1,ID Custer,fs_access 605767,,hold - verify easement terms
