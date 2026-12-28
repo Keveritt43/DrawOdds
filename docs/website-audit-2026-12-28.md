@@ -38,3 +38,9 @@ Requested all 35 supported state and species combinations with youth and private
 | Total | 8781 | 7366 | 8102 | 7505 | 6683 | 5658 |
 
 Some licenses have no comparable or applicable score, especially non-trophy hunts. No missing observations were replaced with zeros. No sync, score writes or database changes were made.
+
+## Follow-up checks
+
+After deployment, all 106 search and detail checks completed again. The Montana and combined-search hydration failures cleared. One Washington mobile navigation and one Utah desktop navigation reported a React hydration warning. Neither warning repeated in 24 focused mobile and desktop loads across Washington, Utah and Montana. Those checks did expose a consistent MapLibre warning. The white border around state outlines nested a zoom expression in a multiplication. Moving the scale factor to the interpolation stops preserves the intended opacity while allowing MapLibre to render the border.
+
+The combined search matched the individual exports field for field for all 4,030 deer and 3,515 elk rows. Filtering for at least 20% public land, 15% harvest success, 5% draw odds and 40 Quality returned 790 deer and 743 elk rows. All met the requested thresholds. The mobile and desktop account tests covered editing two entries on one date, marking one submitted and checking that only the pending application remained in the calendar file.

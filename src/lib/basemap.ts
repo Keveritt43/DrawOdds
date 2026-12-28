@@ -76,11 +76,11 @@ export async function addStateOutlines(m: OutlineMap, before?: string) {
   const at = before && m.getLayer(before) ? before : undefined;
   m.addSource('state-outlines', { type: 'geojson', data });
   const lines = ['==', ['geometry-type'], 'LineString'];
-  const fade = ['interpolate', ['linear'], ['zoom'], 7, 1, 10, 0.35];
+  const fade = (opacity:number) => ['interpolate', ['linear'], ['zoom'], 7, opacity, 10, 0.35*opacity];
   m.addLayer({ id: 'state-outline-casing', type: 'line', source: 'state-outlines', filter: lines,
-    layout: { 'line-join': 'round' }, paint: { 'line-color': '#ffffff', 'line-width': ['interpolate', ['linear'], ['zoom'], 3, 4.5, 8, 7], 'line-opacity': ['*', 0.85, fade] } }, at);
+    layout: { 'line-join': 'round' }, paint: { 'line-color': '#ffffff', 'line-width': ['interpolate', ['linear'], ['zoom'], 3, 4.5, 8, 7], 'line-opacity': fade(0.85) } }, at);
   m.addLayer({ id: 'state-outline', type: 'line', source: 'state-outlines', filter: lines,
-    layout: { 'line-join': 'round' }, paint: { 'line-color': '#2a0f45', 'line-width': ['interpolate', ['linear'], ['zoom'], 3, 2, 8, 3.2], 'line-dasharray': [3, 1.5], 'line-opacity': fade } }, at);
+    layout: { 'line-join': 'round' }, paint: { 'line-color': '#2a0f45', 'line-width': ['interpolate', ['linear'], ['zoom'], 3, 2, 8, 3.2], 'line-dasharray': [3, 1.5], 'line-opacity': fade(1) } }, at);
   m.addLayer({ id: 'state-names', type: 'symbol', source: 'state-outlines', filter: ['==', ['geometry-type'], 'Point'], maxzoom: 6.5,
     layout: { 'text-field': ['get', 'name'], 'text-font': ['Noto Sans Bold'], 'text-size': ['interpolate', ['linear'], ['zoom'], 3, 11, 6, 16], 'text-letter-spacing': 0.2, 'text-allow-overlap': true },
     paint: { 'text-color': '#2a0f45', 'text-opacity': 0.85, 'text-halo-color': '#ffffff', 'text-halo-width': 2 } });
