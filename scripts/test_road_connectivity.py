@@ -16,6 +16,20 @@ class RoadReview(unittest.TestCase):
         self.assertEqual(label({'name':'  '}),'')
         self.assertEqual(label({'name':' ','RouteID':' 12 '}),'12')
 
+    def test_barriers(self):
+        features=json.loads(Path('public/road-facilities/wa-barriers.geojson').read_bytes())['features']
+        ids=set()
+        for f in features:
+            p=f['properties']
+            self.assertEqual(p['kind'],'dnr_gate')
+            self.assertNotIn('accessClass',p)
+            self.assertIn(p['RDBARR_STATUS_LBL'],('Closed','Open','Unknown','Seasonal',None))
+            lon,lat=f['geometry']['coordinates']
+            self.assertTrue(-125<lon<-116 and 45<lat<49.1)
+            ids.add(p['source_id'])
+        self.assertTrue(ids)
+        self.assertEqual(len(ids),len(features))
+
     def test_snapshot(self):
         for state in ('id','mt','wa'):
             sites=json.loads(Path('public/road-facilities',state+'.geojson').read_bytes())['features']

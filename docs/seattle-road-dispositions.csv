@@ -1,0 +1,92 @@
+street,wsdot_a,wsdot_b,gap_m,uncovered_m_at_3m,snd_motorized,snd_nonvehicle,disposition
+NE 113th St,33462,50833,20.4,16.59,6522,,hold - incomplete vehicle geometry
+S Horton St,82877,159886,21.6,13.19,29508,29510,hold - nonvehicle record
+N 40th St,46687,142778,23.9,18.64,11079|11084,11082,hold - nonvehicle record
+NE 123rd St,86590,153195,24.1,24.11,,,hold - incomplete vehicle geometry
+51st Ave NE,37524,58416,25.5,25.46,,45673|7341,hold - nonvehicle record
+S Myrtle St,66192,69095,25.5,15.4,35064|35067,,hold - incomplete vehicle geometry
+30th Ave S,25942,123887,26.0,25.96,,,hold - incomplete vehicle geometry
+26th Ave SW,65087,116079,26.9,5.8,33695|33754,,hold - incomplete vehicle geometry
+S Frontenac St,83365,152884,29.3,13.6,35018,35019,hold - nonvehicle record
+S Walker St,27095,116681,29.7,29.37,28812,,hold - incomplete vehicle geometry
+S Concord St,84608,123427,29.7,24.25,33872,,hold - incomplete vehicle geometry
+34th Ave S,16586,77977,29.9,23.23,21643|21692,,hold - incomplete vehicle geometry
+25th Ave SW,21414,55486,30.0,10.28,32606|32708,,hold - incomplete vehicle geometry
+36th Ave NE,24473,150553,31.9,24.39,6890,,hold - incomplete vehicle geometry
+S Dawson St,78912,78980,31.9,22.81,31049|31050,,hold - incomplete vehicle geometry
+S Morgan St,6432,73955,32.6,32.59,,,hold - incomplete vehicle geometry
+S Chicago St,27026,144824,36.0,34.79,35281,,hold - incomplete vehicle geometry
+23rd Ave SW,17563,132920,36.6,32.64,31854,,hold - incomplete vehicle geometry
+NE 113th St,95948,110304,37.6,28.13,6566,,hold - incomplete vehicle geometry
+SW Stevens St,9900,65983,39.8,13.01,26950|26953,26951,hold - nonvehicle record
+NE 96th St,70993,73356,40.5,3.16,42834|7110,49248,hold - nonvehicle record
+NE 97th St,92927,101271,42.0,35.31,7072,,hold - incomplete vehicle geometry
+45th Ave NE,30754,103183,43.5,40.74,13324,13338,hold - nonvehicle record
+N 127th St,5065,8729,44.5,40.74,4111|4114,49984|49985,hold - nonvehicle record
+2nd Ave NE,69329,150426,44.5,38.62,8465,8412,hold - nonvehicle record
+36th Ave S,35219,119843,45.4,26.48,35409|44933,,hold - incomplete vehicle geometry
+SW Yancy St,31458,56250,45.8,45.75,,,hold - incomplete vehicle geometry
+20th Ave NE,106863,160319,46.8,46.81,,,hold - incomplete vehicle geometry
+46th Ave S,90690,130049,47.3,30.48,30661|30721,30688,hold - nonvehicle record
+NE 120th St,67257,93499,48.0,46.36,6265,,hold - incomplete vehicle geometry
+NE 94th St,100951,155941,48.6,43.84,7174|7183,,hold - incomplete vehicle geometry
+53rd Ave S,50127,84357,48.6,46.79,46717,30742|30768,hold - nonvehicle record
+S Bradford St,70661,81685,50.1,50.15,,,hold - incomplete vehicle geometry
+NW 90th St,30570,109786,52.0,52.03,,,hold - incomplete vehicle geometry
+38th Ave SW,14286,77737,52.3,41.53,32738,,hold - incomplete vehicle geometry
+Lynn St,73292,128734,52.7,44.83,48743,48744,hold - nonvehicle record
+60th Ave SW,88876,151763,54.1,51.04,28264,,hold - incomplete vehicle geometry
+N 138th St,26233,60485,54.6,14.62,3801|42051,50198,hold - nonvehicle record
+W Lawton St,81478,122535,56.1,38.33,15483,49039,hold - nonvehicle record
+3rd Ave S,30854,140913,59.1,21.92,33851|33974,,hold - incomplete vehicle geometry
+SW Canada Dr,90321,109846,59.3,53.12,31786,,hold - incomplete vehicle geometry
+Arrowsmith Ave S,144724,145468,60.4,54.53,35992,,hold - incomplete vehicle geometry
+37th Ave NW,39645,81768,60.7,44.92,8879|9032,,hold - incomplete vehicle geometry
+S Keppler St,30379,41014,62.5,44.75,35807,48371,hold - nonvehicle record
+39th Ave NE,73360,83152,68.5,53.0,6873|6983,,hold - incomplete vehicle geometry
+Lakeside Ave NE,66094,137465,69.2,60.01,6401,,hold - incomplete vehicle geometry
+Wolcott Ave S,52804,98863,69.3,65.75,35348,,hold - incomplete vehicle geometry
+25th Ave S,72560,73453,70.8,66.36,31093,,hold - incomplete vehicle geometry
+12th Ave S,18923,61682,73.8,72.92,33868,33844,hold - nonvehicle record
+W Elmore St,104495,154032,74.0,73.98,,,hold - incomplete vehicle geometry
+17th Ave SW,39531,96667,77.1,74.82,32249,,hold - incomplete vehicle geometry
+Exeter Ave NE,3019,28849,79.1,76.25,6408,,hold - incomplete vehicle geometry
+23rd Ave SW,19443,92178,80.8,80.8,,,hold - incomplete vehicle geometry
+Riviera Pl NE,35598,148371,80.9,80.85,,,hold - incomplete vehicle geometry
+California Ave SW,94051,111605,89.1,80.01,33831,,hold - incomplete vehicle geometry
+47th Ave SW,121910,149563,89.4,57.72,32359|32431,,hold - incomplete vehicle geometry
+S Ruggles St,89074,133423,89.6,87.17,36088,,hold - incomplete vehicle geometry
+NW 105th St,84421,129839,91.9,78.97,4636,,hold - incomplete vehicle geometry
+49th Ave NE,13205,75710,95.1,90.3,12176|12210,,hold - incomplete vehicle geometry
+W Raye St,3220,68636,95.6,89.46,16695|16698,,hold - incomplete vehicle geometry
+W Armour St,68399,138792,98.8,92.49,16516,,hold - incomplete vehicle geometry
+SW Alaska St,26640,110494,101.0,100.68,27981,,hold - incomplete vehicle geometry
+45th Ave SW,20073,89963,111.5,102.7,33069|33276,,hold - incomplete vehicle geometry
+44th Ave SW,22887,161128,116.2,101.8,33173|33310,,hold - incomplete vehicle geometry
+SW Webster St,23181,37176,128.3,128.3,,,hold - incomplete vehicle geometry
+NE 97th St,5058,92927,129.2,120.85,7077|7089,,hold - incomplete vehicle geometry
+19th Ave S,2318,100922,129.9,124.81,30658|30814,,hold - incomplete vehicle geometry
+33rd Ave W,127700,135266,134.5,131.15,15504,,hold - incomplete vehicle geometry
+W Lee St,35274,105065,137.4,114.64,18042,,hold - incomplete vehicle geometry
+36th Ave NE,32340,40073,138.7,138.65,,,hold - incomplete vehicle geometry
+S Bennett St,3003,86661,142.2,113.82,31032,,hold - incomplete vehicle geometry
+35th Ave W,31340,39334,142.3,140.04,15758,,hold - incomplete vehicle geometry
+32nd Ave S,67929,150623,143.6,143.61,,,hold - incomplete vehicle geometry
+22nd Ave NE,649,38686,146.1,131.56,6049|6126,,hold - incomplete vehicle geometry
+S Trenton St,44415,137991,148.1,145.76,33828,,hold - incomplete vehicle geometry
+40th Ave NE,17351,157032,148.5,127.08,5833,,hold - incomplete vehicle geometry
+8th Ave N,46533,157511,158.0,149.44,17582|17744,,hold - incomplete vehicle geometry
+58th Ave SW,12882,100406,161.9,138.51,27139,,hold - incomplete vehicle geometry
+Riviera Pl NE,58295,148371,165.8,161.67,6169,,hold - incomplete vehicle geometry
+17th Ave SW,39531,104889,174.6,171.6,45709,,hold - incomplete vehicle geometry
+15th Ave SW,99175,120946,181.9,176.48,32729|48186,,hold - incomplete vehicle geometry
+NE 102nd St,56022,144372,198.9,189.33,6920|6922,,hold - incomplete vehicle geometry
+NE 103rd St,53818,119696,201.9,197.16,6874,,hold - incomplete vehicle geometry
+24th Ave S,88381,93887,202.1,188.92,29412|47007,,hold - incomplete vehicle geometry
+Durland Ave NE,119660,120326,230.8,224.72,6489,,hold - incomplete vehicle geometry
+SW Hill St,44117,57468,242.9,233.48,26589|26609|49484,,hold - incomplete vehicle geometry
+22nd Ave SW,100277,147330,244.7,236.48,27973,,hold - incomplete vehicle geometry
+33rd Ave E,21988,98464,247.3,236.01,19937,,hold - incomplete vehicle geometry
+32nd Ave S,118459,142166,252.2,245.36,21544|21726,,hold - incomplete vehicle geometry
+Stone Ave N,119279,157009,287.7,286.01,4182,48333,hold - nonvehicle record
+12th Ave S,27460,36225,291.8,288.19,29117,,hold - incomplete vehicle geometry

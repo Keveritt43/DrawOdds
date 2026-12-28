@@ -1,0 +1,25 @@
+street,wsdot_a,wsdot_b,gap_m,city_ids,disposition
+Lincoln Rd,89002,136193,27.2,,hold - incomplete coverage
+S Hogan St,77082,94124,33.0,30892,hold - incomplete coverage
+N Ralph St,16570,31594,44.6,26040|33175,hold - incomplete coverage
+N Fiske St,35605,57992,68.8,26930,hold - incomplete coverage
+N James Ct,85259,150952,70.4,,hold - incomplete coverage
+W Aimee Ct,133855,138915,73.1,,hold - incomplete coverage
+W Riverview Dr,77387,157150,77.4,28185|3085,hold - incomplete coverage
+S Dearborn Ct,28003,95743,80.0,,hold - incomplete coverage
+Lincoln Rd,48962,136193,81.6,,hold - incomplete coverage
+S Perry St,4094,55921,84.6,36128,hold - incomplete coverage
+S Perry St,4094,41682,86.8,1356|32872,hold - incomplete coverage
+N Hogan St,8446,70701,92.8,20099|20286,hold - incomplete coverage
+E 10th Ave,35064,148485,97.0,10596|21553,hold - incomplete coverage
+N Dakota St,5492,29547,97.3,10269|26920|32146,check independent public access evidence
+N Walnut St,31470,78287,106.8,27402|28745|34667,hold - incomplete coverage
+E Liberty Ave,61806,128930,109.1,25738|25838,hold - incomplete coverage
+E Bridgeport Ave,10911,133431,111.4,23931|39731,hold - incomplete coverage
+W Desmet Ave,8326,43718,130.4,,hold - incomplete coverage
+W 15th Ave,75690,121456,133.6,21117|30692,hold - incomplete coverage
+W Fairview Ave,32302,163732,137.3,24633|7141,hold - nearby closure
+S G St,35333,54555,194.0,10527|12873,hold - nearby closure
+E Hartson Ave,57110,136131,198.9,13053,hold - incomplete coverage
+W 14th Ave,36581,158755,230.6,11862|1910|35917,hold - incomplete coverage
+E 7th Ave,30286,98040,240.8,33327|35577,hold - incomplete coverage
