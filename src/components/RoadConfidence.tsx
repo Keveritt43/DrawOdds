@@ -150,7 +150,7 @@ export function RoadConfidence({map,ready,source,state,onPublicChange,onPublicLa
  onPublicChange?: (on: boolean) => void; onPublicLayerChange?: (on: boolean) => void;
  onAnyChange?: (on: boolean) => void; showInventory?: boolean; officialGreenDot?: boolean;
 }) {
- const [enabled, setEnabled] = useState([true,false,true,true]);
+ const [enabled, setEnabled] = useState(() => roadClasses.map(() => true));
  const [sources, setSources] = useState(() => roadSources.map(() => true));
  const hasAdmin=state==='MT'||state==='ID';
  const [admin,setAdmin]=useState(true);
