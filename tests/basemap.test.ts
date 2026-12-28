@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { BASEMAPS, onStyleReady } from '../src/lib/basemap';
+import { BASEMAPS, onStyleReady, addStateOutlines } from '../src/lib/basemap';
 
 function fakeMap(loaded = false) {
   const handlers: Record<string, (() => void)[]> = {};
@@ -29,4 +29,15 @@ test('runs at once when the style is already parsed, and still once only', () =>
 
 test('basemaps avoid the retired USGSImageryTopo service', () => {
   for (const url of Object.values(BASEMAPS)) assert.doesNotMatch(url, /USGSImageryTopo/);
+});
+
+test('both state outline opacity expressions interpolate at the top level',async t=>{
+ t.mock.method(globalThis,'fetch',async()=>Response.json({type:'FeatureCollection',features:[]}));
+ const layers:object[]=[];
+ await addStateOutlines({getLayer:()=>undefined,getSource:()=>undefined,addSource:()=>{},addLayer:l=>layers.push(l)});
+ const lines=layers.filter(l=>'type' in l&&l.type==='line') as {paint:Record<string,unknown>}[];
+ assert.equal(lines.length,2);
+ for(const [i,opacity] of [.85,1].entries()){
+  assert.deepEqual(lines[i].paint['line-opacity'],['interpolate',['linear'],['zoom'],7,opacity,10,.35*opacity]);
+ }
 });
