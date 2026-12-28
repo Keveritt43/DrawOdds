@@ -23,6 +23,8 @@ for (const code of Object.keys(pilots) as (keyof typeof pilots)[]) {
         ? [geometry] : []);
     if (!roadGeometry.length) throw new Error(`No verified roads in ${path}`);
     writeFileSync(`out/road-terrain/${code}-${unit}.json`,JSON.stringify(roadGeometry));
+    const records = features.filter(({geometry,properties})=>geometry&&verified.filter({zoom:12},{type:2,properties}));
+    writeFileSync(`out/road-terrain/${code}-${unit}.features`,JSON.stringify(records));
     console.log(code, unit, roadGeometry.length);
   }
 }
