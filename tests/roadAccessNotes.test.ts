@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {itdQuery,owyheeInventory,owyheeUnits,blockManagementNote,districtNote,timberNote,vehicleNote} from '../src/lib/roadAccessNotes';
+import {accessOverlaps,itdQuery,owyheeInventory,owyheeUnits,blockManagementNote,districtNote,timberNote,vehicleNote} from '../src/lib/roadAccessNotes';
 
 test('Idaho district names and unknown inventory status stay separate',()=>{
  const p={kind:'itd_road',LRI_Jurisdiction_Primary:1460};
@@ -53,4 +53,16 @@ test('Local agency connectors explain only matched ITD evidence',()=>{
  assert.match(districtNote({...p,FunctionalClass:4}),/two-way arterial/);
  for(const changed of [{FunctionalClass:7},{FacilityType:1},{Ownership:26},{kind:'usgs_road'}])
   assert.equal(districtNote({...p,...changed}),'');
+});
+
+test('Access context keeps overlapping records separate from road status',()=>{
+ const road={kind:'itd_road',source_id:'9'};
+ const tract={kind:'mt_trust',source_id:'9',DocNo:null};
+ const easement={kind:'fs_access',source_id:9,RECORDING_NUMBER:'134-607'};
+ const rows=accessOverlaps(road,[road,tract,easement,{...easement,source_id:'9'}, {kind:'toString',source_id:1}]);
+ assert.equal(rows.length,2);
+ assert.equal(rows[0].reference,'');
+ assert.equal(rows[1].reference,'134-607');
+ assert.equal(accessOverlaps(tract,[tract]).length,0);
+ assert.equal(accessOverlaps(road,[{kind:'easement_line',source_id:7,RECORDING_NUMBER:'Unknown'}])[0].reference,'');
 });

@@ -12,7 +12,7 @@ import maplibregl, {type Map as MlMap, type MapMouseEvent} from 'maplibre-gl';
 import type {StateCode} from '@/lib/states';
 import {onStyleReady} from '@/lib/basemap';
 import {mvumClosureLabel,mvumVehicleStatus,mvumWindowNote,localMonthDay} from '@/lib/mvumSeason';
-import {blmSmall, conflictNote, appendRoadSource, removeRoadConfidence, RoadConfidence, roadClasses, roadConfidenceIds} from './RoadConfidence';
+import {blmSmall, conflictNote, appendAccessContext,appendRoadSource, removeRoadConfidence, RoadConfidence, roadClasses, roadConfidenceIds} from './RoadConfidence';
 import {useStateRoadTiles} from './useStateRoadTiles';
 
 const source='regional-road-network';
@@ -191,6 +191,7 @@ export function RegionalRoads({map,open,state}:{map:MlMap|null;open:boolean;stat
     const link=document.createElement('a');link.href=propertyUrl;link.target='_blank';link.rel='noopener noreferrer';
     link.textContent='Open property map and rules';content.append(document.createElement('br'),link);
    }
+   appendAccessContext(content,p,hits,sources);
    appendRoadSource(content,sources[p.kind],p.source_id,p,event.lngLat);
    if(state==='MT'&&hits.some(hit=>['lincoln','lincoln_old'].includes(hit.properties.kind))){
     const sheets=lincolnSheets(event.lngLat.lng,event.lngLat.lat);
