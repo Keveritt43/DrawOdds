@@ -59,3 +59,25 @@ test('mapped Idaho Unit 49 has nested buffers and conservatively retains unknown
  assert.ok(winter.some((n,i)=>n>always[i]));
  assert.ok(rowAcres(grid,0)>2&&rowAcres(grid,0)<3);
 });
+import {publicPatches,roadContact} from '../src/lib/remoteDistance';
+
+test('public patches stop at corners, private strips and the edge of a row',()=>{
+ const cells=[1,1,0,1, 0,1,0,0, 1,0,1,1];
+ const pixels=new Uint8ClampedArray(cells.flatMap(n=>[n,0,0,255]));
+ const roads=new Uint8Array(12);
+ roads[0]=1;roads[2]=1;
+ assert.deepEqual([...publicPatches(4,3,pixels,roads)],[1,1,0,2,0,1,0,0,2,0,2,2]);
+ roads.fill(0);roads[3]=1;
+ assert.equal(publicPatches(4,3,pixels,roads)[8],2);
+ const small=new Uint8ClampedArray([0,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0]);
+ assert.deepEqual([...publicPatches(2,2,small,new Uint8Array([0,1,0,0]))],[0,1,2,0]);
+});
+test('one road sample maps to just its own terrain cell and the access view round trips',()=>{
+ const grid={width:2,height:2,corners:[[-114,44],[-113.998,44],[-113.998,43.998],[-114,43.998]]};
+ const ext=bounds(grid),mask=new Uint8Array(ext.width*ext.height);
+ mask[55*ext.width+85]=1;
+ assert.deepEqual([...roadContact(grid,mask)],[1,0,0,0]);
+ const view=readExplorerView('explore=1&accessCheck=1&remote=1&roadMiles=2')!;
+ assert.equal(view.terrain.accessCheck,true);
+ assert.deepEqual(readExplorerView(writeExplorerView(view)),view);
+});

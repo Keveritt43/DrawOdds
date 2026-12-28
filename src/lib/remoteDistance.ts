@@ -122,3 +122,48 @@ export function rowAcres(grid:RemoteGrid,y:number){
  const top=mercator(north),dy=(top-mercator(south))/grid.height;
  return 6371008.8**2*(east-west)*radians/grid.width*(Math.tanh(top-y*dy)-Math.tanh(top-(y+1)*dy))/4046.8564224;
 }
+
+// Four shared edges only. A road sample describes geometry, never a right of entry.
+export function publicPatches(width:number,height:number,rgba:Uint8ClampedArray,roads:Uint8Array){
+ const count=width*height;
+ if(rgba.length!==4*count||roads.length!==count)throw Error('Mismatched public land grid');
+ const patches=new Uint8Array(count);
+ const queue=new Uint32Array(count);
+ let head=0,tail=0;
+ for(let i=0;i<count;i++){
+  if(!(rgba[4*i]&1))continue;
+  patches[i]=roads[i]?1:2;
+  if(roads[i])queue[tail++]=i;
+ }
+ function visit(i:number){
+  if(patches[i]===2){patches[i]=1;queue[tail++]=i;}
+ }
+ while(head<tail){
+  const i=queue[head++];
+  if(i%width!==0)visit(i-1);
+  if(i%width!==width-1)visit(i+1);
+  if(i>=width)visit(i-width);
+  if(i+width<count)visit(i+width);
+ }
+ return patches;
+}
+
+export function roadContact(grid:RemoteGrid,mask:Uint8Array){
+ const ext=bounds(grid);
+ if(mask.length!==ext.width*ext.height)throw Error('Missing road coverage');
+ const [[west,north],,[east,south]]=grid.corners;
+ const top=mercator(north),dy=(top-mercator(south))/grid.height;
+ const dx=(east-west)/grid.width;
+ const cells=new Uint8Array(grid.width*grid.height);
+ // Assign each occupied road cell center to only one terrain pixel.
+ for(let row=0;row<ext.height;row++){
+  const y=Math.floor((top-mercator((ext.y-row-.5)/1000))/dy);
+  if(y<0||y>=grid.height)continue;
+  for(let col=0;col<ext.width;col++){
+   if(!mask[row*ext.width+col])continue;
+   const x=Math.floor(((ext.x+col+.5)/1000-west)/dx);
+   if(x>=0&&x<grid.width)cells[y*grid.width+x]=1;
+  }
+ }
+ return cells;
+}

@@ -1,4 +1,4 @@
-import {bounds,readRoadBlock,remoteBands,type RemoteGrid} from './remoteDistance';
+import {publicPatches,roadContact,bounds,readRoadBlock,remoteBands,type RemoteGrid} from './remoteDistance';
 
 async function load(url:string){
  const response=await fetch(url+'?v=3');
@@ -6,7 +6,7 @@ async function load(url:string){
  return response;
 }
 
-self.onmessage=async({data}:{data:{grid:RemoteGrid,state:string,day:string}})=>{
+self.onmessage=async({data}:{data:{grid:RemoteGrid,state:string,day:string,publicPixels?:Uint8ClampedArray}})=>{
  try{
   const {grid,state,day}=data;
   const base='/remote-roads/'+state.toLowerCase()+'/';
@@ -24,7 +24,7 @@ self.onmessage=async({data}:{data:{grid:RemoteGrid,state:string,day:string}})=>{
    blocks++;
   }
   if(!blocks)throw Error('Missing coverage');
-  const bands=remoteBands(grid,mask);
+  const bands=data.publicPixels?publicPatches(grid.width,grid.height,data.publicPixels,roadContact(grid,mask)):remoteBands(grid,mask);
   self.postMessage({bands},{transfer:[bands.buffer]});
  }catch{
   self.postMessage({error:true});

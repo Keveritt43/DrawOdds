@@ -202,18 +202,27 @@ export const plannerCosts = () => ({
 export const money = (n: number) => `$${n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 })}`;
 
 /** Calendar file (.ics) for application windows. */
-export function icsFor(events: { title: string; start: Date; end: Date; note?: string }[]): string {
+export function icsFor(events: { uid?:string; title: string; start: Date; end: Date; note?: string }[]): string {
   const d = (x: Date) => x.toISOString().slice(0, 10).replace(/-/g, '');
   const esc = (s: string) => s.replace(/[\\,;]/g, (m) => `\\${m}`).replace(/\n/g, '\\n');
-  const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//DrawOdds Idaho//Deadlines//EN', 'CALSCALE:GREGORIAN'];
+  const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//DrawOdds//Deadlines//EN', 'CALSCALE:GREGORIAN'];
   for (const e of events) {
     const end = new Date(e.end.getTime() + 86400_000); // all-day DTEND is exclusive
-    lines.push('BEGIN:VEVENT', `UID:${d(e.start)}-${e.title.replace(/\W+/g, '-').toLowerCase()}@drawodds`, `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').slice(0, 15)}Z`,
+    lines.push('BEGIN:VEVENT', e.uid&&/^[a-z0-9-]+$/i.test(e.uid)?`UID:plan-${e.uid}@drawodds`:`UID:${d(e.start)}-${e.title.replace(/\W+/g, '-').toLowerCase()}@drawodds`, `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').slice(0, 15)}Z`,
       `DTSTART;VALUE=DATE:${d(e.start)}`, `DTEND;VALUE=DATE:${d(end)}`, `SUMMARY:${esc(e.title)}`, ...(e.note ? [`DESCRIPTION:${esc(e.note)}`] : []),
       'BEGIN:VALARM', 'TRIGGER:-P3D', 'ACTION:DISPLAY', `DESCRIPTION:${esc(e.title)}`, 'END:VALARM', 'END:VEVENT');
   }
   lines.push('END:VCALENDAR');
-  return lines.join('\r\n');
+  const encoder=new TextEncoder();
+  return lines.map(line=>{
+    let bytes=0,folded='';
+    for(const char of line){
+      const length=encoder.encode(char).length;
+      if(bytes+length>75){folded+='\r\n ';bytes=1;}
+      folded+=char;bytes+=length;
+    }
+    return folded;
+  }).join('\r\n')+'\r\n';
 }
 
 /** Every upcoming Idaho application window (next 12 months), for the calendar download and the planner. */

@@ -43,15 +43,16 @@ export function IdahoOverlapExplorer({unit,sharedMap,open,onOpenChange,state='ID
  const [showFire,setShowFire]=useState(true),[showDrought,setShowDrought]=useState(false),[showSnow,setShowSnow]=useState(false),[showSnowpack,setShowSnowpack]=useState(false);
  const [snowTime,setSnowTime]=useState<string|null>(null),[snowError,setSnowError]=useState(false);
  const [options,setOptions]=useState<OverlapOptions>({remote:false,high:false,steep:false,fire:'none',matchAll:false});
- const custom=options.remote&&!!options.roadMiles;
- const distance=useRemoteDistance(sharedMap,state,grid,open&&custom,!!options.seasonalRoads);
+ const checking=!!options.accessCheck;
+ const custom=!checking&&options.remote&&!!options.roadMiles;
+ const distance=useRemoteDistance(sharedMap,state,grid,open&&(custom||(checking&&!!pixels)),custom&&!!options.seasonalRoads,checking?pixels?.data:undefined);
  const [area,setArea]=useState<{remote:number;total:number}|null>(null);
  const [saved,setSaved]=useState(false),[message,setMessage]=useState(''),[shareLink,setShareLink]=useState('');
  const applyView=(v:ExplorerView)=>{setShowFire(v.fire);setShowDrought(v.drought);setShowSnowpack(v.snowpack);setShowSnow(v.station);setOptions(v.terrain);};
  const view:ExplorerView={fire:showFire,drought:showDrought,snowpack:showSnowpack,station:showSnow,terrain:options};
  useEffect(()=>{const v=readExplorerView(window.location.search);if(v){applyView(v);onOpenChange(true);}else if(window.location.hash==='#terrain-overlap'||new URLSearchParams(window.location.search).has('view'))onOpenChange(true);try{setSaved(!!localStorage.getItem(`${state.toLowerCase()}-explorer:`+unit));}catch{setSaved(false);}},[unit,state,onOpenChange]);
  const loadView=()=>{try{const v=readExplorerView(localStorage.getItem(`${state.toLowerCase()}-explorer:`+unit)??'');if(!v)throw Error();applyView(v);setMessage('Saved view restored.');}catch{setMessage('Saved view is unavailable.');}};
- const shareView=async()=>{const u=new URL(window.location.href);u.searchParams.delete('view');u.searchParams.delete('editView');const current=new URLSearchParams(writeExplorerView(view));for(const [key,value] of current)u.searchParams.set(key,value);u.hash='terrain-overlap';const link=u.toString();setShareLink(link);try{await navigator.clipboard.writeText(link);setMessage('Link copied.');}catch{setMessage('Copy the link below to share this view.');}};
+ const shareView=async()=>{const u=new URL(window.location.href);u.searchParams.delete('view');u.searchParams.delete('editView');for(const name of ['accessCheck','roadMiles','seasonalRoads'])u.searchParams.delete(name);const current=new URLSearchParams(writeExplorerView(view));for(const [key,value] of current)u.searchParams.set(key,value);u.hash='terrain-overlap';const link=u.toString();setShareLink(link);try{await navigator.clipboard.writeText(link);setMessage('Link copied.');}catch{setMessage('Copy the link below to share this view.');}};
  const hasTerrain=options.remote||options.high||options.steep||options.fire!=='none';
  const snow=state==='ID'?idConditionsUnit(unit)?.snow:weather?.snow;
  const areaName=state==='WY'?`Hunt Area ${unit.slice(1)}`:state==='MT'?`District ${unit.replace(/^A/,'')}`:state==='UT'?`Boundary ${unit}`:state==='OR'&&unit.includes('-')?`Hunt Area ${unit}`:state==='WA'&&!/^\d/.test(unit)?`Area ${unit}`:`Unit ${unit}`;
@@ -113,7 +114,7 @@ export function IdahoOverlapExplorer({unit,sharedMap,open,onOpenChange,state='ID
  },[ready,weather,showSnow,grid]);
  useEffect(()=>{
   const m=map.current;if(!ready||!pixels||!grid||!m)return;
-  const existing=m.getLayer('qualifying');if(!hasTerrain||(custom&&!distance.bands)){if(existing)m.setLayoutProperty('qualifying','visibility','none');setMatched(null);setArea(null);return;}
+  const existing=m.getLayer('qualifying');if((!checking&&!hasTerrain)||((checking||custom)&&!distance.bands)){if(existing)m.setLayoutProperty('qualifying','visibility','none');setMatched(null);setArea(null);return;}
   const canvas=document.createElement('canvas');canvas.width=pixels.width;canvas.height=pixels.height;const ctx=canvas.getContext('2d');if(!ctx){setError('Could not draw this unit’s terrain data.');return;}
   const result=ctx.createImageData(pixels.width,pixels.height);let count=0;
   let total=0,remote=0;
@@ -126,6 +127,13 @@ export function IdahoOverlapExplorer({unit,sharedMap,open,onOpenChange,state='ID
     if(!(flags&1))continue;
     if(custom&&distance.bands)flags=(flags&~2)|(distance.bands[cell]>=threshold?2:0);
     total+=acres;
+    if(checking&&distance.bands){
+     const contact=distance.bands[cell]===1;
+     if(!contact)remote+=acres;
+     result.data.set(contact?[43,198,160,170]:[207,141,255,185],i);
+     count++;
+     continue;
+    }
     if(flags&2)remote+=acres;
     const category=idTerrainCategory(flags,pixels.data[i+1],pixels.data[i+2],options);
     if(!category)continue;
@@ -142,7 +150,7 @@ export function IdahoOverlapExplorer({unit,sharedMap,open,onOpenChange,state='ID
   const source=m.getSource('qualifying') as maplibregl.ImageSource|undefined;
   if(source){source.updateImage({url,coordinates:grid.corners as [[number,number],[number,number],[number,number],[number,number]]});m.setLayoutProperty('qualifying','visibility','visible');}
   else {m.addSource('qualifying',{type:'image',url,coordinates:grid.corners as [[number,number],[number,number],[number,number],[number,number]]});m.addLayer({id:'qualifying',type:'raster',source:'qualifying',paint:{'raster-opacity':0.9,'raster-fade-duration':0,'raster-resampling':'nearest'}},m.getLayer(roadTerrainLayerId(unit))?roadTerrainLayerId(unit):'units-line');}
- },[ready,pixels,grid,options,hasTerrain,unit,custom,distance.bands]);
+ },[ready,pixels,grid,options,hasTerrain,unit,custom,distance.bands,checking]);
  if(!grid)return <p className="small muted">The overlap map is not available for {areaName}.</p>;
  const selected=(options.remote?1:0)|(options.high?2:0)|(options.steep?4:0);
  const visibleCategories=selected ? Object.keys(terrainColors).map(Number).filter(n=>n<8 && (n&selected)===n && (!options.matchAll || n===selected)) : options.fire!=='none'?[8]:[];
@@ -164,9 +172,27 @@ export function IdahoOverlapExplorer({unit,sharedMap,open,onOpenChange,state='ID
    {showSnowpack && <><p className="small muted">{snowError ? 'The NOAA layer or its timestamp is unavailable; check NOAA before relying on this layer.' : snowTime ? `Model valid: ${snowTime}.` : 'Checking model timestamp…'}</p><div className="small" aria-label="Modeled snow water equivalent legend in inches" style={{display:'flex',flexWrap:'wrap',gap:10,margin:'8px 0'}}>{snowLegend.map(([label,color])=><span key={label}><span aria-hidden="true" style={{display:'inline-block',background:color,width:12,height:12,marginRight:4}}/>{label} in</span>)}</div></>}
    {showSnow && <p className="small muted">{state!=='ID'&&!weather?'Station information is loading or unavailable.':snow ? `${snow.station} · ${snow.current ? `${snow.current.date}: ${snow.current.swe} in snow water equivalent${snow.current.percent===null?' (median unavailable)':` · ${snow.current.percent}% of the same-date 1991–2020 median`}`:'no recent reading'}. The dot is a station, not snow cover across the unit. Orange is below 80% of median, light blue is 80–120%, dark blue is above 120%, and gray means the median is unavailable.`:`No active ${state==='CO'?'Colorado':state==='WY'?'Wyoming':state==='MT'?'Montana':state==='NM'?'New Mexico':state==='AZ'?'Arizona':state==='OR'?'Oregon':state==='NV'?'Nevada':state==='UT'?'Utah':state==='WA'?'Washington':'Idaho'} snow station within 35 miles of the unit center.`}</p>}
   </details>
-  <RoadTerrainLayer map={open&&ready?sharedMap:null} state={state} area={unit} corners={grid.corners} enabled={options.remote&&!custom}/>
+  <RoadTerrainLayer map={open&&ready?sharedMap:null} state={state} area={unit} corners={grid.corners} enabled={!checking&&options.remote&&!custom}/>
+  <details className="map-control-group" open={checking}>
+   <summary>Public land and road access</summary>
+   <label style={{display:'flex',gap:8,minHeight:44,alignItems:'center'}}>
+    <input type="checkbox" checked={checking} onChange={e=>setOptions({...options,accessCheck:e.target.checked})}/> Check public land for road connections
+   </label>
+   {checking&&<>
+    <p className="small">This replaces terrain shading. Turn it off to restore your terrain selections.</p>
+    {!distance.bands?(distance.failed?<p role="alert">Road coverage unavailable. <button type="button" onClick={distance.retry}>Retry</button></p>:<p role="status">Checking road connections…</p>):
+     area?<div role="status" data-testid="road-contact">
+      <div><span style={{color:'#2bc6a0'}}>■</span> Road mapped on patch · about {Math.round(area.total-area.remote).toLocaleString('en-US')} acres</div>
+      <div><span style={{color:'#cf8dff'}}>■</span> No mapped road on patch · about {Math.round(area.remote).toLocaleString('en-US')} acres</div>
+     </div>:<p>No mapped public land to check.</p>}
+    <p className="small muted">Purple patches may be landlocked. Check easements, trails and access outside the unit. Green patches contain a mapped public vehicle route somewhere on connected public-managed ground. Neither color establishes legal access or a drivable approach.</p>
+    <p className="small muted">About 100 m per cell. Side neighbors count, corners do not. Small gaps and crossings may be missed. Uses verified routes regardless of season or visible filters.</p>
+   </>}
+  </details>
   <details className="map-control-group">
    <summary>Find overlapping terrain</summary>
+   {checking&&<p>Turn off the public land road check to show terrain shading.</p>}
+   <fieldset disabled={checking} style={{border:0,padding:0,margin:0,minWidth:0}}>
    <div className="checks2" style={{display:'flex',flexWrap:'wrap',gap:12,margin:'8px 0'}}>
     <label><input type="checkbox" checked={options.remote} onChange={e=>setOptions({...options,remote:e.target.checked})}/> {custom?'Distance from verified roads':'More than 1 mile from mapped roads and motorized trails'}</label>
     <label><input type="checkbox" checked={options.high} onChange={e=>setOptions({...options,high:e.target.checked})}/> Above 9,000 feet</label>
@@ -188,7 +214,7 @@ export function IdahoOverlapExplorer({unit,sharedMap,open,onOpenChange,state='ID
      <p className="small muted">Change Travel date under roads. Unknown schedules and overlapping routes still count. Gates and temporary orders do not change this estimate.</p>
      {!distance.bands&&(distance.failed?<p role="alert">Road distances unavailable. <button type="button" onClick={distance.retry}>Retry</button></p>:<p role="status">Calculating road distances…</p>)}
     </>}
-    {area&&(!custom||distance.bands)&&<div className="small" role="status" data-testid="remote-area">
+    {!checking&&area&&(!custom||distance.bands)&&<div className="small" role="status" data-testid="remote-area">
      About {Math.round(area.remote).toLocaleString('en-US')} acres · {(100*area.remote/area.total).toFixed(1)}% of mapped public land
      <div className="muted">Beyond {options.roadMiles??1} {options.roadMiles&&options.roadMiles!==1?'miles':'mile'} from {custom?'verified vehicle routes':'mapped roads and motorized trails'}, before other terrain filters. Straight-line estimate with incomplete road coverage.</div>
      {custom&&area.remote===area.total&&<strong>No verified route reduced this estimate. Missing road data can make the whole area look remote.</strong>}
@@ -197,10 +223,11 @@ export function IdahoOverlapExplorer({unit,sharedMap,open,onOpenChange,state='ID
    {selected!==0 && <label style={{display:'block',margin:'8px 0'}}><input type="checkbox" checked={!!options.matchAll} onChange={e=>setOptions({...options,matchAll:e.target.checked})}/> Show only areas matching every selected terrain condition</label>}
    <label style={{display:'block'}}>Within a mapped wildfire perimeter <select value={options.fire} onChange={e=>setOptions({...options,fire:e.target.value as IdahoFirePeriod|'none'})}><option value="none">Any fire history</option>{(Object.entries(periods) as [IdahoFirePeriod,string][]).map(([k,label])=><option key={k} value={k}>{label}</option>)}</select></label>
    {hasTerrain && <><div className="small" aria-label="Terrain conditions legend" style={{display:'flex',flexWrap:'wrap',gap:10,margin:'8px 0'}}>{visibleCategories.map(id=><span key={id}><span aria-hidden="true" style={{display:'inline-block',background:custom&&id===1?'#ffaa34':terrainColors[id],width:12,height:12,marginRight:4}}/>{terrainLabels[id]}</span>)}</div></>}
+   </fieldset>
   </details>
-  {options.remote&&!custom&&hasRoadTerrain(state,unit)&&<RoadTerrainKey state={state}/>}
+  {!checking&&options.remote&&!custom&&hasRoadTerrain(state,unit)&&<RoadTerrainKey state={state}/>}
   {error && <p role="alert">{error}</p>}
-  {open && hasTerrain && matched===0 && <p className="small muted">No mapped areas meet these settings in this unit.</p>}
+  {open && !checking && hasTerrain && matched===0 && <p className="small muted">No mapped areas meet these settings in this unit.</p>}
   <details className="small" style={{marginTop:12}}>
    <summary style={{padding:'8px 0',cursor:'pointer',fontWeight:600}}>Map layer details and sources</summary>
    <p className="small muted">Choose map layers and terrain conditions for {areaName}. Dates and sources appear beside each layer. NOAA snowpack is a separate current-service layer.</p>

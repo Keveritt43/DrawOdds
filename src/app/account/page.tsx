@@ -1,3 +1,4 @@
+import { ScoutingPlanner } from '@/components/ScoutingPlanner';
 import Link from 'next/link';
 import { auth } from '@/auth';
 import { db } from '@/lib/db';
@@ -49,9 +50,13 @@ export default async function Account() {
     <h1>Your account</h1>
     <p className="muted">{session?.user ? (session.user.email ?? 'Signed in with an account number.') : 'Testing without sign-in: preferences and favorite hunts/units are saved in this browser; named filters are saved on this device.'}</p>
     <nav className="account-links" aria-label="Account sections">
+      <Link href="#scouting">Scouting and applications</Link>
       <Link href="#hunting-preferences">Hunting Preferences</Link>
       {enabledStates().map(state=><Link key={state.code} href={'#saved-'+state.code.toLowerCase()}>{state.name} Saved Items</Link>)}
     </nav>
+    <ScoutingPlanner key={session?.user?.id??'visitor'} owner={session?.user?.id??null} states={enabledStates().map(s=>s.code)}
+      hunts={hunts.flatMap(h=>h.summaries[0]?[{state:h.state,name:h.name,href:huntHref(h.summaries[0])}]:[])}
+      units={units.map(u=>({state:u.state,name:u.name,href:'/units/'+encodeURIComponent(unitKey(u.state,u.name))}))}/>
     <HuntingPreferences idaho={residency} colorado={colorado} wyoming={wyoming} montana={enabledStates().some(s=>s.code==='MT')?montana:undefined} utah={enabledStates().some(s=>s.code==='UT')?utah:undefined} washington={enabledStates().some(s=>s.code==='WA')?washington:undefined} newMexico={enabledStates().some(s=>s.code==='NM')?newMexico:undefined} oregon={enabledStates().some(s=>s.code==='OR')?oregon:undefined} nevada={enabledStates().some(s=>s.code==='NV')?nevada:undefined} arizona={enabledStates().some(s=>s.code==='AZ')?arizona:undefined} openState={(await getState()).code}/>
     <section id="saved-items">
       <h2>Saved Filters, Map Views, Units &amp; Hunts</h2>
@@ -120,7 +125,7 @@ export default async function Account() {
         </details>;
       })}
     </section>
-    {session?.user?<><MyApplications apps={apps}/><p className="small"><Link href="/planner">Plan this year&apos;s applications →</Link> · <a href="/api/calendar">Deadlines to your calendar</a></p><form action={doSignOut}><button className="btn" type="submit">Sign out</button></form></>:
+    {session?.user?<><MyApplications apps={apps}/><p className="small"><Link href="/planner">Plan this year&apos;s applications →</Link> · <a href="/api/calendar">Idaho application windows</a></p><form action={doSignOut}><button className="btn" type="submit">Sign out</button></form></>:
       <p className="small muted">Application history requires sign-in.{process.env.AUTH_RESEND_KEY&&<> <Link href="/login">Sign in</Link></>}</p>}
   </main>;
 }
