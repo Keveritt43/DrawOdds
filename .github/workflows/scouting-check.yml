@@ -12,7 +12,7 @@ jobs:
       matrix:
         width: ['', '1200']
     steps:
-      - run: npm install --no-audit --no-fund playwright@1.56.1 && npx playwright install --with-deps chromium
+      - run: npm install --no-audit --no-fund playwright@1.56.1
       - name: Exercise deployed map in isolated browser
         env:
           WIDTH: ${{ matrix.width }}
@@ -22,7 +22,7 @@ jobs:
           const fs=require('node:fs'),path=require('node:path');
           const {chromium}=require('playwright');
           (async()=>{
-           const browser=await chromium.launch({headless:true,args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+           const browser=await chromium.launch({channel:'chrome',headless:true,args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
            try {
            const mobile=!process.env.WIDTH;
            const page=await browser.newPage({viewport:{width:mobile?390:1200,height:850},isMobile:mobile,hasTouch:mobile,deviceScaleFactor:1,geolocation:{latitude:43.58,longitude:-114.24,accuracy:6},permissions:['geolocation']});
@@ -70,3 +70,4 @@ jobs:
           })().catch(e=>{console.error(e);process.exitCode=1});
           
           JS
+
