@@ -36,7 +36,7 @@ jobs:
            const tap=name=>click(ui.getByRole('button',{name,exact:true}).first());
            const save=async name=>{
             await ui.getByLabel('Name',{exact:true}).fill(name);
-            await ui.getByLabel('Notes',{exact:true}).fill('Private note '+name);
+            await ui.locator('textarea').fill('Private note '+name);
             if(!name.startsWith('Lookout'))await ui.getByLabel(/Elevation in/).fill(name==='Spring'?'4200':'4800');
             await tap('Save');
             await ui.locator('article').filter({hasText:name}).first().waitFor();
