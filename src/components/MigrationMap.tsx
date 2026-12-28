@@ -6,6 +6,7 @@ import 'maplibre-gl/dist/maplibre-gl.css';
 import { baseStyle, onStyleReady } from '@/lib/basemap';
 import { IDAHO_BOUNDS } from '@/lib/mapMetrics';
 import { inPageGestures } from '@/lib/mapGestures';
+import { addScouting } from './ScoutPanel';
 import { addMapLocation } from '@/lib/mapLocation';
 import { loadUnits } from '@/lib/unitData';
 import { MigrationControls, MigrationKey, type StudyLite } from './MigrationLayers';
@@ -21,6 +22,7 @@ export function MigrationMap({ studies, height = '560px' }: { studies: StudyLite
     const m = new maplibregl.Map({ container: el.current, style: baseStyle('satellite'), bounds: IDAHO_BOUNDS, maxZoom: 15, attributionControl: { compact: true } });
     m.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'bottom-right');
     addMapLocation(m, 'bottom-right');
+    addScouting(m,'bottom-right',['ID']);
     inPageGestures(m);
     // full screen takes the map's wrapper, so the key and panels come along
     m.addControl(new maplibregl.FullscreenControl({ container: el.current!.parentElement ?? undefined }), 'bottom-right');

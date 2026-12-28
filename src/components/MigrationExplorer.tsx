@@ -7,6 +7,7 @@ import 'maplibre-gl/dist/maplibre-gl.css';
 import { baseStyle, onStyleReady } from '@/lib/basemap';
 import { IDAHO_BOUNDS } from '@/lib/mapMetrics';
 import { inPageGestures } from '@/lib/mapGestures';
+import { addScouting } from './ScoutPanel';
 import { addMapLocation } from '@/lib/mapLocation';
 import { loadUnits } from '@/lib/unitData';
 import { md, MIG_SPECIES, STANDARD_CLASSES, SPECIES_NAME, keyNote, type MigClass } from '@/lib/migrationShared';
@@ -84,6 +85,7 @@ export function MigrationExplorer({ studies, initial, initialUnits = [], initial
     const m = new maplibregl.Map({ container: el.current, style: baseStyle('satellite'), bounds: IDAHO_BOUNDS, fitBoundsOptions: { padding: 8 }, maxZoom: 15, attributionControl: { compact: true } });
     m.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'bottom-right');
     addMapLocation(m, 'bottom-right');
+    addScouting(m,'bottom-right',['ID']);
     inPageGestures(m);
     m.addControl(new maplibregl.FullscreenControl({ container: el.current!.parentElement ?? undefined }), 'bottom-right');
     onStyleReady(m, async () => {
