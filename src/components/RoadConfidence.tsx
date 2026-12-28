@@ -1,6 +1,7 @@
 'use client';
 
 import {kittitasQuery,mvumRoadQuery,highwayQuery} from '@/lib/roadReview';
+import RoadFacilities from './RoadFacilities';
 import {removeSeasonalLayer} from './useSeasonalLayer';
 import {addAdminRoads,showAdminRoads,removeAdminRoads} from './forestAdminRoads';
 import {itdQuery,owyheeInventory,owyheeNotice} from '@/lib/roadAccessNotes';
@@ -196,6 +197,8 @@ export function RoadConfidence({map,ready,source,state,onPublicChange,onPublicLa
       onChange={e=>{const checked=e.currentTarget.checked;setEnabled(old=>old.map((value,j)=>i===j?checked:value));}}/> <span aria-hidden="true" style={{color}}>━━</span> {label}
    </label>)}
   </div>
+  {['ID','MT','WA'].includes(state)&&<RoadFacilities map={map} ready={ready} state={state}
+    forest={showInventory&&sources[0]} blm={showInventory&&sources[1]}/>}
   {hasAdmin&&<label><input type="checkbox" checked={admin&&sources[0]} disabled={!sources[0]}
     onChange={e=>setAdmin(e.target.checked)}/> <span style={{color:'#e12941'}} aria-hidden="true">✕</span> Forest Service roads · administrative vehicles only</label>}
   <details className="small" style={{marginTop:8}}>

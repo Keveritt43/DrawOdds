@@ -226,3 +226,9 @@ The Washington map has its own click and closure layers. Check Gold Creek on /un
 ### Seasonal travel date
 
 All road panels start on Today. Select a calendar day to preview recurring MVUM vehicle windows, Washington Naneum seasonal marks, the dated Gold Creek order and available Montana agreement end dates. Today uses the same state time zones as the road panels. A chosen date is a local calendar day, independent of the device time zone. At a date change, dismiss old popups and recompute closure marks against loaded map features without a data refresh. Published dates cannot predict the condition of gates, weather or temporary closures. Road ownership and orange remoteness use the permanent network and do not vary by day.
+
+## Facility points and endpoint review
+
+Run `python scripts/road_facilities.py ID MT WA` manually. The buffered map extents overlap, so counts are per file and include nearby sites. The [Forest Service](https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_InfraRecreationSites_01/MapServer/0) supplies existing trailheads. [BLM](https://gis.blm.gov/natl/rest/services/recreation/BLM_Natl_Recs_pts/MapServer) supplies web-display parking areas (8) and trailheads (14). Keep agency warnings. Mapped sites neither establish public vehicle rights nor change remote shading. Site visibility starts at zoom 10 and follows the corresponding agency filter.
+
+Run `python scripts/audit_road_connectivity.py ID MT WA` to review out/connectivity-STATE.csv. This screens verified vehicle lines for isolated ends facing each other across 20 to 300 meters. Investigate matching labels first. Separate road segments, barriers, missing data and mapping errors can look alike. Never publish the straight lines used for screening. Run `python scripts/test_road_connectivity.py` to check the screen and facility records.
