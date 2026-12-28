@@ -76,15 +76,14 @@ export const waClosedRoad: ExpressionSpecification = ['all',
 export const roadConfidenceIds = (state: State) => roadClasses.map((_, i) => `road-confidence-${state}-${i}`);
 
 export const filterSet = (state: State): FilterSpecification[] => {
- const reviewed = ['ID','MT','WA','CO','WY','UT'].includes(state);
- const blmFull = reviewed ? ['all',motorized,['in',['get','PLAN_ALLOW_MODE_TRNSPRT'],
-  ['literal',['ALL_MOTO_VEH','STRT_LGL_VEH','TECH_VEH_SHARED']]]] : motorized;
+ const blmFull = ['all',motorized,['in',['get','PLAN_ALLOW_MODE_TRNSPRT'],
+  ['literal',['ALL_MOTO_VEH','STRT_LGL_VEH','TECH_VEH_SHARED']]]];
  const publicFilter = ['any',['all',kind('id_timber_road'),eq('ACCESSSTAT','Open'),['==',['get','accessClass'],0]],['all',supplement,['==',['get','accessClass'],0]],kind(...stateRoads,'wsdot','wa_county_public'),fsFull,blmFull,
   ...(state === 'ID' ? [idLocal,['all',kind('id_silver_valley'),['==',['get','accessClass'],0]]] : [])];
  const roadRecord = kind(...stateRoads,...localRoads,...otherRoads,'fs_basic','fs_road','id_blm_full','id_silver_valley','blm_public_road','blm_limited_road','blm_road');
  return [
   publicFilter,
-  ['all',roadRecord,...(reviewed?[['!',blmSmall]]:[]),['!',publicFilter],['!',privateRoad],['!',countyRoad],...(state === 'WA' ? [['!',waClosedRoad]] : [])],
+  ['all',roadRecord,['!',blmSmall],['!',publicFilter],['!',privateRoad],['!',countyRoad],...(state === 'WA' ? [['!',waClosedRoad]] : [])],
   ['all',roadRecord,privateRoad,['!',publicFilter]],
   countyRoad,
  ] as FilterSpecification[];

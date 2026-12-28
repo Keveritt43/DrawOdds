@@ -50,12 +50,12 @@ def save_shade(mask, file):
     Image.fromarray(pixels).save(file, optimize=True)
 
 def tile_roads(state):
-    """Deduplicate buffered tile copies. Preserve legacy county handling until each state is rebuilt."""
+    """Deduplicate verified full-size routes across buffered tile copies."""
     roads = {}
     for tile in sorted(Path(f"public/access-road-tiles/{state}").glob("*.json.gz")):
         for road in json.loads(gzip.decompress(tile.read_bytes())):
             props = road["properties"]
-            if props["accessClass"] == 0 or (state in ("or","nv","az","nm") and props["accessClass"] == 3):
+            if props["accessClass"] == 0:
                 roads[props["kind"], props["source_id"]] = shape(road["geometry"])
     return list(roads.values())
 
