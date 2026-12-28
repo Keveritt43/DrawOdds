@@ -1,0 +1,72 @@
+name: Scouting production smoke
+on:
+  push:
+    branches: [codex/scouting-browser-check]
+permissions: {}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        width: ['', '1200']
+    steps:
+      - run: npm install --no-audit --no-fund playwright@1.56.1 && npx playwright install --with-deps chromium
+      - name: Exercise deployed map in isolated browser
+        env:
+          WIDTH: ${{ matrix.width }}
+        run: |
+          node <<'JS'
+          const assert=require('node:assert/strict');
+          const fs=require('node:fs'),path=require('node:path');
+          const {chromium}=require('playwright');
+          (async()=>{
+           const browser=await chromium.launch({headless:true,args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+           try {
+           const mobile=!process.env.WIDTH;
+           const page=await browser.newPage({viewport:{width:mobile?390:1200,height:850},isMobile:mobile,hasTouch:mobile,deviceScaleFactor:1,geolocation:{latitude:43.58,longitude:-114.24,accuracy:6},permissions:['geolocation']});
+           const errors=[];page.on('pageerror',e=>errors.push(e.message));
+           const click=async el=>mobile?el.tap():el.click();
+           const button=name=>page.getByRole('button',{name,exact:true}).first();
+           await page.goto('https://web-production-39e54.up.railway.app/units/49',{waitUntil:'domcontentloaded',timeout:55000});
+           const open=async()=>{await click(button('Scouting tools'));await page.locator('.scout-panel').waitFor();};
+           await open();
+           const ui=page.locator('.scout-panel');
+           const tap=name=>click(ui.getByRole('button',{name,exact:true}).first());
+           const save=async name=>{
+            await ui.getByLabel('Name',{exact:true}).fill(name);
+            await ui.getByLabel('Notes',{exact:true}).fill('Private note '+name);
+            if(!name.startsWith('Lookout'))await ui.getByLabel(/Elevation in/).fill(name==='Spring'?'4200':'4800');
+            await tap('Save');
+            await ui.locator('article').filter({hasText:name}).first().waitFor();
+           };
+           for(const [action,name] of [['Pin center','Spring'],['Pin GPS','Ridge'],['Save area','Lookout']]){
+            await tap(action);await save(name);console.log('Saved',name);
+           }
+           await click(ui.locator('summary').filter({hasText:'Measure'}));
+           await ui.getByLabel('From',{exact:true}).selectOption({label:'Spring · ID'});
+           await ui.getByLabel('To',{exact:true}).selectOption({label:'Ridge · ID'});
+           assert.match(await ui.innerText(),/600 ft net/);
+           await click(ui.locator('summary').filter({hasText:'Offline unit'}));
+           await ui.getByRole('checkbox').check();
+           const dl=page.waitForEvent('download',{timeout:12000});
+           await tap('Download unit map');
+           const d=await dl;
+           const data=fs.readFileSync(await d.path());
+           assert.equal(data.readUInt32BE(16),1600);
+           assert.ok(data.readUInt32BE(20)>=1816);
+           assert.equal(await ui.evaluate(el=>el.scrollWidth<=el.clientWidth+1),true);
+           await tap('Close scouting tools');
+           await page.reload({waitUntil:'domcontentloaded'});
+           await open();
+           await ui.locator('article').filter({hasText:'Private note Ridge'}).waitFor();
+           await tap('Show');await tap('Edit');await save('Lookout revised');
+           for(let i=0;i<3;i++){await tap('Delete');await tap('Confirm delete');}
+           assert.equal(await ui.locator('article').count(),0);
+           assert.deepEqual(errors,[]);
+           console.log('PASS',mobile?'mobile':'desktop');
+           }finally{await browser.close();}
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          
+          JS
