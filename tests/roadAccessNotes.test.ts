@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {accessOverlaps,itdQuery,owyheeInventory,owyheeUnits,blockManagementNote,districtNote,timberNote,vehicleNote} from '../src/lib/roadAccessNotes';
+import {hpmsNote,accessOverlaps,itdQuery,owyheeInventory,owyheeUnits,blockManagementNote,districtNote,timberNote,vehicleNote} from '../src/lib/roadAccessNotes';
 
 test('Idaho district names and unknown inventory status stay separate',()=>{
  const p={kind:'itd_road',LRI_Jurisdiction_Primary:1460};
@@ -65,4 +65,11 @@ test('Access context keeps overlapping records separate from road status',()=>{
  assert.equal(rows[1].reference,'134-607');
  assert.equal(accessOverlaps(tract,[tract]).length,0);
  assert.equal(accessOverlaps(road,[{kind:'easement_line',source_id:7,RECORDING_NUMBER:'Unknown'}])[0].reference,'');
+});
+
+test('state-reported road notes distinguish agency and travel direction',()=>{
+ assert.match(hpmsNote({kind:'hpms_state',agency:1,facility:1}),/State highway agency · one-way/);
+ assert.match(hpmsNote({kind:'hpms_local',agency:2,facility:2}),/County highway agency · two-way/);
+ assert.equal(hpmsNote({kind:'hpms_local',agency:2,facility:4}),'');
+ assert.equal(hpmsNote({kind:'other',agency:1,facility:1}),'');
 });

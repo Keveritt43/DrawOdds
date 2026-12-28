@@ -18,8 +18,8 @@ export const roadClasses = [
  {color: '#7f9cff', label: 'County road · likely public'},
 ];
 
-const stateRoads = ['itd_highway','wsdot_state_1','wsdot_state_2','wsdot_state_3','wsdot_state_4','mdt_0','mdt_1','mdt_2','usgs_highway'];
-const countyEvidence = ['bonner','lincoln_old','lincoln','beaverhead','king','yakima','missoula','flathead','itd_hpms','mt_travel','kittitas_log','bannock_public','bannock_private','ada_private','ada_local','skamania','mt_local'];
+const stateRoads = ['hpms_state','itd_highway','wsdot_state_1','wsdot_state_2','wsdot_state_3','wsdot_state_4','mdt_0','mdt_1','mdt_2','usgs_highway'];
+const countyEvidence = ['hpms_local','bonner','lincoln_old','lincoln','beaverhead','king','yakima','missoula','flathead','itd_hpms','mt_travel','kittitas_log','bannock_public','bannock_private','ada_private','ada_local','skamania','mt_local'];
 const forestEvidence = ['wa_dnr_public'];
 const localRoads = [...countyEvidence,'itd_road','county_road','county_private','county','wsdot','wa_county_public','mt_private','usgs_county'];
 const otherRoads = [...forestEvidence,'usgs_road','usgs_private','usgs_interstate','usgs_us_highway','usgs_state_highway','dnr','mt_road','dnrc_road'];
@@ -76,7 +76,7 @@ export const waClosedRoad: ExpressionSpecification = ['all',
 export const roadConfidenceIds = (state: State) => roadClasses.map((_, i) => `road-confidence-${state}-${i}`);
 
 export const filterSet = (state: State): FilterSpecification[] => {
- const reviewed = ['ID','MT','WA'].includes(state);
+ const reviewed = ['ID','MT','WA','CO','WY','UT'].includes(state);
  const blmFull = reviewed ? ['all',motorized,['in',['get','PLAN_ALLOW_MODE_TRNSPRT'],
   ['literal',['ALL_MOTO_VEH','STRT_LGL_VEH','TECH_VEH_SHARED']]]] : motorized;
  const publicFilter = ['any',['all',kind('id_timber_road'),eq('ACCESSSTAT','Open'),['==',['get','accessClass'],0]],['all',supplement,['==',['get','accessClass'],0]],kind(...stateRoads,'wsdot','wa_county_public'),fsFull,blmFull,

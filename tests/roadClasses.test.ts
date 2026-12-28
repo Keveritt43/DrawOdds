@@ -138,3 +138,14 @@ test('Forest Service administrative restrictions require explicit evidence',()=>
  assert.ok(!matches({...p,route_status:null}));
  for(const state of ['ID','MT'] as const)assert.deepEqual(classify(state)(p),[]);
 });
+
+test('public highway and local inventory share blue and exclude unverified local rows',()=>{
+ for (const state of ['CO','WY','UT'] as const) {
+  const match=classify(state);
+  for (const kind of ['hpms_state','hpms_local']) assert.deepEqual(match({kind,accessClass:0}),[0]);
+  assert.deepEqual(match({kind:'hpms_local',accessClass:1}),[1]);
+  const road={kind:'blm_public_road',PLAN_OHV_ROUTE_DSGNTN:'OPEN',PLAN_ACCESS_RSTRCT:'NONE',PLAN_SEASON_RSTRCT_CODE:'NO'};
+  assert.deepEqual(match(road),[1]);
+  assert.deepEqual(match({...road,PLAN_ALLOW_MODE_TRNSPRT:'MTC_ONLY'}),[]);
+ }
+});
