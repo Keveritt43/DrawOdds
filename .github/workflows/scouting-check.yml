@@ -45,8 +45,8 @@ jobs:
             await tap(action);await save(name);console.log('Saved',name);
            }
            await click(ui.locator('summary').filter({hasText:'Measure'}));
-           await ui.getByLabel('From',{exact:true}).selectOption({label:'Spring · ID'});
-           await ui.getByLabel('To',{exact:true}).selectOption({label:'Ridge · ID'});
+           await ui.locator('select').first().selectOption({label:'Spring · ID'});
+           await ui.locator('select').last().selectOption({label:'Ridge · ID'});
            assert.match(await ui.innerText(),/600 ft net/);
            await click(ui.locator('summary').filter({hasText:'Offline unit'}));
            await ui.getByRole('checkbox').check();
@@ -70,4 +70,5 @@ jobs:
           })().catch(e=>{console.error(e);process.exitCode=1});
           
           JS
+
 
