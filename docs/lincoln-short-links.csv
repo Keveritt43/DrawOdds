@@ -1,0 +1,23 @@
+name,county_id,meters,decision
+AIRPORT RD,797,23.36,verified county geometry
+BLACK LAKE RD,1014,21.99,verified county geometry
+LUNDEEN RD,1145,10.4,verified county geometry
+PURDY DR,1148,19.38,verified county geometry
+W KOOTENAI RD,1529,11.79,verified county geometry
+AIRPORT RD,1533,18.92,verified county geometry
+GLEN LAKE DR,1553,24.85,verified county geometry
+VANDERWOOD RD,1838,20.77,verified county geometry
+PARMENTER DR,1921,11.91,verified county geometry
+CRYSTAL LAKE RD,2311,14.98,verified county geometry
+WISCONSIN AVE,2844,12.26,verified county geometry
+OTHORP LAKE RD,3493,24.83,verified county geometry
+MEADOW CREEK RD,3919,13.28,verified county geometry
+TRAILS END RD,3998,18.25,hold - nearby restriction or conflicting evidence
+MEADOW CREEK RD,4118,14.35,verified county geometry
+OTHORP LAKE RD,4658,13.06,verified county geometry
+TOBACCO RD,4660,22.05,verified county geometry
+PINKHAM CREEK RD,4878,24.99,verified county geometry
+DOUGLAS HILL RD,4904,22.28,hold - nearby restriction or conflicting evidence
+OTHORP LAKE RD,4918,11.08,hold - nearby restriction or conflicting evidence
+OTHORP LAKE RD,6009,21.62,verified county geometry
+OTHORP LAKE RD,6396,18.56,verified county geometry
