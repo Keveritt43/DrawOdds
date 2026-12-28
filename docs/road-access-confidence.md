@@ -2,7 +2,7 @@
 
 All ten states use the same independently selectable road classes. All four are visible by default. Cyan shows verified public vehicle routes, periwinkle shows numbered county roads that are likely public, pink shows roads listed as private, and gray shows mapped roads with unknown vehicle access. The verified layer draws above the other road classes. Separate source filters let users hide agency inventories. Red Xs mark confirmed vehicle restrictions such as Forest Service seasonal schedules or documented state-agency closures. These symbols do not express land ownership or foot access.
 
-The Idaho, Montana and Washington snapshot covers state transportation routes, applicable local public-road exports, full-size Forest Service designations and explicitly open BLM records. Colorado, Wyoming and Utah add state-reported highway and local road geometry. Oregon, Nevada, Arizona and New Mexico still use the previous federal inventory. USGS transportation archives supply unknown-access road and trail geometry. Explicit private-road classification depends on agency coverage. Access Yes! and FWP Block Management features have their own switches and property rules. BLM easements remain separate.
+The Idaho, Montana and Washington snapshot covers state transportation routes, applicable local public-road exports, full-size Forest Service designations and explicitly open BLM records. Colorado, Wyoming, Utah, Oregon, Nevada, Arizona and New Mexico add state-reported highway and local road geometry. USGS transportation archives supply unknown-access road and trail geometry. Explicit private-road classification depends on agency coverage. Access Yes! and FWP Block Management features have their own switches and property rules. BLM easements remain separate.
 
 Washington shows the six May 2026 DNR map sheets. The highlighted route layer includes agency-designated public-access exceptions. Green Dot rules apply inside the management boundary, and posted and seasonal restrictions still apply. The PDF boundary strokes do not form complete management polygons, so absence from a Green Dot route overlay does not by itself place a red X on an inventory line. Confirm the affected area and exceptions using the official agency map.
 
@@ -269,7 +269,7 @@ With easements enabled, road popups list additional visible access records at th
 
 After changing road records or Green Dot sheets, run `npx tsx scripts/select-road-terrain-features.ts` and `python scripts/pack_remote_roads.py id mt wa co wy ut or nv az nm` for the affected states. The latter reads local inputs only. Review the per-state block indexes and rerun the distance tests. Refresh the worker cache version when inputs change. The existing one-mile terrain builder and audit still run separately. Missing downloads must suppress the custom calculation. Keep overlapping road schedules separate so an unrelated closure cannot remove a mapped route.
 
-## State-reported public roads in Colorado, Wyoming and Utah
+## State-reported public roads from the federal highway inventory
 
 Use the [FHWA 2024 HPMS geometry and attributes](https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0) and [field definitions](https://www.fhwa.dot.gov/Policyinformation/hpms/fieldmanual/page16.cfm). Count each accepted object once before tile duplication. Counts are inventory sections, not mileage or unique roads.
 
@@ -278,6 +278,10 @@ State | Screened | State agency | County, town or city | Conflict held | Missing
 CO | 128638 | 94193 | 33109 | 1336 | 0
 WY | 68677 | 41943 | 18385 | 1147 | 7202
 UT | 104511 | 68969 | 32209 | 1002 | 2331
+AZ | 139350 | 82607 | 51903 | 1157 | 3683
+NV | 47686 | 35519 | 11382 | 292 | 493
+NM | 64773 | 48870 | 13689 | 712 | 1502
+OR | 109436 | 90230 | 18092 | 1101 | 13
 
 Use one-way and two-way roadway sections with positive through lanes, public highway agency ownership codes 1–4, functional class 1–7 and no restriction flag. Reject whole sections when at least 20 meters or half their length falls within 10 meters of a conflicting private or restricted route. This conservative screen can omit genuine crossings. Never promote connecting roads by proximity. A link to the actual inventory section appears on tap. One-way designation does not give a travel direction. Check signs and current closures.
 

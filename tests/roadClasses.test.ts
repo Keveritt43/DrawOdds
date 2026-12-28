@@ -140,7 +140,7 @@ test('Forest Service administrative restrictions require explicit evidence',()=>
 });
 
 test('public highway and local inventory share blue and exclude unverified local rows',()=>{
- for (const state of ['CO','WY','UT'] as const) {
+ for (const state of ['CO','WY','UT','OR','AZ','NM','NV'] as const) {
   const match=classify(state);
   for (const kind of ['hpms_state','hpms_local']) assert.deepEqual(match({kind,accessClass:0}),[0]);
   assert.deepEqual(match({kind:'hpms_local',accessClass:1}),[1]);

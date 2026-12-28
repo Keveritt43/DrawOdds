@@ -84,7 +84,7 @@ export function RegionalRoads({map,open,state}:{map:MlMap|null;open:boolean;stat
    map.addLayer({id:propertyPoints,source,type:'circle',minzoom:9,filter:['==',['get','kind'],'bma_point'],
     paint:{'circle-radius':5,'circle-color':['match',['get','CLASS'],['Sign-in Box','Parking Sign-in Box'],'#ffcc52','Parking Area','#5fd1ff','#dfadff'],
      'circle-stroke-color':'#222','circle-stroke-width':1.5},layout:{visibility:'none'}},anchor);
-   map.addLayer({id:trail,source,type:'line',minzoom:9,filter:['any',['all',['==',['get','kind'],'id_timber_road'],['==',['get','ACCESSSTAT'],'ATV Only']],...(['ID','MT','CO','WY','UT'].includes(state)?[blmSmall]:[]),['all',['==',['get','kind'],'fs_trail'],
+   map.addLayer({id:trail,source,type:'line',minzoom:9,filter:['any',['all',['==',['get','kind'],'id_timber_road'],['==',['get','ACCESSSTAT'],'ATV Only']],blmSmall,['all',['==',['get','kind'],'fs_trail'],
     ['!=',['get','accessClass'],0],['any',['==',['get','atv'],'open'],['==',['get','motorcycle'],'open']]]],
     paint:{'line-width':2.5,'line-color':'#d998f4','line-dasharray':[2,1]},layout:{visibility:'none'}},anchor);
    map.addLayer({id:mappedTrail,source,type:'line',minzoom:9,filter:['==',['get','kind'],'usgs_trail'],
@@ -234,8 +234,8 @@ export function RegionalRoads({map,open,state}:{map:MlMap|null;open:boolean;stat
     <label><input type="checkbox" checked={closures} onChange={event=>setClosures(event.target.checked)}/> Red X · seasonal and other vehicle closures</label>
    </div>
    <details className="small"><summary>Agency sources and coverage</summary>
-    {['CO','WY','UT'].includes(state)&&<p>State highways and local roads include state-reported public roads from the <a href="https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0" target="_blank" rel="noreferrer">2024 Federal Highway Administration inventory</a>. Coverage is incomplete. Check signs and current closures.</p>}
-    {['ID','MT','CO','WY','UT'].includes(state)&&<p>Gray BLM roads may be open to off-highway vehicles without a confirmed full-size vehicle designation. They do not reduce the orange remote area unless another verified route overlaps.</p>}
+    {['CO','WY','UT','OR','AZ','NM','NV'].includes(state)&&<p>State highways and local roads include state-reported public roads from the <a href="https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0" target="_blank" rel="noreferrer">2024 Federal Highway Administration inventory</a>. Coverage is incomplete. Check signs and current closures.</p>}
+    {state!=='WA'&&<p>Gray BLM roads may be open to off-highway vehicles without a confirmed full-size vehicle designation. They do not reduce the orange remote area unless another verified route overlaps.</p>}
     {state==='ID'&&<p>Blue includes private timber roads IDFG marks open by agreement. Check <a href="https://idfg.idaho.gov/access/large-tracts/maps">Large Tracts travel rules</a>. Forest Legacy areas alone do not grant entry.</p>}
     {state==='WA'&&<p>For road dedications and surveys, check the <a href="https://kingcounty.gov/en/dept/local-services/transit-transportation-roads/roads-and-bridges/maps-and-records">King County Map and Record Center</a>. Check for later changes before using a historic right of way.</p>}
     {state==='MT'&&<p>Trust areas show parcels with recorded access by road easement. Check <a href="https://gis.dnrc.mt.gov/images/TLMD/FAQ.pdf">DNRC travel rules</a> before driving. Confirm older petition references with <a href="https://lincolncountymt.us/road-crew-home/road-crew-home-2/">Lincoln County Roads</a>.</p>}

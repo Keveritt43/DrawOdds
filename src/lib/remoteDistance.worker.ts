@@ -1,7 +1,7 @@
 import {bounds,readRoadBlock,remoteBands,type RemoteGrid} from './remoteDistance';
 
 async function load(url:string){
- const response=await fetch(url+'?v=2');
+ const response=await fetch(url+'?v=3');
  if(!response.ok||!response.body)throw Error('Could not load road data');
  return response;
 }
