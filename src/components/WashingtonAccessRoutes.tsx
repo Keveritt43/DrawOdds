@@ -33,6 +33,8 @@ function naneumClosureActive(date:Date){
  return month===3||(month===4&&day<=15);
 }
 const source='wa-access-roads';
+const barriers='wa-road-barriers';
+const barrierRecords='https://gis.dnr.wa.gov/site3/rest/services/Transportation/Public_Forest_Roads/FeatureServer/1';
 const signLayer='king-private-signs';
 const goldApproach={kind:'fs_road',id:'4832142',name:'GOLD CREEK POND RD',source_id:'21096859'};
 const defaultSheet:Record<string,MapName>={'328':'naneum','329':'quilomene','334':'quilomene','340':'murray','342':'oakcreek','368':'ahtanum'};
@@ -43,7 +45,7 @@ export function WashingtonAccessRoutes({map,unit,open}:{map:MapLibreMap|null;uni
  const manastash=unit==='340';
  const [showPoints,setShowPoints]=useState(true);
  const activePopup=useRef<maplibregl.Popup|null>(null);
- const [roads,setRoads]=useState(false),[greenRoads,setGreenRoads]=useState(false),[trails,setTrails]=useState(false),[gates,setGates]=useState(false),[easements,setEasements]=useState(false),[historic,setHistoric]=useState(false),[ready,setReady]=useState(false),[error,setError]=useState('');
+ const [roads,setRoads]=useState(false),[greenRoads,setGreenRoads]=useState(false),[trails,setTrails]=useState(false),[gates,setGates]=useState(true),[easements,setEasements]=useState(false),[historic,setHistoric]=useState(false),[ready,setReady]=useState(false),[error,setError]=useState('');
  const [inventory,setInventory]=useState(true),[jeep,setJeep]=useState(true),[closures,setClosures]=useState(true);
  const [showSigns,setShowSigns]=useState(true);
  const {clock,control,current}=useRoadDate(map,open,'WA');
@@ -79,7 +81,7 @@ export function WashingtonAccessRoutes({map,unit,open}:{map:MapLibreMap|null;uni
    const closed=manastash?hits.find(hit=>hit.layer.id===closureLayer||hit.layer.id===layers[4]):undefined;
    const official=manastash&&map.getLayer(murrayRoads)&&map.getLayoutProperty(murrayRoads,'visibility')!=='none'
     ?roadHits(map,e.point,[murrayRoads])[0]:undefined;
-   const hit=closed??official??hits[0];
+   const hit=hits.find(item=>item.layer.id===layers[4])??closed??official??hits[0];
    const p=hit?.properties;if(!p)return;
    const kind=txt(p.kind),fields:Record<string,string>={oper_maint_level:'Vehicle suitability',FULLNAME:'Road',RoadName:'Road',StateRouteNumber:'State route',RouteID:'Route',RoadNumber:'County road number',ROAD_NM:'Road',name:'Name',id:'Route',ROAD_NO:'Route',ROAD_STATUS_LBL:'DNR condition',ROAD_PUBLIC_ACCESS_LBL:'DNR access',RDBARR_LBL:'Barrier type',RDBARR_STATUS_LBL:'Barrier status',GATE_OWN_NM:'Barrier owner',ROADCLASS:'County road class',OWNEDBY:'County owner',MAINTBY:'Maintained by',ROADSURFACE:'Surface',Jurisdiction:'Jurisdiction',mvum_symbol_name:'Forest Service designation',passengervehicle_datesopen:'Passenger vehicle open dates',highclearancevehicle_datesopen:'High-clearance open dates',motorcycle_datesopen:'Motorcycle open dates',atv_datesopen:'ATV open dates',RESTRICTIONS:'Easement restrictions',RECORDING_LOCATION:'Recorded at',RECORDING_NUMBER:'Record number',SEASONAL:'Seasonal flag'};
    const content=document.createElement('div');content.style.whiteSpace='pre-line';content.style.color='#222';
@@ -87,7 +89,7 @@ export function WashingtonAccessRoutes({map,unit,open}:{map:MapLibreMap|null;uni
    const dates=winter?'':mvumWindowNote(p,...localMonthDay(current.current,'America/Los_Angeles'));
    const lines=Object.entries(fields).filter(([key])=>!dates||!key.endsWith('_datesopen')||String(p[key.replace('_datesopen','')]).toLowerCase()!=='open').map(([key,name])=>txt(p[key])?`${name}: ${txt(p[key])}`:'').filter(Boolean);
    const title=p.ownershipConflict?'Ownership record overlaps a public vehicle route. Check access and signs.':kind==='kittitas_log'?'Kittitas County road log':kind.startsWith('murray_')?'L.T. Murray Green Dot map · May 2026':label[kind]??(kind.startsWith('wsdot_state_')?'WSDOT State Highway System':kind==='wa_county_public'?'Washington County Road Administration Board public road':kind.startsWith('usgs_')?'USGS mapped road':'Agency map record');
-   const status=mvumClosureLabel(p,...localMonthDay(current.current,'America/Los_Angeles'))||
+   const status=kind==='dnr_gate'?'DNR barrier record · check conditions on site. Status does not update with the travel date.':mvumClosureLabel(p,...localMonthDay(current.current,'America/Los_Angeles'))||
     (manastash?wa340RoadStatus(p,hit.layer.id,current.current):undefined);
    if(status){const heading=document.createElement('strong');heading.textContent=status;content.append(heading,document.createElement('br'));}
    if(winter){
@@ -97,7 +99,7 @@ export function WashingtonAccessRoutes({map,unit,open}:{map:MapLibreMap|null;uni
     link.textContent='Closure map and exemptions · 06-17-03-2026-49';
     content.append(document.createElement('br'),link);
    }else content.append([title,ownershipWarning('WA',p),p.RdPubPvt,...lines,dates,'Check current agency maps, orders and posted signs.'].filter(Boolean).join('\n'));
-   appendRoadSource(content,kind.startsWith('murray_')?maps.murray.url:pilot?.sources[kind]??regionalSources.current[kind],p.source_id,p,e.lngLat);
+   appendRoadSource(content,kind==='dnr_gate'?barrierRecords:kind.startsWith('murray_')?maps.murray.url:pilot?.sources[kind]??regionalSources.current[kind],p.source_id,p,e.lngLat);
    const street=document.createElement('a');street.href=`https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${e.lngLat.lat},${e.lngLat.lng}`;street.target='_blank';street.rel='noopener noreferrer';street.textContent='View Google Street View';content.append(document.createElement('br'),street,document.createTextNode(' (coverage varies; imagery does not establish access).'));
    activePopup.current?.remove();
    activePopup.current=new maplibregl.Popup({className:'road-popup',maxWidth:'280px'}).setLngLat(e.lngLat).setDOMContent(content).addTo(map);
@@ -120,7 +122,11 @@ export function WashingtonAccessRoutes({map,unit,open}:{map:MapLibreMap|null;uni
    map.addLayer({id:seasonalLayer,type:'raster',source:seasonalLayer,layout:{visibility:'none'}},'units-line');
    const add=(layer:maplibregl.AddLayerObject)=>map.addLayer(layer,'units-line');
    for(const [id,kind,color,width] of [[layers[0],'county','#03c6ed',2],[layers[1],'county_private','#b7b7b7',3],[layers[2],'wsdot','#03c6ed',2],[layers[3],'dnr','#b7b7b7',2],[layers[5],'fs_road','#03c6ed',3],[layers[6],'fs_trail','#e16cfa',3],[layers[7],'usgs_road','#03c6ed',2],[layers[8],'easement','#39e180',4],[layers[10],'usgs_trail','#b7b7b7',3]] as [string,string,string,number][])add({id,type:'line',source,filter:kind==='easement'?['in',['get','kind'],['literal',['easement','easement_line','fs_access']]]:kind==='usgs_road'?['in',['get','kind'],['literal',['usgs_road','usgs_interstate','usgs_us_highway','usgs_state_highway']]]:['==',['get','kind'],kind],paint:{'line-color':color,'line-width':width,...(kind==='fs_trail'||kind==='usgs_trail'||kind==='easement'?{'line-dasharray':[2,1]}:{})},layout:{visibility:'none'}});
-   add({id:layers[4],type:'circle',source,filter:['==',['get','kind'],'dnr_gate'],paint:{'circle-radius':5,'circle-color':'#ffdf68','circle-stroke-color':'#222','circle-stroke-width':1.5},layout:{visibility:'none'}});
+   map.addSource(barriers,{type:'geojson',data:'/road-facilities/wa-barriers.geojson'});
+   add({id:layers[4],type:'circle',source:barriers,minzoom:10,paint:{
+    'circle-radius':7,'circle-stroke-width':2,'circle-stroke-color':'#fff',
+    'circle-color':['match',['get','RDBARR_STATUS_LBL'],'Closed','#ab1927','Seasonal','#a96000','Open','#17618a','#555c64']
+   },layout:{visibility:'none'}});
    add({id:layers[9],type:'line',source,filter:['all',['==',['get','kind'],'green_2022'],['in',['get','GREENDOT_STATUS'],['literal',[10,20,22]]]],paint:{'line-color':'#52e15e','line-width':3,'line-dasharray':[2,1]},layout:{visibility:'none'}});
    const canvas=document.createElement('canvas');canvas.width=20;canvas.height=20;
    const ctx=canvas.getContext('2d');if(!ctx)throw Error('Canvas unavailable');
@@ -137,7 +143,7 @@ export function WashingtonAccessRoutes({map,unit,open}:{map:MapLibreMap|null;uni
    map.moveLayer(layers[1],'units-line');
    map.on('click',click);setReady(true);
   }catch{setError('Washington access layers could not be loaded.');}});
-  return()=>{cancelled=true;setReady(false);map.off('click',click);map.off('error',onError);activePopup.current?.remove();if(map.getLayer(signLayer))map.removeLayer(signLayer);if(map.getSource(signLayer))map.removeSource(signLayer);if(map.getLayer(murrayRoads))map.removeLayer(murrayRoads);if(map.getSource(murrayRoads))map.removeSource(murrayRoads);for(const id of [...layers].reverse())if(map.getLayer(id))map.removeLayer(id);for(const key of Object.keys(maps))for(const id of [`wa-official-${key}`,`wa-green-blue-${key}`]){if(map.getLayer(id))map.removeLayer(id);if(map.getSource(id))map.removeSource(id);}for(const sheet of jeepMaps){const id=jeepLayer(sheet);if(map.getLayer(id))map.removeLayer(id);if(map.getSource(id))map.removeSource(id);}if(map.getLayer(seasonalLayer))map.removeLayer(seasonalLayer);if(map.getSource(seasonalLayer))map.removeSource(seasonalLayer);removeRoadConfidence(map,'WA');if(map.getSource(source))map.removeSource(source);if(map.hasImage(closureIcon))map.removeImage(closureIcon);};
+  return()=>{cancelled=true;setReady(false);map.off('click',click);map.off('error',onError);activePopup.current?.remove();if(map.getLayer(signLayer))map.removeLayer(signLayer);if(map.getSource(signLayer))map.removeSource(signLayer);if(map.getLayer(murrayRoads))map.removeLayer(murrayRoads);if(map.getSource(murrayRoads))map.removeSource(murrayRoads);for(const id of [...layers].reverse())if(map.getLayer(id))map.removeLayer(id);if(map.getSource(barriers))map.removeSource(barriers);for(const key of Object.keys(maps))for(const id of [`wa-official-${key}`,`wa-green-blue-${key}`]){if(map.getLayer(id))map.removeLayer(id);if(map.getSource(id))map.removeSource(id);}for(const sheet of jeepMaps){const id=jeepLayer(sheet);if(map.getLayer(id))map.removeLayer(id);if(map.getSource(id))map.removeSource(id);}if(map.getLayer(seasonalLayer))map.removeLayer(seasonalLayer);if(map.getSource(seasonalLayer))map.removeSource(seasonalLayer);removeRoadConfidence(map,'WA');if(map.getSource(source))map.removeSource(source);if(map.hasImage(closureIcon))map.removeImage(closureIcon);};
  },[map,open,pilot,manastash]);
  useEffect(()=>{
   if(!map||!ready||!manastash||!map.getLayer(murrayRoads))return;
@@ -201,7 +207,10 @@ export function WashingtonAccessRoutes({map,unit,open}:{map:MapLibreMap|null;uni
     {manastash&&<label><input type="checkbox" checked={showPoints} onChange={e=>setShowPoints(e.currentTarget.checked)}/> Documented parking and access points</label>}
     <label><input type="checkbox" checked={trails} onChange={e=>setTrails(e.target.checked)}/> Mapped trails · check hiking, bike and motorized rules</label>
     <label><input type="checkbox" checked={closures} onChange={e=>setClosures(e.currentTarget.checked)}/> Red X · documented road closures</label>
-    {pilot&&<label><input type="checkbox" checked={gates} onChange={e=>setGates(e.target.checked)}/> DNR gates and barriers</label>}
+    <label><input type="checkbox" checked={gates} onChange={e=>setGates(e.target.checked)}/> DNR gates and barriers</label>
+    {gates&&<details className="small"><summary>Barrier colors · zoom in for details</summary>
+     <p>Red means recorded closed, brown seasonal, blue recorded open and gray unknown. Tap a marker to check the record. A gate can change at any time and does not establish public access.</p>
+    </details>}
     <label><input type="checkbox" checked={easements} onChange={e=>setEasements(e.target.checked)}/> BLM and Forest Service access records</label>
     {pilot&&<label><input type="checkbox" checked={historic} onChange={e=>setHistoric(e.target.checked)}/> Historical Green Dot GIS (2022) · not current status</label>}
    </div>

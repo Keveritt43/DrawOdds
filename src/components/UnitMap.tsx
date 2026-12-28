@@ -326,7 +326,7 @@ export function UnitMap({ nr, focus, focusUnits, returnHunt, height = '100%', sa
         m.on('click', 'units-fill', (e) => {
           if (boundsRef.current === 'zones') return;
           // The transparent unit fill also receives taps intended for access popups.
-          const sources = ['regional-road-network','id49-access','mt-a620-access','wa-access-roads','king-private-signs','road-facilities'];
+          const sources = ['regional-road-network','id49-access','mt-a620-access','wa-access-roads','king-private-signs','road-facilities','wa-road-barriers'];
           if (sources.some(id=>m.getSource(id)) && roadHits(m,e.point).some(hit=>sources.includes(hit.source))) {
             if (prev) m.setFeatureState({ source: 'units', id: prev }, { sel: false });
             prev = null;
