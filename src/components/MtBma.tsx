@@ -29,7 +29,7 @@ export function MtBmaBlock({ units, species, publicPct }: { units: string[]; spe
   if (!b) return null;
   return (
     <div style={{ margin: '8px 0 12px' }}>
-      <p className="small" style={{ marginBottom: 4 }}><b><Term k="bma">Block Management</Term></b> open to {SP[species]}{units.length > 1 ? ` across these ${units.length} districts` : ''}:</p>
+      <div className="small" style={{ marginBottom: 4 }}><b><Term k="bma">Block Management</Term></b> open to {SP[species]}{units.length > 1 ? ` across these ${units.length} districts` : ''}:</div>
       <Rows b={b} publicPct={publicPct} />
       <Note />
     </div>

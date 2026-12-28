@@ -48,11 +48,11 @@ export function MtSearchFilters({ nr = true }: { nr?: boolean }) {
     </Section>
     <Section title="Montana: Block Management" value={bmaValue ? `${bmaValue} (${bmaLabel})` : two ? 'Any (Type 1 + 2)' : 'Any'} set={!!bmaValue || two}>
       <p className="small muted">Applies to Montana only. Other selected states are unchanged.</p>
-      <p className="small" style={{ margin: '0 0 8px' }}>
+      <div className="small" style={{ margin: '0 0 8px' }}>
         <b><Term k="bmaType1">Type 1</Term></b> is counted: you sign yourself in, so it works like public land with the area&apos;s own rules (often
         vehicles on marked roads only, or walk-in only). <b><Term k="bmaType2">Type 2</Term></b> needs the landowner&apos;s or FWP&apos;s permission,
         often a reservation, and isn&apos;t a sure way in, so it&apos;s left out unless you add it.
-      </p>
+      </div>
       <label>Block Management (Private Land Open To Hunting)</label>
       <Slider value={Number(minBma || 0)} max={40} step={1} suffix="%" onCommit={(v) => set({ mtMinBma: v ? String(v) : null })} />
       <label>Public + Block Management</label>

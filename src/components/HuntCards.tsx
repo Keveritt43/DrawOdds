@@ -297,7 +297,7 @@ export function ZoneCard({ zone, rows, c }: { zone: string; rows: HuntSummary[];
   return (
     <article className="ucard zcard">
       <h2>{zone} Zone · Elk</h2>
-      <p className="desc">Units {units.join(', ')} · <Term k="tag">Choose the A or the B tag</Term></p>
+      <div className="desc">Units {units.join(', ')} · <Term k="tag">Choose the A or the B tag</Term></div>
       <ObjectivePills units={units} species="ELK" />
       <div className="ztags">
         {tags.map((r) => {

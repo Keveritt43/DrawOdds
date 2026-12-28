@@ -92,7 +92,7 @@ export function ScoutingPlanner({owner,states,hunts,units}:Props){
    try{
     const row={...edit,state:String(data.get('state')),name:String(data.get('title')).trim(),date:String(data.get('target')),
      upfront:cents(String(data.get('upfront'))),extra:cents(String(data.get('extra')))};
-    save([...rows.filter(r=>r.id!==row.id),row]);
+    save(rows.some(r=>r.id===row.id)?rows.map(r=>r.id===row.id?row:r):[...rows,row]);
     if(filter&&filter!==row.state)setFilter(row.state);
    }catch{setError('Use positive dollar amounts or zero, with up to two decimal places.');}
   }}>
