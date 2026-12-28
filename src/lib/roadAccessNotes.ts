@@ -1,6 +1,12 @@
 import districts from '../../data/id-road-jurisdictions.json';
 
 type Props = Record<string, unknown>;
+export function hpmsNote(p:Props) {
+ if (p.kind!=='hpms_local' && p.kind!=='hpms_state') return '';
+ const owner=['','State','County','Town','City'][Number(p.agency)];
+ if (!owner || ![1,2].includes(Number(p.facility))) return '';
+ return owner+' highway agency · '+(Number(p.facility)===1?'one-way':'two-way')+' public road in the 2024 federal highway inventory. Follow posted direction and closures.';
+}
 const agencies: Record<string,string> = districts;
 // ITD Local Road Inventory surface domain and road surface map legend.
 const surfaces: Record<string,string> = {

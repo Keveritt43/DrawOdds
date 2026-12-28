@@ -8,7 +8,8 @@ from PIL import Image
 
 def check(state):
     code = state.lower()
-    name = {"ID":"idaho","WA":"washington","MT":"montana"}[state]
+    name = {"ID":"idaho","WA":"washington","MT":"montana","CO":"colorado","WY":"wyoming",
+            "UT":"utah","OR":"oregon","NV":"nevada","AZ":"arizona","NM":"newmexico"}[state]
     grids = json.loads(Path(f"data/{code}-fire-grid.json").read_bytes())
     roads = [shape(geo) for geo,p in records(state) if p["accessClass"] == 0]
     for file in Path("out/road-terrain").glob(code+"-*.json"):

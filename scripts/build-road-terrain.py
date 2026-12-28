@@ -50,14 +50,14 @@ def save_shade(mask, file):
     Image.fromarray(pixels).save(file, optimize=True)
 
 def tile_roads(state):
-    """Only verified routes in audited states. Keep legacy states unchanged."""
+    """Deduplicate buffered tile copies. Preserve legacy county handling until each state is rebuilt."""
     roads = {}
     for tile in sorted(Path(f"public/access-road-tiles/{state}").glob("*.json.gz")):
         for road in json.loads(gzip.decompress(tile.read_bytes())):
             props = road["properties"]
-            if props["accessClass"] == 0 or (state not in ("id","wa","mt") and props["accessClass"] == 3):
-                roads[props["kind"], props["source_id"]] = road["geometry"]
-    return [shape(geometry) for geometry in roads.values()]
+            if props["accessClass"] == 0 or (state in ("or","nv","az","nm") and props["accessClass"] == 3):
+                roads[props["kind"], props["source_id"]] = shape(road["geometry"])
+    return list(roads.values())
 
 def road_geometries(code, units, target):
     # Idaho and Montana inventories stop at their pilot boundaries. Where Idaho
@@ -83,6 +83,23 @@ def green_dot_sources():
                 for (row,col), (x,y) in zip([(0,0),(0,width),(height,width),(height,0)],sheet["coordinates"])]
         xs, ys = zip(*sheet["coordinates"])
         yield box(min(xs),min(ys),max(xs),max(ys)), alpha, from_gcps(gcps)
+
+def distance_bands(roads, fine_limit, coarse_limit, size=1024):
+    """Bound EDT memory. The halo includes every road that could affect either cutoff."""
+    height,width = roads.shape
+    halo = math.ceil(coarse_limit/SAMPLE_SPACING)
+    bands = np.zeros_like(roads,dtype=np.uint8)
+    for y in range(0,height,size):
+        for x in range(0,width,size):
+            top,left = max(0,y-halo),max(0,x-halo)
+            block = roads[top:y+size+halo,left:x+size+halo]
+            if not block.any():
+                continue
+            distances = distance_transform_edt(block==0, sampling=SAMPLE_SPACING)
+            interior = distances[y-top:y-top+size,x-left:x-left+size]
+            bands[y:y+size,x:x+size] = (interior<=coarse_limit).astype(np.uint8)+(interior<=fine_limit)
+            del interior,distances
+    return bands
 
 def build_unit(code, folder, target, grid, overview_transform, road_index, green_dot):
     corners = grid["corners"]
@@ -112,15 +129,15 @@ def build_unit(code, folder, target, grid, overview_transform, road_index, green
     for bounds, alpha, source_transform in green_dot:
         if bounds.intersects(nearby):
             roads |= warp_mask(alpha,source_transform,"EPSG:4326",roads,local_transform,local)
-    distance = distance_transform_edt(roads == 0, sampling=SAMPLE_SPACING) if roads.any() else None
+    bands = distance_bands(roads,fine_limit,coarse_limit)
+    del roads
     filename = target.upper() if code=="mt" else target
     terrain = np.asarray(Image.open(f"public/{folder}-fire/{filename}.png").convert("RGB"))
     if terrain.shape[:2] != (grid["height"],grid["width"]):
         raise ValueError(f"Terrain dimensions changed for {code} {target}")
-    near = warp_mask(distance<=fine_limit,local_transform,local,terrain[:,:,0],display_transform,"EPSG:3857")!=0 \
-        if distance is not None else np.zeros(terrain.shape[:2],dtype=bool)
-    near_at_overview = warp_mask(distance<=coarse_limit,local_transform,local,terrain[:,:,0],display_transform,"EPSG:3857")!=0 \
-        if distance is not None else near
+    projected = warp_mask(bands,local_transform,local,terrain[:,:,0],display_transform,"EPSG:3857")
+    near = projected == 2
+    near_at_overview = projected > 0
     public = (terrain[:,:,0]&1)!=0
     remote = public & ((terrain[:,:,0]&2)!=0)
     # Blue keeps all of its original cells. Orange fills only the additional
