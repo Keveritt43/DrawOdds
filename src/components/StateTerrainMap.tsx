@@ -176,6 +176,7 @@ export function StateTerrainMap(props: Parameters<typeof UnitMap>[0]) {
       <span key={label}><i aria-hidden="true" style={{width:12,height:12,background:terrainColors[i]}}/>{label}</span>)}
     </div>}
    </details>
+   {view.terrain.remote&&view.terrain.roadMiles&&<p className="small muted">This overview uses the standard one-mile layers. Open the saved view on a unit map for its custom road distance.</p>}
    {view.terrain.remote&&hasRoadTerrain(code,'state')&&<RoadTerrainKey state={code} partial/>}
    {code!=='WA'&&<RegionalRoads state={code} map={ready?map:null} open/>}
    {code==='WA'&&<WashingtonAccessRoutes unit="state" map={ready?map:null} open/>}

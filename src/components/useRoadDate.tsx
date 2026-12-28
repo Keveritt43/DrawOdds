@@ -15,6 +15,13 @@ export function useRoadDate(map:RoadMap|null,open:boolean,state:string){
   return ()=>window.clearInterval(timer);
  },[open,zone]);
  const date=choice||today;
+ useEffect(()=>{
+  if(!map||!open)return;
+  const el=map.getContainer();
+  el.dataset.roadDate=date;
+  el.dispatchEvent(new Event('road-date-change'));
+  return ()=>{delete el.dataset.roadDate;el.dispatchEvent(new Event('road-date-change'));};
+ },[map,open,date]);
  const [clock,setClock]=useState(()=>selectedRoadDate(date,new Date()));
  const current=useRef(clock);
  useEffect(()=>{
