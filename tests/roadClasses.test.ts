@@ -78,7 +78,7 @@ test('stored access classes agree with the map filters in every state', () => {
 
 test('supplemental access follows the cross-check and fails closed on missing evidence', () => {
  for (const [state,kinds] of [
-  ['ID',['ada_local','ada_private','bannock_public','bannock_private','bonner']],['WA',['wa_dnr_public','skamania','king','yakima','fs_basic']],['MT',['mt_local','flathead','missoula','lincoln','beaverhead','fs_basic','lincoln_old']],
+  ['ID',['achd_pave','itd_extra','ada_local','ada_private','bannock_public','bannock_private','bonner']],['WA',['wa_dnr_public','skamania','king','yakima','fs_basic']],['MT',['mt_local','flathead','missoula','lincoln','beaverhead','fs_basic','lincoln_old']],
  ] as const) {
   const match = classify(state);
   assert.deepEqual(match({kind:'fs_access',accessClass:-1}),[]);

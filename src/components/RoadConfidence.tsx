@@ -20,7 +20,7 @@ export const roadClasses = [
 ];
 
 const stateRoads = ['hpms_state','itd_highway','wsdot_state_1','wsdot_state_2','wsdot_state_3','wsdot_state_4','mdt_0','mdt_1','mdt_2','usgs_highway'];
-const countyEvidence = ['hpms_local','bonner','lincoln_old','lincoln','beaverhead','king','yakima','missoula','flathead','itd_hpms','mt_travel','kittitas_log','bannock_public','bannock_private','ada_private','ada_local','skamania','mt_local'];
+const countyEvidence = ['achd_pave','itd_extra','hpms_local','bonner','lincoln_old','lincoln','beaverhead','king','yakima','missoula','flathead','itd_hpms','mt_travel','kittitas_log','bannock_public','bannock_private','ada_private','ada_local','skamania','mt_local'];
 const forestEvidence = ['wa_dnr_public'];
 const countyPrivate = ['boundary_private','stevens','pend_oreille','columbia_wa','polk_or','jackson_or','gilpin','elbert','yavapai'];
 const localRoads = [...countyPrivate,...countyEvidence,'itd_road','county_road','county_private','county','wsdot','wa_county_public','mt_private','usgs_county'];

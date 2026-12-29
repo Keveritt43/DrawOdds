@@ -74,6 +74,16 @@ def route_matches(line,refs):
     return any(ref.buffer(10).covers(line) for ref in refs)
 
 
+def continuous_match(line,refs):
+    # MDT splits its route at attribute changes. Merge only exact, unbranched
+    # endpoint joins within a single route ID, with no snapping or new geometry.
+    parts=sh.get_parts(refs)
+    if len(parts)<2:
+        return False
+    merged=sh.get_parts(sh.line_merge(sh.multilinestrings(parts)))
+    return route_matches(line,merged)
+
+
 def itd_match(line,p,layers):
     if not layers or p['FACILITY_TYPE']!=2 or p['F_SYSTEM'] not in (3,4,5):
         return False
@@ -95,7 +105,7 @@ def review(st):
     supporting=defaultdict(list)
     for geo,p in records(st):
         k=p['kind']
-        if k in (*KINDS,own):
+        if k in (*KINDS,own,'itd_extra','achd_pave'):
             continue
         if k=='usgs_county':
             county_codes.append(shape(geo))
@@ -142,6 +152,9 @@ def review(st):
     idx=json.loads((src/'index.json').read_bytes())
     assert idx['url']==URL
     ids=idx['ids']
+    if st=='MT':
+        observations=sh.STRtree(metric([shape(f['geometry']) for f in rows('mt_observation')
+            if f.get('geometry') and f['properties']['STATUS']=='Reject']))
     current=Path('out/north-itd.json')
     layers=json.loads(current.read_bytes()) if st=='ID' and current.exists() else None
     if st=='ID' and '--apply' in sys.argv and not layers:
@@ -169,6 +182,11 @@ def review(st):
                 continue
             match=itd_match(lines[i],p,layers) if st=='ID' else (
                 route and route in supporting and route_matches(lines[i],metric(supporting[route])))
+            if st=='MT' and not match and route and route in supporting:
+                if (not len(observations.query(lines[i],predicate='dwithin',distance=25))
+                        and continuous_match(lines[i],metric(supporting[route]))):
+                    stats['continuous']+=1
+                    match=True
             if not match:
                 unmatched.append(p)
                 stats['no_current_match']+=1
@@ -214,7 +232,7 @@ def publish(st,apply):
             continue
         old=[f for f in before if f['properties']['kind'] not in sources]
         after=old+touched[tile]
-        if before!=after:
+        if json.dumps(before)!=json.dumps(after):
             file.write_bytes(gzip.compress(json.dumps(after,separators=(',',':')).encode(),compresslevel=6,mtime=0))
     meta['tiles']=sorted(set(meta['tiles'])|set(touched))
     for k,url in sources.items():

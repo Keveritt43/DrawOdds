@@ -20,8 +20,9 @@ const surfaces: Record<string,string> = {
  '4':'Hot-mix asphalt', '5':'Gravel', '6':'Other surface',
 };
 export function districtNote(p:Props) {
- if (p.kind==='itd_hpms' && Number(p.Ownership)===25 && Number(p.FacilityType)===2 && [3,4,5].includes(Number(p.FunctionalClass))) {
-  const road=Number(p.FunctionalClass)===5?'major collector':'arterial';
+ if(p.kind==='achd_pave')return 'Ada County Highway District maintains this road and maps the right of way as open highway. Check posted restrictions.';
+ if ((p.kind==='itd_hpms'||p.kind==='itd_extra') && Number(p.Ownership)===25 && Number(p.FacilityType)===2 && [3,4,5,6].includes(Number(p.FunctionalClass))) {
+  const road=Number(p.FunctionalClass)===6?'minor collector':Number(p.FunctionalClass)===5?'major collector':'arterial';
   return 'ITD lists a local agency as owner and maps this two-way '+road+' ('+p.RouteID+'). Check posted restrictions.';
  }
  if (p.kind !== 'itd_road') return '';
