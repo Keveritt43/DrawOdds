@@ -15,3 +15,15 @@ export function roadHits(map:RoadMap,point:PointLike,layers?:string[]){
   return geometry.length?map.queryRenderedFeatures(point,{layers:geometry}):[];
  }
 }
+
+const accessSources=[
+ 'regional-road-network','id49-access','mt-a620-access','wa-access-roads',
+ 'king-private-signs','road-facilities','wa-road-barriers',
+ 'road-check-gates','road-check-gaps','regional-forest-rights',
+];
+
+/** Keep the underlying unit or zone panel from covering the next access tap. */
+export function isRoadTap(map:RoadMap,point:PointLike){
+ return accessSources.some(id=>map.getSource(id)) &&
+  roadHits(map,point).some(hit=>accessSources.includes(hit.source));
+}
