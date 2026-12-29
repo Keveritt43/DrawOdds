@@ -1,5 +1,5 @@
 'use client';
-import {roadHits} from '@/lib/roadHits';
+import {isRoadTap} from '@/lib/roadHits';
 import { wyAreaBelongsToSpecies } from '@/lib/wyMapSpecies';
 import { CO_METHODS, CO_SEASONS, matchesCoMapFilters } from '@/lib/coMapFilters';
 
@@ -328,8 +328,7 @@ export function UnitMap({ nr, focus, focusUnits, returnHunt, height = '100%', sa
         m.on('click', 'units-fill', (e) => {
           if (boundsRef.current === 'zones') return;
           // The transparent unit fill also receives taps intended for access popups.
-          const sources = ['regional-road-network','id49-access','mt-a620-access','wa-access-roads','king-private-signs','road-facilities','wa-road-barriers'];
-          if (sources.some(id=>m.getSource(id)) && roadHits(m,e.point).some(hit=>sources.includes(hit.source))) {
+          if (isRoadTap(m,e.point)) {
             if (prev) m.setFeatureState({ source: 'units', id: prev }, { sel: false });
             prev = null;
             setSel(null);
@@ -471,6 +470,12 @@ export function UnitMap({ nr, focus, focusUnits, returnHunt, height = '100%', sa
         let prev: string | null = null;
         m.on('click', 'zones-fill', (e) => {
           if (boundsRef.current !== 'zones') return;
+          if (isRoadTap(m,e.point)) {
+            if (prev) m.setFeatureState({ source: 'zones', id: prev }, { sel: false });
+            prev = null;
+            setZoneSel(null);
+            return;
+          }
           const z = String(e.features?.[0]?.properties?.zone ?? '');
           if (!z) return;
           if (prev) m.setFeatureState({ source: 'zones', id: prev }, { sel: false });
