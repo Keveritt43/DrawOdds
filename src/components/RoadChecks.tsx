@@ -1,11 +1,16 @@
 'use client';
 import {useEffect,useState} from 'react';
-import {Popup,type Map as RoadMap,type MapMouseEvent} from 'maplibre-gl';
+import {Popup,type GeoJSONSource,type Map as RoadMap,type MapMouseEvent} from 'maplibre-gl';
 import {roadHits} from '@/lib/roadHits';
 import {reviewNote,recordLinks} from '@/lib/roadChecks';
 
-const layers=['road-check-gates','road-check-gaps'];
-const colors=['#9a4b03','#7134a3'];
+const checks=[
+ {id:'road-check-gates',label:'Agency gates',color:'#9a4b03',suffix:'gates'},
+ {id:'road-check-gaps',label:'Road gaps near public land',color:'#7134a3',suffix:'gaps'},
+ {id:'road-check-other-gaps',label:'Other road gaps',color:'#4952ad',suffix:'other-gaps',states:['ID','MT']},
+ {id:'road-check-observations',label:'Montana DOT field notes',color:'#bd3d27',suffix:'observations',states:['MT']},
+];
+const layers=checks.map(c=>c.id);
 
 export function checkPopup(map:RoadMap,event:MapMouseEvent){
  const visible=layers.filter(id=>map.getLayer(id)&&map.getLayoutProperty(id,'visibility')!=='none');
@@ -19,7 +24,7 @@ export function checkPopup(map:RoadMap,event:MapMouseEvent){
  for(const row of hits){
   const p=row.properties;
   const note=reviewNote(p,map.getContainer().dataset.roadDate||'');
-  const key=p.kind+'/'+(p.source_id??p.meters);
+  const key=p.kind+'/'+(p.source_id??JSON.stringify(row.geometry));
   if(!note||seen.has(key))continue;
   seen.add(key);
   const heading=document.createElement('strong');
@@ -30,7 +35,7 @@ export function checkPopup(map:RoadMap,event:MapMouseEvent){
    line.textContent=text;
    content.append(line);
   }
-  if(p.kind==='gap'&&p.records)for(const ref of recordLinks(p.records)){
+  if(p.kind==='gap')for(const ref of recordLinks([p.records,p.agencyRecords].filter(Boolean).join('|'))){
    const link=document.createElement('a');
    link.href=ref.url;link.target='_blank';link.rel='noopener noreferrer';
    link.textContent=ref.title;
@@ -91,30 +96,43 @@ function Coverage({state}:{state:string}){
 }
 
 export default function RoadChecks({map,ready,state}:{map:RoadMap|null;ready:boolean;state:string}){
- const [enabled,setEnabled]=useState([true,false]);
+ const [enabled,setEnabled]=useState(()=>checks.map((_,i)=>i===0));
  useEffect(()=>{
   if(!map||!ready)return;
-  layers.forEach((id,i)=>{
-   map.addSource(id,{type:'geojson',data:'/road-facilities/'+state.toLowerCase()+(i?'-gaps':'-gates')+'.geojson'});
+  const active=checks.filter(c=>!c.states||c.states.includes(state));
+  for(const {id,color,suffix} of active){
+   map.addSource(id,{type:'geojson',data:suffix==='observations'?{type:'FeatureCollection',features:[]}:'/road-facilities/'+state.toLowerCase()+'-'+suffix+'.geojson'});
    map.addLayer({id,source:id,type:'circle',minzoom:11,layout:{visibility:'none'},
-    paint:{'circle-color':colors[i],'circle-radius':7,'circle-stroke-color':'white','circle-stroke-width':2}});
-  });
-  return ()=>layers.forEach(id=>{
+    paint:{'circle-color':color,'circle-radius':7,'circle-stroke-color':'white','circle-stroke-width':2}});
+  }
+  return ()=>active.forEach(({id})=>{
    if(map.getLayer(id))map.removeLayer(id);
    if(map.getSource(id))map.removeSource(id);
   });
  },[map,ready,state]);
+ const notesEnabled=enabled[3];
  useEffect(()=>{
-  if(map&&ready)layers.forEach((id,i)=>map.setLayoutProperty(id,'visibility',enabled[i]?'visible':'none'));
+  if(!map||!ready||state!=='MT'||!notesEnabled)return;
+  const source=map.getSource<GeoJSONSource>('road-check-observations');
+  source?.setData('/road-facilities/mt-observations.geojson');
+ },[map,ready,state,notesEnabled]);
+ useEffect(()=>{
+  if(map&&ready)layers.forEach((id,i)=>{
+   if(map.getLayer(id))map.setLayoutProperty(id,'visibility',enabled[i]?'visible':'none');
+  });
  },[map,ready,state,enabled]);
  return <>
   <div style={{display:'flex',flexWrap:'wrap',gap:10,marginTop:6}}>
-   {['Agency gates','Road gaps near public land'].map((label,i)=><label key={label}>
+   {checks.map(({id,states,label,color},i)=>states&&!states.includes(state)?null:<label key={id}>
     <input type="checkbox" checked={enabled[i]} onChange={()=>setEnabled(old=>old.map((v,j)=>i===j?!v:v))}/>
-    <span aria-hidden="true" style={{color:colors[i]}}> ● </span>{label}
+    <span aria-hidden="true" style={{color}}> ● </span>{label}
    </label>)}
   </div>
-  <div className="small muted">Zoom in and tap a dot. Gate records are incomplete and may have changed.{enabled[1]?' Purple dots mark unconfirmed connections.':''}</div>
+  <div className="small muted">
+   Zoom in and tap a dot. Gate records are incomplete and may have changed.
+   {(enabled[1]||enabled[2]&&(state==='ID'||state==='MT'))&&' Road gaps mark unconfirmed connections.'}
+   {state==='MT'&&enabled[3]&&' Montana DOT observations date from 2005–2025. Conditions may have changed.'}
+  </div>
   <Coverage key={state} state={state}/>
  </>;
 }

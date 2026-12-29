@@ -253,16 +253,16 @@
       "sha256": "7f74f559393ddb37af7b22a2d544b466fa7ffa6b81b23d37b5b72f027f5a8b44"
     },
     "38": {
-      "additionalRemoteCells": 71570,
+      "additionalRemoteCells": 71549,
       "originalRemoteCells": 478,
-      "protectedRoadCells": 127243,
-      "sha256": "373882dbea34879ad94173e878901d9df19035c36c48e4eb9c67d07b7fd95239"
+      "protectedRoadCells": 127264,
+      "sha256": "05f0ddff2bbe49cbad39722b84b1070d7094e333ec397f64a02f3897e9773714"
     },
     "39": {
-      "additionalRemoteCells": 96107,
+      "additionalRemoteCells": 96098,
       "originalRemoteCells": 82701,
-      "protectedRoadCells": 309636,
-      "sha256": "a815a4dd433b9d1ba9a8b764b5a4ce9947aa952cfa6903502f6549e996b9d9c5"
+      "protectedRoadCells": 309645,
+      "sha256": "7a2b7fc5ad8fe9b05882a8bf2d1e8eab8a5ae78a04c13729bdb414179d6b641d"
     },
     "4": {
       "additionalRemoteCells": 31140,
@@ -831,10 +831,10 @@
       "sha256": "8df49d55d51c0e55265fae4ae69ae0fda74f1247ed1a97dd1ac4ec993db98625"
     },
     "290": {
-      "additionalRemoteCells": 570,
+      "additionalRemoteCells": 568,
       "originalRemoteCells": 7,
-      "protectedRoadCells": 268,
-      "sha256": "2eb417cd2b11d35137792f95b990a3c9bc5325d4b9abead7cb6230c48795dfa1"
+      "protectedRoadCells": 277,
+      "sha256": "0ec48415a994b1f22b67334c881aabf6cdbed1abe7ae8c44f6c22bfc202271cf"
     },
     "291": {
       "additionalRemoteCells": 13465,
@@ -885,10 +885,10 @@
       "sha256": "5e855a255153481c464ec1411f72a47bd70faf9e6e20b80035481360e6fd8e51"
     },
     "309": {
-      "additionalRemoteCells": 248,
+      "additionalRemoteCells": 241,
       "originalRemoteCells": 0,
-      "protectedRoadCells": 1646,
-      "sha256": "e8bf57143e22ad0bbbe71ec299c1ee6995a52110525ff7d295400dd8a3114947"
+      "protectedRoadCells": 1653,
+      "sha256": "f13f77e835fde28262f2d10b21e9d9e981491aa4ce9645f83352f5791cb7aaaf"
     },
     "310": {
       "additionalRemoteCells": 21537,
@@ -897,10 +897,10 @@
       "sha256": "dfdaf6208da5bbd569ebd688a855d02820c650637c3ad266bad0b6af18ac4d60"
     },
     "311": {
-      "additionalRemoteCells": 11986,
+      "additionalRemoteCells": 11948,
       "originalRemoteCells": 1755,
-      "protectedRoadCells": 7010,
-      "sha256": "d36a907587ef5a70d7b5311fea037cb341cb319944b1eedfe64e0de92e658833"
+      "protectedRoadCells": 7048,
+      "sha256": "e805899225e1f3d2f9d415c7ef1123fc7c5929791777fa729741a6f857271de9"
     },
     "312": {
       "additionalRemoteCells": 18734,
@@ -921,10 +921,10 @@
       "sha256": "959eee0cfc32ed4fe46df9b028b33e0b6ed6694f660cbd3595e76fffe2670a5a"
     },
     "315": {
-      "additionalRemoteCells": 22506,
+      "additionalRemoteCells": 22501,
       "originalRemoteCells": 7369,
-      "protectedRoadCells": 968,
-      "sha256": "c3fe14638fcb62f83b908ca42882d3e7f1b3c7b3eb57e058d59bede2df82af79"
+      "protectedRoadCells": 973,
+      "sha256": "26fcc7b1165c1cf8bd339177728831416e0e47bbcadce41e7b10a2b9709075ad"
     },
     "316": {
       "additionalRemoteCells": 4498,
@@ -993,10 +993,10 @@
       "sha256": "f769a3d55747dd9b9971d17e1d5d509a6123b2e8493018f1685357353f69e28c"
     },
     "335": {
-      "additionalRemoteCells": 10218,
+      "additionalRemoteCells": 10130,
       "originalRemoteCells": 1831,
-      "protectedRoadCells": 19196,
-      "sha256": "a704050f112bf522b2f1ae435c72198556db61dbb20b2f6d9aa7c2dc5dc9e13c"
+      "protectedRoadCells": 19284,
+      "sha256": "a25d44b0c795dc0e32d8840fb1a4a5756ccf0043c035b98349b7ae4ac389c12b"
     },
     "339": {
       "additionalRemoteCells": 10132,
@@ -1041,10 +1041,10 @@
       "sha256": "1034735f32e78a0010e8112c6ef792264d74c9eb02c4839ba97012bb6df3e719"
     },
     "380": {
-      "additionalRemoteCells": 61660,
+      "additionalRemoteCells": 61657,
       "originalRemoteCells": 23305,
-      "protectedRoadCells": 42660,
-      "sha256": "684ccb2108927ae326d4990376f168b64c7898266a3fa9df8e8ad1991ab16b4c"
+      "protectedRoadCells": 42663,
+      "sha256": "5dda798cb29d3744dab2412bccf304cf8024e3c9c8594fcfffc7f83b30ed01c1"
     },
     "388": {
       "additionalRemoteCells": 1423,
@@ -1173,10 +1173,10 @@
       "sha256": "2769209db38b40356877a4effe1a7c9897b09e4f249acf0b4c28afb8b1760fa1"
     },
     "421": {
-      "additionalRemoteCells": 14966,
+      "additionalRemoteCells": 14949,
       "originalRemoteCells": 4214,
-      "protectedRoadCells": 5089,
-      "sha256": "dce2d4aa201bb6697f7b0167392bb6025a4e3ced41671bc7f859cbf0d0cba744"
+      "protectedRoadCells": 5106,
+      "sha256": "95a32631ef4b84150c6fe95c1ac8112ef045fbec40e242f47b34ace02b1806f2"
     },
     "422": {
       "additionalRemoteCells": 11307,
@@ -1221,10 +1221,10 @@
       "sha256": "d5c5d506df2c91fb2edc080ff0c215cdd2af4efb67d7d1916240c48f00c9e210"
     },
     "444": {
-      "additionalRemoteCells": 9860,
+      "additionalRemoteCells": 9731,
       "originalRemoteCells": 3734,
-      "protectedRoadCells": 8150,
-      "sha256": "0a806fea8ab12689717a6bc75b1a0e91331419ff343dd85d656db0efecb58f92"
+      "protectedRoadCells": 8279,
+      "sha256": "d6792116dad2ff269c68d86047e73b14eafdcdbacfc99ee261b540cc0e50c6b8"
     },
     "445": {
       "additionalRemoteCells": 11240,
@@ -1287,10 +1287,10 @@
       "sha256": "c1270bcdbe2e183b59cc453203608b38ecc1469e70d50e5d0c1836a1a341bf57"
     },
     "515": {
-      "additionalRemoteCells": 29432,
+      "additionalRemoteCells": 29224,
       "originalRemoteCells": 8102,
-      "protectedRoadCells": 6911,
-      "sha256": "4a5310c189e92cdbcceef67cfb45d8a58f0f0e1ea1a22366033936501842030c"
+      "protectedRoadCells": 7142,
+      "sha256": "c0a936563354d8c740a6074e59d66d6417ac192a9bc12003b07f615e8336a6f3"
     },
     "525": {
       "additionalRemoteCells": 51087,
@@ -1299,10 +1299,10 @@
       "sha256": "89bba72c1909722fcfc543c06a6215856f50bfc1004c323a41157dadb750e874"
     },
     "535": {
-      "additionalRemoteCells": 79596,
+      "additionalRemoteCells": 79329,
       "originalRemoteCells": 13544,
-      "protectedRoadCells": 27605,
-      "sha256": "1b7abf9a56f7457e94c80ca2f68b70f92ed4a201b0212a0e8270207060b6d215"
+      "protectedRoadCells": 27872,
+      "sha256": "257560b97d7b224cb22d770c04b1f0a1145700046615029f5f205d6f311cc670"
     },
     "540": {
       "additionalRemoteCells": 9867,
@@ -1335,10 +1335,10 @@
       "sha256": "6843f608a8567f2119e840aabdf40c5938e22bfaca2725956e6e073cbcf919e9"
     },
     "590": {
-      "additionalRemoteCells": 56403,
+      "additionalRemoteCells": 56098,
       "originalRemoteCells": 8575,
-      "protectedRoadCells": 8530,
-      "sha256": "111f0f3c82e253d8e259480315e64f1bff29b6e8ce52995944196ac57402b02f"
+      "protectedRoadCells": 8835,
+      "sha256": "9cddff9153920e383ec99e7a9c4381e6ee6279d86d62b4ae3fab032e949e5544"
     },
     "600": {
       "additionalRemoteCells": 128754,
@@ -1371,10 +1371,10 @@
       "sha256": "cd06d18f5ea268246b6212c7546435b1ad68902aada66041368bacffdb6bc5bd"
     },
     "640": {
-      "additionalRemoteCells": 85120,
+      "additionalRemoteCells": 85117,
       "originalRemoteCells": 26550,
-      "protectedRoadCells": 21592,
-      "sha256": "fc2e213e530237a7cdd3c03204c2f2c710b2edd88cf45902ca13faa2eb80d282"
+      "protectedRoadCells": 21595,
+      "sha256": "11e1cb59eea726a47201a853d8a06ea28db321b05706934f1ba46d3749c57f2b"
     },
     "650": {
       "additionalRemoteCells": 65581,
@@ -1395,10 +1395,10 @@
       "sha256": "600e0282545b8606cc138c4d3d2d3e621fc2f5b780fa7b8290693bae5ac7c9f4"
     },
     "690": {
-      "additionalRemoteCells": 120351,
+      "additionalRemoteCells": 120242,
       "originalRemoteCells": 39873,
-      "protectedRoadCells": 35886,
-      "sha256": "231431d844279ce8cecc847704389b561727ca09e936d1f14be81a6fe3f6d916"
+      "protectedRoadCells": 35995,
+      "sha256": "eb14e48ad8f18f2371935b1a3658b246715869ed8dd1d2531900bcb56a6b0544"
     },
     "700": {
       "additionalRemoteCells": 118945,
@@ -1419,22 +1419,22 @@
       "sha256": "65525cd2985986c180c8a426ed711615dd80d16a39f26ab1e9dd7f20ddf4ab3d"
     },
     "703": {
-      "additionalRemoteCells": 107677,
+      "additionalRemoteCells": 107066,
       "originalRemoteCells": 79744,
-      "protectedRoadCells": 39337,
-      "sha256": "36f9485ceef325ebe800ea875424e0aa00309bb22c09ed34776178442350283d"
+      "protectedRoadCells": 39948,
+      "sha256": "7432098723676835e9ea6c8592ee2b1c9173f7ccfdcc90965e9ed79d43ae1309"
     },
     "704": {
-      "additionalRemoteCells": 148937,
+      "additionalRemoteCells": 146915,
       "originalRemoteCells": 80188,
-      "protectedRoadCells": 200456,
-      "sha256": "6c975ada44f839f4513f0b393368a26f47e9ae2d524ab4ccdb8f96443c76dbeb"
+      "protectedRoadCells": 202527,
+      "sha256": "73c33b1c47691366ed55dc1edd5ed2dd019993d2bcd66e4847429f8bb0f7b945"
     },
     "705": {
-      "additionalRemoteCells": 310457,
+      "additionalRemoteCells": 309603,
       "originalRemoteCells": 91293,
-      "protectedRoadCells": 80498,
-      "sha256": "992c69f38a0587b1fc36db57aa25b077925f9f1b310539753c70a101bc380754"
+      "protectedRoadCells": 81353,
+      "sha256": "9f4ed9d838051fe14ba492353f3e1514a9b7cc10bb0d7f0f97ddcf496b2f19ea"
     },
     "A215": {
       "additionalRemoteCells": 34373,
@@ -1467,10 +1467,10 @@
       "sha256": "5ed59691147eadc2faba887a7a9965ebb6c79c30fdb48a0c01d71b3c62265b1c"
     },
     "A311": {
-      "additionalRemoteCells": 114759,
+      "additionalRemoteCells": 114714,
       "originalRemoteCells": 63215,
-      "protectedRoadCells": 24423,
-      "sha256": "47ca6f11b792aa1ab29ea557d4fa88eb019be35c1d1396b80071e00d2a727ec5"
+      "protectedRoadCells": 24468,
+      "sha256": "7670daccfb746c976386c7385626f357ea689c5ee223e97f5317fb85d47f2041"
     },
     "A313": {
       "additionalRemoteCells": 27525,
@@ -1521,10 +1521,10 @@
       "sha256": "d584806e25d28105787c0a737370632b5bdd87feb8a7f57eb10b846ac841755f"
     },
     "A339": {
-      "additionalRemoteCells": 5063,
+      "additionalRemoteCells": 5060,
       "originalRemoteCells": 4334,
-      "protectedRoadCells": 504,
-      "sha256": "805b9241b25ae9a2f4cdffb08dbca1b4b035403d545ae0256c60d4f2dfe8f44a"
+      "protectedRoadCells": 507,
+      "sha256": "91d8d3499679f75b076a60b5d36fbe3808e540b1483c9f3e5e6aabf587b32ab3"
     },
     "A340": {
       "additionalRemoteCells": 68071,
@@ -1557,10 +1557,10 @@
       "sha256": "5b10961deeb6112ff09edbb3c1ed2d88853d2c41726bbc3bc2a494af6fb79624"
     },
     "A380": {
-      "additionalRemoteCells": 21918,
+      "additionalRemoteCells": 21916,
       "originalRemoteCells": 20415,
-      "protectedRoadCells": 30536,
-      "sha256": "f4f78f3297b56601091f3ebb9dbf22046cb2094ada990171440ed90d3bfbe9d8"
+      "protectedRoadCells": 30538,
+      "sha256": "64446c14b64c7b5c6f122feafe4fdb548d4314f6f1717f1278a5cf9cdbb9012e"
     },
     "A381": {
       "additionalRemoteCells": 21009,
@@ -1611,10 +1611,10 @@
       "sha256": "a3c499efce60b5e60f34472f60edd59fcaf0c0137d20814e9447ab0a89c1593f"
     },
     "A440": {
-      "additionalRemoteCells": 14971,
+      "additionalRemoteCells": 14952,
       "originalRemoteCells": 4344,
-      "protectedRoadCells": 5845,
-      "sha256": "c72825144e3d8e534c93be0883ec256338fec184b342d680908e19d96ea1ab55"
+      "protectedRoadCells": 5864,
+      "sha256": "3095024456f85fea4991a656a5cb79f27c9acb46741d24c30c3b8a0cc40c947b"
     },
     "A441": {
       "additionalRemoteCells": 15303,
@@ -1623,10 +1623,10 @@
       "sha256": "868c39e906b9823c6791d1516304055de0ed98ca7bdb4d17004aa965e5e0776d"
     },
     "A444": {
-      "additionalRemoteCells": 51775,
+      "additionalRemoteCells": 51643,
       "originalRemoteCells": 11645,
-      "protectedRoadCells": 12661,
-      "sha256": "48cdce9cfd57ec576f9155490289b600915ddd57c5a6d995b9c2c63452dec1c0"
+      "protectedRoadCells": 12793,
+      "sha256": "ca5a942ed8462e97b4cd2757a10c1743d33d6b3f8a3334d6f42cd740682ca2f8"
     },
     "A450": {
       "additionalRemoteCells": 8944,
@@ -1677,10 +1677,10 @@
       "sha256": "ff5c04026201d4ca306d6c2eaeb87d5e8c76ed2a2062a0d1c89fa0e3cce02d3d"
     },
     "A516": {
-      "additionalRemoteCells": 40449,
+      "additionalRemoteCells": 40184,
       "originalRemoteCells": 11903,
-      "protectedRoadCells": 20396,
-      "sha256": "6f3cc0960b3ffaf810e808cf7cee9f41317ce3875a748a772bef7267de9accb8"
+      "protectedRoadCells": 20661,
+      "sha256": "a96e5ab95db5e6888a306afa4ada2565dbf071c0f0d6a336f8c7a64a7cabaafc"
     },
     "A526": {
       "additionalRemoteCells": 7215,
@@ -1707,10 +1707,10 @@
       "sha256": "d545c1963af9c592dba9c674a1271e52edd9f5c6ac495910f939fc8da5076501"
     },
     "A576": {
-      "additionalRemoteCells": 37667,
+      "additionalRemoteCells": 37462,
       "originalRemoteCells": 10349,
-      "protectedRoadCells": 9412,
-      "sha256": "ae6c60bdf86c33b7673c70704ba840536a07e0f8c37e8735e1affe138c84daa9"
+      "protectedRoadCells": 9642,
+      "sha256": "2e30086c091a9c0cc10113d9bf1c24bb1fc6ebc841fcf243ae3f1901e99ff4ce"
     },
     "A586": {
       "additionalRemoteCells": 20229,
@@ -1719,10 +1719,10 @@
       "sha256": "88cdfd4c8d2f8e26a85696b52f3eaeefc71217844b41d235df740de70178ede1"
     },
     "A596": {
-      "additionalRemoteCells": 38766,
+      "additionalRemoteCells": 38474,
       "originalRemoteCells": 5746,
-      "protectedRoadCells": 3995,
-      "sha256": "060f19fcc87f5e38bec50c577430df42eb63607ce97d09b7a3b2d3f74896fdbb"
+      "protectedRoadCells": 4287,
+      "sha256": "a5a96d1309bf1b1dd60df68328b893c3ca500c276b0a604d044b9da3871c2259"
     },
     "A600": {
       "additionalRemoteCells": 128738,
@@ -1743,10 +1743,10 @@
       "sha256": "1057c7c5d93c0110029fcef8de70a2f2703e5bc6d7db86ef45342af68d8bbec3"
     },
     "A640": {
-      "additionalRemoteCells": 85118,
+      "additionalRemoteCells": 85115,
       "originalRemoteCells": 26547,
-      "protectedRoadCells": 21591,
-      "sha256": "c7bb42ad71bbf238e62947e046fa9165f3f4cb7909e8dbfaf13c6e8faafd64c2"
+      "protectedRoadCells": 21594,
+      "sha256": "5b6d5d81fbbddfc9df6046f5f6ee5e63814876e23eeb465eec9585373a44ef59"
     },
     "A650": {
       "additionalRemoteCells": 72569,
@@ -1761,10 +1761,10 @@
       "sha256": "257b9c446a62f525cf68bee4d190240867bbe8555e14e0943040104f666011af"
     },
     "A690": {
-      "additionalRemoteCells": 120223,
+      "additionalRemoteCells": 120114,
       "originalRemoteCells": 39786,
-      "protectedRoadCells": 35892,
-      "sha256": "5169a04c67d6470e1cb746d5a2c667dd41b987ec0b9788436ee88222996e98cd"
+      "protectedRoadCells": 36001,
+      "sha256": "32e9b1b81b2f4106450352d935fc7b4a2adc7c7682cac4935bb6de396fd6ac51"
     },
     "A700": {
       "additionalRemoteCells": 118824,
@@ -1797,10 +1797,10 @@
       "sha256": "65525cd2985986c180c8a426ed711615dd80d16a39f26ab1e9dd7f20ddf4ab3d"
     },
     "A703": {
-      "additionalRemoteCells": 107804,
+      "additionalRemoteCells": 107199,
       "originalRemoteCells": 79726,
-      "protectedRoadCells": 39226,
-      "sha256": "3785625bc56d06c4144ad0b4cda074a81b166d11c8bf76dba3afcddab7fa842b"
+      "protectedRoadCells": 39831,
+      "sha256": "6c2ecb63400d865ca78193fac3bf85ac3c887e186748fbc6accc1cfd4f6dadb6"
     },
     "A703N": {
       "additionalRemoteCells": 41639,
@@ -1809,22 +1809,22 @@
       "sha256": "3ef30c1d543a36bb8a4ba7e683ecb5cc15727b85e13c5f20ae27150087c63167"
     },
     "A703S": {
-      "additionalRemoteCells": 65709,
+      "additionalRemoteCells": 65103,
       "originalRemoteCells": 53118,
-      "protectedRoadCells": 24788,
-      "sha256": "4384bc7e749e4e428a07bb845875c51ab2255f11c0c87947c1c32e89975cb220"
+      "protectedRoadCells": 25394,
+      "sha256": "10f3feee1660f50c3c5e061b0b061b719c7a9bbe8967bb00c36802b04518b084"
     },
     "A704": {
-      "additionalRemoteCells": 148935,
+      "additionalRemoteCells": 146913,
       "originalRemoteCells": 80188,
-      "protectedRoadCells": 200456,
-      "sha256": "e906aab2c63e8fe172f1baa55e5a9bc5124a5a3639893084c5d2084abf20f859"
+      "protectedRoadCells": 202527,
+      "sha256": "7cfa42ee0db316d9852442d98e4c1d434642bdbf1d06594cdcc4a491fe848a57"
     },
     "A705": {
-      "additionalRemoteCells": 310443,
+      "additionalRemoteCells": 309600,
       "originalRemoteCells": 91322,
-      "protectedRoadCells": 80374,
-      "sha256": "db8764638dae5fa1b079813b078f40a3bd108b25a47dc781de17c7132f1a43ef"
+      "protectedRoadCells": 81217,
+      "sha256": "adba1659fc3ce7f73ec175789f53009a0a391c1ebd4d3b034903e795b7c72ec7"
     }
   },
   "WA": {

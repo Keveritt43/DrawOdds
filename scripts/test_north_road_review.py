@@ -1,7 +1,7 @@
 """Offline checks for Idaho and Montana road additions."""
 import unittest
 
-from north_road_review import itd_match, metric, route_matches, shape, mapping, sh, significant, index_lines
+from north_road_review import continuous_match, itd_match, metric, route_matches, shape, mapping, sh, significant, index_lines
 
 
 class NorthRoadReview(unittest.TestCase):
@@ -17,6 +17,14 @@ class NorthRoadReview(unittest.TestCase):
         detour=sh.LineString([a,(a[0],a[1]+80),b])
         self.assertFalse(route_matches(self.line,[detour]))
         self.assertFalse(route_matches(self.line,[]))
+
+    def test_connected_mdt_sections(self):
+        line=sh.LineString([(0,0),(160,0)])
+        first=sh.LineString([(0,0),(80,0)])
+        second=sh.LineString([(160,0),(80,0)])
+        self.assertTrue(continuous_match(line,[first,second]))
+        self.assertFalse(continuous_match(line,[first,sh.LineString([(81,0),(160,0)])]))
+        self.assertFalse(continuous_match(line,[first,second,sh.LineString([(80,0),(80,90)])]))
 
     def test_itd_evidence(self):
         self.assertTrue(itd_match(self.line,self.props,self.layers))

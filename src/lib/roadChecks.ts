@@ -16,15 +16,34 @@ export function gateWindow(schedule:string,date:string){
 }
 
 export function reviewNote(p:Record<string,string>,date:string){
+ if(p.kind==='mt_observation'&&/^\d+$/.test(p.source_id)){
+  const query=new URLSearchParams({objectIds:p.source_id,outFields:'COUNTY,STATUS,REJ_REASON,REJ_REASON_2,REJ_YEAR',returnGeometry:'false',f:'pjson'});
+  return {
+   title:'Montana DOT field note · '+p.year,
+   lines:[p.county&&p.county+' County',p.reason,
+    'Recorded during a road mileage review. Conditions may have changed. Check signs and confirm access before driving.'],
+   url:'https://gis.mtmdt.us/server/rest/services/MDTGIS/Fuel_Tax/MapServer/0/query?'+query
+  };
+ }
  if(p.kind==='gap')return {
   title:'Check the connection · '+p.county+' County',
   lines:[
-   'Mapped public vehicle routes end about '+Math.round(Number(p.meters)*3.28084)+' ft apart near public land. A through road may not exist.',
+   p.route,
+   p.partial?'A newly mapped road crosses or reaches part of this earlier gap. A through route is unconfirmed.':
+   'Mapped public vehicle routes end about '+Math.round(Number(p.meters)*3.28084)+' ft apart'+(p.otherGap?'':' near public land')+'. A through road may not exist.',
    p.private&&(p.censusOnly?'A nearby road has a Census private code. Confirm its status with the county.':'A listed private road is nearby. Confirm permission before driving.'),
    p.private&&p.privateNames&&'Nearby road · '+p.privateNames,
    p.rights&&'An access record is nearby. Check its boundaries and vehicle terms.',
    p.gates&&'A gate or barrier is mapped nearby.',
-   p.restrictions&&'Check nearby vehicle restrictions.',
+   p.observation&&'Nearby Montana DOT note · '+p.observation+'. Conditions may have changed.',
+   p.travelConflict?'Forest Service map symbols indicate highway vehicles, but Montana lists a motorized closure nearby. Check with the ranger district before driving.':
+    p.motorClosure?'Montana lists a motorized closure nearby. Check the exact limits.':
+    p.restrictions&&'Check nearby vehicle restrictions.',
+   p.blmClosed&&'The Idaho BLM inventory shows an off-highway vehicle closure near the midpoint. The responsible agency is outside BLM or unknown. Confirm the restriction before driving.',
+   p.forestAdmin?'The Forest Service lists administrative use near the midpoint. Do not assume public vehicle access.':
+    p.forestClosedList?'A nearby section appears in the Forest Service closed-road inventory. Check the current motor vehicle use map and orders.':
+    p.forestReview&&'The Forest Service inventory shows a road here. Check current vehicle designations before driving.',
+   p.smallTrail&&'A smaller motorized trail is mapped here. Full-size vehicle access is unconfirmed.',
    'This point marks the middle of a map gap. Confirm the route with the county or land manager before driving.',
   ],url:''
  };
@@ -47,6 +66,9 @@ export function reviewNote(p:Record<string,string>,date:string){
 }
 
 const recordSources:Record<string,[string,string]>={
+ blm:['Idaho BLM route','https://gis.blm.gov/idarcgis/rest/services/transportation/BLM_ID_Ground_Transportation_Linear_Features_GTLF/MapServer/0'],
+ forest:['Forest Service road','https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RoadBasic_01/MapServer/0'],
+ closed:['Forest Service closed-road inventory','https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RoadBasic_01/MapServer/1'],
  fs_access:['Forest Service easement','https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_MAPLandEasement_01/MapServer/0'],
  easement_line:['BLM access line','https://gis.blm.gov/natlprograms/rest/services/recreation/BLM_Natl_MapLand/MapServer/0'],
  easement_area:['BLM access area','https://gis.blm.gov/natlprograms/rest/services/recreation/BLM_Natl_MapLand/MapServer/1'],

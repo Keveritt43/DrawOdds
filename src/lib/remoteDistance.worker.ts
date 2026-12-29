@@ -1,7 +1,7 @@
 import {publicPatches,roadContact,bounds,readRoadBlock,remoteBands,type RemoteGrid} from './remoteDistance';
 
 async function load(url:string){
- const response=await fetch(url+'?v=5');
+ const response=await fetch(url+'?v=6');
  if(!response.ok||!response.body)throw Error('Could not load road data');
  return response;
 }

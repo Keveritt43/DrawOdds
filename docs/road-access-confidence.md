@@ -168,8 +168,8 @@ December 2026 audit, using county totals rounded to whole miles. These are USGS 
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | [AZ](roads-az.csv) | 76 | 15 | 182,660 | 25,205 | 135 | 0 | 2,229 | 2,941 | 2,017 | 150,132 |
 | [CO](roads-co.csv) | 186 | 64 | 160,002 | 27,190 | 66 | 2 | 2,067 | 4,563 | 26,232 | 99,882 |
-| [ID](roads-id.csv) | 100 | 44 | 132,099 | 61,645 | 700 | 60 | 50 | 1,994 | 92 | 67,559 |
-| [MT](roads-mt.csv) | 204 | 56 | 175,395 | 30,194 | 4,110 | 28 | 1,109 | 5,716 | 1,946 | 132,291 |
+| [ID](roads-id.csv) | 100 | 44 | 132,099 | 61,745 | 700 | 60 | 45 | 1,994 | 92 | 67,464 |
+| [MT](roads-mt.csv) | 204 | 56 | 175,395 | 30,426 | 4,110 | 28 | 1,109 | 5,716 | 1,946 | 132,059 |
 | [NM](roads-nm.csv) | 70 | 33 | 183,399 | 19,011 | 0 | 1 | 6,183 | 3,959 | 4,826 | 149,418 |
 | [NV](roads-nv.csv) | 124 | 17 | 116,788 | 14,242 | 0 | 0 | 1,442 | 585 | 660 | 99,859 |
 | [OR](roads-or.csv) | 110 | 36 | 210,162 | 48,272 | 237 | 0 | 1,158 | 2,436 | 961 | 157,098 |
@@ -311,7 +311,7 @@ Stevens is a May 2025 export. Some inventories serve 911 dispatch. These are cou
 
 [Forest Service MAPLand](https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_MAPLandEasement_01/MapServer/0) adds 8,165 easement features across seven map extents. The extents include approaches across state lines, so counts may repeat an instrument. The agency restriction field refers users to the originating office. Check the instrument, beneficiaries, permitted travel modes, season, and endpoints. A polygon does not confirm a drivable route. Enable the easement layer to load these boundaries on demand.
 
-[Connection review](road-gap-review.csv) covers 3,915 pairs whose midpoint falls inside the state's county boundaries. Compare detached, facing endpoints 20–300 m apart. Screen within 10 m of the straight gap for a private road, access record or possible restriction and within 25 m for a mapped gate or barrier. An intersection can be incidental. The 86 pairs near an access record require review of the grant or agreement. See each row's source IDs. No segment was drawn or promoted. Map 1,827 midpoint warnings where at least one of 81 points on a 100 m grid within 500 m samples public-managed land. This targets approaches, including some city roads. It does not establish access to any particular parcel. Unknown names do not count as matching names.
+[Connection review](road-gap-review.csv) covers 3,854 current pairs whose midpoint falls inside the state's county boundaries. Compare detached, facing endpoints 20–300 m apart. Screen within 10 m of the straight gap for a private road, access record or possible restriction and within 25 m for a mapped gate or barrier. An intersection can be incidental. The 86 pairs near an access record require review of the grant or agreement. See each row's source IDs. No segment was drawn or promoted. Map 1,827 midpoint warnings (including five earlier partial crossings in Idaho) where at least one of 81 points on a 100 m grid within 500 m samples public-managed land. This targets approaches, including some city roads. It does not establish access to any particular parcel. Unknown names do not count as matching names.
 
 The 1,410 gate records include 892 Colorado BLM points, 112 Hood River County gates, 67 Oregon Department of Forestry gates and 339 US Fish and Wildlife Service gate records across ten states. Records can coincide. Only explicit calendar intervals and year-round listings are evaluated against the travel date. The absence of a gate or a listed closure is not evidence of open travel. Gate records do not change road classification or remoteness.
 
@@ -355,3 +355,44 @@ python scripts/north_road_review.py ID MT
 ~~~
 
 Review the preview sections, counts and SHA-256 values in out/north-* before repeating the last command with --apply. The script refuses changed output. Rebuild road coverage, connectivity and gap markers as above. Prepare pilot geometry with scripts/select-road-terrain-features.ts, then rebuild the distance packs and terrain masks for id and mt. The December checks covered 100 Idaho areas and 204 Montana areas, with 48,069 and 100,028 sampled shaded locations respectively. The Idaho one-mile images stayed unchanged. Both states' distance packs changed.
+
+
+### Second Idaho and Montana connection review, December 29, 2026
+
+The [change report](id-mt-gap-changes.csv) tracks the previous 1,136 candidate pairs against the new road geometry. The [current endpoint file](road-gap-review.csv) contains 843 Idaho pairs and 232 Montana pairs. It excludes earlier pairs that now touch a newly mapped line. The map retains 29 of those earlier warnings because the new line covers only part of the opening or crosses it.
+
+| State | Added public sections | Earlier spans covered | Earlier partial warnings retained | New warnings | Map warnings near public land | Other map warnings |
+|---|---:|---:|---:|---:|---:|---:|
+| ID | 810 | 28 | 27 | 14 | 329 | 541 |
+| MT | 331 | 24 | 2 | 6 | 144 | 90 |
+
+A covered span requires a continuous new centerline within 10 m of the entire former gap. Only exact connected ends are merged for the test. The 52 matches include six near public land. Six new Montana candidates near public land offset that reduction. No line was drawn between endpoints. The map shows 1,104 remaining warnings across both states. Use Other road gaps to see the 631 outside the near-public sample. No public sample is inconclusive about land ownership.
+
+**Idaho.** Match active [ITD ownership](https://gisp.itd.idaho.gov/server/rest/services/GDWarehouse/HPMS/MapServer/12) code 25, other local agency, to [functional class](https://gisp.itd.idaho.gov/server/rest/services/GDWarehouse/Planning/MapServer/0) 3–6 and [two-way facility](https://gisp.itd.idaho.gov/server/rest/services/GDWarehouse/HPMS/MapServer/5) on the same route. Require each layer to cover the entire section within 3 m and no location errors. Exclude prior unbuilt routes and Bannock cuts. This adds 253 sections. In Ada County require [district pavement](https://gis.achdidaho.org/server/rest/services/ArcGIS_Hub/Pavement_Management/MapServer/1) geometry with a maintenance area, entirely inside [ACHD open highway boundaries](https://gis.achdidaho.org/server/rest/services/ArcGIS_Hub/Official_ROW/MapServer/1), and a platted county road with Private=N within 5 m throughout. This adds 557 sections. Screen against private and restricted routes, including code 26, and nearby access agreements. Require 10 m of extra mapped coverage. Sampled public matches grew 100.23 miles and unknowns fell 95.39. A small portion of private matches moved to conflict. No existing classification was removed.
+
+**Montana.** The 2024 federal inventory can now match multiple nonbranching [MDT sections](https://gis.mtmdt.us/server/rest/services/MDTGIS/MT_Statewide_Routes/MapServer/0) on the same route where the coordinates join exactly. Keep the full-line 10 m test and screen new matches against [MDT rejection points](https://gis.mtmdt.us/server/rest/services/MDTGIS/Fuel_Tax/MapServer/0) within 25 m. This adds 331 sections. Sampled public matches grew 231.82 miles and unknowns fell 231.37.
+
+**Cautions.** A separate toggle loads 6,943 dated [MDT field notes](https://www.mdt.mt.gov/business/fueltax/allocations.aspx) from 2005–2025. Display selected access, gate, surface and missing-road reasons from Reject records. A mileage decision does not settle ownership, access or current conditions. Show nearby observations within 25 m on gap markers.
+
+The [midpoint evidence report](id-mt-midpoints.csv) checks current Idaho pairs against the state BLM inventory and current pairs near public land or involving Forest Service routes in both states against the Forest Service open and closed road inventories. The report includes matches within 10 m of the midpoint and separately marks full coverage. Reference numbers are agency snapshot IDs. At 78 Idaho gaps the BLM file shows CLOSED for off-highway travel with non-BLM or unknown authority. Two Idaho warnings flag administrative use. In Montana 14 warnings flag nearby state closure records alongside Forest Service symbols for highway vehicles. Check current orders, maps, signs and permission. None of the midpoint checks alone authorizes a through route.
+
+**Rebuild.** For the December pass, use the previous snapshot 2666fc09 and the county, pilot and federal source preparation above. Keep a fresh cache for changed agency releases. Run from the repository root with the Python GIS dependencies installed.
+
+~~~sh
+python scripts/connection_sources.py --fetch
+python scripts/mt_observations.py
+python scripts/north_road_review.py MT
+python scripts/connection_sources.py ID
+~~~
+
+Review both plans, source counts, IDs and digests. Repeat the last two commands with --apply. Rebuild distance packs and terrain and rerun the mileage, coverage and connectivity checks. Generate the current endpoint CSV first, compare against the previous snapshot, then regenerate markers with the partial list. For a first run without a change report, start with an empty partial list. Other states' endpoint files must be from the same release if regenerating all states.
+
+~~~sh
+python scripts/review_road_gaps.py
+python scripts/compare_road_connections.py 2666fc09d4b741187fd3967e018a7a44ac47b8b2
+python scripts/review_road_gaps.py
+python scripts/connection_midpoints.py
+python scripts/annotate_road_midpoints.py
+~~~
+
+The comparison checks that each changed road tile retains its earlier features. Terrain checks sampled 48,069 shaded locations in Idaho and 100,021 in Montana.

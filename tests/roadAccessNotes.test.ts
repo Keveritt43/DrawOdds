@@ -90,3 +90,9 @@ test('private road notes distinguish classification and ownership',()=>{
  assert.match(privateRoadNote({kind:'mt_private'}),/private road ownership/);
  assert.equal(privateRoadNote({kind:'mt_local'}),'');
 });
+
+test('Idaho supplemental agency evidence identifies its actual basis',()=>{
+ assert.match(districtNote({kind:'achd_pave'}),/Highway District.*open highway/);
+ assert.match(districtNote({kind:'itd_extra',RouteID:'42',Ownership:25,FacilityType:2,FunctionalClass:6}),/minor collector/);
+ assert.equal(districtNote({kind:'itd_extra',Ownership:25,FacilityType:2}),'');
+});
