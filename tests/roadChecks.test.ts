@@ -47,7 +47,7 @@ test('gate and gap markers preserve source IDs and separate evidence from road a
   }
  }
  assert.equal(gates,1410);
- assert.equal(gaps,1813);
+ assert.equal(gaps,1827);
 });
 
 test('new county sources are private classifications only',()=>{
@@ -60,4 +60,11 @@ test('new county sources are private classifications only',()=>{
   total+=manifest.counts[k];
  }
  assert.equal(total,9049);
+});
+
+test('nearby private mapping codes and named private roads get distinct warnings',()=>{
+ const gap={kind:'gap',county:'Lake',meters:'85',private:'true',privateNames:'Lake Lane'};
+ const lines=reviewNote(gap,'')?.lines.join(' ');
+ assert.match(lines??'',/Confirm permission.*Lake Lane/);
+ assert.match(reviewNote({...gap,censusOnly:'true'},'')?.lines.join(' ')??'',/Census private code/);
 });

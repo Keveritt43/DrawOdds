@@ -8,7 +8,7 @@ from concurrent.futures import ThreadPoolExecutor
 import requests
 
 URL='https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0'
-STATES={'CO':8,'WY':56,'UT':49,'OR':41,'NV':32,'AZ':4,'NM':35}
+STATES={'ID':16,'MT':30,'CO':8,'WY':56,'UT':49,'OR':41,'NV':32,'AZ':4,'NM':35}
 CACHE=Path('out/hpms-2024')
 FIELDS='OBJECTID,STATE_ID,ROUTE_ID,DATA_YEAR,OWNERSHIP,F_SYSTEM,FACILITY_TYPE,IS_RESTRICTED,THROUGH_LANES,RouteName,COUNTY_ID'
 BATCH=1000

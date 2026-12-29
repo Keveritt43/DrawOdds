@@ -84,6 +84,8 @@ def additions(st,meta,restricted,stats):
 
 
 def merge(st):
+    if st in ('ID','MT'):
+        raise ValueError('Use north_road_review.py for the additional state checks')
     folder=ROOT/st.lower()
     path=folder/'index.json'
     meta=json.loads(path.read_bytes())

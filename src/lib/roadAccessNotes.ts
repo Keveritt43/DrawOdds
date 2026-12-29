@@ -1,6 +1,12 @@
 import districts from '../../data/id-road-jurisdictions.json';
 
 type Props = Record<string, unknown>;
+export function privateRoadNote(p:Props) {
+ if(p.kind==='boundary_private')return 'Boundary County lists this road as private. Confirm permission before driving.';
+ if(p.kind==='msdi_private')return 'Montana State Library lists this road as private. Confirm permission before driving.';
+ if(p.kind==='mt_private')return 'Montana lists private road ownership. Confirm permission before driving.';
+ return '';
+}
 export function hpmsNote(p:Props) {
  if (p.kind!=='hpms_local' && p.kind!=='hpms_state') return '';
  const owner=['','State','County','Town','City'][Number(p.agency)];

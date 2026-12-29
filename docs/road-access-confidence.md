@@ -168,8 +168,8 @@ December 2026 audit, using county totals rounded to whole miles. These are USGS 
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | [AZ](roads-az.csv) | 76 | 15 | 182,660 | 25,205 | 135 | 0 | 2,229 | 2,941 | 2,017 | 150,132 |
 | [CO](roads-co.csv) | 186 | 64 | 160,002 | 27,190 | 66 | 2 | 2,067 | 4,563 | 26,232 | 99,882 |
-| [ID](roads-id.csv) | 100 | 44 | 132,099 | 61,630 | 639 | 60 | 50 | 1,999 | 92 | 67,630 |
-| [MT](roads-mt.csv) | 204 | 56 | 175,395 | 29,552 | 2,713 | 26 | 1,110 | 5,891 | 1,980 | 134,124 |
+| [ID](roads-id.csv) | 100 | 44 | 132,099 | 61,645 | 700 | 60 | 50 | 1,994 | 92 | 67,559 |
+| [MT](roads-mt.csv) | 204 | 56 | 175,395 | 30,194 | 4,110 | 28 | 1,109 | 5,716 | 1,946 | 132,291 |
 | [NM](roads-nm.csv) | 70 | 33 | 183,399 | 19,011 | 0 | 1 | 6,183 | 3,959 | 4,826 | 149,418 |
 | [NV](roads-nv.csv) | 124 | 17 | 116,788 | 14,242 | 0 | 0 | 1,442 | 585 | 660 | 99,859 |
 | [OR](roads-or.csv) | 110 | 36 | 210,162 | 48,272 | 237 | 0 | 1,158 | 2,436 | 961 | 157,098 |
@@ -311,7 +311,7 @@ Stevens is a May 2025 export. Some inventories serve 911 dispatch. These are cou
 
 [Forest Service MAPLand](https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_MAPLandEasement_01/MapServer/0) adds 8,165 easement features across seven map extents. The extents include approaches across state lines, so counts may repeat an instrument. The agency restriction field refers users to the originating office. Check the instrument, beneficiaries, permitted travel modes, season, and endpoints. A polygon does not confirm a drivable route. Enable the easement layer to load these boundaries on demand.
 
-[Connection review](road-gap-review.csv) covers 3,884 pairs whose midpoint falls inside the state's county boundaries. Compare detached, facing endpoints 20–300 m apart. Screen within 10 m of the straight gap for a private road, access record or possible restriction and within 25 m for a mapped gate or barrier. An intersection can be incidental. The 86 pairs near an access record require review of the grant or agreement. See each row's source IDs. No segment was drawn or promoted. Map 1,813 midpoint warnings where at least one of 81 points on a 100 m grid within 500 m samples public-managed land. This targets approaches, including some city roads. It does not establish access to any particular parcel. Unknown names do not count as matching names.
+[Connection review](road-gap-review.csv) covers 3,915 pairs whose midpoint falls inside the state's county boundaries. Compare detached, facing endpoints 20–300 m apart. Screen within 10 m of the straight gap for a private road, access record or possible restriction and within 25 m for a mapped gate or barrier. An intersection can be incidental. The 86 pairs near an access record require review of the grant or agreement. See each row's source IDs. No segment was drawn or promoted. Map 1,827 midpoint warnings where at least one of 81 points on a 100 m grid within 500 m samples public-managed land. This targets approaches, including some city roads. It does not establish access to any particular parcel. Unknown names do not count as matching names.
 
 The 1,410 gate records include 892 Colorado BLM points, 112 Hood River County gates, 67 Oregon Department of Forestry gates and 339 US Fish and Wildlife Service gate records across ten states. Records can coincide. Only explicit calendar intervals and year-round listings are evaluated against the travel date. The absence of a gate or a listed closure is not evidence of open travel. Gate records do not change road classification or remoteness.
 
@@ -327,3 +327,31 @@ The 1,410 gate records include 892 Colorado BLM points, 112 Hood River County ga
 All 90 distinct agency IDs in the access column resolved on December 29. The 54 Forest Service records referred users to the agency for restrictions. Five of six BLM records listed a book and page and one had no recording reference. Blank fields or a generic NONE string do not establish motor vehicle rights. The remaining IDs represent 26 Idaho timber agreements, one Forest Legacy area and three Montana trust records. No gap was promoted.
 
 Relative to the pre-merge ten-state mileage run on the same national geometry, agency private matches increased by 647.07 sampled miles and unknowns decreased by 607.45 miles. The difference includes private-coded roads now independently matched. Tiny public/private overlaps can include intersections. Tapping a public segment with a visible private record at the same spot surfaces both. The Arizona and Nevada one-mile images were unchanged on rebuild. Independent checks sampled 35,270 and 59,590 shaded locations respectively. The fine-scale distance blocks changed in both states.
+
+
+### Idaho and Montana follow-up, December 29, 2026
+
+The changes below compare the same USGS sample geometry before and after this pass. A road section can be shorter or longer than the newly matched portion. A national code can gain separate agency support. That is why the changes in measured miles do not add up to the number of previously unknown miles.
+
+| State | New public sections | New private sections | Public match change, mi | Private match change, mi | Conflict change, mi | Unknown change, mi |
+|---|---:|---:|---:|---:|---:|---:|
+| ID | 74 | 411 | +14.90 | +60.86 | +0.09 | −70.90 |
+| MT | 2,167 | 16,905 | +641.86 | +1,397.01 | +2.14 | −1,832.95 |
+
+- [Boundary County road status](https://server.boundarycountyid.org/arcgis/rest/services/Pub_Roads_Addressing/FeatureServer/4) supplied 534 sections with status exactly PRIVATE. Exclude one outside the county outline, 111 short, duplicate or conflicting sections and 11 near access records. The [county GIS explanation](https://boundarycountyid.org/departments/gis/) describes jurisdiction. A road name, absence of maintenance or a statewide 911 record alone cannot establish travel rights.
+- The [Montana State Library transportation framework](https://msl.mt.gov/geoinfo/msdi/transportation/) [shapefile](https://ftpgeoinfo.msl.mt.gov/Data/Spatial/MSDI/Transportation/TransportationFramework_SHP.zip) includes private road classifications absent from the web service results. Use active RoadCenterLine records with RoadClass Private. Of 19,685, withhold 304 with a different recorded owner, 1,932 short, conflicting or duplicate sections and 544 near access records. Keep the GlobalID and any Access description. A private label on either map calls for checking permission.
+- Screen private lines against existing public routes, county-numbered roads and other agency private records. Hold overlaps of at least 20 m or half the line within 10 m. Withhold sections within 10 m of the reviewed rights, timber or restricted agreement layers. National private codes alone can be corroborated by an agency. Keep conflicting mileage separate.
+- Start with 75,634 Idaho and 63,951 Montana sections from the [2024 federal highway inventory](https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0) using the ownership, facility, lane and restriction checks above. Require at least 10 m of additional coverage and screen for conflicts, unbuilt Idaho sections, prior Bannock corrections and access records. In Montana require the full line within 10 m of a single matching [MDT route](https://gis.mtmdt.us/server/rest/services/MDTGIS/MT_Statewide_Routes/MapServer/0) in the existing state or nonseasonal local inventory. In Idaho require a matching active ITD route across all three layers used for the local agency connectors above. Require the same highway owner code or other local agency, matching arterial or major collector class and two-way operation. Retain the historical federal source year in the popup. Follow current signs and restrictions.
+
+Idaho went from 892 to 884 candidate gaps, with 334 near public land. New public geometry covered the full straight span within 10 m at three former candidates in Shoshone, Bannock and Clark counties. This test does not establish a through route. Montana went from 213 to 252 candidates, with 139 near public land. Additional mapped sections can reveal isolated ends, and an intersection can remove an earlier candidate. No straight gap line was added. Where possible the map identifies nearby private road names and distinguishes Census-only codes.
+
+For a manual refresh, start from the corrected state tiles and a fresh local cache. Run the existing county and Idaho boundary preparation, place the framework archive at out/mt-roads.zip and run the following from the repository root with the GIS dependencies available.
+
+~~~sh
+python scripts/fetch_hpms_west.py ID MT
+python scripts/north_road_review.py --fetch-boundary ID
+python scripts/north_itd.py
+python scripts/north_road_review.py ID MT
+~~~
+
+Review the preview sections, counts and SHA-256 values in out/north-* before repeating the last command with --apply. The script refuses changed output. Rebuild road coverage, connectivity and gap markers as above. Prepare pilot geometry with scripts/select-road-terrain-features.ts, then rebuild the distance packs and terrain masks for id and mt. The December checks covered 100 Idaho areas and 204 Montana areas, with 48,069 and 100,028 sampled shaded locations respectively. The Idaho one-mile images stayed unchanged. Both states' distance packs changed.

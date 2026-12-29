@@ -44,6 +44,7 @@ def review(state):
         county=tree.query(centers[i],predicate='intersects')
         if not len(county):
             continue
+        names=set()
         matches={'rights':set(),'private':set(),'restrictions':set(),'gates':set()}
         for j in index.query(lines[i],predicate='dwithin',distance=25):
             p=features[j][1]
@@ -51,6 +52,10 @@ def review(state):
             if not p.get('gate') and index.geometries[j].distance(lines[i])>10:
                 continue
             group='gates' if p.get('gate') else 'rights' if k in RIGHTS else 'private' if p['accessClass']==2 else 'restrictions'
+            if group=='private' and state in ('ID','MT'):
+                name=next((str(p[key]).strip() for key in ('name','full_stname','St_Name','FULLNAME') if p.get(key)),None)
+                if name and name.lower() not in ('unknown','unnamed','no name'):
+                    names.add(name)
             matches[group].add(k+'/'+str(p['source_id']))
         r.update(county=county_names[county[0]],public_samples=int(land[i]),**{k:'|'.join(sorted(v)) for k,v in matches.items()})
         summary.update(['in_state']+[k for k,v in matches.items() if v])
@@ -59,6 +64,11 @@ def review(state):
             pt=sh.transform(centers[i],INVERSE.transform,interleaved=False)
             markers.append(dict(type='Feature',geometry=sh.geometry.mapping(pt),properties=dict(
                 kind='gap',records=r['rights'],county=r['county'],meters=r['gap_m'],**{k:bool(v) for k,v in matches.items()})))
+            if matches['private'] and state in ('ID','MT'):
+                props=markers[-1]['properties']
+                props['censusOnly']=all(s.startswith('usgs_private/') for s in matches['private'])
+                if names:
+                    props['privateNames']=', '.join(sorted(names))
         yield r
     print(state,summary,flush=True)
     Path(f'public/road-facilities/{state.lower()}-gaps.geojson').write_text(
