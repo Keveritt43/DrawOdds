@@ -2,7 +2,7 @@
 import { SavedMapViews } from './SavedMapViews';
 import {hasRoadTerrain, RoadTerrainKey, RoadTerrainLayer, roadTerrainLayerId} from './RoadTerrainLayer';
 import { IdahoConditionsAge } from './IdahoConditionsAge';
-import {useEffect,useState} from 'react';
+import {useEffect,useRef,useState} from 'react';
 import maplibregl from 'maplibre-gl';
 import grids from '../../data/id-fire-grid.json';
 import visualMeta from '../../data/id-visual-meta.json';
@@ -32,7 +32,9 @@ export function IdahoZoneExplorerMap({zone,units,returnHunt,nr,savedUnits,signed
  const key=units.join(',');
  const view:ExplorerView={fire:showFire,drought:weather.drought,snowpack:weather.snowpack,station:showStations,terrain:options};
  const applyView=(v:ExplorerView)=>{setShowFire(v.fire);setWeather({drought:v.drought,snowpack:v.snowpack});setShowStations(v.station);setOptions(v.terrain);};
- useEffect(()=>{const v=readExplorerView(window.location.search);if(v){applyView(v);setOpen(true);}else if(window.location.hash==='#terrain-overlap'||new URLSearchParams(window.location.search).has('view'))setOpen(true);try{setSaved(!!localStorage.getItem('id-zone-explorer:'+zone));}catch{setSaved(false);}},[zone]);
+ // A native <details> can open before React attaches its toggle handler.
+ const panel=useRef<HTMLDetailsElement>(null);
+ useEffect(()=>{const v=readExplorerView(window.location.search);if(v){applyView(v);setOpen(true);}else if(panel.current?.open||window.location.hash==='#terrain-overlap'||new URLSearchParams(window.location.search).has('view'))setOpen(true);try{setSaved(!!localStorage.getItem('id-zone-explorer:'+zone));}catch{setSaved(false);}},[zone]);
  const restore=()=>{try{const v=readExplorerView(localStorage.getItem('id-zone-explorer:'+zone)??'');if(!v)throw Error();applyView(v);setMessage('Saved view restored.');}catch{setMessage('Saved view is unavailable.');}};
  const share=async()=>{const u=new URL(window.location.href);u.searchParams.delete('view');u.searchParams.delete('editView');for(const [k,v] of new URLSearchParams(writeExplorerView(view)))u.searchParams.set(k,v);u.hash='terrain-overlap';setShareLink(u.toString());try{await navigator.clipboard.writeText(u.toString());setMessage('Link copied.');}catch{setMessage('Copy the link below to share this view.');}};
  const hasTerrain=options.remote||options.high||options.steep||options.fire!=='none';
@@ -80,7 +82,7 @@ export function IdahoZoneExplorerMap({zone,units,returnHunt,nr,savedUnits,signed
  const selected=(options.remote?1:0)|(options.high?2:0)|(options.steep?4:0);
  const visible=selected?Object.keys(colors).map(Number).filter(n=>n<8&&(n&selected)===n&&(!options.matchAll||n===selected)):options.fire!=='none'?[8]:[];
  return <StateProvider code="ID">
-  <details id="terrain-overlap" open={open} onToggle={e=>{if(e.target===e.currentTarget)setOpen(e.currentTarget.open);}} style={{margin:'16px 0'}}>
+  <details ref={panel} id="terrain-overlap" open={open} onToggle={e=>{if(e.target===e.currentTarget)setOpen(e.currentTarget.open);}} style={{margin:'16px 0'}}>
    <summary className="explore-summary"><b>Explore terrain, wildfire and conditions</b></summary><IdahoConditionsAge />
    <p className="small muted">Choose layers and terrain conditions across the {zone} zone. Public-managed terrain cells are shown for each mapped unit.</p>
    <div style={{display:'flex',gap:8,flexWrap:'wrap',margin:'10px 0'}}><button type="button" className="btn small" onClick={share}>Share view</button></div>

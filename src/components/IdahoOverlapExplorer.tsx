@@ -50,7 +50,9 @@ export function IdahoOverlapExplorer({unit,sharedMap,open,onOpenChange,state='ID
  const [saved,setSaved]=useState(false),[message,setMessage]=useState(''),[shareLink,setShareLink]=useState('');
  const applyView=(v:ExplorerView)=>{setShowFire(v.fire);setShowDrought(v.drought);setShowSnowpack(v.snowpack);setShowSnow(v.station);setOptions(v.terrain);};
  const view:ExplorerView={fire:showFire,drought:showDrought,snowpack:showSnowpack,station:showSnow,terrain:options};
- useEffect(()=>{const v=readExplorerView(window.location.search);if(v){applyView(v);onOpenChange(true);}else if(window.location.hash==='#terrain-overlap'||new URLSearchParams(window.location.search).has('view'))onOpenChange(true);try{setSaved(!!localStorage.getItem(`${state.toLowerCase()}-explorer:`+unit));}catch{setSaved(false);}},[unit,state,onOpenChange]);
+ // A native <details> can open before React attaches its toggle handler.
+ const panel=useRef<HTMLDetailsElement>(null);
+ useEffect(()=>{const v=readExplorerView(window.location.search);if(v){applyView(v);onOpenChange(true);}else if(panel.current?.open||window.location.hash==='#terrain-overlap'||new URLSearchParams(window.location.search).has('view'))onOpenChange(true);try{setSaved(!!localStorage.getItem(`${state.toLowerCase()}-explorer:`+unit));}catch{setSaved(false);}},[unit,state,onOpenChange]);
  const loadView=()=>{try{const v=readExplorerView(localStorage.getItem(`${state.toLowerCase()}-explorer:`+unit)??'');if(!v)throw Error();applyView(v);setMessage('Saved view restored.');}catch{setMessage('Saved view is unavailable.');}};
  const shareView=async()=>{const u=new URL(window.location.href);u.searchParams.delete('view');u.searchParams.delete('editView');for(const name of ['accessCheck','roadMiles','seasonalRoads'])u.searchParams.delete(name);const current=new URLSearchParams(writeExplorerView(view));for(const [key,value] of current)u.searchParams.set(key,value);u.hash='terrain-overlap';const link=u.toString();setShareLink(link);try{await navigator.clipboard.writeText(link);setMessage('Link copied.');}catch{setMessage('Copy the link below to share this view.');}};
  const hasTerrain=options.remote||options.high||options.steep||options.fire!=='none';
@@ -154,7 +156,7 @@ export function IdahoOverlapExplorer({unit,sharedMap,open,onOpenChange,state='ID
  if(!grid)return <p className="small muted">The overlap map is not available for {areaName}.</p>;
  const selected=(options.remote?1:0)|(options.high?2:0)|(options.steep?4:0);
  const visibleCategories=selected ? Object.keys(terrainColors).map(Number).filter(n=>n<8 && (n&selected)===n && (!options.matchAll || n===selected)) : options.fire!=='none'?[8]:[];
- return <details id="terrain-overlap" open={open} onToggle={e=>{if(e.target===e.currentTarget)onOpenChange(e.currentTarget.open);}} style={{margin:'16px 0'}}>
+ return <details ref={panel} id="terrain-overlap" open={open} onToggle={e=>{if(e.target===e.currentTarget)onOpenChange(e.currentTarget.open);}} style={{margin:'16px 0'}}>
   <summary className="explore-summary"><b>Explore terrain, wildfire and conditions</b></summary><IdahoConditionsAge droughtDate={meta.droughtDate} snapshot={meta.snapshot} includeAccessSites={state==='ID'} />
   <div style={{display:'flex',gap:8,flexWrap:'wrap',margin:'10px 0'}}><button type="button" className="btn small" onClick={shareView}>Share view</button></div>
   <SavedMapViews key={state+':'+unit} state={state} enabled={open} settings={view} onApply={applyView} legacyRestore={saved?loadView:undefined}/>
