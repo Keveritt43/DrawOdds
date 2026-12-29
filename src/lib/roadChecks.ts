@@ -20,7 +20,8 @@ export function reviewNote(p:Record<string,string>,date:string){
   title:'Check the connection · '+p.county+' County',
   lines:[
    'Mapped public vehicle routes end about '+Math.round(Number(p.meters)*3.28084)+' ft apart near public land. A through road may not exist.',
-   p.private&&'A listed private road is nearby.',
+   p.private&&(p.censusOnly?'A nearby road has a Census private code. Confirm its status with the county.':'A listed private road is nearby. Confirm permission before driving.'),
+   p.private&&p.privateNames&&'Nearby road · '+p.privateNames,
    p.rights&&'An access record is nearby. Check its boundaries and vehicle terms.',
    p.gates&&'A gate or barrier is mapped nearby.',
    p.restrictions&&'Check nearby vehicle restrictions.',

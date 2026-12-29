@@ -28,6 +28,14 @@ test('every road matches one access class at most, and each state has a filter p
  }
 });
 
+test('county and state private listings stay separate from public vehicle access', () => {
+ for (const [state,kind] of [['ID','boundary_private'],['MT','msdi_private']] as const) {
+  const match=classify(state);
+  assert.deepEqual(match({kind,accessClass:2}),[2]);
+  assert.deepEqual(match({kind:'hpms_local',agency:2,facility:2,accessClass:0}),[0]);
+ }
+});
+
 test('stored access classes agree with the map filters in every state', () => {
  for (const state of states) {
   const match = classify(state);

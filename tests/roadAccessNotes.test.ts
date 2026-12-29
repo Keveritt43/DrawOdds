@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {hpmsNote,accessOverlaps,itdQuery,owyheeInventory,owyheeUnits,blockManagementNote,districtNote,timberNote,vehicleNote} from '../src/lib/roadAccessNotes';
+import {privateRoadNote,hpmsNote,accessOverlaps,itdQuery,owyheeInventory,owyheeUnits,blockManagementNote,districtNote,timberNote,vehicleNote} from '../src/lib/roadAccessNotes';
 
 test('Idaho district names and unknown inventory status stay separate',()=>{
  const p={kind:'itd_road',LRI_Jurisdiction_Primary:1460};
@@ -82,4 +82,11 @@ test('a public line does not conceal a private road record at the same tap',()=>
  assert.equal(rows[0].note,'Elbert County');
  assert.equal(rows[0].title,'Listed private road');
  assert.deepEqual(accessOverlaps(other,[other]),[]);
+});
+
+test('private road notes distinguish classification and ownership',()=>{
+ assert.match(privateRoadNote({kind:'boundary_private'}),/Boundary County.*private.*permission/);
+ assert.match(privateRoadNote({kind:'msdi_private'}),/Montana State Library.*private.*permission/);
+ assert.match(privateRoadNote({kind:'mt_private'}),/private road ownership/);
+ assert.equal(privateRoadNote({kind:'mt_local'}),'');
 });

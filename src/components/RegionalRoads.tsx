@@ -6,7 +6,7 @@ import {goldCreekClosure,goldCreekOrder,ownershipWarning} from '@/lib/roadReview
 import {adminRoadPopup} from './forestAdminRoads';
 
 import {lincolnSheets} from '@/lib/lincolnAtlas';
-import {hpmsNote,blockManagementNote,districtNote,timberNote,vehicleNote} from '@/lib/roadAccessNotes';
+import {privateRoadNote,hpmsNote,blockManagementNote,districtNote,timberNote,vehicleNote} from '@/lib/roadAccessNotes';
 import {useEffect, useState} from 'react';
 import maplibregl, {type Map as MlMap, type MapMouseEvent} from 'maplibre-gl';
 import type {StateCode} from '@/lib/states';
@@ -182,7 +182,7 @@ export function RegionalRoads({map,open,state}:{map:MlMap|null;open:boolean;stat
     (p.kind.startsWith('access_')||p.kind==='id_timber_area')?'Idaho access agreement · property rules apply':feature.layer.id===trail?'Smaller motorized trail':
     feature.layer.id===mappedTrail?'Mapped trail · check travel rules':roadClasses[p.accessClass]?.label??'Recorded access easement';
    const localLink=p.kind==='itd_hpms'&&Number(p.Ownership)===25;
-   content.textContent=[name,caption,warning,p.countySource&&p.countySource+' lists this road as private. Confirm permission before driving.',blockManagementNote(p,clock),districtNote(p),vehicleNote(p),timber && timberNote(timber.properties),p.ownershipConflict?conflictNote:localLink?'':hpmsNote(p) || evidence[p.kind],vehicleNote(p)?'':p.PLAN_ALLOW_MODE_TRNSPRT,p.PublicAccessNotes,p.ACCESSSTAT,p.Rd_Petitio && 'Petition reference '+p.Rd_Petitio,p.Rd_Petit_1,p.owned_by,p.oper_maint_level,p.RECORDING_NUMBER&&'Recording reference · '+p.RECORDING_NUMBER,localLink?'':p.Ownership,p.Designation,p.access,p.jurisdiction,p.CLASS,
+   content.textContent=[name,caption,warning,p.countySource&&p.countySource+' lists this road as private. Confirm permission before driving.',blockManagementNote(p,clock),districtNote(p),vehicleNote(p),timber && timberNote(timber.properties),p.ownershipConflict?conflictNote:localLink?'':hpmsNote(p) || privateRoadNote(p) || evidence[p.kind],vehicleNote(p)?'':p.PLAN_ALLOW_MODE_TRNSPRT,p.PublicAccessNotes,p.ACCESSSTAT,p.Rd_Petitio && 'Petition reference '+p.Rd_Petitio,p.Rd_Petit_1,p.owned_by,p.oper_maint_level,p.RECORDING_NUMBER&&'Recording reference · '+p.RECORDING_NUMBER,localLink?'':p.Ownership,p.Designation,p.access,p.Access,p.jurisdiction,p.CLASS,
     winter?'The winter order overrides normal vehicle dates. Stay out of the closed area. Limited exemptions apply.':p.mvum_symbol_name,dates,dates?'Check posted signs and current orders.':'',p.RESTRICTIONS].filter(Boolean).join('\n');
    if(winter){
     const link=document.createElement('a');

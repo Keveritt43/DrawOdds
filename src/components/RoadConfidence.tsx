@@ -22,9 +22,9 @@ export const roadClasses = [
 const stateRoads = ['hpms_state','itd_highway','wsdot_state_1','wsdot_state_2','wsdot_state_3','wsdot_state_4','mdt_0','mdt_1','mdt_2','usgs_highway'];
 const countyEvidence = ['hpms_local','bonner','lincoln_old','lincoln','beaverhead','king','yakima','missoula','flathead','itd_hpms','mt_travel','kittitas_log','bannock_public','bannock_private','ada_private','ada_local','skamania','mt_local'];
 const forestEvidence = ['wa_dnr_public'];
-const countyPrivate = ['stevens','pend_oreille','columbia_wa','polk_or','jackson_or','gilpin','elbert','yavapai'];
+const countyPrivate = ['boundary_private','stevens','pend_oreille','columbia_wa','polk_or','jackson_or','gilpin','elbert','yavapai'];
 const localRoads = [...countyPrivate,...countyEvidence,'itd_road','county_road','county_private','county','wsdot','wa_county_public','mt_private','usgs_county'];
-const otherRoads = [...forestEvidence,'usgs_road','usgs_private','usgs_interstate','usgs_us_highway','usgs_state_highway','dnr','mt_road','dnrc_road'];
+const otherRoads = ['msdi_private',...forestEvidence,'usgs_road','usgs_private','usgs_interstate','usgs_us_highway','usgs_state_highway','dnr','mt_road','dnrc_road'];
 
 const roadSources = [
  {label: 'Forest Service', kinds: ['fs_road','fs_trail','fs_basic']},
@@ -36,7 +36,7 @@ const roadSources = [
 const supplement = ['in',['get','kind'],['literal',[...countyEvidence,...forestEvidence,'fs_basic']]];
 const privateRoad = ['all',['!=',['get','ownershipConflict'],true],['any',
  ['all',supplement,['==',['get','accessClass'],2]],
- ['in',['get','kind'],['literal',[...countyPrivate,'county_private','mt_private','usgs_private']]],
+ ['in',['get','kind'],['literal',[...countyPrivate,'msdi_private','county_private','mt_private','usgs_private']]],
  ['==',['downcase',['to-string',['get','OWNEDBY']]],'private'],
  ['==',['downcase',['to-string',['get','local_roadclass']]],'private road'],
  ['==',['downcase',['to-string',['get','local_roadclass']]],'private driveway'],
@@ -137,7 +137,7 @@ export function appendRoadSource(content: HTMLElement, source: string | undefine
  link.href = recordId ? `${source}/query?${query}` : source;
  link.target = '_blank';
  link.rel = 'noopener noreferrer';
- link.textContent = typeof sourceId === 'string' ? `View agency source · record ${sourceId}` : 'View agency source';
+ link.textContent = road?.kind==='msdi_private' ? 'Montana State Library · transportation data' : typeof sourceId === 'string' ? `View agency source · record ${sourceId}` : 'View agency source';
  content.append(document.createElement('br'), link);
 }
 
