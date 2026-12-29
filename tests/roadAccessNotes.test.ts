@@ -73,3 +73,13 @@ test('state-reported road notes distinguish agency and travel direction',()=>{
  assert.equal(hpmsNote({kind:'hpms_local',agency:2,facility:4}),'');
  assert.equal(hpmsNote({kind:'other',agency:1,facility:1}),'');
 });
+
+test('a public line does not conceal a private road record at the same tap',()=>{
+ const road={kind:'hpms_local',accessClass:0,source_id:'1'};
+ const other={kind:'elbert',accessClass:2,countySource:'Elbert County',source_id:'2'};
+ const rows=accessOverlaps(road,[road,other,other]);
+ assert.equal(rows.length,1);
+ assert.equal(rows[0].note,'Elbert County');
+ assert.equal(rows[0].title,'Listed private road');
+ assert.deepEqual(accessOverlaps(other,[other]),[]);
+});

@@ -15,6 +15,8 @@ import {mvumClosureLabel,mvumVehicleStatus,mvumWindowNote,localMonthDay} from '@
 import {blmSmall, conflictNote, appendAccessContext,appendRoadSource, removeRoadConfidence, RoadConfidence, roadClasses, roadConfidenceIds} from './RoadConfidence';
 import {useStateRoadTiles} from './useStateRoadTiles';
 
+const forestRights='regional-forest-rights';
+const forestSource='https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_MAPLandEasement_01/MapServer/0';
 const source='regional-road-network';
 const closure='regional-road-closure';
 const trail='regional-smaller-motorized';
@@ -67,7 +69,7 @@ export function RegionalRoads({map,open,state}:{map:MlMap|null;open:boolean;stat
  const [otherTrails,setOtherTrails]=useState(false),[access,setAccess]=useState(state==='MT');
  const [fsRoads,setFsRoads]=useState(true);
  const {clock,control}=useRoadDate(map,open,state);
- const {notice,sources,seasonal}=useStateRoadTiles(map,state,source,open&&ready);
+ const {notice,sources:tileSources,seasonal}=useStateRoadTiles(map,state,source,open&&ready);
  useEffect(()=>{
   if(!map||!open)return;
   let canceled=false;
@@ -108,7 +110,8 @@ export function RegionalRoads({map,open,state}:{map:MlMap|null;open:boolean;stat
   });
   return()=>{
    canceled=true;setReady(false);
-   for(const id of [closure,trail,mappedTrail,easement,easementArea,properties,propertyRoutes,propertyPoints])if(map.getLayer(id))map.removeLayer(id);
+   for(const id of [closure,trail,mappedTrail,easement,easementArea,forestRights,properties,propertyRoutes,propertyPoints])if(map.getLayer(id))map.removeLayer(id);
+   if(map.getSource(forestRights))map.removeSource(forestRights);
    removeRoadConfidence(map,state);
    if(map.getSource(source))map.removeSource(source);
    if(map.hasImage(closure))map.removeImage(closure);
@@ -116,7 +119,12 @@ export function RegionalRoads({map,open,state}:{map:MlMap|null;open:boolean;stat
  },[map,state,open]);
  useEffect(()=>{
   if(!map||!ready)return;
-  for(const [id,on] of [[trail,trails],[mappedTrail,otherTrails],[easement,easements],[easementArea,easements],
+  if(easements&&!['ID','MT','WA'].includes(state)&&!map.getSource(forestRights)){
+   map.addSource(forestRights,{type:'geojson',data:'/road-facilities/'+state.toLowerCase()+'-rights.geojson',tolerance:0.1});
+   map.addLayer({id:forestRights,source:forestRights,type:'fill',minzoom:9,
+    paint:{'fill-opacity':0.28,'fill-color':'#39e180','fill-outline-color':'#158842'}},easementArea);
+  }
+  for(const [id,on] of [[trail,trails],[mappedTrail,otherTrails],[easement,easements],[easementArea,easements],[forestRights,easements],
    [properties,access],[propertyRoutes,access],[propertyPoints,access],[closure,closures]] as const)
    if(map.getLayer(id))map.setLayoutProperty(id,'visibility',on?'visible':'none');
   let previousFilter='';
@@ -149,10 +157,11 @@ export function RegionalRoads({map,open,state}:{map:MlMap|null;open:boolean;stat
  },[map,ready,state,trails,otherTrails,easements,closures,access,clock,fsRoads,seasonal]);
  useEffect(()=>{
   if(!map||!ready)return;
+  const sources:Record<string,string>={fs_access:forestSource,...tileSources};
   const click=(event:MapMouseEvent)=>{
    if(facilityPopup(map,event))return;
    if(adminRoadPopup(map,event))return;
-   const visible=[closure,propertyPoints,propertyRoutes,...roadConfidenceIds(state),trail,mappedTrail,easement,easementArea,properties]
+   const visible=[closure,propertyPoints,propertyRoutes,...roadConfidenceIds(state),trail,mappedTrail,easement,easementArea,forestRights,properties]
     .filter(id=>map.getLayer(id)&&map.getLayoutProperty(id,'visibility')!=='none');
    const hits=visible.length?roadHits(map,event.point,visible):[];
    const feature=hits[0];
@@ -169,11 +178,11 @@ export function RegionalRoads({map,open,state}:{map:MlMap|null;open:boolean;stat
    const datedClosure=mvumClosureLabel(p,month,day);
    const caption=winter?'Gold Creek Pond closed to visitors · Dec 1, 2026 through Mar 31, 2027':
     datedClosure?datedClosure:feature.layer.id===closure?'Closed to vehicles under published rules':
-    warning?'Check vehicle access':p.kind==='id_legacy'?'Conservation easement · check permission':p.kind==='mt_trust'?'Trust parcel · easement route not shown':p.kind.startsWith('bma_')?'FWP Block Management · property rules apply':
+    warning?'Check vehicle access':p.kind==='fs_access'?'Forest Service easement':p.kind==='easement_line'||p.kind==='easement_area'?'BLM access record · check the grant for vehicle rights and crossing limits':p.kind==='id_legacy'?'Conservation easement · check permission':p.kind==='mt_trust'?'Trust parcel · easement route not shown':p.kind.startsWith('bma_')?'FWP Block Management · property rules apply':
     (p.kind.startsWith('access_')||p.kind==='id_timber_area')?'Idaho access agreement · property rules apply':feature.layer.id===trail?'Smaller motorized trail':
     feature.layer.id===mappedTrail?'Mapped trail · check travel rules':roadClasses[p.accessClass]?.label??'Recorded access easement';
    const localLink=p.kind==='itd_hpms'&&Number(p.Ownership)===25;
-   content.textContent=[name,caption,warning,blockManagementNote(p,clock),districtNote(p),vehicleNote(p),timber && timberNote(timber.properties),p.ownershipConflict?conflictNote:localLink?'':hpmsNote(p) || evidence[p.kind],vehicleNote(p)?'':p.PLAN_ALLOW_MODE_TRNSPRT,p.PublicAccessNotes,p.ACCESSSTAT,p.Rd_Petitio && 'Petition reference '+p.Rd_Petitio,p.Rd_Petit_1,p.owned_by,p.oper_maint_level,p.RECORDING_NUMBER,localLink?'':p.Ownership,p.Designation,p.access,p.jurisdiction,p.CLASS,
+   content.textContent=[name,caption,warning,p.countySource&&p.countySource+' lists this road as private. Confirm permission before driving.',blockManagementNote(p,clock),districtNote(p),vehicleNote(p),timber && timberNote(timber.properties),p.ownershipConflict?conflictNote:localLink?'':hpmsNote(p) || evidence[p.kind],vehicleNote(p)?'':p.PLAN_ALLOW_MODE_TRNSPRT,p.PublicAccessNotes,p.ACCESSSTAT,p.Rd_Petitio && 'Petition reference '+p.Rd_Petitio,p.Rd_Petit_1,p.owned_by,p.oper_maint_level,p.RECORDING_NUMBER&&'Recording reference · '+p.RECORDING_NUMBER,localLink?'':p.Ownership,p.Designation,p.access,p.jurisdiction,p.CLASS,
     winter?'The winter order overrides normal vehicle dates. Stay out of the closed area. Limited exemptions apply.':p.mvum_symbol_name,dates,dates?'Check posted signs and current orders.':'',p.RESTRICTIONS].filter(Boolean).join('\n');
    if(winter){
     const link=document.createElement('a');
@@ -219,7 +228,7 @@ export function RegionalRoads({map,open,state}:{map:MlMap|null;open:boolean;stat
   };
   map.on('click',click);
   return()=>{map.off('click',click);};
- },[map,ready,state,sources,clock]);
+ },[map,ready,state,tileSources,clock]);
  if(!open)return null;
  return <section className="card" style={{margin:'12px 0'}}>
   <details className="map-control-group">
@@ -230,7 +239,7 @@ export function RegionalRoads({map,open,state}:{map:MlMap|null;open:boolean;stat
     {(state==='ID'||state==='MT')&&<label><input type="checkbox" checked={access} onChange={event=>setAccess(event.target.checked)}/> {state==='MT'?'FWP Block Management routes, access points and property rules':'Access Yes! and timber agreements'}</label>}
     <label><input type="checkbox" checked={trails} onChange={event=>setTrails(event.target.checked)}/> Smaller motorized trails · ATV / motorcycle</label>
     <label><input type="checkbox" checked={otherTrails} onChange={event=>setOtherTrails(event.target.checked)}/> Mapped trails · check hiking, bike and motorized rules</label>
-    <label><input type="checkbox" checked={easements} onChange={event=>setEasements(event.target.checked)}/> {state==='ID'?'BLM, Forest Service and Forest Legacy areas':state==='MT'?'BLM, Forest Service and trust land easements':state==='WA'?'BLM and Forest Service access easements':'BLM access easements'}</label>
+    <label><input type="checkbox" checked={easements} onChange={event=>setEasements(event.target.checked)}/> {state==='ID'?'BLM, Forest Service and Forest Legacy areas':state==='MT'?'BLM, Forest Service and trust land easements':'BLM and Forest Service access easements'}</label>
     <label><input type="checkbox" checked={closures} onChange={event=>setClosures(event.target.checked)}/> Red X · seasonal and other vehicle closures</label>
    </div>
    <details className="small"><summary>Agency sources and coverage</summary>
@@ -238,6 +247,7 @@ export function RegionalRoads({map,open,state}:{map:MlMap|null;open:boolean;stat
     {state!=='WA'&&<p>Gray BLM roads may be open to off-highway vehicles without a confirmed full-size vehicle designation. They do not reduce the orange remote area unless another verified route overlaps.</p>}
     {state==='ID'&&<p>Blue includes private timber roads IDFG marks open by agreement. Check <a href="https://idfg.idaho.gov/access/large-tracts/maps">Large Tracts travel rules</a>. Forest Legacy areas alone do not grant entry.</p>}
     {state==='WA'&&<p>For road dedications and surveys, check the <a href="https://kingcounty.gov/en/dept/local-services/transit-transportation-roads/roads-and-bridges/maps-and-records">King County Map and Record Center</a>. Check for later changes before using a historic right of way.</p>}
+    {easements&&<p className="small">Green shows mapped access records. Check the recorded terms for the exact crossing, who may use it and whether vehicles are allowed.</p>}
     {state==='MT'&&<p>Trust areas show parcels with recorded access by road easement. Check <a href="https://gis.dnrc.mt.gov/images/TLMD/FAQ.pdf">DNRC travel rules</a> before driving. Confirm older petition references with <a href="https://lincolncountymt.us/road-crew-home/road-crew-home-2/">Lincoln County Roads</a>.</p>}
     {(state==='WA'||state==='MT')&&<p>Where the digital motor vehicle map is missing, blue can include roads the Forest Service lists for public vehicles. Check district travel rules and current signs. Green easements can have separate conditions on entry and driving.</p>}
     <p>Blue includes signed highways and routes supported by public road inventories. Local records can be incomplete. Periwinkle marks numbered county roads without a verified designation. Private roads come from agency records, or from Census private-road codes that no public record contradicts. Many private roads are not marked in any source, so an unknown road may be private. Routes and closures can vary by date, vehicle and location.</p>

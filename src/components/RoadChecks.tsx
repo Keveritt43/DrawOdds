@@ -1,0 +1,120 @@
+'use client';
+import {useEffect,useState} from 'react';
+import {Popup,type Map as RoadMap,type MapMouseEvent} from 'maplibre-gl';
+import {roadHits} from '@/lib/roadHits';
+import {reviewNote,recordLinks} from '@/lib/roadChecks';
+
+const layers=['road-check-gates','road-check-gaps'];
+const colors=['#9a4b03','#7134a3'];
+
+export function checkPopup(map:RoadMap,event:MapMouseEvent){
+ const visible=layers.filter(id=>map.getLayer(id)&&map.getLayoutProperty(id,'visibility')!=='none');
+ if(!visible.length)return false;
+ const hits=roadHits(map,event.point,visible);
+ const hit=hits[0];
+ if(!hit||hit.geometry.type!=='Point')return false;
+ const content=document.createElement('div');
+ content.style.cssText='color:#222;max-height:42vh;overflow:auto;overflow-wrap:anywhere';
+ const seen=new Set<string>();
+ for(const row of hits){
+  const p=row.properties;
+  const note=reviewNote(p,map.getContainer().dataset.roadDate||'');
+  const key=p.kind+'/'+(p.source_id??p.meters);
+  if(!note||seen.has(key))continue;
+  seen.add(key);
+  const heading=document.createElement('strong');
+  heading.textContent=note.title;
+  content.append(heading);
+  for(const text of note.lines.filter(Boolean)){
+   const line=document.createElement('div');
+   line.textContent=text;
+   content.append(line);
+  }
+  if(p.kind==='gap'&&p.records)for(const ref of recordLinks(p.records)){
+   const link=document.createElement('a');
+   link.href=ref.url;link.target='_blank';link.rel='noopener noreferrer';
+   link.textContent=ref.title;
+   content.append(link,document.createElement('br'));
+  }
+  if(note.url){
+   const a=document.createElement('a');
+   a.href=note.url;a.target='_blank';a.rel='noopener noreferrer';
+   a.textContent='View agency record '+p.source_id;
+   content.append(a);
+  }
+  content.append(document.createElement('br'));
+ }
+ if(!seen.size)return false;
+ const [x,y]=hit.geometry.coordinates;
+ new Popup({className:'road-popup',maxWidth:'min(285px,80vw)'}).setLngLat([x,y]).setDOMContent(content).addTo(map);
+ return true;
+}
+
+type Miles={name:string;sampled_miles:number;public_match:number;private_match:number;unknown:number;conflict:number;signed_only:number;private_code_only:number;county_number_only:number};
+type Report={state:string;total:Miles;county:Miles[];unit:Miles[]};
+
+function Coverage({state}:{state:string}){
+ const [open,setOpen]=useState(false);
+ const [report,setReport]=useState<Report>();
+ const [failed,setFailed]=useState(false);
+ const [area,setArea]=useState('');
+ useEffect(()=>{
+  if(!open||report)return;
+  const controller=new AbortController();
+  setFailed(false);
+  fetch('/road-facilities/'+state.toLowerCase()+'-coverage.json',{signal:controller.signal})
+   .then(r=>{if(!r.ok)throw Error();return r.json();})
+   .then(data=>{if(data.state!==state)throw Error();setReport(data);})
+   .catch(()=>{if(!controller.signal.aborted)setFailed(true);});
+  return ()=>controller.abort();
+ },[state,open,report]);
+ const row=report&&(area?([...report.county,...report.unit])[Number(area)]:report.total);
+ const miles=(n:number)=>n.toLocaleString('en-US',{maximumFractionDigits:1});
+ return <details className="small" onToggle={e=>setOpen(e.currentTarget.open)}>
+  <summary style={{cursor:'pointer'}}>Road coverage · {state}</summary>
+  {report&&row?<div>
+   <select aria-label="Road coverage area" style={{maxWidth:'100%',minHeight:42}} value={area} onChange={e=>setArea(e.target.value)}>
+    <option value="">Statewide</option>
+    <optgroup label="Counties">{report.county.map((r,i)=><option key={i} value={i}>{r.name} County</option>)}</optgroup>
+    <optgroup label="Hunt areas">{report.unit.map((r,i)=><option key={i} value={i+report.county.length}>Area {r.name}</option>)}</optgroup>
+   </select>
+   {row.sampled_miles>0?<div>
+    <strong>{miles(row.unknown)} of {miles(row.sampled_miles)} sampled miles unresolved</strong>
+    <div>Public match · {miles(row.public_match)} mi</div>
+    <div>Private match · {row.private_match?miles(row.private_match)+' mi':'none found'}</div>
+    <div>Conflicting records · {miles(row.conflict)} mi</div>
+    <div>National codes only · {miles(row.signed_only)} mi signed highways, {miles(row.county_number_only)} mi numbered county roads, {miles(row.private_code_only)} mi marked private</div>
+   </div>:<div>No sampled road miles here.</div>}
+   <p>December 2026 · USGS road miles compared with agency maps within 10 m. Roads found only on agency maps are excluded. A match doesn’t establish a right to drive. Private listings are incomplete. Gray means check before driving.</p>
+  </div>:failed?'Coverage unavailable. Reopen to retry.':'Loading coverage…'}
+ </details>;
+}
+
+export default function RoadChecks({map,ready,state}:{map:RoadMap|null;ready:boolean;state:string}){
+ const [enabled,setEnabled]=useState([true,false]);
+ useEffect(()=>{
+  if(!map||!ready)return;
+  layers.forEach((id,i)=>{
+   map.addSource(id,{type:'geojson',data:'/road-facilities/'+state.toLowerCase()+(i?'-gaps':'-gates')+'.geojson'});
+   map.addLayer({id,source:id,type:'circle',minzoom:11,layout:{visibility:'none'},
+    paint:{'circle-color':colors[i],'circle-radius':7,'circle-stroke-color':'white','circle-stroke-width':2}});
+  });
+  return ()=>layers.forEach(id=>{
+   if(map.getLayer(id))map.removeLayer(id);
+   if(map.getSource(id))map.removeSource(id);
+  });
+ },[map,ready,state]);
+ useEffect(()=>{
+  if(map&&ready)layers.forEach((id,i)=>map.setLayoutProperty(id,'visibility',enabled[i]?'visible':'none'));
+ },[map,ready,state,enabled]);
+ return <>
+  <div style={{display:'flex',flexWrap:'wrap',gap:10,marginTop:6}}>
+   {['Agency gates','Road gaps near public land'].map((label,i)=><label key={label}>
+    <input type="checkbox" checked={enabled[i]} onChange={()=>setEnabled(old=>old.map((v,j)=>i===j?!v:v))}/>
+    <span aria-hidden="true" style={{color:colors[i]}}> ● </span>{label}
+   </label>)}
+  </div>
+  <div className="small muted">Zoom in and tap a dot. Gate records are incomplete and may have changed.{enabled[1]?' Purple dots mark unconfirmed connections.':''}</div>
+  <Coverage key={state} state={state}/>
+ </>;
+}
