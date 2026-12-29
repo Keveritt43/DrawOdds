@@ -1,0 +1,98 @@
+{
+  "stevens": {
+    "state": "WA",
+    "url": "https://services.arcgis.com/6E99CuinVlFZ3R03/arcgis/rest/services/Road_Centerlines_22MAY25/FeatureServer/0",
+    "where": "roadclass='Private' AND expire IS NULL AND road_owner IN ('Private','Named Private Road','Private Drive','Private Driveway','Private Road')",
+    "fields": "st_fullnam",
+    "agency": "Stevens County",
+    "point": false
+  },
+  "pend_oreille": {
+    "state": "WA",
+    "url": "https://services1.arcgis.com/o3wuEYcU5N00WpI1/arcgis/rest/services/Road_Centerlines_Public_Safety___Open_Data/FeatureServer/0",
+    "where": "roadclass='Private' AND expire IS NULL",
+    "fields": "fullstname",
+    "agency": "Pend Oreille County",
+    "point": false
+  },
+  "columbia_wa": {
+    "state": "WA",
+    "url": "https://services9.arcgis.com/zq1Ay6bxXC1T1CBk/arcgis/rest/services/ROADS_PRIVATE/FeatureServer/1",
+    "where": "RoadClass='Private' AND Jurisdicti='Private'",
+    "fields": "street",
+    "agency": "Columbia County",
+    "point": false
+  },
+  "gilpin": {
+    "state": "CO",
+    "url": "https://gis.gilpincounty.org/server/rest/services/Hosted/Road_Centerlines_of_Gilpin_County_Colorado/FeatureServer/13",
+    "where": "roadclass='Private' AND expire IS NULL",
+    "fields": "st_fullname",
+    "agency": "Gilpin County",
+    "point": false
+  },
+  "elbert": {
+    "state": "CO",
+    "url": "https://services3.arcgis.com/zfmQMvDXUTQTCFyQ/arcgis/rest/services/Road_Centerlines_of_Elbert_County_CO/FeatureServer/0",
+    "where": "roadclass='Private' AND expire IS NULL",
+    "fields": "st_fullnm",
+    "agency": "Elbert County",
+    "point": false
+  },
+  "jackson_or": {
+    "state": "OR",
+    "url": "https://jcportal.jacksoncountyor.gov/server/rest/services/Transportation/RoadCenterlineType/FeatureServer/10",
+    "where": "roadclass='PRIVATE' AND status='Current' AND st_owner='PRIVATE' AND expire IS NULL",
+    "fields": "st_fullna",
+    "agency": "Jackson County",
+    "point": false
+  },
+  "polk_or": {
+    "state": "OR",
+    "url": "https://services3.arcgis.com/FWPuekGF3cDrH7Fx/arcgis/rest/services/Transportation/FeatureServer/5",
+    "where": "LABEL='Private Rd' AND ROAD_TYPE IN ('Forest Road','Secondary Road','Driveway','Primary Forest Road')",
+    "fields": "PR_NAME",
+    "agency": "Polk County",
+    "point": false
+  },
+  "yavapai": {
+    "state": "AZ",
+    "url": "https://services1.arcgis.com/BajuNXbtZNiBKFkx/arcgis/rest/services/NENA_Road_Centerlines_WGS_Service/FeatureServer/0",
+    "where": "Road_Class='Private' AND EXPIRE IS NULL",
+    "fields": "LFULLST_NAME",
+    "agency": "Yavapai County",
+    "point": false
+  },
+  "blm_co": {
+    "state": "CO",
+    "url": "https://gis.blm.gov/coarcgis/rest/services/transportation/BLM_CO_Seasonal_Closure_Gates/FeatureServer/0",
+    "where": "DSTRBTE_EXTRNL_CODE='YES'",
+    "fields": "GATE_NAME,REASON,SEAS_CLOSURE",
+    "agency": "BLM Colorado",
+    "point": true
+  },
+  "hood_river": {
+    "state": "OR",
+    "url": "https://services7.arcgis.com/xtfQPw7zwSRPkcfN/arcgis/rest/services/County_Forest_Gates_Public/FeatureServer/0",
+    "where": "Label='Forest Gate'",
+    "fields": "Road_ID,Locked",
+    "agency": "Hood River County",
+    "point": true
+  },
+  "odf": {
+    "state": "OR",
+    "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/AOP_Gates_view/FeatureServer/0",
+    "where": "Gate_Type IS NOT NULL",
+    "fields": "Gate_Name,Seasonal_Use",
+    "agency": "Oregon Department of Forestry",
+    "point": true
+  },
+  "fws": {
+    "state": "US",
+    "url": "https://services.arcgis.com/QVENGdaPbd4LUkLV/arcgis/rest/services/FWS_HQ_Tran_Gates_and_Cattle_Guards_PublicView/FeatureServer/0",
+    "where": "StateAbbr IN ('ID','MT','WA','OR','CO','WY','UT','NV','AZ','NM') AND Public_View='Yes' AND Status='Valid' AND Gate_Type IS NOT NULL AND Gate_Type NOT IN ('Not Gated','Cattle Guard','Other')",
+    "fields": "StateAbbr,OrgName,Gate_Type,Public_Use,Acc_Type",
+    "agency": "US Fish and Wildlife Service",
+    "point": true
+  }
+}

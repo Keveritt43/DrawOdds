@@ -2,6 +2,7 @@
 
 import {useEffect,useState} from 'react';
 import {Popup,type Map as RoadMap,type MapMouseEvent} from 'maplibre-gl';
+import {checkPopup} from './RoadChecks';
 import {roadHits} from '@/lib/roadHits';
 
 const source='road-facilities';
@@ -10,6 +11,7 @@ const layer=(kind:string)=>source+'-'+kind;
 const parkingColor='#6639bb', trailColor='#167437';
 
 export function facilityPopup(map:RoadMap,event:MapMouseEvent){
+ if(checkPopup(map,event))return true;
  const layers=kinds.map(layer).filter(id=>map.getLayer(id));
  if(!layers.length)return false;
  const hit=roadHits(map,event.point,layers)[0];

@@ -97,10 +97,13 @@ export function accessOverlaps(primary:Props, hits:Props[]){
  const rows=new Map<string,{title:string,note:string,reference:string,record:Props}>();
  for(const p of hits){
   const kind=String(p.kind);
-  if(!Object.hasOwn(accessContext,kind)||p.source_id==null)continue;
+  const privateListing=primary.accessClass===0&&p.accessClass===2;
+  if((!privateListing&&!Object.hasOwn(accessContext,kind))||p.source_id==null)continue;
   const id=kind+'/'+p.source_id;
   if(id===primary.kind+'/'+primary.source_id||rows.has(id))continue;
-  const [title,note]=accessContext[kind as keyof typeof accessContext];
+  const [title,note]=privateListing
+   ? ['Listed private road',String(p.countySource||p.name||p.FULLNAME||'Check the road source and signs.')]
+   : accessContext[kind as keyof typeof accessContext];
   const value=String(p.RECORDING_NUMBER??p.DocNo??'').trim();
   const reference=value.length<=60&&/\d/.test(value)?value:'';
   rows.set(id,{title,note,reference,record:p});

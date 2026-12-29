@@ -162,15 +162,20 @@ After the other Idaho and Montana supplements, use `python scripts/fetch_forest_
 
 ### Mileage by state
 
-The table uses county totals rounded to whole miles. Changed masks count unit images that differ from the previous release. Idaho was rebuilt. Washington and Montana are unchanged.
+December 2026 audit, using county totals rounded to whole miles. These are USGS sample matches. A zero private match means no matches in the available agencies, never an absence of private roads. See the linked county and hunt area reports. Wyoming area names already carry a species prefix. Separate pieces of a multiline record never contribute an imaginary connecting segment.
 
-| State | Areas | Changed masks | Counties | Sampled mi | Public match | Private match | Conflict | Signed only | Private code only | County number only | Unknown |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| [ID](roads-id.csv) | 100 | 0 | 44 | 132,099 | 61,627 | 638 | 60 | 50 | 1,999 | 92 | 67,633 |
-| [WA](roads-wa.csv) | 222 | 0 | 39 | 147,164 | 79,265 | 396 | 21 | 78 | 2,047 | 41 | 65,315 |
-| [MT](roads-mt.csv) | 204 | 0 | 56 | 175,395 | 29,552 | 2,713 | 26 | 1,110 | 5,891 | 1,980 | 134,124 |
-
-Washington 203, 417, 699, EA5058 and EA5065 and Montana 150 and 280 have no national-road sample in their polygons. Nearby agency records may still affect the one-mile buffer.
+| State | Areas | Counties | Sampled mi | Public match | Private match | Conflict | Signed only | Private code only | County number only | Unknown |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| [AZ](roads-az.csv) | 76 | 15 | 182,660 | 25,205 | 135 | 0 | 2,229 | 2,941 | 2,017 | 150,132 |
+| [CO](roads-co.csv) | 186 | 64 | 160,002 | 27,190 | 66 | 2 | 2,067 | 4,563 | 26,232 | 99,882 |
+| [ID](roads-id.csv) | 100 | 44 | 132,099 | 61,630 | 639 | 60 | 50 | 1,999 | 92 | 67,630 |
+| [MT](roads-mt.csv) | 204 | 56 | 175,395 | 29,552 | 2,713 | 26 | 1,110 | 5,891 | 1,980 | 134,124 |
+| [NM](roads-nm.csv) | 70 | 33 | 183,399 | 19,011 | 0 | 1 | 6,183 | 3,959 | 4,826 | 149,418 |
+| [NV](roads-nv.csv) | 124 | 17 | 116,788 | 14,242 | 0 | 0 | 1,442 | 585 | 660 | 99,859 |
+| [OR](roads-or.csv) | 110 | 36 | 210,162 | 48,272 | 237 | 0 | 1,158 | 2,436 | 961 | 157,098 |
+| [UT](roads-ut.csv) | 709 | 29 | 119,570 | 31,365 | 0 | 1 | 1,158 | 1,203 | 514 | 85,328 |
+| [WA](roads-wa.csv) | 222 | 39 | 147,164 | 79,265 | 606 | 21 | 78 | 2,035 | 41 | 65,118 |
+| [WY](roads-wy.csv) | 333 | 23 | 132,049 | 24,606 | 0 | 0 | 1,928 | 3,307 | 1,965 | 100,243 |
 
 ### Reading the mileage audit
 
@@ -286,3 +291,39 @@ OR | 109436 | 90230 | 18092 | 1101 | 13
 Use one-way and two-way roadway sections with positive through lanes, public highway agency ownership codes 1–4, functional class 1–7 and no restriction flag. Reject whole sections when at least 20 meters or half their length falls within 10 meters of a conflicting private or restricted route. This conservative screen can omit genuine crossings. Never promote connecting roads by proximity. A link to the actual inventory section appears on tap. One-way designation does not give a travel direction. Check signs and current closures.
 
 Manual rebuild after base road tiles, from the repository root with GIS dependencies installed. Run scripts/fetch_hpms_west.py with uppercase state codes. Run scripts/merge_hpms_west.py first without flags, review counts, repeat with --apply and compare. Run scripts/pack_remote_roads.py and scripts/build-road-terrain.py with lowercase codes, then scripts/check_road_shading.py with uppercase codes. The cache is local. Use a fresh cache for a new source release. Verify source filters and bump asset versions on release.
+
+## County, gate and crossing review, December 2026
+
+[Agency layers and selection fields](../data/road-review-sources.json) include direct private classifications from eight counties. The review began with 356 ArcGIS search results for roads and gates, including duplicates, unrelated states and non-agency copies. Two common traps were road ownership without an access designation and private maintenance without a private road class. Neither by itself passed. The resulting coverage is selective. The 356 counties in the mileage report are a separate geographic count.
+
+County | Candidate sections | Listed private | Withheld
+---|---:|---:|---:
+Stevens WA | 623 | 587 | 36
+Pend Oreille WA | 13 | 10 | 3
+Columbia WA | 200 | 168 | 32
+Elbert CO | 237 | 195 | 42
+Gilpin CO | 4 | 4 | 0
+Polk OR | 7,197 | 6,952 | 245
+Jackson OR | 67 | 66 | 1
+Yavapai AZ | 1,096 | 1,067 | 29
+
+Stevens is a May 2025 export. Some inventories serve 911 dispatch. These are county labels, not adjudicated rights. Polk includes only explicitly labeled private road records with specified road types. Jackson and Stevens require both a private road class and a private owner classification. Withhold missing, out-of-county and sub-meter lines. Withhold sections where at least 20 m or half of the section matches a public or county-numbered route within 10 m, and sections within 10 m of the checked easement or access layers. Shifted linework, short intersections, unmapped grants and seasonal changes can still produce disagreements. No new county record was used to grant public vehicle access.
+
+[Forest Service MAPLand](https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_MAPLandEasement_01/MapServer/0) adds 8,165 easement features across seven map extents. The extents include approaches across state lines, so counts may repeat an instrument. The agency restriction field refers users to the originating office. Check the instrument, beneficiaries, permitted travel modes, season, and endpoints. A polygon does not confirm a drivable route. Enable the easement layer to load these boundaries on demand.
+
+[Connection review](road-gap-review.csv) covers 3,884 pairs whose midpoint falls inside the state's county boundaries. Compare detached, facing endpoints 20–300 m apart. Screen within 10 m of the straight gap for a private road, access record or possible restriction and within 25 m for a mapped gate or barrier. An intersection can be incidental. The 86 pairs near an access record require review of the grant or agreement. See each row's source IDs. No segment was drawn or promoted. Map 1,813 midpoint warnings where at least one of 81 points on a 100 m grid within 500 m samples public-managed land. This targets approaches, including some city roads. It does not establish access to any particular parcel. Unknown names do not count as matching names.
+
+The 1,410 gate records include 892 Colorado BLM points, 112 Hood River County gates, 67 Oregon Department of Forestry gates and 339 US Fish and Wildlife Service gate records across ten states. Records can coincide. Only explicit calendar intervals and year-round listings are evaluated against the travel date. The absence of a gate or a listed closure is not evidence of open travel. Gate records do not change road classification or remoteness.
+
+### Manual refresh
+
+1. Prepare the existing county and Idaho boundary caches. For Colorado, query the CPW boundarySource in data/co-land.json for GMUID and geometry in EPSG 4326 at six decimal places as out/road-co.json. Require the complete set of terrain keys.
+2. Run `python scripts/forest_access_west.py --fetch` using a clean cache and `python scripts/access_inventory.py`. Review the agency predicates and counts before each refresh. Use `python scripts/merge_access_inventory.py` to preview, then repeat with `--apply` and compare the results. Run after public road merges.
+3. Run `python scripts/audit_road_miles.py AZ CO ID MT NM NV OR UT WA WY` and `python scripts/audit_road_connectivity.py AZ CO ID MT NM NV OR UT WA WY`, then `python scripts/road_coverage.py` and `python scripts/review_road_gaps.py`. Review totals and update snapshot tests and dates. Refresh asset versions.
+4. A missing BLM access restriction had been converted to the string "None" by Python and treated as an explicit NONE. Fixed the source rule and corrected 70 Arizona and 5 Nevada records to unknown, including 12 previously counted as public in distance inputs and 63 counted as small-vehicle. Rebuilt both distance datasets. Rebuild and check terrain for any subsequent changes to verified public vehicles.
+
+### Verification
+
+All 90 distinct agency IDs in the access column resolved on December 29. The 54 Forest Service records referred users to the agency for restrictions. Five of six BLM records listed a book and page and one had no recording reference. Blank fields or a generic NONE string do not establish motor vehicle rights. The remaining IDs represent 26 Idaho timber agreements, one Forest Legacy area and three Montana trust records. No gap was promoted.
+
+Relative to the pre-merge ten-state mileage run on the same national geometry, agency private matches increased by 647.07 sampled miles and unknowns decreased by 607.45 miles. The difference includes private-coded roads now independently matched. Tiny public/private overlaps can include intersections. Tapping a public segment with a visible private record at the same spot surfaces both. The Arizona and Nevada one-mile images were unchanged on rebuild. Independent checks sampled 35,270 and 59,590 shaded locations respectively. The fine-scale distance blocks changed in both states.

@@ -16,6 +16,16 @@ class RoadReview(unittest.TestCase):
         self.assertEqual(label({'name':'  '}),'')
         self.assertEqual(label({'name':' ','RouteID':' 12 '}),'12')
 
+    def test_missing_restriction_is_not_explicit_none(self):
+        from merge_hpms_west import vehicle
+        road=dict(kind="blm_public_road", PLAN_OHV_ROUTE_DSGNTN="Open",
+                  PLAN_SEASON_RSTRCT_CODE="NO", PLAN_ALLOW_MODE_TRNSPRT="ALL_MOTO_VEH")
+        self.assertEqual(vehicle(road),1)
+        self.assertEqual(vehicle(dict(road,PLAN_ACCESS_RSTRCT=None)),1)
+        self.assertEqual(vehicle(dict(road,PLAN_ACCESS_RSTRCT="NONE")),0)
+        self.assertEqual(label({"name":"Unknown"}),"")
+        self.assertEqual(label({"name":"NO NAME"}),"")
+
     def test_barriers(self):
         features=json.loads(Path('public/road-facilities/wa-barriers.geojson').read_bytes())['features']
         ids=set()

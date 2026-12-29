@@ -46,7 +46,7 @@ def candidates(lines):
 
 
 def label(p):
-    return next((str(p[key]).strip() for key in ('itdName','name','ROUTE_NAME','RoadName','ROAD_NM','FULLNAME','FullRoadName','id','RoadNumber','RouteID') if p.get(key) and str(p[key]).strip()),'')
+    return next((str(p[key]).strip() for key in ('itdName','name','ROUTE_NAME','RoadName','ROAD_NM','FULLNAME','FullRoadName','id','RoadNumber','RouteID') if p.get(key) and str(p[key]).strip().casefold() not in ('','unknown','unnamed','no name','n/a','none','null')),'')
 
 
 def audit(state):

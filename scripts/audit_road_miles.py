@@ -14,12 +14,15 @@ def boundaries(state):
     for row in shapefile.Reader("out/road-county.zip").iterShapeRecords():
         if row.record.STUSPS == state:
             yield "county", row.record.NAME, shape(row.shape.__geo_interface__)
-    if state == "ID":
+    if state == "CO":
+        for row in json.loads(Path("out/road-co.json").read_bytes())["features"]:
+            yield "unit", str(row["properties"]["GMUID"]), shape(row["geometry"])
+    elif state == "ID":
         for row in json.loads(Path("out/road-id.json").read_bytes())["features"]:
             yield "unit", row["id"], shape(row["geometry"])
     else:
         for row in json.loads(Path(f"data/{state.lower()}/units.json").read_bytes())["units"]:
-            yield "unit", ("A" if row.get("species") == "antelope" else "") + row["name"], shape(row["geometry"])
+            yield "unit", ("A" if state == "MT" and row.get("species") == "antelope" else "") + row["name"], shape(row["geometry"])
 
 
 def audit(state):
@@ -41,14 +44,15 @@ def audit(state):
     del sources
     for start in range(0,len(roads),25000):
         lines = sh.segmentize(metric(roads[start:start+25000]),60)
-        xy, ids = sh.get_coordinates(lines,return_index=True)
+        parts, parent = sh.get_parts(lines, return_index=True)
+        xy, ids = sh.get_coordinates(parts,return_index=True)
         use = ids[:-1] == ids[1:]
         a,b = xy[:-1][use],xy[1:][use]
         length = np.linalg.norm(a-b,axis=1)
         center = (a+b)/2
         points = sh.points(center)
         tree = sh.STRtree(points)
-        default = np.array([3,6,4,5])[np.asarray(classes[start:start+25000])[ids[:-1][use]]]
+        default = np.array([3,6,4,5])[np.asarray(classes[start:start+25000])[parent[ids[:-1][use]]]]
         def matches(index):
             return (nearby(index,points,10) & nearby(index,sh.points(.9*a+.1*b),10)
                     & nearby(index,sh.points(.1*a+.9*b),10))

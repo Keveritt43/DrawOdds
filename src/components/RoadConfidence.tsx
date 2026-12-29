@@ -1,6 +1,7 @@
 'use client';
 
 import {kittitasQuery,mvumRoadQuery,highwayQuery} from '@/lib/roadReview';
+import RoadChecks from './RoadChecks';
 import RoadFacilities from './RoadFacilities';
 import {removeSeasonalLayer} from './useSeasonalLayer';
 import {addAdminRoads,showAdminRoads,removeAdminRoads} from './forestAdminRoads';
@@ -21,7 +22,8 @@ export const roadClasses = [
 const stateRoads = ['hpms_state','itd_highway','wsdot_state_1','wsdot_state_2','wsdot_state_3','wsdot_state_4','mdt_0','mdt_1','mdt_2','usgs_highway'];
 const countyEvidence = ['hpms_local','bonner','lincoln_old','lincoln','beaverhead','king','yakima','missoula','flathead','itd_hpms','mt_travel','kittitas_log','bannock_public','bannock_private','ada_private','ada_local','skamania','mt_local'];
 const forestEvidence = ['wa_dnr_public'];
-const localRoads = [...countyEvidence,'itd_road','county_road','county_private','county','wsdot','wa_county_public','mt_private','usgs_county'];
+const countyPrivate = ['stevens','pend_oreille','columbia_wa','polk_or','jackson_or','gilpin','elbert','yavapai'];
+const localRoads = [...countyPrivate,...countyEvidence,'itd_road','county_road','county_private','county','wsdot','wa_county_public','mt_private','usgs_county'];
 const otherRoads = [...forestEvidence,'usgs_road','usgs_private','usgs_interstate','usgs_us_highway','usgs_state_highway','dnr','mt_road','dnrc_road'];
 
 const roadSources = [
@@ -34,7 +36,7 @@ const roadSources = [
 const supplement = ['in',['get','kind'],['literal',[...countyEvidence,...forestEvidence,'fs_basic']]];
 const privateRoad = ['all',['!=',['get','ownershipConflict'],true],['any',
  ['all',supplement,['==',['get','accessClass'],2]],
- ['in',['get','kind'],['literal',['county_private','mt_private','usgs_private']]],
+ ['in',['get','kind'],['literal',[...countyPrivate,'county_private','mt_private','usgs_private']]],
  ['==',['downcase',['to-string',['get','OWNEDBY']]],'private'],
  ['==',['downcase',['to-string',['get','local_roadclass']]],'private road'],
  ['==',['downcase',['to-string',['get','local_roadclass']]],'private driveway'],
@@ -141,7 +143,13 @@ export function appendRoadSource(content: HTMLElement, source: string | undefine
 
 export function appendAccessContext(content:HTMLElement, primary:Record<string,unknown>,
  hits:{properties:Record<string,unknown>}[], sources:Record<string,string|undefined>){
- const rows=accessOverlaps(primary,hits.map(hit=>hit.properties));
+ const records=hits.map(hit=>hit.properties);
+ if(primary.accessClass===0&&records.some(p=>p.accessClass===2)){
+  const alert=document.createElement('strong');
+  alert.textContent='A private road is also mapped here. Roads may cross or overlap. Check which route you are on before driving.';
+  content.append(document.createElement('br'),alert);
+ }
+ const rows=accessOverlaps(primary,records);
  if(!rows.length)return;
  const details=document.createElement('details');
  const summary=document.createElement('summary');
@@ -218,6 +226,7 @@ export function RoadConfidence({map,ready,source,state,onPublicChange,onPublicLa
   </div>
   {['ID','MT','WA'].includes(state)&&<RoadFacilities map={map} ready={ready} state={state}
     forest={showInventory&&sources[0]} blm={showInventory&&sources[1]}/>}
+  <RoadChecks map={map} ready={ready} state={state}/>
   {hasAdmin&&<label><input type="checkbox" checked={admin&&sources[0]} disabled={!sources[0]}
     onChange={e=>setAdmin(e.target.checked)}/> <span style={{color:'#e12941'}} aria-hidden="true">✕</span> Forest Service roads · administrative vehicles only</label>}
   <details className="small" style={{marginTop:8}}>

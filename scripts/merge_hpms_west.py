@@ -16,7 +16,7 @@ def vehicle(p):
     if p['kind']!='blm_public_road':
         return p['accessClass']
     if (str(p.get('PLAN_OHV_ROUTE_DSGNTN')).upper()!='OPEN' or
-        str(p.get('PLAN_ACCESS_RSTRCT')).upper()!='NONE' or
+        str(p.get('PLAN_ACCESS_RSTRCT') or '').upper()!='NONE' or
         str(p.get('PLAN_SEASON_RSTRCT_CODE')).upper()!='NO'):
         return 1
     mode=p.get('PLAN_ALLOW_MODE_TRNSPRT')
