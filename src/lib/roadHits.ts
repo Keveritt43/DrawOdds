@@ -19,7 +19,7 @@ export function roadHits(map:RoadMap,point:PointLike,layers?:string[]){
 const accessSources=[
  'regional-road-network','id49-access','mt-a620-access','wa-access-roads',
  'king-private-signs','road-facilities','wa-road-barriers',
- 'road-check-gates','road-check-gaps','road-check-observations','road-check-other-gaps','regional-forest-rights',
+ 'road-check-gates','road-check-crossings','road-check-gaps','road-check-observations','road-check-other-gaps','regional-forest-rights',
 ];
 
 /** Keep the underlying unit or zone panel from covering the next access tap. */

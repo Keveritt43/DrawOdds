@@ -2,12 +2,13 @@
 import {useEffect,useState} from 'react';
 import {Popup,type GeoJSONSource,type Map as RoadMap,type MapMouseEvent} from 'maplibre-gl';
 import {roadHits} from '@/lib/roadHits';
-import {reviewNote,recordLinks} from '@/lib/roadChecks';
+import {reviewNote,gapLinks} from '@/lib/roadChecks';
 
 const checks=[
  {id:'road-check-gates',label:'Agency gates',color:'#9a4b03',suffix:'gates'},
  {id:'road-check-gaps',label:'Road gaps near public land',color:'#7134a3',suffix:'gaps'},
  {id:'road-check-other-gaps',label:'Other road gaps',color:'#4952ad',suffix:'other-gaps',states:['ID','MT']},
+ {id:'road-check-crossings',label:'Railroad crossings',color:'#6b4535',suffix:'crossings',states:['ID','MT']},
  {id:'road-check-observations',label:'Montana DOT field notes',color:'#bd3d27',suffix:'observations',states:['MT']},
 ];
 const layers=checks.map(c=>c.id);
@@ -30,12 +31,13 @@ export function checkPopup(map:RoadMap,event:MapMouseEvent){
   const heading=document.createElement('strong');
   heading.textContent=note.title;
   content.append(heading);
-  for(const text of note.lines.filter(Boolean)){
+  for(const text of note.lines){
+   if(!text)continue;
    const line=document.createElement('div');
    line.textContent=text;
    content.append(line);
   }
-  if(p.kind==='gap')for(const ref of recordLinks([p.records,p.agencyRecords].filter(Boolean).join('|'))){
+  if(p.kind==='gap')for(const ref of gapLinks(p)){
    const link=document.createElement('a');
    link.href=ref.url;link.target='_blank';link.rel='noopener noreferrer';
    link.textContent=ref.title;
@@ -44,7 +46,7 @@ export function checkPopup(map:RoadMap,event:MapMouseEvent){
   if(note.url){
    const a=document.createElement('a');
    a.href=note.url;a.target='_blank';a.rel='noopener noreferrer';
-   a.textContent='View agency record '+p.source_id;
+   a.textContent=p.kind==='fra'?'View federal crossing record':'View agency record '+p.source_id;
    content.append(a);
   }
   content.append(document.createElement('br'));
@@ -96,21 +98,37 @@ function Coverage({state}:{state:string}){
 }
 
 export default function RoadChecks({map,ready,state}:{map:RoadMap|null;ready:boolean;state:string}){
+ const [focus,setFocus]=useState('');
+ const detailed=state==='ID'||state==='MT';
  const [enabled,setEnabled]=useState(()=>checks.map((_,i)=>i===0));
  useEffect(()=>{
   if(!map||!ready)return;
   const active=checks.filter(c=>!c.states||c.states.includes(state));
   for(const {id,color,suffix} of active){
-   map.addSource(id,{type:'geojson',data:suffix==='observations'?{type:'FeatureCollection',features:[]}:'/road-facilities/'+state.toLowerCase()+'-'+suffix+'.geojson'});
+   map.addSource(id,{type:'geojson',data:(suffix==='observations'||suffix==='crossings')?{type:'FeatureCollection',features:[]}:'/road-facilities/'+state.toLowerCase()+'-'+suffix+'.geojson'+(detailed?'?v=2':'')});
    map.addLayer({id,source:id,type:'circle',minzoom:11,layout:{visibility:'none'},
-    paint:{'circle-color':color,'circle-radius':7,'circle-stroke-color':'white','circle-stroke-width':2}});
+    paint:{'circle-color':suffix==='crossings'?['match',['get','classification'],'Private','#b52c38',color]:color,'circle-radius':7,'circle-stroke-color':'white','circle-stroke-width':2}});
   }
   return ()=>active.forEach(({id})=>{
    if(map.getLayer(id))map.removeLayer(id);
    if(map.getSource(id))map.removeSource(id);
   });
- },[map,ready,state]);
- const notesEnabled=enabled[3];
+ },[map,ready,state,detailed]);
+ useEffect(()=>{
+  if(!map||!ready||!detailed)return;
+  for(const id of ['road-check-gaps','road-check-other-gaps']){
+   if(!map.getLayer(id))continue;
+   if(focus==='private')map.setFilter(id,['==',['get','private'],true]);
+   else if(focus==='unlisted')map.setFilter(id,['!',['has','roadOwner']]);
+   else map.setFilter(id,focus?['has',focus]:null);
+  }
+ },[map,ready,detailed,state,focus]);
+ const crossings=enabled[3];
+ useEffect(()=>{
+  if(!map||!ready||!detailed||!crossings)return;
+  map.getSource<GeoJSONSource>('road-check-crossings')?.setData('/road-facilities/'+state.toLowerCase()+'-crossings.geojson');
+ },[map,ready,detailed,state,crossings]);
+ const notesEnabled=enabled[4];
  useEffect(()=>{
   if(!map||!ready||state!=='MT'||!notesEnabled)return;
   const source=map.getSource<GeoJSONSource>('road-check-observations');
@@ -128,10 +146,22 @@ export default function RoadChecks({map,ready,state}:{map:RoadMap|null;ready:boo
     <span aria-hidden="true" style={{color}}> ● </span>{label}
    </label>)}
   </div>
+  {detailed&&(enabled[1]||enabled[2])&&<label className="small" style={{display:'block',marginTop:6}}>
+   Show road gaps
+   <select style={{display:'block',maxWidth:'100%',minHeight:42}} value={focus} onChange={e=>setFocus(e.target.value)}>
+    <option value="">All selected gaps</option>
+    <option value="roadOwner">Road owner listed</option>
+    <option value="unlisted">Road owner unconfirmed</option>
+    <option value="private">Private road evidence nearby</option>
+    <option value="privateLand">{state==='MT'?'Private or unknown land nearby':'Private land nearby'}</option>
+    <option value="roadWarning">Vehicle cautions nearby</option>
+   </select>
+  </label>}
   <div className="small muted">
    Zoom in and tap a dot. Gate records are incomplete and may have changed.
    {(enabled[1]||enabled[2]&&(state==='ID'||state==='MT'))&&' Road gaps mark unconfirmed connections.'}
-   {state==='MT'&&enabled[3]&&' Montana DOT observations date from 2005–2025. Conditions may have changed.'}
+   {detailed&&crossings&&' Red railroad dots mark private crossings. Brown dots mark public crossings. Check the approach roads separately.'}
+   {state==='MT'&&notesEnabled&&' Montana DOT observations date from 2005–2025. Conditions may have changed.'}
   </div>
   <Coverage key={state} state={state}/>
  </>;

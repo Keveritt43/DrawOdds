@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {readFileSync} from 'node:fs';
-import {gateWindow,recordLinks,reviewNote} from '../src/lib/roadChecks';
+import {gateWindow,recordLinks,reviewNote,gapLinks,landNote} from '../src/lib/roadChecks';
 import sources from '../data/road-review-sources.json';
 
 test('gate schedules handle winter boundaries and never authorize travel',()=>{
@@ -107,5 +107,65 @@ test('Montana field reports have dates and source links and never grant travel',
   assert.ok(note?.title.includes(p.year));
   assert.match(note?.lines.join(' ')??'',/may have changed/);
   assert.equal(new URL(note?.url??'').searchParams.get('objectIds'),p.source_id);
+ }
+});
+
+test('surface status never becomes road ownership or vehicle permission',()=>{
+ assert.match(landNote({landCodes:'PVT|USFS'}),/private or unknown, Forest Service/);
+ assert.match(landNote({landCodes:'NO_MATCH'}),/no matching land record/);
+ assert.equal(gapLinks({landSource:'ID',landIds:'1&x'}).length,0);
+ assert.equal(landNote({}),'');
+ for(const [state,owners,near,privateLand,privateRoad,unknown] of [
+  ['ID',78,52,755,29,0], ['MT',19,15,198,35,0]
+ ] as const){
+  const rows=(suffix:string)=>JSON.parse(readFileSync('public/road-facilities/'+state.toLowerCase()+'-'+suffix+'.geojson','utf8'))
+   .features.map((f:{properties:Record<string,string>})=>f.properties) as Record<string,string>[];
+  const priority=rows('gaps'),all=priority.concat(rows('other-gaps'));
+  assert.equal(all.filter(p=>p.roadOwner).length,owners);
+  assert.equal(priority.filter(p=>p.roadOwner).length,near);
+  assert.equal(all.filter(p=>p.privateLand).length,privateLand);
+  assert.equal(all.filter(p=>p.private).length,privateRoad);
+  assert.equal(all.filter(p=>p.landCodes==='NO_MATCH').length,unknown);
+  assert.ok(all.some(p=>p.roadOwner&&p.private));
+  for(const p of all){
+   const note=reviewNote(p,'')!.lines.join(' ');
+   assert.ok(p.landSource===state||state==='ID'&&p.landSource==='BLM');
+   assert.equal(p.accessClass,undefined);
+   assert.equal(!!p.privateLand,p.landCodes.split('|').includes(state==='ID'?'PRIVATE':'PVT'));
+   assert.ok(note.includes(landNote(p)));
+   assert.equal(note.includes('Road owner on a matching map line'),!!p.roadOwner);
+   assert.equal(note.includes('ownership across the gap remains unconfirmed'),!p.roadOwner);
+   const links=gapLinks(p);
+   if(p.roadOwner)assert.ok(links.some(l=>/road ownership|highway inventory|Montana State Library/.test(l.title)));
+   if(p.landIds){
+    const link=links.find(l=>l.title.endsWith('nearby land'))!;
+    const url=new URL(link.url);
+    assert.equal(url.hostname,p.landSource==='ID'?'gis1.idl.idaho.gov':'gis.blm.gov');
+    assert.equal(url.searchParams.get('objectIds'),p.landIds);
+   }
+  }
+ }
+});
+
+test('crossings identify a point, carry a federal reference and leave approach roads alone',()=>{
+ for(const [state,privateCount,publicCount] of [['id',937,1145],['mt',1549,1330]] as const){
+  const rows=JSON.parse(readFileSync('public/road-facilities/'+state+'-crossings.geojson','utf8')).features;
+  const ids=new Set();
+  let restricted=0;
+  for(const f of rows){
+   const p=f.properties;
+   assert.equal(f.geometry.type,'Point');
+   assert.equal(p.accessClass,undefined);
+   assert.equal(ids.has(p.crossing),false);
+   ids.add(p.crossing);
+   const note=reviewNote(p,'')!;
+   assert.equal(new URL(note.url).searchParams.get('crossingid'),p.crossing);
+   if(p.classification==='Private'){
+    restricted++;
+    assert.match(note.lines.join(' '),/permission/);
+   }else assert.match(note.lines.join(' '),/only to this crossing/);
+  }
+  assert.equal(restricted,privateCount);
+  assert.equal(rows.length-restricted,publicCount);
  }
 });
