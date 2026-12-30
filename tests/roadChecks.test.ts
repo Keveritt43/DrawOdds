@@ -116,7 +116,7 @@ test('surface status never becomes road ownership or vehicle permission',()=>{
  assert.equal(gapLinks({landSource:'ID',landIds:'1&x'}).length,0);
  assert.equal(landNote({}),'');
  for(const [state,owners,near,privateLand,privateRoad,unknown] of [
-  ['ID',78,52,755,29,0], ['MT',19,15,198,53,0]
+  ['ID',80,52,755,29,0], ['MT',19,15,198,53,0]
  ] as const){
   const rows=(suffix:string)=>JSON.parse(readFileSync('public/road-facilities/'+state.toLowerCase()+'-'+suffix+'.geojson','utf8'))
    .features.map((f:{properties:Record<string,string>})=>f.properties) as Record<string,string>[];
@@ -215,4 +215,24 @@ test('full gap evidence keeps private designations, restrictions and missing evi
    assert.equal(p.accessClass,undefined);
   }
  }
+});
+
+test('Idaho road ends stay distinct from continuous ownership and driving permission',()=>{
+ const points=['gaps','other-gaps'].flatMap(key=>JSON.parse(readFileSync('public/road-facilities/id-'+key+'.geojson','utf8')).features)
+  .map(f=>f.properties) as Record<string,string>[];
+ assert.equal(points.filter(p=>p.endOwners).length,573);
+ assert.equal(points.filter(p=>p.endNames).length,540);
+ assert.equal(points.filter(p=>p.joinedOwner).length,2);
+ const example=points.find(p=>p.endNames==='Cementary Rd'&&p.county==='Gooding')!;
+ assert.match(example.endOwners,/town highway agency/);
+ assert.match(example.endOwners,/county highway agency/);
+ assert.equal(example.roadOwner,undefined);
+ assert.match(reviewNote(example,'')!.lines.join(' '),/across the gap remains unconfirmed/);
+ for(const p of points){
+  if(p.joinedOwner)assert.ok(p.roadOwner&&p.spanMatch);
+  for(const key of ['joinedOwner','endOwnerIds','endNameIds']){
+   if(p[key])assert.ok(gapLinks(p).some(ref=>new URL(ref.url).searchParams.get('objectIds')===p[key]));
+  }
+ }
+ assert.equal(gapLinks({endNameIds:'1&x'}).length,0);
 });

@@ -10,6 +10,7 @@ MT='https://gis.mtmdt.us/server/rest/services/MDTGIS/'
 sources={
     'usfs':(FOREST+'0','ALL'),'closed':(FOREST+'1','ALL'),
     'mvum':(FS+'/4','ALL'),'trail':(FS+'/2','ALL'),
+    'idown':(ITD+'/HPMS/MapServer/12','ID'),
     'blm':(BLM_ID,'ID'),'inventory':(ITD+'/LocalRoadInventory/MapServer/1','ID'),
     'mdt':(MT+'MT_Statewide_Routes/MapServer/0','MT'),'valid':(MT+'Fuel_Tax/MapServer/3','MT'),
     'reject':(MT+'Fuel_Tax/MapServer/2','MT'),'dnrc':(DNRC_ROADS,'MT')
@@ -21,15 +22,16 @@ def collect(name):
  if target.exists():return
  rows=[(k,g) for k,r,g in items if r['state']==state or state=='ALL']
  ids=set()
- for start in range(0,len(rows),45):
+ batch=9 if name=='idown' else 45
+ for start in range(0,len(rows),batch):
   part=cache/f'{name}-{start}-ids'
   if not part.exists():
    rings=[]
-   for k,g in rows[start:start+45]:
+   for k,g in rows[start:start+batch]:
     area=sh.transform(g.buffer(18,quad_segs=1,cap_style='square'),INVERSE.transform,interleaved=False)
     ring=[[round(x,7),round(y,7)] for x,y in area.exterior.coords]
     rings.append(ring)
-   where='1=1'
+   where="ToDate IS NULL AND LocError='NO ERROR'" if name=='idown' else '1=1'
    result=query(url,geometry=json.dumps(dict(rings=rings,spatialReference=dict(wkid=4326)),separators=(',',':')),inSR=4326,geometryType='esriGeometryPolygon',spatialRel='esriSpatialRelIntersects',returnIdsOnly='true',where=where,f='json')
    part.write_text(json.dumps(sorted(result['objectIds'] or [])))
   ids.update(json.loads(part.read_bytes()))
