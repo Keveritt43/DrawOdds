@@ -13,6 +13,8 @@ def match(items):
     lines=sh.STRtree([line for k,r,line in items])
     matches=defaultdict(list)
     for name,(url,state) in sources.items():
+        if name=="idown":
+            continue  # Joined ITD ownership is checked separately in idaho_gap_ends.py.
         for f in json.loads((cache/(name+'.json')).read_bytes()):
             p=f['properties']
             if not f.get('geometry') or (name=='inventory' and (p['ToDate'] or p['LocError']!='NO ERROR')):

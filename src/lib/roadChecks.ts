@@ -57,6 +57,15 @@ export function gapLinks(p:Record<string,string>,point?:number[]){
   const params=new URLSearchParams({where:"GlobalID='"+guid+"'",outFields:fields,returnGeometry:'false',f:'pjson'});
   links.push({title,url:base+'/query?'+params});
  };
+ for(const [ids,title,url,fields] of [
+  [p.endOwnerIds,'ITD · road end ownership',recordSources.itdOwner[1],'OBJECTID,RouteID,Ownership,FromMeasure,ToMeasure,ToDate'],
+  [p.joinedOwner,'Idaho road ownership · adjoining records',recordSources.itdOwner[1],'OBJECTID,RouteID,Ownership,FromMeasure,ToMeasure,ToDate'],
+  [p.endNameIds,'ITD · road names','https://gisp.itd.idaho.gov/server/rest/services/GDWarehouse/RoadNetwork_Other/MapServer/3','OBJECTID,RouteID,FullRoadName,FromMeasure,ToMeasure,ToDate'],
+ ]){
+  if(!ids||!/^\d+(,\d+)*$/.test(ids))continue;
+  const query=new URLSearchParams({objectIds:ids,outFields:fields,returnGeometry:'false',f:'pjson'});
+  links.push({title,url:url+'/query?'+query});
+ }
  for(const value of (p.spanRefs||'').split('|')){
   const [kind,guid]=value.split('/');
   if(!guid||guid===p.dnrcRecord)continue;
@@ -101,7 +110,7 @@ export function reviewNote(p:Record<string,string>,date:string){
  if(p.kind==='gap')return {
   title:'Check the connection · '+p.county+' County',
   lines:[
-   p.route,
+   p.endNames||p.route,
    p.partial?'A newly mapped road crosses or reaches part of this earlier gap. A through route is unconfirmed.':
    'Mapped public vehicle routes end about '+Math.round(Number(p.meters)*3.28084)+' ft apart'+(p.otherGap?'':' near public land')+'. A through road may not exist.',
    p.spanMatch?'A mapped line follows the gap. This does not confirm a right to drive through.':
@@ -110,6 +119,7 @@ export function reviewNote(p:Record<string,string>,date:string){
    p.classification&&'A nearby railroad crossing is listed as '+p.classification.toLowerCase()+'. This applies only at the crossing.',
    p.bridge&&'Nearby bridge on a matching route · '+p.bridgeRoad+'. Check posted limits.',
    p.roadOwner&&'Road owner on a matching map line · '+p.roadOwner,
+   p.endOwners&&('ITD ownership at the road ends only\n'+p.endOwners),
    p.roadEvidence,
    p.ashlandRecord&&('The Forest Service lists county jurisdiction '+(p.countySpan?'along this gap':'near this gap')+
     ' on route '+p.ashlandRoute+'. The map symbol shows year-round highway vehicles, but the passenger and truck fields are blank.'),

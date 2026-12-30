@@ -502,3 +502,11 @@ python scripts/fetch_span_records.py
 python scripts/review_road_spans.py
 python scripts/test_road_spans.py
 ~~~
+
+### Idaho road end records · December 30, 2026
+
+The [endpoint review](idaho-road-ends.csv) matched 1,049 approach records at 573 existing gap markers, including 118 near sampled public land. Match [ITD ownership](https://gisp.itd.idaho.gov/server/rest/services/GDWarehouse/HPMS/MapServer/12) by the original object number, route ID and distance within 3 m of the actual endpoint. Require an active section with no reported location error. For 540 markers the [ITD road names](https://gisp.itd.idaho.gov/server/rest/services/GDWarehouse/RoadNetwork_Other/MapServer/3) layer provides at least one unambiguous primary name on that route within 3 m. Retain the agency spelling and the original route code. A shared name or owner at the two ends cannot authorize travel across the gap.
+
+Two previously unconfirmed ownership spans on Pole Line Road in Twin Falls County and West New Hope Road in Ada County consist of adjoining local-agency ownership records. Require the same route ID and owner, touching route measures within 0.0000001 mile, exact endpoint joins into a single simple line, both ends within 3 m and the original full-length corridor test. These two already had a single mapped line from another layer. They raise the Idaho full-span owner count from 78 to 80. Both are outside the near-public sample. The 347 matching lines across Idaho and Montana, 1,104 warning positions and public vehicle classifications remain unchanged.
+
+Run python scripts/idaho_gap_ends.py --fetch after the span review, using the new ITD ownership cache from scripts/fetch_span_records.py. Check the endpoint file, review ownership changes and run the road tests before release.

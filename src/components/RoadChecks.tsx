@@ -105,7 +105,7 @@ export default function RoadChecks({map,ready,state}:{map:RoadMap|null;ready:boo
   if(!map||!ready)return;
   const active=checks.filter(c=>!c.states||c.states.includes(state));
   for(const {id,color,suffix} of active){
-   map.addSource(id,{type:'geojson',data:(suffix==='observations'||suffix==='crossings')?{type:'FeatureCollection',features:[]}:'/road-facilities/'+state.toLowerCase()+'-'+suffix+'.geojson'+(detailed?'?v=4':'')});
+   map.addSource(id,{type:'geojson',data:(suffix==='observations'||suffix==='crossings')?{type:'FeatureCollection',features:[]}:'/road-facilities/'+state.toLowerCase()+'-'+suffix+'.geojson'+(detailed?'?v=5':'')});
    map.addLayer({id,source:id,type:'circle',minzoom:11,layout:{visibility:'none'},
     paint:{'circle-color':suffix==='crossings'?['match',['get','classification'],'Private','#b52c38',color]:color,'circle-radius':7,'circle-stroke-color':'white','circle-stroke-width':2}});
   }
@@ -155,7 +155,8 @@ export default function RoadChecks({map,ready,state}:{map:RoadMap|null;ready:boo
     <option value="noSpan">No full-length line found</option>
     {state==='MT'&&<option value="privateSpan">Private road follows the gap</option>}
     <option value="limitedSpan">Restriction follows the gap</option>
-    <option value="roadOwner">Road owner listed</option>
+    {state==='ID'&&<option value="endOwners">Owner listed at a road end</option>}
+    <option value="roadOwner">Road owner listed across the gap</option>
     <option value="unlisted">Road owner unconfirmed</option>
     <option value="private">Private road evidence nearby</option>
     <option value="privateLand">{state==='MT'?'Private or unknown land nearby':'Private land nearby'}</option>
