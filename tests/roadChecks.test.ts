@@ -169,3 +169,25 @@ test('crossings identify a point, carry a federal reference and leave approach r
   assert.equal(rows.length-restricted,publicCount);
  }
 });
+
+test('Ashland gaps keep county jurisdiction separate from permission and use checked agency records',()=>{
+ const features=JSON.parse(readFileSync('public/road-facilities/mt-gaps.geojson','utf8')).features;
+ let county=0,near=0,closures=0,whole=0;
+ for(const {properties:p,geometry} of features){
+  if(!p.ashlandRecord)continue;
+  const links=gapLinks(p,geometry.coordinates);
+  assert.ok(links.some(l=>new URL(l.url).searchParams.get('where')==="GlobalID='"+p.ashlandRecord+"'"));
+  assert.ok(!links.some(l=>/EDW_(MVUM|RoadBasic)/.test(l.url)&&l.url.includes('objectIds=')));
+  const note=reviewNote(p,'')!.lines.join(' ');
+  assert.match(note,/county jurisdiction/);
+  assert.ok(!p.roadOwner);
+  if(p.countySpan)county++;else near++;
+  if(p.dnrcRecord){
+   closures++;
+   assert.ok(links.some(l=>new URL(l.url).searchParams.get('where')==="GlobalID='"+p.dnrcRecord+"'"));
+   assert.match(note,p.closureSpan?/motorized closure along the gap/:/motorized closure nearby/);
+   if(p.closureSpan)whole++;
+  }
+ }
+ assert.deepEqual([county,near,closures,whole],[13,2,14,3]);
+});

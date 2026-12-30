@@ -34,8 +34,34 @@ function railLink(id:string){
  return 'https://data.transportation.gov/resource/m2f8-22s6.json?'+params;
 }
 
-export function gapLinks(p:Record<string,string>){
- const links=recordLinks([p.roadSourceIds,p.records,p.agencyRecords].filter(Boolean).join('|'));
+export function gapLinks(p:Record<string,string>,point?:number[]){
+ const records=[p.roadSourceIds,p.records,p.agencyRecords].filter(Boolean).join('|').split('|');
+ // The Forest Service republishes object numbers. Use the reviewed segment IDs instead.
+ const nearby=point&&Number.isFinite(point[0])&&Number.isFinite(point[1]);
+ const links=recordLinks(records.filter(v=>!(p.ashlandRecord&&v.startsWith('mvum/'))&&
+  !(nearby&&/^(closed|forest)\//.test(v))).join('|'));
+ if(point&&nearby){
+  // Account for MapLibre tile rounding around the sampled midpoint.
+  const [x,y]=point;
+  for(const key of ['closed','forest'] as const){
+   if(!records.some(v=>v.startsWith(key+'/')))continue;
+   const [title,base]=recordSources[key];
+   const params=new URLSearchParams({where:'1=1',geometry:[x-.00024,y-.00016,x+.00024,y+.00016].map(n=>n.toFixed(7)).join(','),
+    geometryType:'esriGeometryEnvelope',inSR:'4326',spatialRel:'esriSpatialRelIntersects',
+    outFields:'*',returnGeometry:'false',f:'pjson'});
+   links.push({title:title+' · near this gap',url:base+'/query?'+params});
+  }
+ }
+ const segment=(guid:string,title:string,base:string,fields:string)=>{
+  if(!/^\{[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}\}$/i.test(guid))return;
+  const params=new URLSearchParams({where:"GlobalID='"+guid+"'",outFields:fields,returnGeometry:'false',f:'pjson'});
+  links.push({title,url:base+'/query?'+params});
+ };
+ if(p.ashlandRecord)segment(p.ashlandRecord,'Forest Service vehicle map · '+p.ashlandRoute,recordSources.mvum[1],
+  'id,name,bmp,emp,jurisdiction,mvum_symbol_name,passengervehicle,highclearancevehicle,truck,districtname,globalid');
+ if(p.dnrcRecord)segment(p.dnrcRecord,'Montana motorized closure · '+p.dnrcRoute,
+  'https://gis.dnrc.mt.gov/arcgis/rest/services/DNRALL/Statewide_Roads/FeatureServer/2',
+  'RoadName2,CommonName,Status,Source,GlobalID');
  if(p.bridge)links.push({title:'2026 National Bridge Inventory · '+p.bridge,url:'https://www.fhwa.dot.gov/bridge/nbi/nbi_data_2026.cfm'});
  if(p.crossing)links.push({title:'Federal rail crossing · '+p.crossing,url:railLink(p.crossing)});
  if(p.msdiId)links.push({title:'Montana State Library · road data',url:'https://msl.mt.gov/geoinfo/msdi/transportation/'});
@@ -76,12 +102,16 @@ export function reviewNote(p:Record<string,string>,date:string){
    p.bridge&&'Nearby bridge on a matching route · '+p.bridgeRoad+'. Check posted limits.',
    p.roadOwner&&'Road owner on a matching map line · '+p.roadOwner,
    p.roadEvidence,
+   p.ashlandRecord&&('The Forest Service lists county jurisdiction '+(p.countySpan?'along this gap':'near this gap')+
+    ' on route '+p.ashlandRoute+'. The map symbol shows year-round highway vehicles, but the passenger and truck fields are blank.'),
    p.landSource&&!p.roadOwner&&'Road ownership across the gap remains unconfirmed.',
    p.private&&(p.censusOnly?'A nearby road has a Census private code. Confirm its status with the county.':'A listed private road is nearby. Confirm permission before driving.'),
    p.private&&p.privateNames&&'Nearby road · '+p.privateNames,
    p.rights&&'An access record is nearby. Check its boundaries and vehicle terms.',
    p.gates&&'A gate or barrier is mapped nearby.',
    p.observation&&'Nearby Montana DOT note · '+p.observation+'. Conditions may have changed.',
+   p.dnrcRecord?('Montana lists a motorized closure '+(p.closureSpan?'along the gap':'nearby')+' on route '+p.dnrcRoute+
+    '. Check with the county and Ashland Ranger District before driving.'):
    p.travelConflict?'Forest Service map symbols indicate highway vehicles, but Montana lists a motorized closure nearby. Check with the ranger district before driving.':
     p.motorClosure?'Montana lists a motorized closure nearby. Check the exact limits.':
     p.restrictions&&'Check nearby vehicle restrictions.',

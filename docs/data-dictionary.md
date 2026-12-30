@@ -165,6 +165,8 @@ The NOAA National Snow Analysis layer is fetched directly from https://mapservic
 
 ### Unit map road distance and acreage
 
+[BLM travel rules](road-access-confidence.md) in Idaho and Montana are a date-aware warning layer. Changing the travel date changes the warnings. It leaves ownership, verified public vehicle routes and calculated acreage unchanged.
+
 The original one-mile setting retains the mapped road and motorized trail mask in blue, with the existing additional orange overlay. Its area readout counts the original remote cells only. Custom distances of 0.5, 1, 2 or 3 miles use the verified full-size route layer only, including verified pilot records and Washington Green Dot map lines. They exclude unknown, private and likely-public-only records. The custom selection is saved with the view. Zone and statewide overviews keep their original one-mile layers. The custom calculation runs on unit detail maps.
 
 All ten states use a verified-only road exclusion for orange. State-reported public highway and local road sections in the 2024 federal highway inventory count toward this distance after conflict screening. A numbered county road alone does not qualify. BLM routes require an explicit full-size vehicle designation with open motorized access and no listed seasonal or access restriction. All states may overstate remoteness where route records are incomplete. See [road evidence](road-access-confidence.md).

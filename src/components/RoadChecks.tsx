@@ -37,7 +37,7 @@ export function checkPopup(map:RoadMap,event:MapMouseEvent){
    line.textContent=text;
    content.append(line);
   }
-  if(p.kind==='gap')for(const ref of gapLinks(p)){
+  if(p.kind==='gap')for(const ref of gapLinks(p,row.geometry.type==='Point'?row.geometry.coordinates:undefined)){
    const link=document.createElement('a');
    link.href=ref.url;link.target='_blank';link.rel='noopener noreferrer';
    link.textContent=ref.title;
@@ -105,7 +105,7 @@ export default function RoadChecks({map,ready,state}:{map:RoadMap|null;ready:boo
   if(!map||!ready)return;
   const active=checks.filter(c=>!c.states||c.states.includes(state));
   for(const {id,color,suffix} of active){
-   map.addSource(id,{type:'geojson',data:(suffix==='observations'||suffix==='crossings')?{type:'FeatureCollection',features:[]}:'/road-facilities/'+state.toLowerCase()+'-'+suffix+'.geojson'+(detailed?'?v=2':'')});
+   map.addSource(id,{type:'geojson',data:(suffix==='observations'||suffix==='crossings')?{type:'FeatureCollection',features:[]}:'/road-facilities/'+state.toLowerCase()+'-'+suffix+'.geojson'+(detailed?'?v=3':'')});
    map.addLayer({id,source:id,type:'circle',minzoom:11,layout:{visibility:'none'},
     paint:{'circle-color':suffix==='crossings'?['match',['get','classification'],'Private','#b52c38',color]:color,'circle-radius':7,'circle-stroke-color':'white','circle-stroke-width':2}});
   }

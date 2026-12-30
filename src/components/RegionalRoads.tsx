@@ -1,4 +1,5 @@
 'use client';
+import {showBlmRules} from './BlmRoadRules';
 import {facilityPopup} from './RoadFacilities';
 import {roadHits} from '@/lib/roadHits';
 import {useRoadDate} from './useRoadDate';
@@ -166,7 +167,7 @@ export function RegionalRoads({map,open,state}:{map:MlMap|null;open:boolean;stat
    const hits=visible.length?roadHits(map,event.point,visible):[];
    const feature=hits[0];
    const timber=state==='MT'?hits.find(hit=>hit.properties.kind==='bma_area'&&timberNote(hit.properties)):undefined;
-   if(!feature)return;
+   if(!feature){showBlmRules(map,event);return;}
    const p=feature.properties;
    const name=validName.map(key=>p[key]).find(Boolean)??validId.map(key=>p[key]).find(Boolean)??'Mapped route';
    const content=document.createElement('div');
@@ -224,6 +225,7 @@ export function RegionalRoads({map,open,state}:{map:MlMap|null;open:boolean;stat
     street.target='_blank';street.rel='noopener noreferrer';street.textContent='View location in Google Street View';
     content.append(document.createElement('br'),street);
    }
+   showBlmRules(map,event,content);
    new maplibregl.Popup({className:'road-popup',maxWidth:'320px'}).setLngLat(event.lngLat).setDOMContent(content).addTo(map);
   };
   map.on('click',click);
