@@ -116,7 +116,7 @@ test('surface status never becomes road ownership or vehicle permission',()=>{
  assert.equal(gapLinks({landSource:'ID',landIds:'1&x'}).length,0);
  assert.equal(landNote({}),'');
  for(const [state,owners,near,privateLand,privateRoad,unknown] of [
-  ['ID',78,52,755,29,0], ['MT',19,15,198,35,0]
+  ['ID',78,52,755,29,0], ['MT',19,15,198,53,0]
  ] as const){
   const rows=(suffix:string)=>JSON.parse(readFileSync('public/road-facilities/'+state.toLowerCase()+'-'+suffix+'.geojson','utf8'))
    .features.map((f:{properties:Record<string,string>})=>f.properties) as Record<string,string>[];
@@ -190,4 +190,29 @@ test('Ashland gaps keep county jurisdiction separate from permission and use che
   }
  }
  assert.deepEqual([county,near,closures,whole],[13,2,14,3]);
+});
+
+test('full gap evidence keeps private designations, restrictions and missing evidence separate',()=>{
+ for(const [st,matched,near,limited,privateCount] of [['id',233,148,64,0],['mt',114,90,12,10]] as const){
+  const files=['gaps','other-gaps'].map(k=>JSON.parse(readFileSync('public/road-facilities/'+st+'-'+k+'.geojson','utf8')).features);
+  const all=files.flat().map(f=>f.properties) as Record<string,string>[];
+  assert.equal(all.filter(p=>p.spanMatch).length,matched);
+  assert.equal(all.filter(p=>p.spanMatch&&!p.otherGap).length,near);
+  assert.equal(all.filter(p=>p.privateSpan).length,privateCount);
+  assert.equal(all.filter(p=>p.limitedSpan).length,limited);
+  for(const p of all){
+   const text=reviewNote(p,'')!.lines.join(' ');
+   assert.equal(text.includes('A mapped line follows'),!!p.spanMatch);
+   assert.equal(text.includes('No single line'),!p.spanMatch);
+   if(p.privateSpan||p.limitedSpan)assert.ok(p.spanMatch&&p.roadWarning);
+   if(p.privateSpan){
+    assert.match(text,/private jurisdiction/);
+    assert.ok(gapLinks(p).some(r=>r.url.includes('gis.dnrc.mt.gov')&&r.url.includes('GlobalID')));
+   }
+   if(p.spanRefs)for(const ref of p.spanRefs.split('|')){
+    assert.ok(gapLinks(p).some(r=>new URL(r.url).searchParams.get('where')==="GlobalID='"+ref.split('/')[1]+"'"));
+   }
+   assert.equal(p.accessClass,undefined);
+  }
+ }
 });

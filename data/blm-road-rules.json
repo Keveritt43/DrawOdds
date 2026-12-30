@@ -252,6 +252,146 @@
     "season": true
   },
   {
+    "action": "ohv",
+    "dates": "",
+    "note": "BLM lists this section as closed to off-highway vehicles.",
+    "mode": "NON_MOTO_SHARED",
+    "season": false
+  },
+  {
+    "action": "ohv",
+    "dates": "",
+    "note": "BLM lists this section as closed to off-highway vehicles.",
+    "mode": "EQU_HIK_ONLY",
+    "season": false
+  },
+  {
+    "action": "ohv",
+    "dates": "",
+    "note": "BLM lists this section as closed to off-highway vehicles.",
+    "mode": "UNK",
+    "season": false
+  },
+  {
+    "action": "ohv",
+    "dates": "",
+    "note": "BLM lists this section as closed to off-highway vehicles.",
+    "mode": "EQU_HIK_ONLY",
+    "season": true
+  },
+  {
+    "action": "stinking",
+    "dates": "",
+    "note": "BLM lists this section as closed to off-highway vehicles. Check the Stinking Springs winter closure notice. The older route note gives different dates.",
+    "mode": "NON_MOTO_SHARED",
+    "season": true
+  },
+  {
+    "action": "ohv",
+    "dates": "",
+    "note": "BLM lists this section as closed to off-highway vehicles. Shared non-motorized",
+    "mode": "NON_MOTO_SHARED",
+    "season": false
+  },
+  {
+    "action": "ohv",
+    "dates": "",
+    "note": "BLM lists this section as closed to off-highway vehicles. Shared non-motorized",
+    "mode": "NON_MOTO_SHARED",
+    "season": true
+  },
+  {
+    "action": "ohv",
+    "dates": "",
+    "note": "BLM lists this section as closed to off-highway vehicles. Non-mechanized",
+    "mode": "EQU_HIK_ONLY",
+    "season": false
+  },
+  {
+    "action": "ohv",
+    "dates": "",
+    "note": "BLM lists this section as closed to off-highway vehicles. Non-mechanized, East Side of Teton Basin - No over-snow motorized travel except on designated routes/Dec 1st to Sunrise May 1st",
+    "mode": "EQU_HIK_ONLY",
+    "season": true
+  },
+  {
+    "action": "ohv",
+    "dates": "",
+    "note": "BLM lists this section as closed to off-highway vehicles. Authorization or a permit is required. Check the permitted uses. Shared non-mechanized by authorized/permitee user only, East Side of Teton Basin - No over-snow motorized travel except on designated routes/Dec 1st to Sunrise May 1st",
+    "mode": "EQU_HIK_ONLY",
+    "season": true
+  },
+  {
+    "action": "ohv",
+    "dates": "",
+    "note": "BLM lists this section as closed to off-highway vehicles. Non-mechanized, Limited by the Teton River No Human Entry Closure from Dec 1st to Sunrise May 1st",
+    "mode": "EQU_HIK_ONLY",
+    "season": false
+  },
+  {
+    "action": "ohv",
+    "dates": "",
+    "note": "BLM lists this section as closed to off-highway vehicles. E-bikes allowed with shared non-motorized use",
+    "mode": "NON_MOTO_SHARED",
+    "season": false
+  },
+  {
+    "action": "ohv",
+    "dates": "",
+    "note": "BLM lists this section as closed to off-highway vehicles. Shared non-motorized, subject to Deer Parks Seasonal Restriction Area where non-motorized travel is allowed only on designated routes Feb 1 - Mar 15.",
+    "mode": "NON_MOTO_SHARED",
+    "season": true
+  },
+  {
+    "action": "ohv",
+    "dates": "",
+    "note": "BLM lists this section as closed to off-highway vehicles. Shared non-motorized access for public",
+    "mode": "NON_MOTO_SHARED",
+    "season": false
+  },
+  {
+    "action": "ohv",
+    "dates": "",
+    "note": "BLM lists this section as closed to off-highway vehicles. Hiking only",
+    "mode": "HIK_ONLY",
+    "season": false
+  },
+  {
+    "action": "ohv",
+    "dates": "",
+    "note": "BLM lists this section as closed to off-highway vehicles. Non-mechanized access",
+    "mode": "EQU_HIK_ONLY",
+    "season": false
+  },
+  {
+    "action": "ohv",
+    "dates": "",
+    "note": "BLM lists this section as closed to off-highway vehicles. The vehicle-type field conflicts with this closure. Confirm with BLM.",
+    "mode": "ALL_MOTO_VEH",
+    "season": false
+  },
+  {
+    "action": "ohv",
+    "dates": "",
+    "note": "BLM lists this section as closed to off-highway vehicles. Authorization or a permit is required. Check the permitted uses.",
+    "mode": "ALL_MOTO_VEH",
+    "season": false
+  },
+  {
+    "action": "ohv",
+    "dates": "",
+    "note": "BLM lists this section as closed to off-highway vehicles.",
+    "mode": "HIK_ONLY",
+    "season": false
+  },
+  {
+    "action": "ohv",
+    "dates": "",
+    "note": "BLM lists this section as closed to off-highway vehicles. Authorization or a permit is required. Check the permitted uses.",
+    "mode": "ALL_MOTO_VEH",
+    "season": true
+  },
+  {
     "action": "check",
     "dates": "",
     "note": "Open w/ Management",

@@ -50,7 +50,7 @@ test('Montana winter closures, exceptions and retrieval limits stay distinct',()
 
 test('every rule has an agency reference and stays separate from public vehicle and road distance inputs',()=>{
  const seen=new Set<string>();
- for(const [state,total,dated] of [['id',1494,813],['mt',367,230]] as const){
+ for(const [state,total,dated] of [['id',2802,813],['mt',367,230]] as const){
   const data=JSON.parse(readFileSync('public/road-facilities/'+state+'-blm-rules.geojson','utf8'));
   assert.equal(data.features.length,total);
   let calendar=0;
@@ -85,4 +85,26 @@ test('Teton sunrise exceptions distinguish no entry from over-snow vehicle limit
   assert.match(blmRuleStatus(rule,'2027-05-01').title,/until local sunrise/);
   assert.equal(blmRuleStatus(rule,'2027-05-02').status,'check');
  }
+});
+
+test('Idaho OHV designations use the state record and the winter notice takes precedence',()=>{
+ const rows=JSON.parse(readFileSync('public/road-facilities/id-blm-rules.geojson','utf8')).features;
+ let state=0,winter=0;
+ for(const f of rows){
+  const p=f.properties;
+  if(p.layer!=='id')continue;
+  state++;
+  const note=blmRuleNote(p.rule,'2026-12-14')!;
+  assert.equal(note.status,'restricted');
+  assert.match(note.title,/Off-highway/);
+  assert.match(blmRuleLink(p.layer,p.guid)!,/BLM_ID_Ground/);
+  if(note.notice){
+   winter++;
+   assert.match(blmRuleNote(p.rule,'2026-12-15')!.title,/no human entry/);
+   assert.match(blmRuleNote(p.rule,'2027-04-30')!.title,/no human entry/);
+   assert.match(blmRuleNote(p.rule,'2027-05-01')!.title,/reopening/);
+   assert.doesNotMatch(blmRuleNote(p.rule,'2027-12-15')!.title,/no human entry/);
+  }
+ }
+ assert.deepEqual([state,winter],[1308,39]);
 });
