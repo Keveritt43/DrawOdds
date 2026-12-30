@@ -396,3 +396,42 @@ python scripts/annotate_road_midpoints.py
 ~~~
 
 The comparison checks that each changed road tile retains its earlier features. Terrain checks sampled 48,069 shaded locations in Idaho and 100,021 in Montana.
+
+### Idaho and Montana road ownership and crossing review, December 29, 2026
+
+[Review all 1,104 points](id-mt-gap-records.csv). Each row describes an unconfirmed connection. The first map layer covers 473 gaps near sampled public land. The other layer covers 631 gaps, including locations where the earlier sample was inconclusive. The road evidence filter applies to either layer.
+
+| State | Gap points | Matching road information | Road owner on a matching line | Of those, near public land | Nearby private road evidence | Vehicle cautions |
+|---|---:|---:|---:|---:|---:|---:|
+| ID | 870 | 196 | 78 | 52 | 29 | 94 |
+| MT | 234 | 99 | 19 | 15 | 35 | 45 |
+
+Counts overlap. Ten locations have both a public agency owner on a matching line and private road evidence nearby. Check both records. A crossing road, a parcel edge, a private driveway beside a public road or outdated mapping can all create ambiguity.
+
+**Road records.** Check [Idaho road ownership](https://gisp.itd.idaho.gov/server/rest/services/GDWarehouse/HPMS/MapServer/12), two-way facility and through-lane records with no end date and no location error. Use active [Montana State Library road centerlines](https://msl.mt.gov/geoinfo/msdi/transportation/), [2024 federal highway records](https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0) from the earlier release and the published road tiles. Montana owner fields can be blank. Preserve the Montana GlobalID in the CSV. Current Idaho matches include 47 Forest Service records. Only call a road two-way in the Idaho notes when a matching facility and positive lane count share the route ID.
+
+Compare a single continuous centerline with the straight gap between the existing endpoints in EPSG 5070. Require the full gap within 10 m of the centerline and the part between the two projected endpoints within 10 m of the gap. Its length must be 80–125% of the gap length. A point crossing, a large detour or two disconnected parts cannot qualify. Matching an inventory line does not prove that the same road continues or that the public can drive it. No interpolation, travel classification, remoteness calculation or existing warning changed. In the CSV, centerline records show source, ID, route and attribute value. Montana framework rows also include road class and access notes.
+
+**Land records.** Query all polygons touching a 10 m buffer around the straight gap. [Idaho Lands](https://gis1.idl.idaho.gov/arcgis/rest/services/Portal/Idaho_Surface_Management_Agency/MapServer/0) returned a match at 866 locations. Use [the national BLM map](https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer) at the remaining four and all 234 Montana gaps. Preserve every matched category. The Idaho private land filter uses only explicit PRIVATE codes. BLM code PVT combines private and unknown. Neither land category establishes the road owner or an easement. References are snapshot IDs and may change on agency refresh.
+
+**Structures.** Six Idaho points have a [2026 federal bridge record](https://www.fhwa.dot.gov/bridge/nbi/nbi_data_2026.cfm) within 25 m with a carried route ID matching an endpoint label. A nearby bridge can be shorter than the gap. Two points have a checked road-rail crossing within 20 m.
+
+| State | Private crossings | Public crossings | Withheld for county, status or coordinate checks |
+|---|---:|---:|---:|
+| ID | 937 | 1,145 | 82 |
+| MT | 1,549 | 1,330 | 91 |
+
+The optional Railroad crossings layer requires an at-grade highway crossing in both the [FRA geographic inventory](https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_Railroad_Grade_Crossings/FeatureServer/0) and [current Form 71 inventory](https://data.transportation.gov/Railroads/Crossing-Inventory-Data-Form-71-Current/m2f8-22s6). Match the crossing ID, classification, state, county and coordinates within 0.00001 degrees. Require published records with crossingclosed equal to No and a point inside the named county. No live traffic status is available. A public crossing does not establish access along either approach.
+
+**Reproduction.** Start with the preceding reviewed gap files, Montana framework archive, county boundary file and federal highway cache. Use a fresh output cache for a new agency snapshot. Run these manual commands in order. Review the resulting CSV and counts before release.
+
+~~~sh
+python scripts/gap_land.py
+python scripts/gap_itd.py
+python scripts/gap_records.py
+python scripts/gap_bridges.py
+python scripts/gap_crossings.py
+python scripts/road_crossing_review.py --fetch
+python scripts/annotate_gap_records.py
+python scripts/test_gap_records.py
+~~~

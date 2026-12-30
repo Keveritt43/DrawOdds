@@ -15,7 +15,48 @@ export function gateWindow(schedule:string,date:string){
  return inside?'Travel date falls within the listed closure':'Travel date falls outside the listed closure. Confirm access.';
 }
 
+const management:Record<string,string>={
+ PRIVATE:'private',PVT:'private or unknown',BLM:'BLM',USFS:'Forest Service',ST:'state',STATE:'state',
+ STATEPR:'state parks',STATEFG:'state wildlife',STATEOTH:'other state land',BOR:'Bureau of Reclamation',
+ BIA:'Bureau of Indian Affairs',IR:'reservation',FWS:'Fish and Wildlife Service',UND:'undetermined',
+ LU_DOI:'Interior Department',UNKNOWN:'unknown'
+};
+
+export function landNote(p:Record<string,string>){
+ if(!p.landCodes)return '';
+ if(p.landCodes==='NO_MATCH')return 'Land near the gap · no matching land record.';
+ const names=p.landCodes.split('|').map(k=>Object.hasOwn(management,k)?management[k]:'unknown');
+ return 'Land within 10 m of the gap · '+names.join(', ')+'. Land status alone doesn’t tell you who owns the road or who may drive it.';
+}
+
+function railLink(id:string){
+ const params=new URLSearchParams({crossingid:id,'$select':'crossingid,statename,countyname,crossingtype,crossingposition,crossingpurpose,crossingclosed,revisiondate'});
+ return 'https://data.transportation.gov/resource/m2f8-22s6.json?'+params;
+}
+
+export function gapLinks(p:Record<string,string>){
+ const links=recordLinks([p.roadSourceIds,p.records,p.agencyRecords].filter(Boolean).join('|'));
+ if(p.bridge)links.push({title:'2026 National Bridge Inventory · '+p.bridge,url:'https://www.fhwa.dot.gov/bridge/nbi/nbi_data_2026.cfm'});
+ if(p.crossing)links.push({title:'Federal rail crossing · '+p.crossing,url:railLink(p.crossing)});
+ if(p.msdiId)links.push({title:'Montana State Library · road data',url:'https://msl.mt.gov/geoinfo/msdi/transportation/'});
+ const id=p.landSource==='ID';
+ if((id||p.landSource==='MT'||p.landSource==='BLM')&&/^\d+(,\d+)*$/.test(p.landIds)){
+  const base=id?'https://gis1.idl.idaho.gov/arcgis/rest/services/Portal/Idaho_Surface_Management_Agency/MapServer/0':
+   'https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1';
+  const params=new URLSearchParams({objectIds:p.landIds,outFields:id?'OBJECTID,MGMT_AGNCY':'OBJECTID,ADMIN_AGENCY_CODE',returnGeometry:'false',f:'pjson'});
+  links.push({title:id?'Idaho Lands · nearby land':'BLM · nearby land',url:base+'/query?'+params});
+ }
+ return links;
+}
+
 export function reviewNote(p:Record<string,string>,date:string){
+ if(p.kind==='fra'&&/^[A-Z0-9]{7}$/.test(p.crossing)&&['Public','Private'].includes(p.classification)){
+  return {title:p.classification+' railroad crossing · '+p.crossing,lines:[
+   p.county+' County · Federal Railroad Administration',
+   p.classification==='Private'?'The crossing is listed as private. Confirm permission before crossing.':'The public designation applies only to this crossing. Check access on both sides.',
+   'Check signs and current conditions. This record does not show whether the crossing is open today.'
+  ],url:railLink(p.crossing)};
+ }
  if(p.kind==='mt_observation'&&/^\d+$/.test(p.source_id)){
   const query=new URLSearchParams({objectIds:p.source_id,outFields:'COUNTY,STATUS,REJ_REASON,REJ_REASON_2,REJ_YEAR',returnGeometry:'false',f:'pjson'});
   return {
@@ -31,6 +72,11 @@ export function reviewNote(p:Record<string,string>,date:string){
    p.route,
    p.partial?'A newly mapped road crosses or reaches part of this earlier gap. A through route is unconfirmed.':
    'Mapped public vehicle routes end about '+Math.round(Number(p.meters)*3.28084)+' ft apart'+(p.otherGap?'':' near public land')+'. A through road may not exist.',
+   p.classification&&'A nearby railroad crossing is listed as '+p.classification.toLowerCase()+'. This applies only at the crossing.',
+   p.bridge&&'Nearby bridge on a matching route · '+p.bridgeRoad+'. Check posted limits.',
+   p.roadOwner&&'Road owner on a matching map line · '+p.roadOwner,
+   p.roadEvidence,
+   p.landSource&&!p.roadOwner&&'Road ownership across the gap remains unconfirmed.',
    p.private&&(p.censusOnly?'A nearby road has a Census private code. Confirm its status with the county.':'A listed private road is nearby. Confirm permission before driving.'),
    p.private&&p.privateNames&&'Nearby road · '+p.privateNames,
    p.rights&&'An access record is nearby. Check its boundaries and vehicle terms.',
@@ -44,6 +90,7 @@ export function reviewNote(p:Record<string,string>,date:string){
     p.forestClosedList?'A nearby section appears in the Forest Service closed-road inventory. Check the current motor vehicle use map and orders.':
     p.forestReview&&'The Forest Service inventory shows a road here. Check current vehicle designations before driving.',
    p.smallTrail&&'A smaller motorized trail is mapped here. Full-size vehicle access is unconfirmed.',
+   landNote(p),
    'This point marks the middle of a map gap. Confirm the route with the county or land manager before driving.',
   ],url:''
  };
@@ -66,6 +113,11 @@ export function reviewNote(p:Record<string,string>,date:string){
 }
 
 const recordSources:Record<string,[string,string]>={
+ itdOwner:['Idaho road ownership','https://gisp.itd.idaho.gov/server/rest/services/GDWarehouse/HPMS/MapServer/12'],
+ itdType:['Idaho roadway type','https://gisp.itd.idaho.gov/server/rest/services/GDWarehouse/HPMS/MapServer/5'],
+ fhwa:['Federal highway inventory','https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0'],
+ mdt:['Montana DOT road','https://gis.mtmdt.us/server/rest/services/MDTGIS/MT_Statewide_Routes/MapServer/0'],
+ mvum:['Forest Service vehicle map','https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_MVUM_02/MapServer/4'],
  blm:['Idaho BLM route','https://gis.blm.gov/idarcgis/rest/services/transportation/BLM_ID_Ground_Transportation_Linear_Features_GTLF/MapServer/0'],
  forest:['Forest Service road','https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RoadBasic_01/MapServer/0'],
  closed:['Forest Service closed-road inventory','https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RoadBasic_01/MapServer/1'],
