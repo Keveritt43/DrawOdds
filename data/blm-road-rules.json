@@ -1,0 +1,401 @@
+[
+  {
+    "action": "check",
+    "dates": "",
+    "note": "Seasonal restriction listed. Dates unavailable.",
+    "mode": "UNK",
+    "season": true
+  },
+  {
+    "action": "permit",
+    "dates": "",
+    "note": "",
+    "mode": "UNK",
+    "season": false
+  },
+  {
+    "action": "snow",
+    "dates": "12/01-05/01",
+    "note": "East Side of Teton Basin - No over-snow motorized travel except on designated routes/Dec 1st to Sunrise May 1st",
+    "mode": "ALL_MOTO_VEH",
+    "season": false
+  },
+  {
+    "action": "snow",
+    "dates": "",
+    "note": "No over-snow motorized travel except on designated routes/beginning of snow season - Jan 1",
+    "mode": "ALL_MOTO_VEH",
+    "season": false
+  },
+  {
+    "action": "snow",
+    "dates": "",
+    "note": "Motorized travel on designated routes only/beginning of snow season - June 1. Closed to motorized over-snow travel.",
+    "mode": "ALL_MOTO_VEH",
+    "season": false
+  },
+  {
+    "action": "open",
+    "dates": "05/01-12/15",
+    "note": "Open May 1 to December 15",
+    "mode": "ALL_MOTO_VEH",
+    "season": true
+  },
+  {
+    "action": "open",
+    "dates": "01/01-09/30",
+    "note": "Open January 1 to September 30",
+    "mode": "ALL_MOTO_VEH",
+    "season": true
+  },
+  {
+    "action": "check",
+    "dates": "",
+    "note": "Seasonal restriction listed. Dates unavailable.",
+    "mode": "ALL_MOTO_VEH",
+    "season": true
+  },
+  {
+    "action": "open",
+    "dates": "01/01-09/30",
+    "note": "Open January 01 to September 30",
+    "mode": "ALL_MOTO_VEH",
+    "season": true
+  },
+  {
+    "action": "admin",
+    "dates": "",
+    "note": "Admin Use Only",
+    "mode": "ALL_MOTO_VEH",
+    "season": false
+  },
+  {
+    "action": "admin",
+    "dates": "",
+    "note": "",
+    "mode": "UNK",
+    "season": false
+  },
+  {
+    "action": "closed",
+    "dates": "11/16-04/14",
+    "note": "No motorized/mechanized between 11/16-4/14",
+    "mode": "ALL_MOTO_VEH",
+    "season": true
+  },
+  {
+    "action": "permit",
+    "dates": "",
+    "note": "Seasonal restriction listed. Dates unavailable.",
+    "mode": "UNK",
+    "season": true
+  },
+  {
+    "action": "closed",
+    "dates": "10/01-05/31",
+    "note": "Closed 10/1 to 5/31",
+    "mode": "UNK",
+    "season": true
+  },
+  {
+    "action": "closed",
+    "dates": "05/02-09/30",
+    "note": "Closed May 2 - Sept. 30",
+    "mode": "ALL_MOTO_VEH",
+    "season": true
+  },
+  {
+    "action": "closed",
+    "dates": "01/15-07/31",
+    "note": "Closed January 15 - July 31",
+    "mode": "ALL_MOTO_VEH",
+    "season": true
+  },
+  {
+    "action": "hours",
+    "dates": "03/25-05/15",
+    "note": "Closed March 25 - May 15 5:00AM - 9:00AM",
+    "mode": "ALL_MOTO_VEH",
+    "season": true
+  },
+  {
+    "action": "hours",
+    "dates": "03/25-05/31",
+    "note": "Closed March 25 - May 31 5:00AM - 9:00AM",
+    "mode": "ALL_MOTO_VEH",
+    "season": true
+  },
+  {
+    "action": "closed",
+    "dates": "03/01-07/31",
+    "note": "Closed March 1 - July 31",
+    "mode": "ALL_MOTO_VEH",
+    "season": true
+  },
+  {
+    "action": "closed",
+    "dates": "04/15-06/15",
+    "note": "Closed April 15 - June 15",
+    "mode": "ALL_MOTO_VEH",
+    "season": true
+  },
+  {
+    "action": "closed",
+    "dates": "03/01-06/15",
+    "note": "Closed March 1 - June 15",
+    "mode": "ALL_MOTO_VEH",
+    "season": true
+  },
+  {
+    "action": "closed",
+    "dates": "01/01-07/31",
+    "note": "Closed January 1 - July 31",
+    "mode": "ALL_MOTO_VEH",
+    "season": true
+  },
+  {
+    "action": "closed",
+    "dates": "12/01-04/15",
+    "note": "Route is closed to all use from December 1 to April 15 due to Idaho Fish & Game closures.",
+    "mode": "ALL_MOTO_VEH",
+    "season": true
+  },
+  {
+    "action": "check",
+    "dates": "",
+    "note": "Limited to Tex Creek WMS seasonal restrictions for OHV use",
+    "mode": "ALL_MOTO_VEH",
+    "season": true
+  },
+  {
+    "action": "snow",
+    "dates": "",
+    "note": "Limited by seasonal restriction of no over-snow motorized travel except on designated routes/beginning of snow season - Jan 1",
+    "mode": "ALL_MOTO_VEH",
+    "season": true
+  },
+  {
+    "action": "closed",
+    "dates": "12/01-04/15",
+    "note": "Route is closed to all motorized use from December 1 to April 15 due to Idaho Fish & Game closures.",
+    "mode": "ALL_MOTO_VEH",
+    "season": true
+  },
+  {
+    "action": "entry",
+    "dates": "12/01-05/01",
+    "note": "Limited by the Teton River No Human Entry Closure from Dec 1st to Sunrise May 1st",
+    "mode": "ALL_MOTO_VEH",
+    "season": true
+  },
+  {
+    "action": "hours",
+    "dates": "03/15-05/01",
+    "note": "Route is closed to all use from March 15 to May 1 between 9 p.m. and 6 a.m.",
+    "mode": "ALL_MOTO_VEH",
+    "season": true
+  },
+  {
+    "action": "hours",
+    "dates": "03/15-05/01",
+    "note": "Limited by route closure to all use from March 15 to May 1 between 9 p.m. and 6 a.m.",
+    "mode": "ALL_MOTO_VEH",
+    "season": true
+  },
+  {
+    "action": "permit",
+    "dates": "",
+    "note": "E-bikes allowed with shared non-motorized use. Other motorized use limited to authorized/permitted users.",
+    "mode": "NON_MOTO_SHARED",
+    "season": false
+  },
+  {
+    "action": "permit",
+    "dates": "",
+    "note": "Limited to authorized/permitted user",
+    "mode": "ALL_MOTO_VEH",
+    "season": false
+  },
+  {
+    "action": "closed",
+    "dates": "11/16-05/14",
+    "note": "Closed 11/16-5/14",
+    "mode": "ALL_MOTO_VEH",
+    "season": true
+  },
+  {
+    "action": "closed",
+    "dates": "05/02-09/30",
+    "note": "Closed May 2 - September 30",
+    "mode": "ALL_MOTO_VEH",
+    "season": true
+  },
+  {
+    "action": "closed",
+    "dates": "01/05-05/14",
+    "note": "Closed 1/5-5/14",
+    "mode": "ALL_MOTO_VEH",
+    "season": true
+  },
+  {
+    "action": "check",
+    "dates": "",
+    "note": "50 in wide vehicle",
+    "mode": "ALL_MOTO_VEH",
+    "season": false
+  },
+  {
+    "action": "closed",
+    "dates": "11/16-04/14",
+    "note": "Closed 11/16 to 4/14",
+    "mode": "ALL_MOTO_VEH",
+    "season": true
+  },
+  {
+    "action": "check",
+    "dates": "",
+    "note": "Open w/ Management",
+    "mode": "UNK",
+    "season": false
+  },
+  {
+    "action": "closed",
+    "dates": "12/02-05/15",
+    "note": "Closed 12/2-5/15",
+    "mode": "MTC_ATV_SHARED",
+    "season": true
+  },
+  {
+    "action": "closed",
+    "dates": "10/15-05/15",
+    "note": "Closed 10/15 to 5/15",
+    "mode": "ALL_MOTO_VEH",
+    "season": true
+  },
+  {
+    "action": "closed",
+    "dates": "12/02-05/15",
+    "note": "Closed 12/2 to 5/15",
+    "mode": "ALL_MOTO_VEH",
+    "season": true
+  },
+  {
+    "action": "closed",
+    "dates": "12/02-06/15",
+    "note": "Closed 12/2 to 6/15",
+    "mode": "ALL_MOTO_VEH",
+    "season": true
+  },
+  {
+    "action": "closed",
+    "dates": "12/02-04/15",
+    "note": "Closed 12/2 to 4/15",
+    "mode": "ALL_MOTO_VEH",
+    "season": true
+  },
+  {
+    "action": "closed",
+    "dates": "12/02-06/30",
+    "note": "Closed 12/2 to 6/30",
+    "mode": "ALL_MOTO_VEH",
+    "season": true
+  },
+  {
+    "action": "closed",
+    "dates": "10/15-12/01",
+    "note": "Closed 10/15 to 12/1",
+    "mode": "ALL_MOTO_VEH",
+    "season": true
+  },
+  {
+    "action": "closed",
+    "dates": "10/15-05/15",
+    "note": "Closed 10/15 to 5/15",
+    "mode": "UNK",
+    "season": true
+  },
+  {
+    "action": "retrieval",
+    "dates": "",
+    "note": "Game Retrieval Only",
+    "mode": "UNK",
+    "season": false
+  },
+  {
+    "action": "closed",
+    "dates": "10/15-12/01",
+    "note": "Closed 10/15 to 12/1",
+    "mode": "UNK",
+    "season": true
+  },
+  {
+    "action": "retrieval",
+    "dates": "",
+    "note": "Game Retrieval Only",
+    "mode": "ALL_MOTO_VEH",
+    "season": false
+  },
+  {
+    "action": "closed",
+    "dates": "12/02-05/15",
+    "note": "Closed 12/2 to 5/15; Open to Snowmobile Travel",
+    "mode": "ALL_MOTO_VEH",
+    "season": true
+  },
+  {
+    "action": "closed",
+    "dates": "12/02-10/15",
+    "note": "Closed 12/2 to 10/15",
+    "mode": "ALL_MOTO_VEH",
+    "season": true
+  },
+  {
+    "action": "closed",
+    "dates": "12/01-05/30",
+    "note": "Closed 12/1 to 5/30",
+    "mode": "ALL_MOTO_VEH",
+    "season": true
+  },
+  {
+    "action": "closed",
+    "dates": "02/14-04/16",
+    "note": "Closed 2/14 to 4/16",
+    "mode": "ALL_MOTO_VEH",
+    "season": true
+  },
+  {
+    "action": "closed",
+    "dates": "12/02-06/15",
+    "note": "Closed 12/2 to 6/15",
+    "mode": "UNK",
+    "season": true
+  },
+  {
+    "action": "closed",
+    "dates": "12/02-05/15",
+    "note": "Closed 12/2 to 5/15",
+    "mode": "UNK",
+    "season": true
+  },
+  {
+    "action": "closed",
+    "dates": "10/01-05/30",
+    "note": "Closed 10/1 to 5/30",
+    "mode": "ALL_MOTO_VEH",
+    "season": true
+  },
+  {
+    "action": "closed",
+    "dates": "12/02-07/15",
+    "note": "Closed 12/2 to 7/15",
+    "mode": "ALL_MOTO_VEH",
+    "season": true
+  },
+  {
+    "action": "retrieval",
+    "dates": "10/15-12/01",
+    "note": "Game Retrieval Only- Open 10/15-12/1",
+    "mode": "ALL_MOTO_VEH",
+    "season": false
+  }
+]

@@ -56,7 +56,11 @@ export function timberNote(p:Props) {
 }
 
 export function vehicleNote(p:Props) {
- if (!['blm_public_road','blm_road','id_blm_full'].includes(String(p.kind)))return '';
+ if (!['blm_public_road','blm_limited_road','blm_road','id_blm_full'].includes(String(p.kind)))return '';
+ const access=String(p.PLAN_ACCESS_RSTRCT??'').toUpperCase();
+ if(access==='ADMIN ONLY')return 'BLM · administrative use only.';
+ if(access==='AUTHORIZED/PERMITTED USER ONLY')return 'BLM · authorization or a permit is required.';
+ if(p.kind==='blm_limited_road')return 'BLM limits vehicle use. Check the route designation and dates before driving.';
  if(p.PLAN_ALLOW_MODE_TRNSPRT==='UNK'||!p.PLAN_ALLOW_MODE_TRNSPRT)return 'Full-size vehicle access unconfirmed. The OHV designation does not specify a vehicle type.';
  return '';
 }

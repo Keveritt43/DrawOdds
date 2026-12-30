@@ -39,7 +39,7 @@ Numbered county roads match a verified public road 88% of the time in Idaho and 
 - **Recall is low.** Of the segments that agencies list as private, only 15% in Montana, 4% in Blaine County and 0.2% in Kittitas County carry S1740. Most private driveways and lanes are coded as ordinary local roads and stay unknown. Gray must never be read as public.
 - The state-reported highway file is incomplete for local streets. Unmatched local roads remain unknown unless supported by another source.
 - BLM's public display service has only 881 public-motorized records in New Mexico, so most BLM roads there are unknown. BLM records with a seasonal restriction or an unstated access restriction stay unknown in every state.
-- The dates behind the seasonal red Xs come from the Forest Service motor vehicle use map. BLM seasonal closures have no machine-readable dates and get no X.
+- The dates behind the seasonal red Xs come from the Forest Service motor vehicle use map. In Idaho and Montana, dashed lines show separate BLM restrictions drawn from the route descriptions.
 
 ## December 26, 2026 manual road review
 
@@ -434,4 +434,32 @@ python scripts/gap_crossings.py
 python scripts/road_crossing_review.py --fetch
 python scripts/annotate_gap_records.py
 python scripts/test_gap_records.py
+~~~
+
+## Idaho and Montana vehicle restrictions · December 29, 2026
+
+The [BLM Open](https://gis.blm.gov/arcgis/rest/services/transportation/BLM_Natl_GTLF_Public_Display/MapServer/0) and [Limited](https://gis.blm.gov/arcgis/rest/services/transportation/BLM_Natl_GTLF_Public_Display/MapServer/1) layers both contain restrictions. A seasonal flag alone has no calendar. The description field supplies the dates for 1,043 of [1,861 mapped sections](id-mt-blm-rules.csv). The counts refer to source line sections and can include multiple sections of one road.
+
+| Area | Mapped sections | With calendar dates | Interpretation |
+| --- | ---: | ---: | --- |
+| Idaho | 1,494 | 813 | 305 motor vehicle windows, 158 closure windows, 319 partial-day limits, 9 Teton River no-entry limits and 22 dated over-snow exceptions |
+| Montana | 367 | 230 | 229 closure windows and one dated game retrieval restriction. Authorization still applies to all 23 retrieval sections. |
+
+At zoom 10 or closer, BLM travel rules use the selected travel date. Red means closed or restricted. Orange means check the hours, vehicle type or other limits. Purple appears only inside explicit all-motor-vehicle dates with no recorded access or additional mode restriction. All date ranges include both endpoints for screening. The May 1 sunrise cutoff and recurring morning and overnight restrictions get an hours warning. The 22 East Side of Teton Basin notes give over-snow dates despite a negative seasonal flag. These stay orange and disclose the discrepancy. Snow season without a start date remains undated. An opening window cannot establish permission on a connecting road. Check current orders, local signs and landowner permission.
+
+The snapshot requires Idaho or Montana administration, BLM designation authority and a seasonal flag, specific user restriction or explanatory text. The lines must intersect the corresponding state's county outlines. One outside record and 19 lines under one meter were discarded. Each popup links to the agency record by GlobalID. The layer preserves the underlying evidence, classification, road-distance inputs and all 1,104 unconfirmed gaps.
+
+### Ashland Ranger District
+
+[Review the 15 affected Montana gaps](mt-ashland-road-gaps.csv) against the [Forest Service vehicle map](https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_MVUM_02/MapServer/4) and [Montana DNRC roads](https://gis.dnrc.mt.gov/arcgis/rest/services/DNRALL/Statewide_Roads/FeatureServer/2). Route 4094 has 21 Forest Service sections with passenger access marked open and 20 county sections with blank passenger, truck and high-clearance fields. The same year-round highway vehicle symbol appears on both. DNRC cites Forest Service Region 1 records for the nearby closures.
+
+County jurisdiction matches the gap span at 12 Fifteen Mile markers and one Cow Creek marker. Two others touch a county section. Only three of the 14 nearby closure lines pass the whole-span test. At the junction with 40946 the closure is on 40946. A zero in a span column indicates nearby or partial evidence. A blank indicates no match for that source. The test requires a continuous line covering both endpoints and the gap within 10 meters, with a projected length between 80% and 125% of the gap and no detour beyond the tolerance. Jurisdiction does not establish road ownership or driving permission. The map links to these individual records by GlobalID and looks up nearby Forest Service road inventories by location because numeric object IDs changed.
+
+To refresh manually, use fresh agency caches under the ignored out directory. Run these after the gap record annotations.
+
+~~~sh
+python scripts/blm_route_rules.py
+python scripts/blm_rule_overlay.py
+python scripts/ashland_gap_review.py
+python scripts/test_blm_road_rules.py
 ~~~
