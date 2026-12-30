@@ -37,8 +37,14 @@ export function showBlmRules(map:RoadMap,event:MapMouseEvent,base?:HTMLElement){
   heading.style.color=blmColors[note.status];
   rules.append(heading);
   const description=document.createElement('div');
-  description.textContent=[p.name,date,...note.lines].filter(Boolean).join('\n');
+  description.textContent=[p.name,p.asset?.toLowerCase(),date,...note.lines].filter(Boolean).join('\n');
   rules.append(description);
+  if(note.notice){
+   const notice=document.createElement('a');
+   notice.href=note.notice;notice.target='_blank';notice.rel='noopener noreferrer';
+   notice.textContent='BLM winter closure notice';
+   rules.append(notice,document.createElement('br'));
+  }
   const url=blmRuleLink(p.layer,p.guid);
   if(url){
    const link=document.createElement('a');
@@ -72,7 +78,7 @@ export default function BlmRoadRules({map,ready,state,available}:{
   const onError=(e:ErrorEvent)=>{if((e as {sourceId?:string}).sourceId===layer)setFailed(true);};
   setFailed(false);
   map.on('error',onError);
-  map.addSource(layer,{type:'geojson',data:'/road-facilities/'+state.toLowerCase()+'-blm-rules.geojson'});
+  map.addSource(layer,{type:'geojson',data:'/road-facilities/'+state.toLowerCase()+'-blm-rules.geojson?v=2'});
   map.addLayer({id:layer,type:'line',source:layer,minzoom:10,layout:{visibility:'none'},
    paint:{'line-color':paint(container.dataset.roadDate||''),'line-width':5,'line-dasharray':[1.5,1],'line-color-transition':{duration:0}}});
   container.addEventListener('road-date-change',update);
@@ -95,7 +101,7 @@ export default function BlmRoadRules({map,ready,state,available}:{
      <span><span style={{color:blmColors.check}}>━ ━</span> Check hours or limits</span>
      {state==='ID'&&<span><span style={{color:blmColors.window}}>━ ━</span> Within published dates</span>}
     </div>
-    Tap a dashed line for the rule on your travel date. Check signs, current orders and permission. These dates don’t change the road distance calculation.
+    Tap a dashed line for the rule on your travel date. Check signs, current orders and permission. {state==='ID'&&'An OHV closure applies to off-highway vehicles. '}These dates don’t change the road distance calculation.
    </div>)}
  </div>;
 }

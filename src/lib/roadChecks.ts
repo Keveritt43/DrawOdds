@@ -57,6 +57,12 @@ export function gapLinks(p:Record<string,string>,point?:number[]){
   const params=new URLSearchParams({where:"GlobalID='"+guid+"'",outFields:fields,returnGeometry:'false',f:'pjson'});
   links.push({title,url:base+'/query?'+params});
  };
+ for(const value of (p.spanRefs||'').split('|')){
+  const [kind,guid]=value.split('/');
+  if(!guid||guid===p.dnrcRecord)continue;
+  const source=spanSources[kind];
+  if(source&&Object.hasOwn(spanSources,kind))segment(guid,source[0]+' · matching section',source[1],source[2]);
+ }
  if(p.ashlandRecord)segment(p.ashlandRecord,'Forest Service vehicle map · '+p.ashlandRoute,recordSources.mvum[1],
   'id,name,bmp,emp,jurisdiction,mvum_symbol_name,passengervehicle,highclearancevehicle,truck,districtname,globalid');
  if(p.dnrcRecord)segment(p.dnrcRecord,'Montana motorized closure · '+p.dnrcRoute,
@@ -98,6 +104,9 @@ export function reviewNote(p:Record<string,string>,date:string){
    p.route,
    p.partial?'A newly mapped road crosses or reaches part of this earlier gap. A through route is unconfirmed.':
    'Mapped public vehicle routes end about '+Math.round(Number(p.meters)*3.28084)+' ft apart'+(p.otherGap?'':' near public land')+'. A through road may not exist.',
+   p.spanMatch?'A mapped line follows the gap. This does not confirm a right to drive through.':
+    p.landSource&&'No single line in the reviewed records matched the full gap. A road may still exist.',
+   p.spanDetails,
    p.classification&&'A nearby railroad crossing is listed as '+p.classification.toLowerCase()+'. This applies only at the crossing.',
    p.bridge&&'Nearby bridge on a matching route · '+p.bridgeRoad+'. Check posted limits.',
    p.roadOwner&&'Road owner on a matching map line · '+p.roadOwner,
@@ -115,7 +124,7 @@ export function reviewNote(p:Record<string,string>,date:string){
    p.travelConflict?'Forest Service map symbols indicate highway vehicles, but Montana lists a motorized closure nearby. Check with the ranger district before driving.':
     p.motorClosure?'Montana lists a motorized closure nearby. Check the exact limits.':
     p.restrictions&&'Check nearby vehicle restrictions.',
-   p.blmClosed&&'The Idaho BLM inventory shows an off-highway vehicle closure near the midpoint. The responsible agency is outside BLM or unknown. Confirm the restriction before driving.',
+   p.blmClosed&&!p.spanDetails?.includes('Idaho BLM shows an off-highway')&&'The Idaho BLM inventory shows an off-highway vehicle closure near the midpoint. The responsible agency is outside BLM or unknown. Confirm the restriction before driving.',
    p.forestAdmin?'The Forest Service lists administrative use near the midpoint. Do not assume public vehicle access.':
     p.forestClosedList?'A nearby section appears in the Forest Service closed-road inventory. Check the current motor vehicle use map and orders.':
     p.forestReview&&'The Forest Service inventory shows a road here. Check current vehicle designations before driving.',
@@ -157,6 +166,17 @@ const recordSources:Record<string,[string,string]>={
  mt_trust:['Montana trust tract','https://gis.dnrc.mt.gov/arcgis/rest/services/TLMD/AccessMap/MapServer/1'],
  id_timber_area:['Idaho timber agreement','https://gisportal-idfg.idaho.gov/hosting/rest/services/Access/Large_Tracts_Access_Agreements/MapServer/1'],
  id_legacy:['Idaho Forest Legacy','https://gisportal-idfg.idaho.gov/hosting/rest/services/Access/Access/MapServer/4'],
+};
+
+const forestFields='globalid,id,name,openforuseto,route_status,oper_maint_level,jurisdiction';
+const spanSources:Record<string,[string,string,string]>={
+ usfs:['Forest Service inventory',recordSources.forest[1],forestFields],
+ closed:['Forest Service closed-road inventory',recordSources.closed[1],forestFields],
+ dnrc:['Montana DNRC','https://gis.dnrc.mt.gov/arcgis/rest/services/DNRALL/Statewide_Roads/FeatureServer/2',
+  'GlobalID,RoadName2,CommonName,Status,System,Jurisdict,OpenForUseTo,Source'],
+ mdt:['Montana DOT',recordSources.mdt[1],'GlobalID,ROUTE_ID,ROUTE_NAME,SYSTEM,SEASONAL,COUNTY,SURF_TYPE'],
+ blm:['Idaho BLM',recordSources.blm[1],'GlobalID,PLAN_ASSET_CLASS,PLAN_ROUTE_DSGNTN_AUTH,PLAN_OHV_ROUTE_DSGNTN,PLAN_ALLOW_MODE_TRNSPRT,PLAN_ACCESS_RSTRCT'],
+ trail:['Forest Service trail','https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_MVUM_02/MapServer/2','globalid,id,name,atv,motorcycle,passengervehicle,highclearancevehicle'],
 };
 
 export function recordLinks(records:string){

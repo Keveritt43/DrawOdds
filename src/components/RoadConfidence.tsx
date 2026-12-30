@@ -25,7 +25,7 @@ const countyEvidence = ['achd_pave','itd_extra','hpms_local','bonner','lincoln_o
 const forestEvidence = ['wa_dnr_public'];
 const countyPrivate = ['boundary_private','stevens','pend_oreille','columbia_wa','polk_or','jackson_or','gilpin','elbert','yavapai'];
 const localRoads = [...countyPrivate,...countyEvidence,'itd_road','county_road','county_private','county','wsdot','wa_county_public','mt_private','usgs_county'];
-const otherRoads = ['msdi_private',...forestEvidence,'usgs_road','usgs_private','usgs_interstate','usgs_us_highway','usgs_state_highway','dnr','mt_road','dnrc_road'];
+const otherRoads = ['msdi_private','dnrc_private',...forestEvidence,'usgs_road','usgs_private','usgs_interstate','usgs_us_highway','usgs_state_highway','dnr','mt_road','dnrc_road'];
 
 const roadSources = [
  {label: 'Forest Service', kinds: ['fs_road','fs_trail','fs_basic']},
@@ -37,7 +37,7 @@ const roadSources = [
 const supplement = ['in',['get','kind'],['literal',[...countyEvidence,...forestEvidence,'fs_basic']]];
 const privateRoad = ['all',['!=',['get','ownershipConflict'],true],['any',
  ['all',supplement,['==',['get','accessClass'],2]],
- ['in',['get','kind'],['literal',[...countyPrivate,'msdi_private','county_private','mt_private','usgs_private']]],
+ ['in',['get','kind'],['literal',[...countyPrivate,'msdi_private','dnrc_private','county_private','mt_private','usgs_private']]],
  ['==',['downcase',['to-string',['get','OWNEDBY']]],'private'],
  ['==',['downcase',['to-string',['get','local_roadclass']]],'private road'],
  ['==',['downcase',['to-string',['get','local_roadclass']]],'private driveway'],
@@ -129,6 +129,14 @@ export function appendRoadSource(content: HTMLElement, source: string | undefine
   const lookup=point && mvumRoadQuery(road,point);
   link.href=lookup?source+'/query?'+lookup:source;
   link.textContent=lookup?'Forest Service · nearby segments of route '+road.id:'Forest Service road inventory';
+  link.target='_blank';link.rel='noopener noreferrer';
+  content.append(document.createElement('br'),link);
+  return;
+ }
+ if(road?.kind==='dnrc_private'&&typeof sourceId==='string'&&/^\{[\da-f-]{36}\}$/i.test(sourceId)){
+  const query=new URLSearchParams({where:"GlobalID='"+sourceId+"'",outFields:'GlobalID,CommonName,RoadName2,Status,System,Jurisdict,Source,OpenForUseTo',returnGeometry:'false',f:'pjson'});
+  link.href=source+'/query?'+query;
+  link.textContent='Montana DNRC · private road record';
   link.target='_blank';link.rel='noopener noreferrer';
   content.append(document.createElement('br'),link);
   return;

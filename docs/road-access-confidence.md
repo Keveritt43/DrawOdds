@@ -463,3 +463,42 @@ python scripts/blm_rule_overlay.py
 python scripts/ashland_gap_review.py
 python scripts/test_blm_road_rules.py
 ~~~
+
+## Idaho and Montana full-length road review · December 30, 2026
+
+The [gap audit](id-mt-road-spans.csv) keeps all 1,104 markers. An alignment means one continuous line in a reviewed inventory follows the entire candidate within 10 m, including both ends, with a projected length between 80% and 125% of the separation. The projected section must stay in the same 10 m corridor. The review does not join separate features or grant permission. The map filters separate full-length matches from nearby evidence. No match means the checked files could not confirm a continuous line at that tolerance.
+
+| State | Markers | Matching line | Matches near sampled public land | Private DNRC matches | Restriction matches | No single match |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Idaho | 870 | 233 | 148 | 0 | 64 | 637 |
+| Montana | 234 | 114 | 90 | 10 | 12 | 120 |
+
+The private DNRC test applies only in Montana. A restriction match includes a closed-road listing, administrative use, a vehicle-type limit, or a converted or decommissioned section. An Idaho off-highway closure from an agency without designation authority remains a caution. The geometry check includes earlier centerline matches, both states' Forest Service road and motor vehicle inventories, Idaho BLM and ITD local roads, and Montana DOT, mileage and DNRC layers. A mileage decision alone cannot establish a legal route. Source fields and identifiers are in the audit and [earlier records](id-mt-gap-records.csv).
+
+### Montana private roads
+
+The [DNRC statewide road inventory](https://gis.dnrc.mt.gov/arcgis/rest/services/DNRALL/Statewide_Roads/FeatureServer/2) returned 14,996 records with a private system or private jurisdiction code. Require an existing USFS MVUM Plus record with both a private system and an explicit private or named timber-company jurisdiction and no affirmative public-use field. The [screening report](mt-private-road-review.csv) covers the 13,539 eligible records. Of these, 8,580 passed. Withhold 25 short or outside lines, 447 overlaps with public, county-numbered or conflicting lines, 644 duplicates and 3,843 near agreements, easements or trust land. Check 3 m samples against the 10 m corridor and withhold overlap of 20 m or half the line, whichever is shorter. A listed private road may have a public right of way. The ten private matches at gaps include five plotted lines, three with conflicting public evidence and two held for access review. All ten retain a warning.
+
+The added linework totals 4,254.73 source miles. In the independent [USGS comparison](roads-mt.csv) private matches increased 1,196.73 mi, conflicts increased 0.52 mi and unresolved mileage fell 1,117.34 mi. Source miles can include roads absent from the national file. No verified vehicle line or terrain mask changed.
+
+### Idaho off-highway vehicle designations
+
+The [Idaho BLM inventory](https://gis.blm.gov/idarcgis/rest/services/transportation/BLM_ID_Ground_Transportation_Linear_Features_GTLF/MapServer/0) contributes 1,308 additional sections to BLM travel rules. Layer id in the [audit](id-mt-blm-rules.csv) identifies this source. Require public distribution, BLM designation authority, a closed OHV designation and intersection with Idaho. Discard 23 sections under one meter. These are vehicle restrictions on roads, trails and other inventoried lines. They establish neither ownership nor blanket closure to all uses.
+
+For 39 Stinking Springs records the [2026–27 field office notice](https://www.blm.gov/press-release/stinking-springs-and-egin-areas-seasonal-winter-closure-provides-protection-and) starts the human-entry closure December 15, superseding the older December 1 text. Check the May 1 reopening time. The winter notice is not projected to later years. The underlying OHV designation remains visible. A separate review of 2,613 platted private ACHD records found no additional sections passing the overlap and location checks.
+
+### Refresh
+
+Use fresh source caches after earlier gap annotation and the Ashland review. Run the private line preview and compare the counts and digest before applying it. Rebuild the Montana mileage report and coverage. Re-run the point annotations after rebuilding earlier markers.
+
+~~~sh
+python scripts/agency_road_snapshot.py
+python scripts/blm_rule_overlay.py
+python scripts/review_private_spans.py MT ID
+python scripts/review_private_spans.py MT --apply
+python scripts/audit_road_miles.py MT
+python scripts/road_coverage.py
+python scripts/fetch_span_records.py
+python scripts/review_road_spans.py
+python scripts/test_road_spans.py
+~~~

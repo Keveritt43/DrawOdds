@@ -68,6 +68,34 @@ def rule(p):
     return dict(action=action,dates=dates,note=text,mode=mode or 'UNK',season=season)
 
 
+def id_ohv(p):
+    # A state GIS designation governs OHVs. Do not infer other uses, ownership or public access.
+    return (str(p['PLAN_OHV_ROUTE_DSGNTN']).upper()=='CLOSED' and
+            p['PLAN_ROUTE_DSGNTN_AUTH']=='BLM' and
+            str(p['DSTRBTE_EXTRNL_CODE']).upper()=='YES' and
+            (p['ADMIN_ST'] or '').strip() in ('','ID'))
+
+
+def closed_rule(p):
+    text=(p['OHV_DSGNTN_LIM_EXPLAIN'] or '').strip()
+    access=str(p['PLAN_ACCESS_RSTRCT']).upper()
+    mode=str(p['PLAN_ALLOW_MODE_TRNSPRT'] or 'UNK').upper()
+    note='BLM lists this section as closed to off-highway vehicles.'
+    if access=='AUTHORIZED/PERMITTED USER ONLY':
+        note+=' Authorization or a permit is required. Check the permitted uses.'
+    elif mode=='ALL_MOTO_VEH':
+        note+=' The vehicle-type field conflicts with this closure. Confirm with BLM.'
+    if 'Stinking Springs Human Entry Closure' in text:
+        # The dated field office notice supersedes the older route description for this winter.
+        text='Check the Stinking Springs winter closure notice. The older route note gives different dates.'
+        action='stinking'
+    else:
+        action='ohv'
+    if text:
+        note+=' '+text
+    return dict(action=action,dates='',note=note,mode=mode,season=str(p['PLAN_SEASON_RSTRCT_CODE']).upper()=='YES')
+
+
 def build():
     rules=[]
     report=[]
@@ -77,11 +105,15 @@ def build():
         names=list(counties)
         items=[]
         counts=Counter()
-        for layer in (0,1):
-            raw=json.loads(Path(f'out/rules-{state}{layer}.json').read_bytes())
+        for layer in ((0,1,'id') if state=='ID' else (0,1)):
+            raw=json.loads(Path('out/agency-closed.json' if layer=='id' else f'out/rules-{state}{layer}.json').read_bytes())
             for f in sorted(raw,key=lambda x:x['properties']['OBJECTID']):
                 p=f['properties']
-                assert select(p,state)
+                if layer=='id':
+                    if not id_ohv(p):
+                        continue
+                else:
+                    assert select(p,state)
                 g=shape(f['geometry'])
                 near=sorted(names[i] for i in index.query(g,predicate='intersects'))
                 if not near:
@@ -90,7 +122,7 @@ def build():
                 if metric([g])[0].length<1:
                     counts['short']+=1
                     continue
-                entry=rule(p)
+                entry=closed_rule(p) if layer=='id' else rule(p)
                 if entry not in rules:
                     rules.append(entry)
                 label=entry['action']
@@ -102,6 +134,8 @@ def build():
                 title=next((x.strip() for x in (p['ROUTE_PRMRY_NM'],p['ROUTE_PLAN_ID'])
                             if x and x.strip().lower() not in ('','unknown','unk','none','unnamed','n/a')),'')
                 props=dict(layer=layer,guid=guid,record=oid,rule=rules.index(entry))
+                if layer=='id':
+                    props['asset']=p['PLAN_ASSET_CLASS']
                 if title:
                     props['name']=title
                 geom=sh.set_precision(g,.000001)
