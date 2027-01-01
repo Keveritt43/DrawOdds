@@ -14,7 +14,7 @@ const empty: RoadCollection = {type:'FeatureCollection', features:[]};
 
 // Fetch and decode only tiles covering the displayed approach. Keep a bounded
 // cache so moving between neighboring units does not load a statewide inventory.
-const manifestCache = new Map<State,Promise<Manifest>>();
+const manifestCache = new Map<string,Promise<Manifest>>();
 const tileCache = new Map<string,Promise<Road[]>>();
 const MAX_CACHED_TILES = 96;
 
@@ -33,19 +33,19 @@ async function getLocal(url:string):Promise<RoadCollection> {
  }
 }
 
-function getManifest(state:State) {
- let request=manifestCache.get(state);
+function getManifest(root:string) {
+ let request=manifestCache.get(root);
  if(!request){
-  request=requireResponse(`/access-road-tiles/${state.toLowerCase()}/index.json?v=22`)
+  request=requireResponse(`${root}/index.json?v=22`)
    .then(response=>response.json() as Promise<Manifest>)
-   .catch(error=>{manifestCache.delete(state);throw error;});
-  manifestCache.set(state,request);
+   .catch(error=>{manifestCache.delete(root);throw error;});
+  manifestCache.set(root,request);
  }
  return request;
 }
 
-function getTile(state:State,key:string) {
- const url=`/access-road-tiles/${state.toLowerCase()}/${key}.json.gz?v=22`;
+function getTile(root:string,key:string) {
+ const url=`${root}/${key}.json.gz?v=22`;
  let request=tileCache.get(url);
  if(request){tileCache.delete(url);tileCache.set(url,request);return request;}
  request=requireResponse(url).then(async response=>{
@@ -61,8 +61,8 @@ function getTile(state:State,key:string) {
  return request;
 }
 
-function visibleKeys(map:MlMap,{tiles,tileScale}:Manifest) {
- if(map.getZoom()<7.5)return [];
+function visibleKeys(map:MlMap,{tiles,tileScale}:Manifest,minZoom:number) {
+ if(map.getZoom()<minZoom)return [];
  const bounds=map.getBounds();
  const available=new Set(tiles);
  const west=Math.floor(bounds.getWest()*tileScale),east=Math.floor(bounds.getEast()*tileScale);
@@ -75,7 +75,9 @@ function visibleKeys(map:MlMap,{tiles,tileScale}:Manifest) {
  return keys;
 }
 
-export function useStateRoadTiles(map:MlMap|null,state:State, source:string, enabled:boolean, localUrl?:string) {
+export function useStateRoadTiles(map:MlMap|null,state:State, source:string, enabled:boolean, localUrl?:string, community=false) {
+ const root=(community?'/community-roads/':'/access-road-tiles/')+state.toLowerCase();
+ const minZoom=community?11:7.5;
  // Derive dates before rendering. Querying tiles while MapLibre replaces their
  // symbol index can leave the displayed geometry untappable after a zoom.
  const [seasonal,setSeasonal]=useState<Record<string,unknown>[]>([]);
@@ -112,25 +114,25 @@ export function useStateRoadTiles(map:MlMap|null,state:State, source:string, ena
   const refresh=async()=>{
    const token=++revision;
    try{
-    const [manifest,localRecords]=await Promise.all([getManifest(state),local]);
+    const [manifest,localRecords]=await Promise.all([getManifest(root),local]);
     if(canceled||token!==revision)return;
     setSources(manifest.sources);
-    const keys=visibleKeys(map,manifest);
+    const keys=visibleKeys(map,manifest,minZoom);
     const nextKey=keys.join(',');
     const target=map.getSource(source) as GeoJSONSource|undefined;
     if(!target)return;
     if(nextKey===currentKey)return;
     if(!keys.length){
      publish(target,localRecords);currentKey=nextKey;
-     setNotice(map.getZoom()<7.5?'Zoom in to see roads and trails.':'');
+     setNotice(map.getZoom()<minZoom?'Zoom in to see roads and trails.':'');
      return;
     }
-    const shards=await Promise.all(keys.map(key=>getTile(state,key)));
+    const shards=await Promise.all(keys.map(key=>getTile(root,key)));
     if(canceled||token!==revision)return;
     const records=new Map<string,Road>();
     for(const shard of shards)for(const road of shard){
      const {kind,source_id}=road.properties??{};
-     records.set(`${kind}:${source_id}`,road);
+     records.set(`${kind}:${source_id}:${road.properties?.part??0}`,road);
     }
     publish(target,{type:'FeatureCollection',features:[...records.values(),...localRecords.features]});
     currentKey=nextKey;
@@ -142,6 +144,6 @@ export function useStateRoadTiles(map:MlMap|null,state:State, source:string, ena
   map.on('moveend',refresh);
   void refresh();
   return()=>{canceled=true;map.off('moveend',refresh);};
- },[map,state,source,enabled,localUrl]);
+ },[map,state,source,enabled,localUrl,root,minZoom]);
  return {notice,sources,seasonal};
 }

@@ -1,6 +1,8 @@
 'use client';
 import {useEffect,useState} from 'react';
 import {Popup,type GeoJSONSource,type Map as RoadMap,type MapMouseEvent} from 'maplibre-gl';
+import CommunityRoads,{communityLayers} from './CommunityRoads';
+import {communityNote} from '@/lib/communityRoads';
 import {roadHits} from '@/lib/roadHits';
 import {reviewNote,gapLinks} from '@/lib/roadChecks';
 
@@ -14,17 +16,18 @@ const checks=[
 const layers=checks.map(c=>c.id);
 
 export function checkPopup(map:RoadMap,event:MapMouseEvent){
- const visible=layers.filter(id=>map.getLayer(id)&&map.getLayoutProperty(id,'visibility')!=='none');
+ const visible=[...layers,...communityLayers].filter(id=>map.getLayer(id)&&map.getLayoutProperty(id,'visibility')!=='none');
  if(!visible.length)return false;
  const hits=roadHits(map,event.point,visible);
  const hit=hits[0];
- if(!hit||hit.geometry.type!=='Point')return false;
+ if(!hit)return false;
  const content=document.createElement('div');
  content.style.cssText='color:#222;max-height:42vh;overflow:auto;overflow-wrap:anywhere';
  const seen=new Set<string>();
  for(const row of hits){
   const p=row.properties;
-  const note=reviewNote(p,map.getContainer().dataset.roadDate||'');
+  const community=row.source==='community-roads';
+  const note=community?communityNote(p):reviewNote(p,map.getContainer().dataset.roadDate||'');
   const key=p.kind+'/'+(p.source_id??JSON.stringify(row.geometry));
   if(!note||seen.has(key))continue;
   seen.add(key);
@@ -46,13 +49,13 @@ export function checkPopup(map:RoadMap,event:MapMouseEvent){
   if(note.url){
    const a=document.createElement('a');
    a.href=note.url;a.target='_blank';a.rel='noopener noreferrer';
-   a.textContent=p.kind==='fra'?'View federal crossing record':'View agency record '+p.source_id;
+   a.textContent=community?'View OpenStreetMap record':p.kind==='fra'?'View federal crossing record':'View agency record '+p.source_id;
    content.append(a);
   }
   content.append(document.createElement('br'));
  }
  if(!seen.size)return false;
- const [x,y]=hit.geometry.coordinates;
+ const [x,y]=hit.geometry.type==='Point'?hit.geometry.coordinates:[event.lngLat.lng,event.lngLat.lat];
  new Popup({className:'road-popup',maxWidth:'min(285px,80vw)'}).setLngLat([x,y]).setDOMContent(content).addTo(map);
  return true;
 }
@@ -182,6 +185,7 @@ export default function RoadChecks({map,ready,state}:{map:RoadMap|null;ready:boo
    {detailed&&crossings&&' Red railroad dots mark private crossings. Brown dots mark public crossings. Check the approach roads separately.'}
    {state==='MT'&&notesEnabled&&' Montana DOT observations date from 2005–2025. Conditions may have changed.'}
   </div>
+  {detailed&&<CommunityRoads key={state} map={map} ready={ready} state={state}/>}
   <Coverage key={state} state={state}/>
  </>;
 }

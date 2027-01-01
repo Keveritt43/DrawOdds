@@ -540,3 +540,20 @@ The [gap audit](id-mt-gap-access.csv) adds evidence at 117 Idaho and 19 Montana 
 - At three near-public markers the [Forest Service trail inventory](https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_TrailNFSPublish_01/MapServer/0) places a nonmotorized land trail along the gap. Snow trails and simple crossings are excluded. A trail alone cannot confirm vehicle access or close a separate road.
 
 For a manual refresh use fresh snapshot folders in `scripts/fetch_gap_access.py`. Check the Idaho symbol renderer, route notices and agency identifiers. Run that script, then `scripts/idaho_private_crossings.py` and `scripts/review_gap_access.py` after the earlier route checks. Compare geometry, designations, case references and application links before releasing changes.
+
+## Community road reports in Idaho and Montana
+
+The optional map layers use the December 31, 2026 snapshot from Geofabrik ([Idaho](https://download.geofabrik.de/north-america/us/idaho.html), [Montana](https://download.geofabrik.de/north-america/us/montana.html)). © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). The derived data under [public/community-roads](../public/community-roads) is available under the [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Each state manifest links to the license and lists the files. Each file named by a tile key plus `.json.gz` contains a gzipped JSON array of GeoJSON features. Deduplicate neighboring tiles by kind, source_id and part (default 0). Links open the current OSM way or node, which may have changed since the snapshot.
+
+| State | Segments with an access limit or condition | Of those, private access | Barriers on roads | Of those, locked or limited | New line matches near public land | Other new matches | Still unmatched near public land |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| ID | 52,952 | 46,470 | 4,795 | 412 | 24 | 7 | 120 |
+| MT | 19,364 | 17,665 | 1,977 | 322 | 4 | 2 | 39 |
+
+These are separate community observations. A road may have many segments and a barrier may also appear in an agency layer. No changes to ownership, public access classification, coverage mileage, routing or scores follow from these reports. Check permissions, current travel rules and signs. Absence of a report says nothing about access.
+
+- Dashed purple sections show the part of a single mapped road that passed the same straight or curved line checks at a previously unmatched agency gap. There are 23 straight matches and 14 bends. All 1,104 warnings remain. The agency-only filter still finds 187 unmatched near public land. Of these, 28 have community geometry, including 13 in Owyhee County and two in Lincoln County, Montana. The map draws no inferred connector.
+- Dashed red sections flag [access restrictions](https://wiki.openstreetmap.org/wiki/Key:access) for cars. Check motorcar, motor_vehicle, vehicle, then access, using the most specific reported mode. A conditional tag at that level triggers a warning without evaluating the condition. Driveways, parking aisles, alleys, drive-throughs and emergency access service roads with those tags are excluded. Private access describes a restriction reported by a mapper. It cannot establish who owns the road.
+- A barrier must share a node with a selected road. Gate location alone cannot establish closure. Red markers have a reported [lock](https://wiki.openstreetmap.org/wiki/Key:locked) or an access rule. The 61 Idaho and 104 Montana lock reports can overlap other limits.
+
+For a manual refresh put the two state extracts in `out/osm33/{idaho,montana}.osm.pbf` and use the same county boundaries as the mileage audit. Run `scripts/extract_community_roads.py` with osmium 4.4 and the existing GIS dependencies, then `scripts/build_community_roads.py` into clean output directories. Check counts, dates, boundary clipping, source tags and links. Refresh the snapshot date in map controls, popups and tests and version the tile URLs on changes.
