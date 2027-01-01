@@ -1,3 +1,4 @@
+import {gapContext,contextLinks} from './gapContext';
 import {gapAccessLinks} from './gapAccess';
 import inventory from '../../data/road-review-sources.json';
 
@@ -84,7 +85,9 @@ export function gapLinks(p:Record<string,string>,point?:number[]){
   const source=spanSources[kind];
   if(source&&Object.hasOwn(spanSources,kind))segment(guid,source[0]+' · matching section',source[1],source[2]);
  }
- for(const [refs,label] of [[p.routeRefs,p.adjoiningNote?'adjoining section':'route record'],[p.approachRefs,'road end']]){
+ const context=contextLinks(p);
+ links.push(...context.links);
+ for(const [refs,label] of [[context.routeRefs.join('|'),'gap review'],[p.routeRefs,p.adjoiningNote?'adjoining section':'route record'],[p.approachRefs,'road end']]){
   const values=refs?.split('|')||[];
   for(const [i,value] of values.entries()){
    const [kind,id,extra]=value.split('/');
@@ -118,7 +121,7 @@ export function gapLinks(p:Record<string,string>,point?:number[]){
   const params=new URLSearchParams({objectIds:p.landIds,outFields:id?'OBJECTID,MGMT_AGNCY':'OBJECTID,ADMIN_AGENCY_CODE',returnGeometry:'false',f:'pjson'});
   links.push({title:id?'Idaho Lands · nearby land':'BLM · nearby land',url:base+'/query?'+params});
  }
- return links;
+ return [...new Map(links.map(link=>[link.url,link])).values()];
 }
 
 export function reviewNote(p:Record<string,string>,date:string){
@@ -144,7 +147,8 @@ export function reviewNote(p:Record<string,string>,date:string){
    p.endNames||p.route,
    p.partial?'A newly mapped road crosses or reaches part of this earlier gap. A through route is unconfirmed.':
    'Mapped public vehicle routes end about '+Math.round(Number(p.meters)*3.28084)+' ft apart'+(p.otherGap?'':' near public land')+'. A through road may not exist.',
-   p.bend||p.recBend?'A curved route on an agency map reaches both ends. Through travel is unconfirmed.':
+   ...gapContext(p,management),
+   p.roadReview?'':p.bend||p.recBend?'A curved route on an agency map reaches both ends. Through travel is unconfirmed.':
    p.spanMatch||p.recStraight?'A mapped line follows the gap. This does not confirm a right to drive through.':
     p.landSource&&'No single line in the reviewed agency records matched the full gap. A road may still exist.',
    p.recNote,
@@ -161,12 +165,12 @@ export function reviewNote(p:Record<string,string>,date:string){
    ...(p.approaches?.split('\n')??[]),
    p.classification&&'A nearby railroad crossing is listed as '+p.classification.toLowerCase()+'. This applies only at the crossing.',
    p.bridge&&'Nearby bridge on a matching route · '+p.bridgeRoad+'. Check posted limits.',
-   p.roadOwner&&'Road owner on a matching map line · '+p.roadOwner,
-   p.endOwners&&('ITD ownership at the road ends only\n'+p.endOwners),
+   (p.roadOwner||p.checkOwner)&&'Road owner on a matching map line · '+(p.roadOwner||p.checkOwner),
+   p.endOwners&&((p.checkOwner?'ITD ownership at the road ends':'ITD ownership at the road ends only')+'\n'+p.endOwners),
    p.roadEvidence,
    p.ashlandRecord&&('The Forest Service lists county jurisdiction '+(p.countySpan?'along this gap':'near this gap')+
     ' on route '+p.ashlandRoute+'. The map symbol shows year-round highway vehicles, but the passenger and truck fields are blank.'),
-   p.landSource&&!p.roadOwner&&'Road ownership across the gap remains unconfirmed.',
+   p.landSource&&!p.roadOwner&&!p.checkOwner&&'Road ownership across the gap remains unconfirmed.',
    p.private&&(p.censusOnly?'A nearby road has a Census private code. Confirm its status with the county.':'A listed private road is nearby. Confirm permission before driving.'),
    p.private&&p.privateNames&&'Nearby road · '+p.privateNames,
    p.rights&&!p.easementNote&&'An access record is nearby. Check its boundaries and vehicle terms.',
