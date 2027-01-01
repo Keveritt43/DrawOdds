@@ -185,7 +185,7 @@ export default function RoadChecks({map,ready,state}:{map:RoadMap|null;ready:boo
    {detailed&&crossings&&' Red railroad dots mark private crossings. Brown dots mark public crossings. Check the approach roads separately.'}
    {state==='MT'&&notesEnabled&&' Montana DOT observations date from 2005–2025. Conditions may have changed.'}
   </div>
-  {detailed&&<CommunityRoads key={state} map={map} ready={ready} state={state}/>}
+  {detailed&&<CommunityRoads key={'community-'+state} map={map} ready={ready} state={state}/>}
   <Coverage key={state} state={state}/>
  </>;
 }
