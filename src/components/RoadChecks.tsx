@@ -2,6 +2,7 @@
 import {useEffect,useState} from 'react';
 import {Popup,type GeoJSONSource,type Map as RoadMap,type MapMouseEvent} from 'maplibre-gl';
 import CommunityRoads,{communityLayers} from './CommunityRoads';
+import {communityGapKeys} from '@/lib/gapContext';
 import {communityNote} from '@/lib/communityRoads';
 import {roadHits} from '@/lib/roadHits';
 import {reviewNote,gapLinks} from '@/lib/roadChecks';
@@ -108,7 +109,7 @@ export default function RoadChecks({map,ready,state}:{map:RoadMap|null;ready:boo
   if(!map||!ready)return;
   const active=checks.filter(c=>!c.states||c.states.includes(state));
   for(const {id,color,suffix} of active){
-   map.addSource(id,{type:'geojson',data:(suffix==='observations'||suffix==='crossings')?{type:'FeatureCollection',features:[]}:'/road-facilities/'+state.toLowerCase()+'-'+suffix+'.geojson'+(detailed?'?v=7':'')});
+   map.addSource(id,{type:'geojson',data:(suffix==='observations'||suffix==='crossings')?{type:'FeatureCollection',features:[]}:'/road-facilities/'+state.toLowerCase()+'-'+suffix+'.geojson'+(detailed?'?v=8':'')});
    map.addLayer({id,source:id,type:'circle',minzoom:11,layout:{visibility:'none'},
     paint:{'circle-color':suffix==='crossings'?['match',['get','classification'],'Private','#b52c38',color]:color,'circle-radius':7,'circle-stroke-color':'white','circle-stroke-width':2}});
   }
@@ -121,17 +122,24 @@ export default function RoadChecks({map,ready,state}:{map:RoadMap|null;ready:boo
   if(!map||!ready||!detailed)return;
   for(const id of ['road-check-gaps','road-check-other-gaps']){
    if(!map.getLayer(id))continue;
-   if(focus==='private')map.setFilter(id,['any',['has','crossingCaution'],['==',['get','private'],true],['has','privateSpan'],['has','bendPrivate'],['has','countyPrivate']]);
+   if(focus==='unresolved')map.setFilter(id,['all',['has','roadReview'],['!=',['get','roadReview'],'match'],
+    ['!', ['in',['get','reviewKey'],['literal',communityGapKeys]]]]);
+   else if(['match','possible','partial','break'].includes(focus))map.setFilter(id,['==',['get','roadReview'],focus]);
+   else if(focus==='private')map.setFilter(id,['any',['has','checkPrivate'],['has','crossingCaution'],['==',['get','private'],true],['has','privateSpan'],['has','bendPrivate'],['has','countyPrivate']]);
    else if(focus==='privateSpan')map.setFilter(id,['any',['has','privateSpan'],['has','bendPrivate'],['has','countyPrivate']]);
-   else if(focus==='roadWarning')map.setFilter(id,['any',['has','recLimit'],['has','trailNote'],['has','crossingCaution'],['has','roadWarning'],['has','bendPrivate'],['has','bendLimit'],['has','countyPrivate']]);
-   else if(focus==='spanMatch')map.setFilter(id,['any',['has','spanMatch'],['has','recStraight']]);
-   else if(focus==='bend')map.setFilter(id,['any',['has','bend'],['has','recBend']]);
-   else if(focus==='noSpan')map.setFilter(id,['!', ['any',['has','spanMatch'],['has','bend'],['has','recStraight'],['has','recBend']]]);
+   else if(focus==='roadWarning')map.setFilter(id,['any',['has','checkCaution'],['has','recLimit'],['has','trailNote'],['has','crossingCaution'],['has','roadWarning'],['has','bendPrivate'],['has','bendLimit'],['has','countyPrivate']]);
+   else if(focus==='spanMatch')map.setFilter(id,['any',['==',['get','checkShape'],'straight'],['has','spanMatch'],['has','recStraight']]);
+   else if(focus==='bend')map.setFilter(id,['any',['==',['get','checkShape'],'bend'],['has','bend'],['has','recBend']]);
+   else if(focus==='noSpan')map.setFilter(id,['!', ['any',['has','checkShape'],['has','spanMatch'],['has','bend'],['has','recStraight'],['has','recBend']]]);
    else if(focus==='rightArea')map.setFilter(id,['any',['has','forestRight'],['has','easementNote']]);
-   else if(focus==='unlisted')map.setFilter(id,['!',['has','roadOwner']]);
+   else if(focus==='roadOwner')map.setFilter(id,['any',['has','roadOwner'],['has','checkOwner']]);
+   else if(focus==='unlisted')map.setFilter(id,['!', ['any',['has','roadOwner'],['has','checkOwner']]]);
    else map.setFilter(id,focus?['has',focus]:null);
   }
  },[map,ready,detailed,state,focus]);
+ useEffect(()=>{
+  if(!enabled[1]&&['unresolved','match','possible','partial','break','endPair','allPrivateSamples','checkCrossing'].includes(focus))setFocus('');
+ },[enabled,focus]);
  const crossings=enabled[3];
  useEffect(()=>{
   if(!map||!ready||!detailed||!crossings)return;
@@ -167,7 +175,17 @@ export default function RoadChecks({map,ready,state}:{map:RoadMap|null;ready:boo
     <option value="recNote">{state==='ID'?'Idaho recreation routes':'Lewis and Clark County road map'}</option>
     {state==='ID'&&<option value="crossingCaution">Unverified private crossing</option>}
     <option value="rightArea">Right of way or easement overlaps gap</option>
-    <option value="noSpan">No single matching line</option>
+    <option value="noSpan">No matching agency route</option>
+    {enabled[1]&&<optgroup label="Further checks near public land">
+     <option value="unresolved">No agency or community match</option>
+     <option value="match">Additional agency matches</option>
+     <option value="possible">Possible bends to verify</option>
+     <option value="partial">Road nearby, connection unclear</option>
+     <option value="endPair">Two separate mapped road ends</option>
+     <option value="break">No road found near the middle</option>
+     <option value="allPrivateSamples">{state==='ID'?'Private land at all three checks':'Private or unknown at all three checks'}</option>
+     <option value="checkCrossing">Possible water or rail crossing</option>
+    </optgroup>}
     {state==='MT'&&<option value="privateSpan">Private road between ends</option>}
     <option value="limitedSpan">Restriction follows the gap</option>
     {state==='ID'&&<option value="bendLimit">Vehicle cautions on bends</option>}
@@ -182,6 +200,7 @@ export default function RoadChecks({map,ready,state}:{map:RoadMap|null;ready:boo
   <div className="small muted">
    Zoom in and tap a dot. Gate records are incomplete and may have changed.
    {(enabled[1]||enabled[2]&&(state==='ID'||state==='MT'))&&' Road gaps mark unconfirmed connections. Straight matches stay within 33 ft of the gap. Curved routes come within 10 ft of each end. Check permission before driving.'}
+   {detailed&&enabled[1]&&focus==='unresolved'&&<> Checked against agency maps and <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a>. A road may still exist.</>}
    {detailed&&crossings&&' Red railroad dots mark private crossings. Brown dots mark public crossings. Check the approach roads separately.'}
    {state==='MT'&&notesEnabled&&' Montana DOT observations date from 2005–2025. Conditions may have changed.'}
   </div>

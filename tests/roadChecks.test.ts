@@ -133,8 +133,8 @@ test('surface status never becomes road ownership or vehicle permission',()=>{
    assert.equal(p.accessClass,undefined);
    assert.equal(!!p.privateLand,p.landCodes.split('|').includes(state==='ID'?'PRIVATE':'PVT'));
    assert.ok(note.includes(landNote(p)));
-   assert.equal(note.includes('Road owner on a matching map line'),!!p.roadOwner);
-   assert.equal(note.includes('ownership across the gap remains unconfirmed'),!p.roadOwner);
+   assert.equal(note.includes('Road owner on a matching map line'),!!(p.roadOwner||p.checkOwner));
+   assert.equal(note.includes('ownership across the gap remains unconfirmed'),!(p.roadOwner||p.checkOwner));
    const links=gapLinks(p);
    if(p.roadOwner)assert.ok(links.some(l=>/road ownership|highway inventory|Montana State Library/.test(l.title)));
    if(p.landIds){
@@ -209,7 +209,7 @@ test('full gap evidence keeps private designations, restrictions and missing evi
   for(const p of all){
    const text=reviewNote(p,'')!.lines.join(' ');
    assert.equal(text.includes('A mapped line follows'),!!(p.spanMatch||p.recStraight));
-   assert.equal(text.includes('No single line'),!p.spanMatch&&!p.bend&&!p.recStraight&&!p.recBend);
+   assert.equal(text.includes('No single line'),!p.roadReview&&!p.spanMatch&&!p.bend&&!p.recStraight&&!p.recBend);
    if(p.privateSpan||p.limitedSpan)assert.ok(p.spanMatch&&p.roadWarning);
    if(p.privateSpan){
     assert.match(text,/private jurisdiction/);
