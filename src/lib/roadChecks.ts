@@ -146,7 +146,7 @@ export function reviewNote(p:Record<string,string>,date:string){
    'Mapped public vehicle routes end about '+Math.round(Number(p.meters)*3.28084)+' ft apart'+(p.otherGap?'':' near public land')+'. A through road may not exist.',
    p.bend||p.recBend?'A curved route on an agency map reaches both ends. Through travel is unconfirmed.':
    p.spanMatch||p.recStraight?'A mapped line follows the gap. This does not confirm a right to drive through.':
-    p.landSource&&'No single line in the reviewed records matched the full gap. A road may still exist.',
+    p.landSource&&'No single line in the reviewed agency records matched the full gap. A road may still exist.',
    p.recNote,
    p.trailNote,
    p.forestRight,
