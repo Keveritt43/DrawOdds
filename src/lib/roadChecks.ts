@@ -1,3 +1,4 @@
+import {gapAccessLinks} from './gapAccess';
 import inventory from '../../data/road-review-sources.json';
 
 const months='January February March April May June July August September October November December'.split(' ');
@@ -101,6 +102,7 @@ export function gapLinks(p:Record<string,string>,point?:number[]){
    }
   }
  }
+ if(p.accessRefs)links.unshift(...gapAccessLinks(p.accessRefs));
  if(p.ashlandRecord)segment(p.ashlandRecord,'Forest Service vehicle map · '+p.ashlandRoute,recordSources.mvum[1],
   'id,name,jurisdiction,mvum_symbol_name,passengervehicle,highclearancevehicle,truck,districtname,globalid');
  if(p.dnrcRecord)segment(p.dnrcRecord,'Montana motorized closure · '+p.dnrcRoute,
@@ -142,9 +144,15 @@ export function reviewNote(p:Record<string,string>,date:string){
    p.endNames||p.route,
    p.partial?'A newly mapped road crosses or reaches part of this earlier gap. A through route is unconfirmed.':
    'Mapped public vehicle routes end about '+Math.round(Number(p.meters)*3.28084)+' ft apart'+(p.otherGap?'':' near public land')+'. A through road may not exist.',
-   p.bend?'A curved route on an agency map reaches both ends. Through travel is unconfirmed.':
-   p.spanMatch?'A mapped line follows the gap. This does not confirm a right to drive through.':
+   p.bend||p.recBend?'A curved route on an agency map reaches both ends. Through travel is unconfirmed.':
+   p.spanMatch||p.recStraight?'A mapped line follows the gap. This does not confirm a right to drive through.':
     p.landSource&&'No single line in the reviewed records matched the full gap. A road may still exist.',
+   p.recNote,
+   p.trailNote,
+   p.forestRight,
+   p.easementNote,
+   p.easementNote&&p.forestRight&&'These two records may describe the same right of way.',
+   (p.forestRight||p.easementNote)&&'Check the recorded terms. The mapped area alone cannot confirm a public right to drive.',
    p.countyStatus,
    p.bendNote,
    p.adjoiningNote,
@@ -161,7 +169,7 @@ export function reviewNote(p:Record<string,string>,date:string){
    p.landSource&&!p.roadOwner&&'Road ownership across the gap remains unconfirmed.',
    p.private&&(p.censusOnly?'A nearby road has a Census private code. Confirm its status with the county.':'A listed private road is nearby. Confirm permission before driving.'),
    p.private&&p.privateNames&&'Nearby road · '+p.privateNames,
-   p.rights&&'An access record is nearby. Check its boundaries and vehicle terms.',
+   p.rights&&!p.easementNote&&'An access record is nearby. Check its boundaries and vehicle terms.',
    p.gates&&'A gate or barrier is mapped nearby.',
    p.observation&&'Nearby Montana DOT note · '+p.observation+'. Conditions may have changed.',
    p.dnrcRecord?('Montana lists a motorized closure '+(p.closureSpan?'along the gap':'nearby')+' on route '+p.dnrcRoute+

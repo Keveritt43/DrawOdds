@@ -1,0 +1,171 @@
+state,county,longitude,latitude,near_public,meters,source,match,note
+ID,Adams,-116.43472249999132,44.72728200008016,1,23.2,idpr/4c09e37e-e734-4d60-a12f-f66494c287c9,straight,Idaho recreation map · 64873 · Council · other road · listed jurisdiction Local.
+ID,Boise,-115.95603150008573,43.942100000075015,1,24.6,fsright/{C1CEC055-9FA4-4029-B7BA-74C6490D56D2},full,Forest Service road right-of-way area covers the entire straight gap. Case BOSG31.
+ID,Boise,-115.95603150008573,43.942100000075015,1,24.6,fsrow/{C1CEC055-9FA4-4029-B7BA-74C6490D56D2},full,Forest Service easement area covers the entire straight gap. Recording 212217.
+ID,Boise,-115.95603150008573,43.942100000075015,1,24.6,idpr/f0d8dc8f-19ef-4a96-9772-97e3e66548ad,straight,Idaho recreation map · 343 · Quartzburg · other road · listed jurisdiction County.
+ID,Clearwater,-116.22650599977301,46.698515000067935,1,31.9,idpr/f6c08752-be22-4c85-b7d8-676a20d7f6d2,straight,Idaho recreation map · 3926-A · Clover Ridge A · seasonal high clearance · listed jurisdiction Forest Service.
+ID,Oneida,-112.25806899976196,42.27134250002996,1,38.6,fsright/{0D60B27D-E662-4FF5-9480-A069E08BC806},full,Forest Service road right-of-way area covers the entire straight gap. Case G14.
+ID,Oneida,-112.25806899976196,42.27134250002996,1,38.6,fsrow/{0D60B27D-E662-4FF5-9480-A069E08BC806},partial,Forest Service easement area covers part of the straight gap.
+ID,Oneida,-112.25806899976196,42.27134250002996,1,38.6,idpr/2b2d3004-b466-4ae6-95f2-06eae014fb3f,straight,Idaho recreation map · 042 · Old Canyon · other road · listed jurisdiction County. A route symbol does not override vehicle restrictions.
+ID,Idaho,-116.32577650040076,45.4118290001507,1,43.6,idpr/f1d70774-a2f7-4e2b-87c4-87426fceb7ec,straight,Idaho recreation map · Salmon River · other road · listed jurisdiction City.
+ID,Clearwater,-115.63793800051873,46.777505000172056,1,48.4,idpr/623fa3e7-0642-4c3d-9c3b-e6c9ff73e6ca,straight,Idaho recreation map · 681 · Swanson Saddle · automobile · listed jurisdiction Forest Service. A route symbol does not override vehicle restrictions.
+ID,Lemhi,-114.1410349993564,44.73242349999034,1,68.7,idpr/a57587b4-52bd-46df-9faf-48f6101bcf5b,straight,Idaho recreation map · 40056 · Gooseberry · high clearance · listed jurisdiction BLM.
+ID,Valley,-115.95834549999262,44.3319449998845,1,74.4,fsright/{8767858D-2488-473F-8D11-B33096DFC73A},full,Forest Service road right-of-way area covers the entire straight gap. Case 74BOSG.
+ID,Valley,-115.95834549999262,44.3319449998845,1,74.4,fsrow/{8767858D-2488-473F-8D11-B33096DFC73A},full,Forest Service easement area covers the entire straight gap. Recording 326118.
+ID,Ada,-116.39551199826505,43.69177400096811,1,97.6,idpr/a0e43e44-6d5f-4dd4-8071-376c756622e5,straight,"Idaho recreation map · Eagle Is. Main Access · highway legal vehicles, OHVs prohibited · listed jurisdiction Idaho Department of Parks & Recreation."
+ID,Franklin,-111.59622650065033,42.000073999827094,1,130.2,idpr/abae7ef5-12b7-4150-b2bc-d0d54ff1bd7f,straight,Idaho recreation map · 406 · Franklin Basin · automobile · listed jurisdiction Forest Service. A route symbol does not override vehicle restrictions.
+ID,Shoshone,-116.05051299586505,47.53075900034867,1,142.2,fsright/{320F562A-2EF3-46F5-9B7A-3B4266ABF7CE},partial,Forest Service road right-of-way area covers part of the straight gap. Case CDALEX0008.
+ID,Boise,-116.03971100676856,43.94528550206915,1,181.4,fsright/{F089F739-1AB7-43EB-9AF3-608D6BCEDD65},partial,Forest Service road right-of-way area covers part of the straight gap. Case PR20.
+ID,Fremont,-111.39850350063435,44.45782449924191,1,189.7,idpr/31b21738-d0de-424c-a34c-b8d1a091f252,straight,Idaho recreation map · 126 · Buttermilk Loop · other road · listed jurisdiction County.
+ID,Valley,-116.10535350716782,44.892495498856356,1,279.4,idpr/9c14f7ca-b706-40cb-8525-557a50babe4c,bend,Idaho recreation map · 58020 · McCall Easement · other road · listed jurisdiction Local.
+ID,Valley,-116.10535350716782,44.892495498856356,1,279.4,idpr/c5e869b7-8581-40c4-9dfb-bdf2d47bf015,bend,Idaho recreation map · 58020 · McCall Easement · other road · listed jurisdiction Local.
+ID,Clark,-112.29629251093172,44.417418010619514,1,286.8,idpr/1f18d53a-de3e-4263-9cac-b10a180b752c,bend,Idaho recreation map · 323 · Pleasant Valley · automobile · listed jurisdiction Forest Service.
+ID,Caribou,-111.46759300127722,42.604753512798,1,298.0,idpr/f4ebc5bd-aaf3-4de1-8c0b-41dc2174ceab,bend,Idaho recreation map · 127 · Swan Lake Gulch · other road · listed jurisdiction County.
+ID,Butte,-113.21609700006213,44.190080500058585,1,21.4,idpr/602ad59c-2919-4743-9ba8-bc05dd97b125,straight,Idaho recreation map · 40126 · Deep Creek · high clearance · listed jurisdiction Forest Service. A route symbol does not override vehicle restrictions.
+ID,Blaine,-113.88711250005473,43.59971649999861,1,21.6,idpr/d4b693b9-b9b0-48af-ac5c-709d80190248,straight,Idaho recreation map · 70126 · Muldoon Cr · other road · listed jurisdiction County.
+ID,Fremont,-111.3138894999686,44.119420000066846,1,21.6,fsright/{AAB10960-BD1F-458B-8B67-F4EA2ED8719F},partial,Forest Service road right-of-way area covers part of the straight gap. Case TARPR25.
+ID,Fremont,-111.3138894999686,44.119420000066846,1,21.6,idpr/e953dfa7-1431-4cc5-a266-a05bc622cfe1,straight,Idaho recreation map · 082 · Fish Creek · other road · listed jurisdiction County.
+ID,Bear Lake,-111.20707949998804,42.31403299999408,1,22.0,idpr/03df28e6-0f4d-4910-8786-d01907f91b52,straight,Idaho recreation map · 1023 · high clearance · listed jurisdiction BLM.
+ID,Clearwater,-116.2572690000967,46.48783750005221,1,22.2,idpr/4529da36-b4a8-4115-85cf-36b8a589a5c6,straight,Idaho recreation map · CC-01 · Wells Bench/Dent · other road · listed jurisdiction County.
+ID,Lemhi,-113.48594649990042,44.97349350004667,1,22.4,idpr/405188c5-0b5b-4e74-bbd8-7f187b1633b4,straight,Idaho recreation map · 60013 · Lemhi Pass · automobile · listed jurisdiction Idaho Department of Lands.
+ID,Custer,-113.81508949989849,44.05261700001563,1,23.3,idpr/48d3b2d0-0cd3-4285-908f-09380b9972b0,straight,Idaho recreation map · high clearance · listed jurisdiction BLM.
+ID,Clark,-112.39454350011368,44.39679300003889,1,23.4,idpr/90368f05-49eb-465f-8935-3280a12164e5,straight,Idaho recreation map · 206 · East Indian Creek · automobile · listed jurisdiction BLM. A route symbol does not override vehicle restrictions.
+ID,Butte,-112.94681300009167,43.87808550000417,1,24.9,idpr/92d468d6-696d-4b78-9a8c-6e60fdd542bd,straight,Idaho recreation map · 12139 · East Cyn Rd. · high clearance · listed jurisdiction BLM. Check the nonmotorized limit near the forest boundary.
+ID,Blaine,-113.92195199985909,43.60051750003055,1,26.8,idpr/85512c06-44c2-4b35-8986-82edec9cf233,straight,Idaho recreation map · 70134 · Copper Creek · other road · listed jurisdiction County. A route symbol does not override vehicle restrictions.
+ID,Fremont,-111.43784600014942,44.43467200003641,1,26.9,idpr/c482edce-5607-49cb-9a59-c0f23bb1cfa4,straight,Idaho recreation map · 336 · Island Approach · other road · listed jurisdiction County.
+ID,Lemhi,-113.35969850001166,44.676319999983946,1,27.0,idpr/c8b4bfa5-4234-4030-893f-793762164755,straight,Idaho recreation map · other road · listed jurisdiction Private. Idaho flags private ground here. Public access is unverified.
+ID,Custer,-113.86845050015411,44.063282500045226,1,27.3,idpr/eaeedcbf-1a28-4eec-80df-7cb18248842e,straight,Idaho recreation map · high clearance · listed jurisdiction BLM.
+ID,Custer,-113.7195849999987,44.02446650011807,1,28.3,idpr/594deb93-1abf-4ed6-941f-af2f85b490f3,straight,Idaho recreation map · high clearance · listed jurisdiction BLM.
+ID,Idaho,-116.27005950018298,45.24237350009101,1,30.5,idpr/3bb025a2-a649-4e00-bca1-3e7e4dad2d4c,straight,Idaho recreation map · 50287 · Hazard Tepee · automobile · listed jurisdiction BLM.
+ID,Lemhi,-113.83450650022073,44.851427500034376,1,33.6,idpr/06af6cb1-90ab-48b7-bd36-a4bc375f73b3,straight,Idaho recreation map · L97507 · Basin Cr · high clearance · listed jurisdiction BLM. A route symbol does not override vehicle restrictions.
+ID,Clearwater,-115.85916000025126,46.69897050008785,1,33.8,idpr/4f363237-7d7c-4155-8891-ff51662d3a31,straight,Idaho recreation map · Silver Creek · other road · listed jurisdiction County.
+ID,Bear Lake,-111.50373650016903,42.01743400013812,1,34.3,idpr/8f1f6683-346c-4001-8913-eee79e6c66fe,straight,Idaho recreation map · 414 · Swan Flat · high clearance · listed jurisdiction Forest Service.
+ID,Clark,-112.67242749977007,44.25954250013102,1,35.5,idpr/9fed656a-4a43-4cea-bbca-a0aed1dadda6,straight,Idaho recreation map · 198 · Grouse Canyon · automobile · listed jurisdiction BLM.
+ID,Custer,-113.98643199973029,44.268331000085574,1,36.1,idpr/27b7004f-7a22-4ac4-9ffe-37864c51cda4,straight,Idaho recreation map · high clearance · listed jurisdiction BLM.
+ID,Custer,-113.85437899990737,44.00873399997871,1,37.5,idpr/29271a49-bf54-4718-b10c-df1e21753c29,straight,Idaho recreation map · high clearance · listed jurisdiction BLM.
+ID,Oneida,-112.1735075002473,42.20975850020881,1,41.8,idpr/90939dc2-3a8e-4719-a2ba-ca5ce995af82,straight,Idaho recreation map · 1040 · Deep Creek Reservoir · other road · listed jurisdiction County. A route symbol does not override vehicle restrictions.
+ID,Fremont,-111.3152015000014,44.506257499962324,1,41.8,idpr/0b3eb884-96a8-41f7-83ca-0ab706e273e8,straight,Idaho recreation map · 338 · Lagoon Access · other road · listed jurisdiction County.
+ID,Owyhee,-116.56794450006359,43.18369749997135,1,43.6,idpr/afc37bab-d610-4334-b6ca-2315742a7510,straight,Idaho recreation map · R324 · 50 inches or narrower · listed jurisdiction BLM. A route symbol does not override vehicle restrictions.
+ID,Bonner,-116.15330299972898,48.14829450029444,1,45.5,fsright/{333584D3-605E-4C70-9504-CA9B92B5FF17},partial,Forest Service road right-of-way area covers part of the straight gap. Case KANGRN0009.
+ID,Bonner,-116.15330299972898,48.14829450029444,1,45.5,idpr/d5138ca3-d9b8-4359-b0e5-3cdb8c49473a,straight,Idaho recreation map · 54 · Clark Fork Ranger Station · other road · listed jurisdiction County.
+ID,Custer,-113.69183250020329,44.33367550028868,1,45.6,idpr/6a9718fe-caf9-4217-935d-b11f58856517,straight,Idaho recreation map · West Donkey · high clearance · listed jurisdiction BLM.
+ID,Clark,-112.80336200028314,44.10186349999799,1,46.5,idpr/5b96afa2-61a3-44da-8116-f752ccc6b7d2,straight,Idaho recreation map · 826 · Bloom Canyon · automobile · listed jurisdiction BLM. A route symbol does not override vehicle restrictions.
+ID,Bear Lake,-111.31311199998117,42.489525999967974,1,48.8,idpr/0e2be77c-8e50-4615-9467-8a1005398e67,straight,Idaho recreation map · 180 · high clearance · listed jurisdiction BLM.
+ID,Custer,-113.86087999999546,44.063348000359724,1,49.3,idpr/35e0d194-fd1b-4535-89f4-809dba902d00,straight,Idaho recreation map · high clearance · listed jurisdiction BLM.
+ID,Washington,-117.02033150049314,44.58481000028351,1,51.9,fswalk/5381.003141,straight,Forest Service trail 283 is listed as nonmotorized. Check the separate road rules.
+ID,Washington,-117.02033150049314,44.58481000028351,1,51.9,idpr/8bfbfdee-8a5e-412e-a10f-9b770e3cabd1,straight,Idaho recreation map · 283 · W/F Pine Creek · nonmotorized · listed jurisdiction Forest Service. A route symbol does not override vehicle restrictions.
+ID,Lemhi,-113.65951800051268,45.08483700027352,1,51.9,idpr/5c0abbfd-2455-4db6-9c16-f2390ea4b685,straight,Idaho recreation map · 177 · Pratt Spur · high clearance · listed jurisdiction BLM.
+ID,Boundary,-116.57736399994054,48.508009499886555,1,52.8,idpr/ad82c265-65c5-4b8f-af41-6953d6bf235c,straight,Idaho recreation map · 776 · Upper Pack River Rd · other road · listed jurisdiction County. A route symbol does not override vehicle restrictions.
+ID,Boise,-115.81655300036896,43.83418000039847,1,55.1,idpr/e7fa5288-8bb3-42b5-927d-648f39303d40,straight,Idaho recreation map · 314 · Bear Run - Pilot Peak · other road · listed jurisdiction County.
+ID,Custer,-113.95863450006874,44.0162859999391,1,56.5,idpr/8974e680-1d6b-4911-8037-48b060bfade5,straight,Idaho recreation map · high clearance · listed jurisdiction BLM.
+ID,Lemhi,-114.15273400057431,44.746411000353625,1,56.8,idpr/545ab782-d837-403f-b4ca-8bf4160106b5,straight,Idaho recreation map · high clearance · listed jurisdiction BLM.
+ID,Idaho,-115.63029150051513,45.89879149997077,1,61.3,idpr/afdddcb7-9e73-484b-9808-51ffd749a9e0,straight,Idaho recreation map · 1858 · Newsome Creek · automobile · listed jurisdiction Forest Service.
+ID,Custer,-114.242826500581,44.419701500002326,1,64.6,idpr/3c503de0-6ffb-40ff-9982-deea8cd7953d,straight,Idaho recreation map · high clearance · listed jurisdiction BLM.
+ID,Bear Lake,-111.48703100083232,42.27672200027495,1,65.2,idpr/5b0d294a-e3d8-468f-8215-19b9f5a6f38f,straight,Idaho recreation map · 091 · Miles Canyon · high clearance · listed jurisdiction BLM. A route symbol does not override vehicle restrictions.
+ID,Custer,-113.97173149934987,44.587751000542,1,66.2,idpr/6800897d-9ccc-4138-a28d-1c9d9e6b24e3,straight,Idaho recreation map · high clearance · listed jurisdiction BLM.
+ID,Blaine,-114.38661350092337,43.77234700016229,1,69.7,idpr/11d5983f-7a45-48dd-b57b-9f695f8c817d,straight,Idaho recreation map · 70144 · Eagle Cr. · other road · listed jurisdiction County.
+ID,Lemhi,-113.9083725010359,44.67793050017388,1,72.6,idpr/cf40367e-51a3-410a-9847-4297d8d3fdab,straight,Idaho recreation map · high clearance · listed jurisdiction BLM.
+ID,Custer,-114.38461449971075,44.25481700081957,1,75.0,idpr/1679b48b-fec5-43d8-b76c-92a2743a0d23,straight,Idaho recreation map · high clearance · listed jurisdiction BLM.
+ID,Owyhee,-116.28555749944279,42.58457949996894,1,78.3,idpr/2a0804df-c512-4a7e-b980-4490b889d355,straight,Idaho recreation map · CW2109.500 (IDL) · high clearance · listed jurisdiction Idaho Department of Lands. Idaho warns that passage across private land between sections is uncertain.
+ID,Valley,-116.14591549875637,44.608454500243965,1,78.6,fsright/{C24804DC-55E3-4BA7-B837-988240281F5E},partial,Forest Service road right-of-way area covers part of the straight gap. Case G5.
+ID,Valley,-116.14591549875637,44.608454500243965,1,78.6,fsrow/{C24804DC-55E3-4BA7-B837-988240281F5E},partial,Forest Service easement area covers part of the straight gap. Recording 57803.
+ID,Lemhi,-113.8114904987496,44.851526000717044,1,82.4,idpr/c528a005-15a5-4458-acd1-7886d25ab104,straight,Idaho recreation map · 60199 · Basin Cr · high clearance · listed jurisdiction Forest Service.
+ID,Lemhi,-113.82003850000848,44.52026449984285,1,85.2,idpr/a990f6a1-2f9f-4e96-a5b1-133c5df94060,straight,Idaho recreation map · high clearance · listed jurisdiction BLM.
+ID,Lemhi,-113.9087064994375,45.329573501184406,1,90.0,idpr/262cb573-08f4-4309-ab69-beb2e7983e58,straight,Idaho recreation map · 105 · high clearance · listed jurisdiction BLM.
+ID,Custer,-113.53382699890494,43.909556501095004,1,92.2,idpr/831dd06a-8456-431f-ab57-36cc7562c636,straight,Idaho recreation map · high clearance · listed jurisdiction BLM.
+ID,Custer,-113.60673649931407,44.3267029998625,1,95.5,idpr/a21e5f82-62f7-45a5-a321-b9ca8ddcf150,straight,Idaho recreation map · high clearance · listed jurisdiction BLM.
+ID,Custer,-114.54624250193847,44.29514800061866,1,96.6,idpr/fe9cb592-cff6-4e0d-9aaf-035cc56502c5,bend,Idaho recreation map · Thompson Creek Mine · high clearance · listed jurisdiction BLM.
+ID,Custer,-113.75226249823275,43.949454500281604,1,97.1,idpr/e8c3a7b2-b87b-4844-ab2d-c3d0eb5c12d8,straight,Idaho recreation map · high clearance · listed jurisdiction BLM.
+ID,Owyhee,-116.56162249999029,43.08378449984345,1,99.5,idpr/fdb9fcf1-733e-4c94-9cb0-e843bdf22dea,straight,Idaho recreation map · F140 · high clearance · listed jurisdiction BLM.
+ID,Clearwater,-115.63439950006034,46.571793001607496,1,102.1,fswalk/1045389010602,straight,Forest Service trail 620 is listed as nonmotorized. Check the separate road rules.
+ID,Oneida,-112.88750700130512,42.27188750135475,1,103.5,idpr/b4d83b68-ca54-40fc-8e88-0d8158703e1b,straight,Idaho recreation map · 583 · high clearance · listed jurisdiction BLM. A route symbol does not override vehicle restrictions.
+ID,Custer,-114.00952700223624,44.001631501026765,1,106.9,idpr/57f34bfd-51a7-429c-91fd-b2878ab45f14,straight,Idaho recreation map · high clearance · listed jurisdiction BLM.
+ID,Shoshone,-116.07513199776244,47.51374500133459,1,108.3,idpr/8aa2ba8f-faac-4664-9101-a83f9241c00d,straight,Idaho recreation map · nonmotorized · listed jurisdiction Idaho Department of Lands. A route symbol does not override vehicle restrictions.
+ID,Custer,-113.90995099709043,44.073477500730924,1,119.4,idpr/84f670a5-4c98-478b-84de-db7fc50c807d,straight,Idaho recreation map · high clearance · listed jurisdiction BLM.
+ID,Owyhee,-116.33809200021541,43.01099650221695,1,123.6,idpr/f81ed567-b9d0-4068-bb8a-899d11823247,straight,Idaho recreation map · automobile · listed jurisdiction BLM.
+ID,Lemhi,-113.66628850000612,44.96198850252598,1,129.8,idpr/541f185c-52c9-4025-b84f-e32fb3175bfb,straight,Idaho recreation map · 230 · high clearance · listed jurisdiction BLM. The maps disagree on who manages this section. Check locally.
+ID,Owyhee,-116.4641985023995,43.01455350012495,1,131.1,idpr/8ffbc952-397c-43ef-809a-186f7f44afdf,straight,Idaho recreation map · automobile · listed jurisdiction BLM.
+ID,Custer,-113.88808449764706,44.03805700223673,1,132.4,idpr/1a46bb0d-f694-42f3-8269-336983e0fbbd,straight,Idaho recreation map · high clearance · listed jurisdiction BLM.
+ID,Custer,-113.881225499986,44.460200499576594,1,140.7,idpr/c98c1324-8a5c-4568-90df-8bd9677da484,straight,Idaho recreation map · high clearance · listed jurisdiction BLM.
+ID,Owyhee,-116.57305100206273,42.9996380027181,1,142.4,idpr/da0e963c-b81b-4100-b762-50cf517be73e,straight,Idaho recreation map · C206 · high clearance · listed jurisdiction BLM.
+ID,Custer,-113.83899699690896,44.04909350245024,1,142.6,idpr/b5d2bcff-b61d-4b2c-a4b3-ad791b13c5e5,straight,Idaho recreation map · high clearance · listed jurisdiction BLM.
+ID,Custer,-114.24327400073656,44.41795999958006,1,144.9,idpr/3c503de0-6ffb-40ff-9982-deea8cd7953d,straight,Idaho recreation map · high clearance · listed jurisdiction BLM.
+ID,Custer,-114.38749949678692,44.25548450258623,1,145.8,idpr/1679b48b-fec5-43d8-b76c-92a2743a0d23,straight,Idaho recreation map · high clearance · listed jurisdiction BLM.
+ID,Twin Falls,-114.34701000099216,42.331544499715655,1,158.4,fsright/{4E0FFF9E-A1E4-44D3-A7B8-0CF1012069F1},full,Forest Service road right-of-way area covers the entire straight gap. Case SAWG 16.
+ID,Twin Falls,-114.34701000099216,42.331544499715655,1,158.4,idpr/ef833662-9292-4a5f-947b-c6e7a92feea6,straight,Idaho recreation map · 70544 · Indian Springs · seasonal automobile · listed jurisdiction BLM. A route symbol does not override vehicle restrictions.
+ID,Custer,-114.01985000448163,44.011438500554824,1,158.6,idpr/43129329-ec45-4223-b0dd-f46cc9c88111,straight,Idaho recreation map · high clearance · listed jurisdiction BLM.
+ID,Custer,-113.69186150522599,43.991338501440474,1,159.6,idpr/3a2998c8-1624-46c3-8476-0da0046db85d,straight,Idaho recreation map · high clearance · listed jurisdiction BLM.
+ID,Teton,-111.20996650072097,43.64059000417002,1,169.0,idpr/54b23a87-e348-4bd5-8a4d-df1f949d0da2,straight,Idaho recreation map · 543 · Henderson Cr. · other road · listed jurisdiction Local.
+ID,Owyhee,-116.21792549461192,42.4750560011799,1,169.5,idpr/389f8cfc-a8d3-40c2-9c4d-d4fa92b970a4,straight,Idaho recreation map · CE452 (IDL) · high clearance · listed jurisdiction Idaho Department of Lands.
+ID,Custer,-113.84330549986825,44.07791249940265,1,173.8,idpr/855fdbf2-212c-429b-bc91-3aa0b3f84a20,bend,Idaho recreation map · high clearance · listed jurisdiction BLM.
+ID,Clearwater,-115.84342149431419,46.647728003467044,1,175.1,idpr/4f363237-7d7c-4155-8891-ff51662d3a31,straight,Idaho recreation map · Silver Creek · other road · listed jurisdiction County.
+ID,Custer,-113.83878199479416,44.04918000392981,1,182.2,idpr/fb8345be-9ef2-411b-8341-f5b2ff34ecda,straight,Idaho recreation map · high clearance · listed jurisdiction BLM.
+ID,Owyhee,-115.68968350382583,42.59321100465214,1,188.2,idpr/bf704f9a-5771-4803-9950-ab895f9e75a5,straight,Idaho recreation map · CE3004.200 (IDL) · high clearance · listed jurisdiction Idaho Department of Lands.
+ID,Elmore,-115.22085250594635,43.60664650452768,1,196.0,idpr/fff9a78c-4033-4415-b325-73f7f09f18c6,bend,Idaho recreation map · 7214 · Abbot Gulch Trail · 50 inches or narrower · listed jurisdiction Forest Service. A route symbol does not override vehicle restrictions.
+ID,Custer,-113.62116099201234,44.34508600201326,1,196.9,idpr/42c82527-5b6f-4813-adcd-3d150dc65c6f,straight,Idaho recreation map · high clearance · listed jurisdiction BLM.
+ID,Custer,-113.79634450832475,44.35858350350778,1,203.2,idpr/50cd47aa-70c9-42c6-accb-cab5f78ae074,bend,Idaho recreation map · high clearance · listed jurisdiction BLM.
+ID,Caribou,-111.66909850651219,42.56090550472789,1,204.1,fsright/{473E8342-8829-41F9-9DBD-EF797E1CF156},full,Forest Service road right-of-way area covers the entire straight gap. Case G28.
+ID,Caribou,-111.66909850651219,42.56090550472789,1,204.1,fsrow/{473E8342-8829-41F9-9DBD-EF797E1CF156},full,Forest Service easement area covers the entire straight gap.
+ID,Caribou,-111.66909850651219,42.56090550472789,1,204.1,idpr/0eff5f54-7f7c-47b3-94c0-5674577dfe8a,bend,Idaho recreation map · 431 · McPherson Canyon · other road · listed jurisdiction County.
+ID,Custer,-113.86089350831708,44.038448503582934,1,204.4,idpr/56efd7d0-5f42-46c5-b85e-3f29a0e9c442,straight,Idaho recreation map · high clearance · listed jurisdiction BLM.
+ID,Clearwater,-115.85402049062134,46.6517170023231,1,205.4,idpr/4f363237-7d7c-4155-8891-ff51662d3a31,straight,Idaho recreation map · Silver Creek · other road · listed jurisdiction County.
+ID,Latah,-116.42131700941813,46.80241700307107,1,205.8,fsright/{D5BAADDE-EF17-4456-87AE-2FD6B64023CA},partial,Forest Service road right-of-way area covers part of the straight gap. Case STJACQ0235.
+ID,Latah,-116.42131700941813,46.80241700307107,1,205.8,fsrow/{D5BAADDE-EF17-4456-87AE-2FD6B64023CA},partial,Forest Service easement area covers part of the straight gap. Recording 253117.
+ID,Custer,-113.95037250062295,44.11266899910937,1,212.4,idpr/ad2d9886-dea0-46f7-a9ce-4da1724ea5d4,straight,Idaho recreation map · high clearance · listed jurisdiction BLM.
+ID,Lemhi,-113.86428150969378,45.40133350218011,1,214.1,idpr/c9ee0ff7-d304-47c2-be5f-8efbe4895220,bend,Idaho recreation map · 79 · Fourth of July Creek · other road · listed jurisdiction County.
+ID,Blaine,-114.19575799727461,43.62717749933598,1,214.7,idpr/d27d576e-30bb-489d-9f3f-1f91530d4523,straight,Idaho recreation map · 70124 · Baugh Cr - Cove Cr · automobile · listed jurisdiction BLM.
+ID,Custer,-113.75655149343646,44.028341506041734,1,218.6,idpr/2dbc659b-c93d-434d-9717-7ae4ef0a43c7,straight,Idaho recreation map · high clearance · listed jurisdiction BLM.
+ID,Cassia,-113.98182199302114,42.20832550576915,1,220.7,idpr/3ba0bcc5-c0f7-4b4e-b64e-cba42e461f77,bend,Idaho recreation map · 70500 · Oakley-Rogerson · other road · listed jurisdiction County.
+ID,Owyhee,-116.58226900005971,42.995827007199985,1,222.7,idpr/da0e963c-b81b-4100-b762-50cf517be73e,bend,Idaho recreation map · C206 · high clearance · listed jurisdiction BLM.
+ID,Cassia,-113.02191800708312,42.02645800600998,1,224.6,idpr/ae189cc6-9a6a-47e5-882f-0df84a9282f7,bend,Idaho recreation map · 587 · Strevell-Black Pine · high clearance · listed jurisdiction BLM. A route symbol does not override vehicle restrictions.
+ID,Owyhee,-116.88751799446165,43.02208149980813,1,229.8,idpr/bebc3c71-c1bb-48b0-9225-d88793558e0f,bend,Idaho recreation map · high clearance · listed jurisdiction Idaho Department of Lands.
+ID,Fremont,-111.40592151099247,44.12838050263458,1,232.5,fsright/{1AEC1DC6-CBB9-4C11-88C2-4BE8A7432B5B},partial,Forest Service road right-of-way area covers part of the straight gap. Case G2.
+ID,Fremont,-111.40592151099247,44.12838050263458,1,232.5,fsrow/{1AEC1DC6-CBB9-4C11-88C2-4BE8A7432B5B},partial,Forest Service easement area covers part of the straight gap.
+ID,Custer,-114.30829049617006,44.40843399909664,1,235.1,fsright/{7F298986-EFA7-4D51-B962-DAC194507688},partial,Forest Service road right-of-way area covers part of the straight gap. Case G2.
+ID,Custer,-114.30829049617006,44.40843399909664,1,235.1,fsrow/{7F298986-EFA7-4D51-B962-DAC194507688},partial,Forest Service easement area covers part of the straight gap.
+ID,Custer,-114.30829049617006,44.40843399909664,1,235.1,idpr/0b983d67-e8f2-4b29-ae0e-613c6140a6d9,straight,Idaho recreation map · 40052 · Beardsley Gulch Bayhorse Connector · UTV · listed jurisdiction Idaho Department of Parks & Recreation. Check the bridge width and wheelbase restrictions.
+ID,Custer,-113.53000948671652,44.310977002457115,1,259.9,idpr/fb6f9e68-217e-4a33-b4df-f76a75647c38,straight,Idaho recreation map · high clearance · listed jurisdiction BLM.
+ID,Custer,-113.79936350136227,44.303542498436386,1,276.8,fsright/{E25F93FC-86D1-48A4-A8C1-ADA6D864D366},partial,Forest Service road right-of-way area covers part of the straight gap. Case PR4.
+ID,Custer,-113.79936350136227,44.303542498436386,1,276.8,idpr/ff8ce2ad-a3b9-4015-bb62-b9d4f50b9102,straight,Idaho recreation map · NP116 · Doublesprings · other road · listed jurisdiction County.
+ID,Custer,-113.61878251597903,43.956179005002845,1,278.7,idpr/afb8aa30-cc20-434b-9014-534b35e2dc00,bend,Idaho recreation map · high clearance · listed jurisdiction BLM.
+ID,Oneida,-112.28614251631305,42.26331250503961,1,288.9,fsright/{EE5046A1-8BA9-414A-84CA-23233928D877},partial,Forest Service road right-of-way area covers part of the straight gap. Case G13.
+ID,Oneida,-112.28614251631305,42.26331250503961,1,288.9,fsrow/{EE5046A1-8BA9-414A-84CA-23233928D877},partial,Forest Service easement area covers part of the straight gap.
+ID,Oneida,-112.28614251631305,42.26331250503961,1,288.9,idpr/bd88ebf6-eed4-41b6-a3d6-094a382493aa,bend,Idaho recreation map · 048 · Secret Canyon · other road · listed jurisdiction County.
+ID,Lemhi,-113.94740148190934,44.83974250748845,1,297.4,idpr/444db8e8-d4c2-48ce-9309-40ab13275e34,bend,Idaho recreation map · 289 · McKim Creek · 50 inches or narrower · listed jurisdiction BLM.
+ID,Owyhee,-116.58988501620327,43.168336509012086,1,299.7,idpr/b92dfc87-4371-4f6d-9c16-1ac1ac6c500f,straight,Idaho recreation map · R431 · high clearance · listed jurisdiction BLM.
+MT,Mineral,-115.40011099992847,47.38366450005696,1,21.1,fsright/{1D94A479-2A73-492C-9B56-0DB86043D51C},partial,Forest Service road right-of-way area covers part of the straight gap. Case LOLACQ0436.
+MT,Mineral,-115.40011099992847,47.38366450005696,1,21.1,fsrow/{1D94A479-2A73-492C-9B56-0DB86043D51C},partial,Forest Service easement area covers part of the straight gap. Recording 2-100.
+MT,Mineral,-115.40011099992847,47.38366450005696,1,21.1,fswalk/1136565010602,straight,Forest Service trail 724 is listed as nonmotorized. Check the separate road rules.
+MT,Powder River,-105.97809149991637,45.38685100007438,1,24.1,fsright/{9B3185D6-0567-4EA9-A08F-7E1DF939862F},partial,Forest Service road right-of-way area covers part of the straight gap. Case CUSROW0011.
+MT,Powder River,-105.97809149991637,45.38685100007438,1,24.1,fsrow/{9B3185D6-0567-4EA9-A08F-7E1DF939862F},partial,Forest Service easement area covers part of the straight gap. Recording 18-609.
+MT,Flathead,-114.81442149992226,47.988080999966996,1,31.8,fsright/{D5045C45-A41B-4475-B787-FC0D739AE871},full,Forest Service road right-of-way area covers the entire straight gap. Case LOLGRN0008.
+MT,Powder River,-105.99481449981091,45.389065500113134,1,32.2,fsright/{CE403B08-72CB-423E-9153-133280C85955},partial,Forest Service road right-of-way area covers part of the straight gap. Case CUSDSP0211.
+MT,Missoula,-113.66808100073509,46.675660500080966,1,60.3,fsright/{3D400C52-8D37-4932-9B06-F48A9A368DF2},partial,Forest Service road right-of-way area covers part of the straight gap. Case LOLPUR038A.
+MT,Meagher,-110.68256549942635,46.46359649992427,1,69.2,fsright/{EF7C9064-C2CC-4411-BD21-C0190EB6DD74},partial,Forest Service road right-of-way area covers part of the straight gap. Case LWCACQ0001.
+MT,Meagher,-110.68256549942635,46.46359649992427,1,69.2,fsrow/{EF7C9064-C2CC-4411-BD21-C0190EB6DD74},partial,Forest Service easement area covers part of the straight gap. Recording 973-981.
+MT,Sanders,-115.07616500102202,47.70971000077761,1,78.2,fsright/{C779084C-A62A-42F5-BA75-1960E2DE8B20},partial,Forest Service road right-of-way area covers part of the straight gap. Case LOLACQ0005.
+MT,Sanders,-115.07616500102202,47.70971000077761,1,78.2,fsrow/{C779084C-A62A-42F5-BA75-1960E2DE8B20},partial,Forest Service easement area covers part of the straight gap. Recording 1-71165.
+MT,Lewis and Clark,-112.29609750192242,46.749275500210445,1,97.4,helena/{CB99A86B-D839-42E2-B4EE-FFD033132D38},straight,Lewis and Clark County maps MARYSVILLE RD for emergency response. Access is unconfirmed.
+MT,Missoula,-113.54558050243533,47.23223350075044,1,103.8,fsright/{F6C8F4B6-6A63-464B-906C-76E28DD01647},full,Forest Service road right-of-way area covers the entire straight gap. Case LOLACQ0071.
+MT,Missoula,-113.54558050243533,47.23223350075044,1,103.8,fsrow/{F6C8F4B6-6A63-464B-906C-76E28DD01647},full,Forest Service easement area covers the entire straight gap. Recording 216-230.
+MT,Powder River,-106.0042730021506,45.389785001159794,1,106.1,fsright/{CE403B08-72CB-423E-9153-133280C85955},full,Forest Service road right-of-way area covers the entire straight gap. Case CUSDSP0211.
+MT,Lewis and Clark,-112.37876149887096,47.0420315056178,1,190.5,helena/{A810734F-D756-4F6C-8B66-AE6666571178},straight,Lewis and Clark County maps MIKE HORSE CREEK RD for emergency response. Access is unconfirmed.
+MT,Lewis and Clark,-112.2443749874616,46.460616000971896,1,256.4,helena/{7D046B14-E5B4-46B8-8057-5D90766FF264},bend,Lewis and Clark County maps BANNER CREEK RD for emergency response. Access is unconfirmed.
+MT,Lewis and Clark,-112.38037299358297,47.039244511025906,1,272.5,fsright/{1FD7C943-DF61-4F32-B636-5BDFF5943E5E},partial,Forest Service road right-of-way area covers part of the straight gap. Case HELACQ0189.
+MT,Lewis and Clark,-112.38037299358297,47.039244511025906,1,272.5,fsrow/{1FD7C943-DF61-4F32-B636-5BDFF5943E5E},partial,Forest Service easement area covers part of the straight gap. Recording 3445088.
+MT,Lincoln,-115.36484399983712,48.26317450007829,1,27.7,fsright/{6D67568E-C4E1-4780-8939-6AF1CD7C8329},full,Forest Service road right-of-way area covers the entire straight gap. Case KOOGRN0130.
+MT,Lincoln,-115.36484399983712,48.26317450007829,1,27.7,fsright/{7B8A77A0-7B8F-41B6-A309-88E91A555501},full,Forest Service road right-of-way area covers the entire straight gap. Case KOOACQ0112.
+MT,Lincoln,-115.36484399983712,48.26317450007829,1,27.7,fsrow/{7B8A77A0-7B8F-41B6-A309-88E91A555501},full,Forest Service easement area covers the entire straight gap. Recording 134-607.
+MT,Lewis and Clark,-112.38458700011864,47.03937300022719,1,38.9,fsright/{1FD7C943-DF61-4F32-B636-5BDFF5943E5E},partial,Forest Service road right-of-way area covers part of the straight gap. Case HELACQ0189.
+MT,Lewis and Clark,-112.38458700011864,47.03937300022719,1,38.9,fsrow/{1FD7C943-DF61-4F32-B636-5BDFF5943E5E},partial,Forest Service easement area covers part of the straight gap. Recording 3445088.
+MT,Lewis and Clark,-112.38458700011864,47.03937300022719,1,38.9,helena/{0D7F447F-E5CE-4273-9E47-BF00A4988DF1},straight,Lewis and Clark County maps MEADOW CREEK RD for emergency response. Access is unconfirmed.
+MT,Lincoln,-115.89255200035807,48.35061400005732,1,39.6,fsright/{40821264-35A9-4D7D-B00D-80DBCF0FB47F},partial,Forest Service road right-of-way area covers part of the straight gap. Case KOOGRN0074.
+MT,Ravalli,-113.73763850307677,45.91592950156976,1,124.9,fsright/{7C30F0D1-C32D-48D8-B2D4-ACE4AEB5702A},partial,Forest Service road right-of-way area covers part of the straight gap. Case BTRGRN0015.
+MT,Ravalli,-113.73763850307677,45.91592950156976,1,124.9,fsright/{F2C6D864-DCEC-4B5D-A5FF-8CC07F81D87E},partial,Forest Service road right-of-way area covers part of the straight gap. Case BTRACQ0033.
+MT,Lewis and Clark,-112.36813749151179,47.037762503055674,1,195.9,fsright/{1FD7C943-DF61-4F32-B636-5BDFF5943E5E},partial,Forest Service road right-of-way area covers part of the straight gap. Case HELACQ0189.
+MT,Lewis and Clark,-112.36813749151179,47.037762503055674,1,195.9,fsrow/{1FD7C943-DF61-4F32-B636-5BDFF5943E5E},partial,Forest Service easement area covers part of the straight gap. Recording 3445088.
+ID,Adams,-116.43770599995234,44.730998000603606,0,63.6,idpr/a1198eda-613c-4c83-83da-bc8c26d59a02,straight,Idaho recreation map · 64873 · Council · other road · listed jurisdiction Local.
+ID,Bear Lake,-111.39259849999792,42.1260370000829,0,24.1,fsright/{8EC1307E-80B6-4B6B-947A-4FAABB17AB3E},full,Forest Service road right-of-way area covers the entire straight gap. Case CARG57.
+ID,Bear Lake,-111.39259849999792,42.1260370000829,0,24.1,idpr/e9b722f4-ae5e-4d17-80c2-08b2441afc5d,straight,Idaho recreation map · 412 · St Charles · other road · listed jurisdiction County.
+ID,Benewah,-116.78405850269019,47.06946400071476,0,109.2,idpr/229756b7-c953-4afc-a824-d31df5f1e152,straight,Idaho recreation map · 393 · S F Hangman Cr · other road · listed jurisdiction Private. Idaho flags private ground here. Public access is unverified. A route symbol does not override vehicle restrictions.
+MT,Missoula,-113.89537799412601,46.87988950652015,0,216.4,fsright/{886FF62D-ECD5-4785-A8AF-551FE58E743F},full,Forest Service road right-of-way area covers the entire straight gap. Case LOLDON010A.

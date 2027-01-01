@@ -3,6 +3,7 @@
 import {useEffect,useState} from 'react';
 import {Popup,type ExpressionSpecification,type Map as RoadMap,type MapMouseEvent,type ErrorEvent} from 'maplibre-gl';
 import {blmColors,blmRuleColors,blmRuleLink,blmRuleNote} from '@/lib/blmRoadRules';
+import {crossingNotice} from './IdahoCrossings';
 import {roadHits} from '@/lib/roadHits';
 
 const layer='blm-travel-rules';
@@ -15,9 +16,9 @@ function paint(date:string):ExpressionSpecification{
 
 // Keep underlying road records and restrictions visible when multiple sources overlap.
 export function showBlmRules(map:RoadMap,event:MapMouseEvent,base?:HTMLElement){
- if(!map.getLayer(layer)||map.getLayoutProperty(layer,'visibility')==='none')return;
- const hits=roadHits(map,event.point,[layer]);
- if(!hits.length)return;
+ const crossing=crossingNotice(map,event);
+ const hits=map.getLayer(layer)&&map.getLayoutProperty(layer,'visibility')!=='none'?roadHits(map,event.point,[layer]):[];
+ if(!hits.length&&!crossing)return;
  const date=map.getContainer().dataset.roadDate||'';
  const content=base??document.createElement('div');
  const rules=document.createElement('div');
@@ -30,7 +31,8 @@ export function showBlmRules(map:RoadMap,event:MapMouseEvent,base?:HTMLElement){
   seen.add(p.guid);
   return [{note,p}];
  }).sort((a,b)=>priority[a.note.status]-priority[b.note.status]);
- if(!rows.length)return;
+ if(!rows.length&&!crossing)return;
+ if(crossing)rules.append(crossing);
  for(const {note,p} of rows){
   const heading=document.createElement('strong');
   heading.textContent='BLM · '+note.title;
