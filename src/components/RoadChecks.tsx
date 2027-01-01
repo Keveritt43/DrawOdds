@@ -105,7 +105,7 @@ export default function RoadChecks({map,ready,state}:{map:RoadMap|null;ready:boo
   if(!map||!ready)return;
   const active=checks.filter(c=>!c.states||c.states.includes(state));
   for(const {id,color,suffix} of active){
-   map.addSource(id,{type:'geojson',data:(suffix==='observations'||suffix==='crossings')?{type:'FeatureCollection',features:[]}:'/road-facilities/'+state.toLowerCase()+'-'+suffix+'.geojson'+(detailed?'?v=5':'')});
+   map.addSource(id,{type:'geojson',data:(suffix==='observations'||suffix==='crossings')?{type:'FeatureCollection',features:[]}:'/road-facilities/'+state.toLowerCase()+'-'+suffix+'.geojson'+(detailed?'?v=6':'')});
    map.addLayer({id,source:id,type:'circle',minzoom:11,layout:{visibility:'none'},
     paint:{'circle-color':suffix==='crossings'?['match',['get','classification'],'Private','#b52c38',color]:color,'circle-radius':7,'circle-stroke-color':'white','circle-stroke-width':2}});
   }
@@ -118,8 +118,10 @@ export default function RoadChecks({map,ready,state}:{map:RoadMap|null;ready:boo
   if(!map||!ready||!detailed)return;
   for(const id of ['road-check-gaps','road-check-other-gaps']){
    if(!map.getLayer(id))continue;
-   if(focus==='private')map.setFilter(id,['any',['==',['get','private'],true],['has','privateSpan']]);
-   else if(focus==='noSpan')map.setFilter(id,['!',['has','spanMatch']]);
+   if(focus==='private')map.setFilter(id,['any',['==',['get','private'],true],['has','privateSpan'],['has','bendPrivate'],['has','countyPrivate']]);
+   else if(focus==='privateSpan')map.setFilter(id,['any',['has','privateSpan'],['has','bendPrivate'],['has','countyPrivate']]);
+   else if(focus==='roadWarning')map.setFilter(id,['any',['has','roadWarning'],['has','bendPrivate'],['has','bendLimit'],['has','countyPrivate']]);
+   else if(focus==='noSpan')map.setFilter(id,['all',['!',['has','spanMatch']],['!',['has','bend']]]);
    else if(focus==='unlisted')map.setFilter(id,['!',['has','roadOwner']]);
    else map.setFilter(id,focus?['has',focus]:null);
   }
@@ -152,9 +154,14 @@ export default function RoadChecks({map,ready,state}:{map:RoadMap|null;ready:boo
    <select style={{display:'block',maxWidth:'100%',minHeight:42}} value={focus} onChange={e=>setFocus(e.target.value)}>
     <option value="">All selected gaps</option>
     <option value="spanMatch">Mapped line follows the gap</option>
-    <option value="noSpan">No full-length line found</option>
-    {state==='MT'&&<option value="privateSpan">Private road follows the gap</option>}
+    <option value="bend">Curved route reaches both ends</option>
+    <option value="adjoiningNote">Adjoining road sections</option>
+    <option value="approaches">Federal routes at road ends</option>
+    {state==='MT'&&<option value="countyStatus">County road status</option>}
+    <option value="noSpan">No single matching line</option>
+    {state==='MT'&&<option value="privateSpan">Private road between ends</option>}
     <option value="limitedSpan">Restriction follows the gap</option>
+    {state==='ID'&&<option value="bendLimit">Vehicle cautions on bends</option>}
     {state==='ID'&&<option value="endOwners">Owner listed at a road end</option>}
     <option value="roadOwner">Road owner listed across the gap</option>
     <option value="unlisted">Road owner unconfirmed</option>
@@ -165,7 +172,7 @@ export default function RoadChecks({map,ready,state}:{map:RoadMap|null;ready:boo
   </label>}
   <div className="small muted">
    Zoom in and tap a dot. Gate records are incomplete and may have changed.
-   {(enabled[1]||enabled[2]&&(state==='ID'||state==='MT'))&&' Road gaps mark unconfirmed connections. A matching line follows the gap within 33 ft. Check permission before driving.'}
+   {(enabled[1]||enabled[2]&&(state==='ID'||state==='MT'))&&' Road gaps mark unconfirmed connections. Straight matches stay within 33 ft of the gap. Curved routes come within 10 ft of each end. Check permission before driving.'}
    {detailed&&crossings&&' Red railroad dots mark private crossings. Brown dots mark public crossings. Check the approach roads separately.'}
    {state==='MT'&&notesEnabled&&' Montana DOT observations date from 2005–2025. Conditions may have changed.'}
   </div>

@@ -54,7 +54,18 @@ export function gapLinks(p:Record<string,string>,point?:number[]){
  }
  const segment=(guid:string,title:string,base:string,fields:string)=>{
   if(!/^\{[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}\}$/i.test(guid))return;
-  const params=new URLSearchParams({where:"GlobalID='"+guid+"'",outFields:fields,returnGeometry:'false',f:'pjson'});
+  let where="GlobalID='"+guid+"'";
+  // The national forest layers reissue even GlobalIDs. Keep the route and exact section together.
+  const measures=p.forestMeasures?.split('|').find(v=>v.startsWith(guid+'/'));
+  if(measures&&base.startsWith('https://apps.fs.usda.gov/')){
+   const [,route,from,to,...extra]=measures.split('/');
+   if(extra.length||![route,from,to].every(v=>/^\d+(\.\d+)?$/.test(v)))return;
+   // ArcGIS publishes rounded mileposts. Exact float equality misses valid sections.
+   const range=(v:string)=>(Number(v)-.0001).toFixed(4)+' AND '+(Number(v)+.0001).toFixed(4);
+   where="rte_cn='"+route+"' AND bmp BETWEEN "+range(from)+" AND emp BETWEEN "+range(to);
+   fields='rte_cn,bmp,emp,'+fields;
+  }
+  const params=new URLSearchParams({where,outFields:fields,returnGeometry:'false',f:'pjson'});
   links.push({title,url:base+'/query?'+params});
  };
  for(const [ids,title,url,fields] of [
@@ -72,8 +83,26 @@ export function gapLinks(p:Record<string,string>,point?:number[]){
   const source=spanSources[kind];
   if(source&&Object.hasOwn(spanSources,kind))segment(guid,source[0]+' · matching section',source[1],source[2]);
  }
+ for(const [refs,label] of [[p.routeRefs,p.adjoiningNote?'adjoining section':'route record'],[p.approachRefs,'road end']]){
+  const values=refs?.split('|')||[];
+  for(const [i,value] of values.entries()){
+   const [kind,id,extra]=value.split('/');
+   if(!id||extra!==undefined)continue;
+   const suffix=' · '+label+(values.length>1?' '+(i+1):'');
+   if(Object.hasOwn(countySources,kind)||kind==='idown'){
+    if(!/^\d+$/.test(id))continue;
+    const [title,base,fields]=kind==='idown'?
+     ['Idaho road ownership',recordSources.itdOwner[1],'OBJECTID,RouteID,Ownership,FromMeasure,ToMeasure,ToDate']:countySources[kind];
+    const query=new URLSearchParams({objectIds:id,outFields:fields,returnGeometry:'false',f:'pjson'});
+    links.push({title:title+suffix,url:base+'/query?'+query});
+   }else if(Object.hasOwn(spanSources,kind)){
+    const [title,base,fields]=spanSources[kind];
+    segment(id,title+suffix,base,fields);
+   }
+  }
+ }
  if(p.ashlandRecord)segment(p.ashlandRecord,'Forest Service vehicle map · '+p.ashlandRoute,recordSources.mvum[1],
-  'id,name,bmp,emp,jurisdiction,mvum_symbol_name,passengervehicle,highclearancevehicle,truck,districtname,globalid');
+  'id,name,jurisdiction,mvum_symbol_name,passengervehicle,highclearancevehicle,truck,districtname,globalid');
  if(p.dnrcRecord)segment(p.dnrcRecord,'Montana motorized closure · '+p.dnrcRoute,
   'https://gis.dnrc.mt.gov/arcgis/rest/services/DNRALL/Statewide_Roads/FeatureServer/2',
   'RoadName2,CommonName,Status,Source,GlobalID');
@@ -113,9 +142,15 @@ export function reviewNote(p:Record<string,string>,date:string){
    p.endNames||p.route,
    p.partial?'A newly mapped road crosses or reaches part of this earlier gap. A through route is unconfirmed.':
    'Mapped public vehicle routes end about '+Math.round(Number(p.meters)*3.28084)+' ft apart'+(p.otherGap?'':' near public land')+'. A through road may not exist.',
+   p.bend?'A curved route on an agency map reaches both ends. Through travel is unconfirmed.':
    p.spanMatch?'A mapped line follows the gap. This does not confirm a right to drive through.':
     p.landSource&&'No single line in the reviewed records matched the full gap. A road may still exist.',
+   p.countyStatus,
+   p.bendNote,
+   p.adjoiningNote,
    p.spanDetails,
+   p.approaches&&'At the road ends only',
+   ...(p.approaches?.split('\n')??[]),
    p.classification&&'A nearby railroad crossing is listed as '+p.classification.toLowerCase()+'. This applies only at the crossing.',
    p.bridge&&'Nearby bridge on a matching route · '+p.bridgeRoad+'. Check posted limits.',
    p.roadOwner&&'Road owner on a matching map line · '+p.roadOwner,
@@ -178,14 +213,20 @@ const recordSources:Record<string,[string,string]>={
  id_legacy:['Idaho Forest Legacy','https://gisportal-idfg.idaho.gov/hosting/rest/services/Access/Access/MapServer/4'],
 };
 
+const countySources:Record<string,[string,string,string]>={
+ flathead:['Flathead County','https://maps.flathead.mt.gov/server/rest/services/IMA/Transportation/MapServer/7','OBJECTID,FullRdName,Designation,Class'],
+ missoula:['Missoula County','https://gis.missoulacounty.us/arcgis/rest/services/Base/Base/MapServer/21','objectid,fullroadname,access,jurisdiction,roadclass,county,status'],
+};
+
 const forestFields='globalid,id,name,openforuseto,route_status,oper_maint_level,jurisdiction';
 const spanSources:Record<string,[string,string,string]>={
+ mvum:['Forest Service vehicle map',recordSources.mvum[1],'globalid,id,name,jurisdiction,routestatus,passengervehicle,passengervehicle_datesopen,highclearancevehicle,highclearancevehicle_datesopen'],
  usfs:['Forest Service inventory',recordSources.forest[1],forestFields],
  closed:['Forest Service closed-road inventory',recordSources.closed[1],forestFields],
  dnrc:['Montana DNRC','https://gis.dnrc.mt.gov/arcgis/rest/services/DNRALL/Statewide_Roads/FeatureServer/2',
-  'GlobalID,RoadName2,CommonName,Status,System,Jurisdict,OpenForUseTo,Source'],
+  'GlobalID,RoadName,RoadName2,CommonName,Status,System,Jurisdict,OpenForUseTo,Source'],
  mdt:['Montana DOT',recordSources.mdt[1],'GlobalID,ROUTE_ID,ROUTE_NAME,SYSTEM,SEASONAL,COUNTY,SURF_TYPE'],
- blm:['Idaho BLM',recordSources.blm[1],'GlobalID,PLAN_ASSET_CLASS,PLAN_ROUTE_DSGNTN_AUTH,PLAN_OHV_ROUTE_DSGNTN,PLAN_ALLOW_MODE_TRNSPRT,PLAN_ACCESS_RSTRCT'],
+ blm:['Idaho BLM',recordSources.blm[1],'GlobalID,ROUTE_PLAN_ID,PLAN_ASSET_CLASS,PLAN_ROUTE_DSGNTN_AUTH,PLAN_OHV_ROUTE_DSGNTN,PLAN_ALLOW_MODE_TRNSPRT,PLAN_ACCESS_RSTRCT'],
  trail:['Forest Service trail','https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_MVUM_02/MapServer/2','globalid,id,name,atv,motorcycle,passengervehicle,highclearancevehicle'],
 };
 

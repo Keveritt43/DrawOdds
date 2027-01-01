@@ -170,13 +170,19 @@ test('crossings identify a point, carry a federal reference and leave approach r
  }
 });
 
+function forestWhere(measures:string,guid:string){
+ const [,route,begin,end]=measures.split('|').find(v=>v.startsWith(guid+'/'))!.split('/');
+ const range=(x:string)=>(+x-.0001).toFixed(4)+' AND '+(+x+.0001).toFixed(4);
+ return "rte_cn='"+route+"' AND bmp BETWEEN "+range(begin)+" AND emp BETWEEN "+range(end);
+}
+
 test('Ashland gaps keep county jurisdiction separate from permission and use checked agency records',()=>{
  const features=JSON.parse(readFileSync('public/road-facilities/mt-gaps.geojson','utf8')).features;
  let county=0,near=0,closures=0,whole=0;
  for(const {properties:p,geometry} of features){
   if(!p.ashlandRecord)continue;
   const links=gapLinks(p,geometry.coordinates);
-  assert.ok(links.some(l=>new URL(l.url).searchParams.get('where')==="GlobalID='"+p.ashlandRecord+"'"));
+  assert.ok(links.some(l=>l.url.includes('EDW_MVUM')&&new URL(l.url).searchParams.get('where')===forestWhere(p.forestMeasures,p.ashlandRecord)));
   assert.ok(!links.some(l=>/EDW_(MVUM|RoadBasic)/.test(l.url)&&l.url.includes('objectIds=')));
   const note=reviewNote(p,'')!.lines.join(' ');
   assert.match(note,/county jurisdiction/);
@@ -203,14 +209,16 @@ test('full gap evidence keeps private designations, restrictions and missing evi
   for(const p of all){
    const text=reviewNote(p,'')!.lines.join(' ');
    assert.equal(text.includes('A mapped line follows'),!!p.spanMatch);
-   assert.equal(text.includes('No single line'),!p.spanMatch);
+   assert.equal(text.includes('No single line'),!p.spanMatch&&!p.bend);
    if(p.privateSpan||p.limitedSpan)assert.ok(p.spanMatch&&p.roadWarning);
    if(p.privateSpan){
     assert.match(text,/private jurisdiction/);
     assert.ok(gapLinks(p).some(r=>r.url.includes('gis.dnrc.mt.gov')&&r.url.includes('GlobalID')));
    }
    if(p.spanRefs)for(const ref of p.spanRefs.split('|')){
-    assert.ok(gapLinks(p).some(r=>new URL(r.url).searchParams.get('where')==="GlobalID='"+ref.split('/')[1]+"'"));
+    const [layer,guid]=ref.split('/');
+    const expected=['closed','usfs','trail'].includes(layer)?forestWhere(p.forestMeasures,guid):"GlobalID='"+guid+"'";
+    assert.ok(gapLinks(p).some(r=>new URL(r.url).searchParams.get('where')===expected));
    }
    assert.equal(p.accessClass,undefined);
   }
@@ -235,4 +243,44 @@ test('Idaho road ends stay distinct from continuous ownership and driving permis
   }
  }
  assert.equal(gapLinks({endNameIds:'1&x'}).length,0);
+});
+
+test('curved routes and county designations supply evidence without authorizing travel',()=>{
+ const rows=['id','mt'].flatMap(st=>['gaps','other-gaps'].flatMap(k=>
+  JSON.parse(readFileSync('public/road-facilities/'+st+'-'+k+'.geojson','utf8')).features
+   .map((f:{properties:Record<string,string>})=>f.properties))) as Record<string,string>[];
+ assert.equal(rows.filter(p=>p.approaches).length,286);
+ assert.equal(rows.filter(p=>p.bend).length,33);
+ assert.equal(rows.filter(p=>p.bend&&!p.otherGap).length,29);
+ assert.equal(rows.filter(p=>p.adjoiningNote).length,4);
+ assert.equal(rows.filter(p=>p.countyStatus).length,18);
+ assert.equal(rows.filter(p=>p.countyPrivate).length,2);
+ assert.equal(rows.filter(p=>p.bendPrivate).length,3);
+ assert.equal(rows.filter(p=>p.bendLimit).length,7);
+ for(const p of rows){
+  const note=reviewNote(p,'')!.lines.join(' ');
+  assert.equal(p.accessClass,undefined);
+  if(p.bend){
+   assert.ok(!p.spanMatch&&p.bendNote);
+   assert.match(note,/curved route.*Through travel is unconfirmed/);
+  }
+  if(p.adjoiningNote)assert.ok(!p.spanMatch&&!p.bend);
+  if(p.bendPrivate)assert.match(note,/private jurisdiction/);
+  if(p.countyPrivate)assert.match(note,/Flathead County marks .* as private/);
+  if(p.approaches)assert.match(note,/At the road ends only/);
+  const links=gapLinks(p).map(r=>new URL(r.url));
+  for(const ref of [p.routeRefs,p.approachRefs].filter(Boolean).join('|').split('|').filter(Boolean)){
+   const [layer,id]=ref.split('/');
+   if(/^\d+$/.test(id)){
+    const expected:Record<string,string>={flathead:'maps.flathead.mt.gov',missoula:'gis.missoulacounty.us',idown:'gisp.itd.idaho.gov'};
+    assert.ok(links.some(u=>u.hostname===expected[layer]&&u.searchParams.get('objectIds')===id));
+   }else{
+    const where=['mvum','trail','usfs','closed'].includes(layer)?forestWhere(p.forestMeasures,id):"GlobalID='"+id+"'";
+    assert.ok(links.some(u=>u.searchParams.get('where')===where),ref);
+   }
+  }
+ }
+ assert.equal(gapLinks({routeRefs:'flathead/7&x|idown/2/add|constructor/1'}).length,0);
+ const guid='{12345678-abcd-abcd-abcd-123456789012}';
+ assert.equal(gapLinks({approachRefs:'mvum/'+guid,forestMeasures:guid+"/1' OR 1=1/0/1"}).length,0);
 });
