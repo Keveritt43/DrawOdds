@@ -1,6 +1,7 @@
 'use client';
 
 import {kittitasQuery,mvumRoadQuery,highwayQuery} from '@/lib/roadReview';
+import IdahoCrossings from './IdahoCrossings';
 import BlmRoadRules from './BlmRoadRules';
 import RoadChecks from './RoadChecks';
 import RoadFacilities from './RoadFacilities';
@@ -236,6 +237,7 @@ export function RoadConfidence({map,ready,source,state,onPublicChange,onPublicLa
   {['ID','MT','WA'].includes(state)&&<RoadFacilities map={map} ready={ready} state={state}
     forest={showInventory&&sources[0]} blm={showInventory&&sources[1]}/>}
   {(state==='ID'||state==='MT')&&<BlmRoadRules map={map} ready={ready} state={state} available={showInventory&&sources[1]}/>}
+  {state==='ID'&&<IdahoCrossings map={map} ready={ready} available={showInventory}/>}
   <RoadChecks map={map} ready={ready} state={state}/>
   {hasAdmin&&<label><input type="checkbox" checked={admin&&sources[0]} disabled={!sources[0]}
     onChange={e=>setAdmin(e.target.checked)}/> <span style={{color:'#e12941'}} aria-hidden="true">✕</span> Forest Service roads · administrative vehicles only</label>}

@@ -208,8 +208,8 @@ test('full gap evidence keeps private designations, restrictions and missing evi
   assert.equal(all.filter(p=>p.limitedSpan).length,limited);
   for(const p of all){
    const text=reviewNote(p,'')!.lines.join(' ');
-   assert.equal(text.includes('A mapped line follows'),!!p.spanMatch);
-   assert.equal(text.includes('No single line'),!p.spanMatch&&!p.bend);
+   assert.equal(text.includes('A mapped line follows'),!!(p.spanMatch||p.recStraight));
+   assert.equal(text.includes('No single line'),!p.spanMatch&&!p.bend&&!p.recStraight&&!p.recBend);
    if(p.privateSpan||p.limitedSpan)assert.ok(p.spanMatch&&p.roadWarning);
    if(p.privateSpan){
     assert.match(text,/private jurisdiction/);

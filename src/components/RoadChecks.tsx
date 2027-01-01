@@ -105,7 +105,7 @@ export default function RoadChecks({map,ready,state}:{map:RoadMap|null;ready:boo
   if(!map||!ready)return;
   const active=checks.filter(c=>!c.states||c.states.includes(state));
   for(const {id,color,suffix} of active){
-   map.addSource(id,{type:'geojson',data:(suffix==='observations'||suffix==='crossings')?{type:'FeatureCollection',features:[]}:'/road-facilities/'+state.toLowerCase()+'-'+suffix+'.geojson'+(detailed?'?v=6':'')});
+   map.addSource(id,{type:'geojson',data:(suffix==='observations'||suffix==='crossings')?{type:'FeatureCollection',features:[]}:'/road-facilities/'+state.toLowerCase()+'-'+suffix+'.geojson'+(detailed?'?v=7':'')});
    map.addLayer({id,source:id,type:'circle',minzoom:11,layout:{visibility:'none'},
     paint:{'circle-color':suffix==='crossings'?['match',['get','classification'],'Private','#b52c38',color]:color,'circle-radius':7,'circle-stroke-color':'white','circle-stroke-width':2}});
   }
@@ -118,10 +118,13 @@ export default function RoadChecks({map,ready,state}:{map:RoadMap|null;ready:boo
   if(!map||!ready||!detailed)return;
   for(const id of ['road-check-gaps','road-check-other-gaps']){
    if(!map.getLayer(id))continue;
-   if(focus==='private')map.setFilter(id,['any',['==',['get','private'],true],['has','privateSpan'],['has','bendPrivate'],['has','countyPrivate']]);
+   if(focus==='private')map.setFilter(id,['any',['has','crossingCaution'],['==',['get','private'],true],['has','privateSpan'],['has','bendPrivate'],['has','countyPrivate']]);
    else if(focus==='privateSpan')map.setFilter(id,['any',['has','privateSpan'],['has','bendPrivate'],['has','countyPrivate']]);
-   else if(focus==='roadWarning')map.setFilter(id,['any',['has','roadWarning'],['has','bendPrivate'],['has','bendLimit'],['has','countyPrivate']]);
-   else if(focus==='noSpan')map.setFilter(id,['all',['!',['has','spanMatch']],['!',['has','bend']]]);
+   else if(focus==='roadWarning')map.setFilter(id,['any',['has','recLimit'],['has','trailNote'],['has','crossingCaution'],['has','roadWarning'],['has','bendPrivate'],['has','bendLimit'],['has','countyPrivate']]);
+   else if(focus==='spanMatch')map.setFilter(id,['any',['has','spanMatch'],['has','recStraight']]);
+   else if(focus==='bend')map.setFilter(id,['any',['has','bend'],['has','recBend']]);
+   else if(focus==='noSpan')map.setFilter(id,['!', ['any',['has','spanMatch'],['has','bend'],['has','recStraight'],['has','recBend']]]);
+   else if(focus==='rightArea')map.setFilter(id,['any',['has','forestRight'],['has','easementNote']]);
    else if(focus==='unlisted')map.setFilter(id,['!',['has','roadOwner']]);
    else map.setFilter(id,focus?['has',focus]:null);
   }
@@ -153,11 +156,14 @@ export default function RoadChecks({map,ready,state}:{map:RoadMap|null;ready:boo
    Show road gaps
    <select style={{display:'block',maxWidth:'100%',minHeight:42}} value={focus} onChange={e=>setFocus(e.target.value)}>
     <option value="">All selected gaps</option>
-    <option value="spanMatch">Mapped line follows the gap</option>
+    <option value="spanMatch">Line follows the straight gap</option>
     <option value="bend">Curved route reaches both ends</option>
     <option value="adjoiningNote">Adjoining road sections</option>
     <option value="approaches">Federal routes at road ends</option>
     {state==='MT'&&<option value="countyStatus">County road status</option>}
+    <option value="recNote">{state==='ID'?'Idaho recreation routes':'Lewis and Clark County road map'}</option>
+    {state==='ID'&&<option value="crossingCaution">Unverified private crossing</option>}
+    <option value="rightArea">Right of way or easement overlaps gap</option>
     <option value="noSpan">No single matching line</option>
     {state==='MT'&&<option value="privateSpan">Private road between ends</option>}
     <option value="limitedSpan">Restriction follows the gap</option>

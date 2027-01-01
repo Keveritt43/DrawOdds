@@ -1,0 +1,764 @@
+global_id,counties,route,name,symbol,meters
+6370a728-274d-4839-9835-ac2343fee168,Lemhi,,,15,13.82
+96963b9f-010b-4e5c-a324-227ea1e3264c,Lemhi,,,15,15.58
+ed3b7cd7-afe9-4656-addf-6d3027a1cafa,Lemhi,,,15,15.6
+8ff818e6-bcd9-4b19-b16b-51c526f8a567,Lemhi,,,15,18.16
+c999a4f8-15d8-4fa5-a007-798a3d3fd203,Lemhi,,,15,18.19
+e1ea6551-5356-4a0a-bcf2-07356fb7bc26,Lemhi,,,15,21.66
+9bea5adc-3d95-4094-adc4-d033bb1b68bc,Lemhi,,,15,22.13
+cd13dcd4-2700-4da3-838e-4bef55fd247d,Lemhi,,,15,22.28
+f9be8c41-e2c8-4e0e-b734-710e93c91408,Lemhi,,,15,23.26
+0f681bf2-1403-4565-b491-0531ba9f5b3c,Lemhi,,,15,26.82
+b880257f-355f-4813-ac3c-ad4e32c0d4d4,Lemhi,,,15,26.85
+4489750e-0290-45fe-a844-ba16fb905476,Lemhi,,,15,28.14
+53a2c21c-4940-403a-86d2-c6f50b4a5ce2,Lemhi,,,15,32.47
+dbc83c6b-d0c5-4025-b50e-2f63cf9f2260,Lemhi,,,15,32.71
+fa63cfb0-fb3f-479f-ab09-2450a394ce22,Lemhi,,,15,33.31
+a192b721-e13d-4b06-bd54-e0b1571b317f,Lemhi,,,15,36.41
+db8b85e7-78af-402a-8ea2-c27f2c7226f9,Lemhi,,,15,39.25
+a22620cb-6eb7-4b03-921f-3cb49e15c480,Lemhi,,,15,45.0
+ade0d85f-1165-42e0-9576-2ac6c0f92f24,Lemhi,,,15,50.33
+ac70e2db-7583-4a61-ae85-4e36691ec8c9,Lemhi,,,15,52.86
+aa07ac24-1dd7-487f-b20d-c91e4229f74f,Lemhi,,,15,60.15
+4ba95350-e4db-4c0e-a439-f1c1ee2ae010,Lemhi,,,15,63.12
+63510a0c-f6fc-42f1-8593-64d3f2d99737,Lemhi,,,15,65.99
+0a7acd8f-4099-48d6-8cab-fe1aab44bb80,Lemhi,,,15,75.48
+7ab7ccdb-fa89-4231-9a2a-ab42f06f96df,Lemhi,,,15,78.59
+c31f87eb-5190-4702-abec-e21062bb80d1,Lemhi,,,15,80.53
+12516382-c16b-413d-8a27-59c8cc58c1cd,Lemhi,,,15,97.18
+d1034e3f-1670-457a-8b95-b3ea3e7b91a0,Lemhi,,,15,102.44
+252f4192-375d-4ed0-81c8-dcb550467bbd,Lemhi,,,15,110.28
+4dfdf3f8-a8fd-40d4-a41a-83c0d0300a31,Lemhi,,,15,112.75
+a679114a-241a-4779-aa97-d4f574446536,Lemhi,,,15,114.3
+f4f60e0a-590f-44a7-a3cc-df2d1ac03d07,Lemhi,,,15,114.81
+f5c61edd-1f04-4e9c-92ff-db672d915aaf,Lemhi,,,15,116.45
+11297280-e4b5-4084-8915-d5fd85a1b6fe,Lemhi,,,15,117.5
+076e4b7f-882e-4cae-ba2f-33e8d346c3df,Lemhi,,,15,122.88
+01b6a9ec-a880-4da5-8c21-d5acdfa50bb9,Lemhi,,,15,130.26
+e615b9ce-64bf-4218-8651-4f16f145afb4,Lemhi,,,15,130.53
+e6d20577-bc4a-48a3-8a62-fcd5d1b27520,Lemhi,,,15,135.55
+927d77c2-35e9-4049-96f1-7561a2159e5f,Lemhi,,,15,147.74
+60e71877-1524-449c-9935-a4d674ebef41,Lemhi,,,15,148.09
+20156f59-0016-42a0-99eb-697d01f1793c,Lemhi,,,15,157.75
+93c45c63-8642-40d7-8815-122120f89a65,Lemhi,,,15,162.12
+bcb9f30a-55ed-4ae5-a5ee-752c8ed14ba2,Lemhi,,,15,165.61
+6c0c2518-2b28-4718-9216-e52390a7b492,Lemhi,,,15,208.67
+aacb594e-f49c-4353-b7b2-0d8951944787,Lemhi,,,15,221.99
+a41fc3ce-b875-41c8-9f75-eefa71e94aa9,Lemhi,,,15,239.41
+afcfd93b-498c-474a-9507-8e3cea029601,Lemhi,,,15,243.84
+1f8af93c-0ec9-42fc-80f6-ffbc7cddfe0f,Lemhi,,,15,255.7
+1e2f1eca-5626-4c2b-8f30-19c12a851e81,Lemhi,,,15,265.01
+1353bce7-acde-43ac-9902-021c820dc0d9,Lemhi,,,15,295.59
+e85b0b67-09e2-400f-b157-8fcfac8dde79,Lemhi,,,15,318.16
+c55413b8-0349-44b8-9db9-25ef82561e0b,Lemhi,,,15,320.77
+3e5c4be0-1fb4-42a5-94e8-de8a8d621a3b,Lemhi,,,15,333.41
+7b8a9334-b6b0-45ac-b83d-71f1ae0523b2,Lemhi,,,15,377.04
+e3c9beea-3a0d-406a-8b78-226f27f0ee0a,Lemhi,,,15,380.71
+e19cdac0-57fa-4fcb-8339-15d28dc09401,Lemhi,,,15,380.86
+02b91c1e-6c2c-4082-a285-2f654ee997d6,Lemhi,,,15,390.84
+e94434ca-05c1-4e0d-b900-ed55e52abf58,Lemhi,,,15,398.93
+27c141dd-7f03-44b1-bf61-35c78e73a341,Lemhi,,,15,401.01
+05401cdf-0b88-4bcf-b8a4-9c5bb15437f4,Lemhi,,,15,422.12
+4600af76-5d48-453e-9663-6d1912e42e66,Lemhi,,,15,439.16
+1e135ee4-7506-439b-aab1-5f0e2f729006,Lemhi,,,15,444.34
+86c3e251-f739-4811-8092-090c2767fbd9,Lemhi,,,15,448.91
+8c6d1a88-da7e-42a3-9fa7-873625976c7d,Lemhi,,,15,464.14
+6113308a-5161-4a57-b2eb-f9178c9daa07,Lemhi,,,15,476.85
+0d05a5ed-794f-42bc-a006-b69dd418dbcb,Lemhi,,,15,479.29
+4c4e26eb-9d73-4bb2-9ea9-0cd8785cbb4c,Lemhi,,,15,616.99
+eaf25da5-4357-4000-809f-24e6beb1b75b,Lemhi,,,15,640.6
+6409990c-3187-4871-96d9-2296d30c6bf9,Lemhi,,,15,674.45
+d93edd85-e838-42b2-ac50-66aa4f7c6f15,Lemhi,,,15,701.34
+06f8a796-8888-46da-b6a2-db6186f9d32b,Lemhi,,,15,736.53
+78e9da16-1a46-4e1c-9ca9-3596f60c4d2c,Lemhi,,,15,808.92
+8155bb1e-446a-4615-ab18-bf9749795cab,Lemhi,,,15,845.17
+f88b79a6-ef08-4a8d-ad81-501e2be2b606,Lemhi,,,15,846.0
+21ac48e9-693a-4395-b32c-5beeb0752159,Lemhi,,,15,1217.63
+d4d76b75-aa90-46df-9a71-4ed7b5170b12,Lemhi,,,15,1578.3
+a75b30e8-0131-4f00-bb3c-0d64836cdfd6,Lemhi,,,15,1692.66
+3d37a323-0502-4077-a90a-073356a90fb4,Lemhi,,,15,3299.08
+89b122a6-8297-4e96-a9bb-c54dd2538ee2,Lemhi,,,15,10.89
+b2636602-b9ec-4ff2-8e68-32b74d452603,Lemhi,,,15,479.43
+f2a9505f-7421-427b-971a-6e934fd6e507,Lemhi,,,15,11.91
+6a2c9d42-3897-4da3-a6bb-e8bc07e2d824,Lemhi,,Silver Moon Gulch,15,651.85
+e3d091e7-4f3a-4251-832a-3c9772317405,Lemhi,,,15,12.57
+06f56c33-a262-4a8f-a6d9-6c7bb972b93b,Lemhi,,,15,12.56
+cad4a889-c25c-4e09-a3c8-8b48df660778,Lemhi,,,15,13.37
+84b93d33-9afb-408b-ae0b-4f28422a65fc,Lemhi,,,15,14.79
+07b4c93c-d89f-416c-be08-9b2cf1cd0940,Lemhi,,,15,15.06
+5f9d4da5-5c8e-486a-b5b2-1228c890f545,Lemhi,,,15,15.46
+6a9a5975-07d4-4a61-a99a-679beb9ddfc4,Lemhi,,,15,17.28
+e1a5d873-73dd-498b-9593-bde5cb576736,Lemhi,,,15,18.41
+6ab1b7bd-38c6-4fd6-acfe-9b7d6a808622,Lemhi,,,15,19.46
+1bdcc29e-de56-4ac1-8d44-d7a8cb47cec1,Lemhi,,,15,21.55
+848252ad-2be3-426a-a3f0-589073057475,Lemhi,,,15,21.68
+30270af5-2298-4c63-88d6-d1ea3165f4b5,Lemhi,,,15,21.78
+3acf6fc3-141a-486a-ab63-91c66d95e51a,Lemhi,,,15,22.84
+1278c114-1903-4062-95d7-f171b13c08c3,Lemhi,,,15,23.52
+e0226ea8-5ad5-4d55-82ca-eaf31e775a55,Lemhi,,,15,25.24
+fe147063-ff9b-4fc0-9c7b-3c632f08aecd,Lemhi,,,15,25.47
+a6a3b76d-3b77-49c8-92ba-62acee174972,Lemhi,,,15,26.35
+2e3c8874-5fc7-409d-890c-e0854786dc1d,Lemhi,,,15,26.49
+92f930d9-1087-4dfd-b311-a66cc1e51d76,Lemhi,,,15,26.87
+c74da389-9a0e-479d-b1b0-77ca3c8df3c6,Lemhi,,,15,28.22
+ec14bec2-8de7-4687-ad23-6416f3828de1,Lemhi,,,15,29.68
+31f17086-f05a-4ede-85ff-6f82b478edf5,Lemhi,,,15,30.1
+b1ad7c15-61c8-4283-bf10-5695a533c268,Lemhi,,,15,30.43
+63ec1f4f-31bd-4a9d-a496-6c1e3c8af251,Lemhi,,,15,31.44
+650c6c57-f649-42c7-a69c-5c4ed69ead2b,Lemhi,,,15,32.84
+c43c9025-7b03-4c88-b18d-8fdb583a71a2,Lemhi,,,15,34.14
+d6f23ce7-5294-4984-a462-dc4f05ed96fa,Lemhi,,,15,34.91
+d39e1d62-6e6b-4971-915e-3dfe55a1a933,Lemhi,,,15,35.97
+0cd8e025-2940-4bf5-a0c4-f354cc7c8359,Lemhi,,,15,37.09
+48b42b48-cbda-47a7-9058-c1d117b3c1b4,Lemhi,,,15,37.61
+92863509-e4b6-42b2-97e0-8712b130e8db,Lemhi,,,15,37.91
+64c823b5-8145-47ab-975e-c1fdcab5d1eb,Lemhi,,,15,40.88
+a529d6fc-69c5-4cd5-b79c-9bdf81d0b541,Lemhi,,,15,41.22
+78a1ed6e-7f59-4be0-bcd5-ad643617d9ed,Lemhi,,,15,41.64
+0bbf5796-d472-4848-8302-70fd1327bfa8,Lemhi,,,15,42.91
+443acb83-6f34-4924-b6d4-690359a7fe4e,Lemhi,,,15,43.45
+fd9a79fa-91bf-4e76-b53a-d7177a301ab2,Lemhi,,,15,47.85
+09d5c859-1eef-4f83-adb3-8399365fd8d4,Lemhi,,,15,51.83
+a2186c51-72f1-4f70-847c-fca5ab6fe7d6,Lemhi,,,15,55.67
+084f47a8-5901-4c90-992d-e43d89d88a3b,Lemhi,,,15,56.38
+aa69dfa3-18e3-40c7-a3fb-6c38f7c57316,Lemhi,,,15,58.45
+a370cd59-f2ea-4265-a259-94e794bb9532,Lemhi,,,15,59.2
+ca51d70b-5d4b-4af2-8119-8f42c8d1a2e3,Lemhi,,,15,59.18
+f7f48b9a-3d6d-4fd8-bd5f-f748be8a752e,Lemhi,,,15,59.23
+2cb138ad-18b8-4ec1-9bb0-1d77ba36917b,Lemhi,,,15,62.18
+b63c4e64-7ea3-4a27-989e-e4fa44bd8f88,Lemhi,,,15,63.85
+7706d0d4-3a24-44e1-90c1-c5270fb75065,Lemhi,,,15,64.77
+ee0a1f4c-de1e-44da-bff9-8a9625142506,Lemhi,,,15,65.78
+085646dc-445f-44f5-8a7b-684d132455a3,Lemhi,,,15,70.36
+98983e42-035b-47df-9983-8f112545c387,Lemhi,,,15,70.85
+f057a5ac-6489-44d5-a3e8-82ad035582cf,Lemhi,,,15,70.84
+890867b7-b362-4bee-b9b1-babe3cd877ad,Lemhi,,,15,71.93
+5ba28aae-d91d-4800-b360-0aec7c5f09fd,Lemhi,,,15,71.62
+77ca889d-b9ce-4851-a640-fc9529bc28f9,Lemhi,,,15,73.14
+c1f9fa8b-2a1d-44fa-9175-0d29d711dd2f,Lemhi,,,15,73.49
+5804ab55-54a3-4606-bdcd-3343ab23d380,Lemhi,,,15,74.22
+52d8a7ff-96d6-4d14-8738-f0cacca86d2b,Lemhi,,,15,77.06
+9b6f8ff1-adb9-4419-b2ac-d42f83df20e4,Lemhi,,,15,77.34
+9eb49549-cf58-4c0f-bf20-29909748905c,Lemhi,,,15,80.33
+49ad2386-0582-4115-a135-cb118533c575,Lemhi,,,15,81.48
+edc6147b-e88b-4360-a051-4464c4f8fc3d,Lemhi,,,15,82.11
+cb822978-d25b-4245-bbb5-52dbd584c2f3,Lemhi,,,15,83.17
+251ad300-5517-4dbc-b15d-3025a816b0b5,Lemhi,,,15,83.66
+4541ddc1-7142-47b5-8495-1d24882aca6b,Lemhi,,,15,90.01
+f2307258-a7a4-4fae-b804-858dee6a69da,Lemhi,,,15,90.99
+6234d1e6-b46e-4a86-9acd-85c00ddfd27f,Lemhi,,,15,91.04
+f363d0d3-34b0-42c1-a01d-f5b87a4091b5,Lemhi,,,15,91.54
+ff869a5a-0a28-4af0-8c54-8f03b3c05fd4,Lemhi,,,15,92.91
+ed693210-b639-49ef-9500-833eb7f9e569,Lemhi,,,15,94.08
+c1d6969e-02a2-400d-b925-f1cc8c832eb7,Lemhi,,,15,94.5
+a3ce99fc-51c2-4a0f-add1-c9a480c9f5d8,Lemhi,,,15,95.1
+f0ac6adf-4212-45f9-a85f-231a56534757,Lemhi,,,15,96.67
+42624af7-72bd-493b-94d4-d4884b4126cc,Lemhi,,,15,96.26
+be0db2fd-a6fd-4d1c-96e8-593eb9f3b651,Lemhi,,,15,101.35
+6f7d9544-7b6c-4c6d-b328-ccbd4cc07191,Lemhi,,,15,103.11
+85708dc5-3027-45b3-8f2e-ef58c1f558c5,Lemhi,,,15,106.5
+047a69d4-8015-45e6-aa06-d2d77436fab4,Lemhi,,,15,108.29
+1a17c381-d5d4-44c0-bf37-b7cbeffd1c7f,Lemhi,,,15,109.42
+a3ad33fd-7d5b-412a-bedb-c3d5749ae081,Lemhi,,,15,111.11
+4d010b85-36a1-40a5-989e-afc94df0d6af,Lemhi,,,15,112.12
+4ee2bed6-cad5-40c1-86c3-0ea5c273c1d2,Lemhi,,,15,114.25
+e6060b89-2441-4fe8-8757-4021f1510654,Lemhi,,,15,116.25
+0e904924-4d1d-4540-9104-970b5c8447e7,Lemhi,,,15,122.15
+10f5a04d-ffab-40a3-897d-71f488175ac0,Lemhi,,,15,130.7
+4faa907f-3d99-4d9a-9a96-9300cf90eb43,Lemhi,,,15,131.54
+8039199f-7ca8-41f9-9b18-fc233534fbc5,Lemhi,,,15,132.25
+361088dd-75f7-4eee-b3f8-d845e1b7b6db,Lemhi,,,15,132.1
+27b857b1-da3c-4ee2-9bae-0aed329d575f,Lemhi,,,15,135.05
+70715e42-8d67-48f5-b68d-a18bbf4486bb,Lemhi,,,15,136.84
+23758d03-90ef-4c97-b59d-f454cb0299b0,Lemhi,,,15,137.64
+3108cb8d-f370-4af2-9350-9236a9063a99,Lemhi,,,15,145.6
+d08f9963-4118-4e5b-83d1-56a2243dc5f7,Lemhi,,,15,148.78
+6697f73d-3271-4d13-bfb9-1cfd1108f92f,Lemhi,,,15,148.55
+f3b1a17b-7d39-4b2f-ab6d-fa5514907d24,Lemhi,,,15,150.47
+2a44fb61-140e-4899-ac07-3ca638f35566,Lemhi,,,15,163.89
+2ad04723-79d5-48c0-8760-0a03a30702c7,Lemhi,,,15,175.77
+8ee2dd14-b584-4bd6-9541-54138fba86f7,Lemhi,,,15,178.14
+4a45224e-fe26-47da-be33-f4b4b967d3fe,Lemhi,,,15,182.96
+49f783bf-cb8b-4a8b-a320-0ce2a0cdc707,Lemhi,,,15,185.93
+f7c94a6c-c781-4655-aff0-d20166fc4194,Lemhi,,,15,189.76
+6198f096-943c-410b-8371-8d18bfc61a09,Lemhi,,,15,194.89
+cc652e42-72a1-4655-9ad2-4e6c83bfef96,Lemhi,,,15,193.67
+e36de9bf-2329-4556-ba15-d469b3488ba0,Lemhi,,,15,203.43
+8c943cb1-54b8-450b-91d9-043dca3ca1aa,Lemhi,,,15,204.95
+d5952fef-4267-492a-abc4-4c526dec3934,Lemhi,,,15,207.56
+2b0d56cf-b442-4ebf-ac30-d3676c2aadce,Lemhi,,,15,211.39
+01eb2ae2-cf5c-4bfb-abdb-41e15a3218f1,Lemhi,,,15,219.28
+016b52f2-693f-4d22-a658-0a54e6e88e6b,Lemhi,,,15,226.27
+cda615cb-1fd6-4dc1-885e-4c181ecbb356,Lemhi,,,15,226.77
+5fc339b2-ecc1-4107-ac38-1bde8f09af1d,Lemhi,,,15,237.21
+11e614d9-0219-403c-8a52-4013ceca0a68,Lemhi,,,15,239.57
+57df6318-15c6-43a8-a798-9f985b53c5e2,Lemhi,,,15,248.72
+22f4cb1f-6459-4fbe-8ac3-2b6854ec83a1,Lemhi,,,15,250.84
+0976c0fc-debe-4af4-8632-4de9eb5384ae,Lemhi,,,15,255.75
+7d8930ab-917c-461d-9aac-e933b9d986d3,Lemhi,,,15,259.17
+b1c602ec-7677-4ac8-bfb2-cf09f49d3420,Lemhi,,,15,271.33
+de1316df-5dbe-4ecf-aa8e-521dbb3372ae,Lemhi,,,15,272.89
+1f078d4c-1cb6-47a8-bd12-7ed2c91d89bb,Lemhi,,,15,292.29
+740f6b2e-5595-4046-8d16-95bdc00dfa40,Lemhi,,,15,292.74
+46163ae2-30d0-445e-a6bf-7602dc2677bb,Lemhi,,,15,295.76
+391490dd-0031-4921-a66a-5d8ba98977df,Lemhi,,,15,297.15
+76067a59-1803-4b73-82f4-0bc636cd4455,Lemhi,,,15,301.06
+c4d7b5e2-fb63-455e-a387-365f59ea14d3,Lemhi,,,15,307.21
+6b68e5b1-ed10-498c-8f29-01c8c3e8c75c,Lemhi,,,15,315.78
+21e15ba8-0054-4e72-a45e-0f050ae073df,Lemhi,,,15,318.99
+9f207de8-4325-4e80-889f-a165f1e8845c,Lemhi,,,15,321.47
+fecef9d2-1485-4600-aa15-261b560a96a8,Lemhi,,,15,322.91
+9821c0d9-6958-48ea-9dfc-6f62cc09948c,Lemhi,,,15,327.2
+ba4a8a5b-2b5d-4e55-a0c4-e7e780513376,Lemhi,,,15,330.55
+60949957-456c-4a09-9ba7-ebd6dc90bea3,Lemhi,,,15,334.46
+6afc4102-c020-48f7-aac1-8286b1ba9733,Lemhi,,,15,341.03
+17fba274-a24b-44c6-a846-46f7bbec3174,Lemhi,,,15,340.63
+a204c9ec-422a-4167-b0ac-9f226f1bd755,Lemhi,,,15,343.5
+2bd5a00f-1872-49d6-8a70-21acfba21472,Lemhi,,,15,348.03
+c6c80413-745b-488a-bf2a-3aec6fe7aa20,Lemhi,,,15,358.35
+e0d19d25-1eb3-4ef5-bbbe-e4f8a5356962,Lemhi,,,15,366.07
+ba2b9702-213b-4822-af05-63a918af0fcb,Lemhi,,,15,367.96
+3ecef62b-e34c-4817-9ea9-e597b26cfd8c,Lemhi,,,15,386.26
+06dc106b-168e-426f-8601-50a5c79243c4,Lemhi,,,15,387.95
+6acd20ca-aae4-4f44-84a0-51157bd1f1a7,Lemhi,,,15,388.97
+b2fdd9f0-0cda-453d-b1da-ee6baac2c3cd,Lemhi,,,15,410.59
+6ad38b1f-6a95-478d-a3e5-d7c156a63afb,Lemhi,,,15,413.19
+da7907e8-acf8-4997-8f51-123542766260,Lemhi,,,15,416.23
+648d9842-717c-46e8-9c58-aa88996cb127,Lemhi,,,15,429.79
+21c6a96d-4f8c-4f04-a9cd-ccf878e5942d,Lemhi,,,15,433.65
+d225cf44-5452-49b7-be04-9ab4d989c999,Lemhi,,,15,443.01
+93cdffa0-0687-46cd-bb8c-787cae8612e3,Lemhi,,,15,449.52
+49f25283-f266-484a-ac14-86a92fbd95e7,Lemhi,,,15,454.24
+3fcd21f8-33cd-4f19-9c16-38c63b35e1f4,Lemhi,,,15,465.89
+afb6c90b-eba8-4ee8-9aaf-a0520ff397ee,Lemhi,,,15,467.26
+f5c637d3-cfeb-48f6-970d-201973e87ff7,Lemhi,,,15,471.58
+1815edb2-7d25-4861-8b4a-95768fb25d72,Lemhi,,,15,472.9
+80f807d1-087f-4798-80a6-da7b899ed0b7,Lemhi,,,15,506.51
+513af51b-c995-4f58-9c48-6920c6d5fefd,Lemhi,,,15,539.07
+ff36e9c8-aecc-4aec-b547-f0a895c59852,Lemhi,,,15,560.7
+97ff6f7f-b13f-4d99-96d2-aa33b5fe4311,Lemhi,,,15,566.05
+4760c984-13c0-4816-8404-cfa5c4ffbed9,Lemhi,,,15,592.22
+4b30303b-c359-44b5-8d90-0d4b223ccbfc,Lemhi,,,15,606.02
+0b276a6f-0132-434a-a795-ed8dc5995e25,Lemhi,,,15,619.85
+ca484f70-5d00-49b5-a54b-cd3b77b7b690,Lemhi,,,15,625.2
+1b867a09-e4db-4761-86bd-b17c8ea41d1f,Lemhi,,,15,629.62
+32483166-df4e-466e-811d-db9f64836ea4,Lemhi,,,15,696.21
+771dbd54-d60c-4d19-bfac-212ea184f410,Lemhi,,,15,733.34
+3ad3403b-c011-45f1-970c-3de4b0ed3145,Lemhi,,,15,737.85
+03a10f79-65cc-43a7-b8b4-9784e3454192,Lemhi,,,15,762.84
+8637666e-bf10-423d-b613-910dfa59131f,Lemhi,,,15,808.93
+74899d13-4a15-4b16-9553-025f12a2b6f2,Lemhi,,,15,814.91
+50a7d9ad-4fa2-4ee8-a3b1-3b34f2b6c851,Lemhi,,,15,812.99
+4fa874ce-7f2a-4414-8a7f-2227e8e2e2e2,Lemhi,,,15,848.64
+7ead5f0b-b283-48db-95d9-40dd78e6e4c9,Lemhi,,,15,952.01
+fa9bd137-ecda-469b-9d99-d9ae8003a000,Lemhi,,,15,955.74
+6e354829-c3b0-4038-9b17-a65a2ccf1e5d,Lemhi,,,15,957.91
+b8e05c10-9d77-461c-ab43-112b39c0d280,Lemhi,,,15,960.93
+db3c0299-9bba-45de-aac6-bfb483e0ef23,Lemhi,,,15,962.91
+a79becf8-9c46-46a5-9910-828726adf647,Lemhi,,,15,980.35
+6dca94ec-b01c-4170-bd97-34249207a508,Lemhi,,,15,1077.74
+dec82dce-66e2-420f-b80a-8addca4607ae,Lemhi,,,15,1174.06
+07c2148b-979f-4945-a25d-130fe9640619,Lemhi,,,15,1573.34
+a4b93338-8008-44a4-b917-eac24328da18,Lemhi,,,15,1571.15
+e9b31351-60b2-4c49-abb0-f42229f87894,Lemhi,,,15,1656.02
+87b50e58-7758-453f-93de-00ff1a760a0c,Lemhi,,,15,2210.13
+22304759-d6d4-460b-87ac-f8aa524ac45e,Lemhi,,Access A,15,3203.65
+9f975bc7-1fc2-4ecc-92f3-678747ddc7fd,Lemhi,,Adams Crk,15,56.07
+7c247f87-4b09-4d00-ab00-da427401b82c,Lemhi,,Adams Crk,15,276.7
+762ac240-76cf-4f18-8b5a-01bebc16589e,Lemhi,,Birch Creek Valley,15,18.74
+a1337680-4f56-4844-94ea-d9cd92ca110a,Lemhi,,Birch Creek Valley,15,20.69
+6b5abdce-753d-465a-bee6-00c01baa8820,Lemhi,,Birch Creek Valley,15,67.46
+9515b100-6b96-41dc-b4cc-3bef4fde1812,Lemhi,,Birch Creek Valley,15,73.33
+174bdaee-1c8f-44eb-9929-fcf43ce962f5,Lemhi,,Birch Creek Valley,15,261.03
+b7019384-9299-41d2-823c-e2d682fde28d,Lemhi,,Birch Creek Valley,15,323.0
+25ea2c6f-6539-44a2-8be6-9e320867832a,Lemhi,,Clear Creek,15,102.41
+c05c94ea-b86b-4081-8beb-59672eaa6343,Lemhi,,Divide Mcginty Tie,15,674.16
+bf0b48a4-6ca4-4e68-adee-8b6405d1c9ec,Lemhi,,Eighteemile,15,10.97
+6f3dcb27-fc46-4376-a0f5-a35102ff8abc,Lemhi,,Eighteemile,15,623.36
+2fc3d423-3c30-4315-9106-12c52405687a,Lemhi,,Eighteemile,15,1203.34
+20caf8a7-2a9f-4551-a2f5-3bd6a1b0b9eb,Lemhi,,Everson Lake Spur B Acces Rd,15,331.47
+1b733d5e-9c65-4a61-96cd-9a2eaa88bb9c,Lemhi,,Hot Springs,15,705.03
+bcd6688d-1991-4125-8078-d5ae8ea924da,Lemhi,,Jakes Canyon,15,56.99
+75acefa6-3d27-4748-84d0-3df49e97787b,Lemhi,,Jakes Canyon,15,68.09
+84f3227a-e6ba-4bf4-9182-3eda1e7baaef,Lemhi,,Jakes Canyon,15,89.76
+114a7642-c747-479e-81f0-9c6ba115301e,Lemhi,,Jakes Canyon,15,284.99
+73b19fc7-966c-4c95-a5cf-83fb0a80c83f,Lemhi,,Little Dry Gulch,15,197.6
+afb3c12c-4511-4305-b7b7-93527691cae4,Lemhi,,Little Eightmile,15,191.59
+b5ef2e21-6ee5-4e23-b089-c861d761f814,Lemhi,,Little Sawmill,15,87.89
+c0c5b322-9e80-49d7-b8bf-c0b1fe4f4606,Lemhi,,Little Sawmill,15,133.91
+e0d8e825-6cc4-4f21-b8f3-283b1c4cbe8d,Lemhi,,Little Sawmill,15,388.64
+d79d45ff-161f-40b2-8a9b-835989018aee,Lemhi,,McGinty Creek,15,25.95
+f6c4274d-9eea-4200-b55c-88dd23fbf819,Lemhi,,McGinty Creek,15,297.23
+6cfc1fbe-bdfd-4bc1-afb1-e73743695e06,Lemhi,,McGinty Creek,15,6117.81
+1ed8ef02-1928-4581-8569-bd44cbae6d0d,Lemhi,,Napo Canyon,15,109.27
+9d2625af-e62c-499b-801c-565d764df545,Lemhi,,No Jump Creek,15,19.02
+f7cf498b-0c37-4eeb-bbaa-ebefb71fbdf7,Lemhi,,Peterson Creek,15,89.16
+2f2c6830-c74e-4249-96bc-8c4524a06a68,Lemhi,,Peterson Creek,15,763.91
+36d7cafe-75ec-41b7-9998-c53b4586c5a6,Lemhi,,Poison Creek Cutoff,15,247.49
+05242dd8-3385-4cef-855b-12623d83c1ed,Lemhi,,Poison Creek Cutoff,15,326.76
+1d430ee6-92bd-4de5-9a64-5dd5bbf4049b,Lemhi,,Poison Creek Cutoff,15,356.0
+150a0ff1-862e-410c-88b2-c40556d1508e,Lemhi,,Poison Creek Cutoff,15,507.27
+2717537b-2f3d-4754-a978-01ce0b13dabd,Lemhi,,Poison Creek Cutoff,15,569.36
+1c78e878-9d7a-473e-9836-a148573e90da,Lemhi,,Poison Creek Cutoff,15,789.07
+43ff3673-6997-4ce9-992f-a3525c1e7108,Lemhi,,Poison Creek Cutoff,15,1402.16
+d8a1b5e1-147c-4ebb-aacd-be8bcac8929d,Lemhi,,Porcupine Creek,15,15.8
+dc2eef4c-d511-489e-8ae5-fe77ba90d81f,Lemhi,,Porcupine Creek,15,337.79
+7e51b0b3-f6da-4920-a016-8113b2d20e34,Lemhi,,Rd from Gravel Pit,15,56.84
+2a151abe-d216-4c78-ae23-e3e1d5b9f812,Lemhi,,Rd from Gravel Pit,15,440.42
+d52f355c-7f81-4daf-a2a5-3042dbf71e6b,Lemhi,,Road 1,15,23.53
+628e4926-024c-4533-9e05-68adf1b47771,Lemhi,60306,Portland Mtn,15,678.06
+56695b14-52bf-482e-b705-5fd70a298b94,Lemhi,,Roostercomb Mtn,15,29.76
+4b28a84f-77f6-4938-b874-0dd11350fa69,Lemhi,,Silver Moon Gulch,15,33.64
+438cabdc-ee3e-4a67-9f57-72be9899e868,Lemhi,,Silver Moon Gulch,15,43.49
+696bdca7-f400-48f1-8e87-97c1d073d063,Lemhi,,Silver Moon Gulch,15,53.69
+40c4a86f-b598-4e71-8c7f-20362b8d8b70,Lemhi,,Silver Moon Gulch,15,86.53
+0d5de053-e18a-4014-8cce-a1836773d4ca,Lemhi,,Silver Moon Gulch,15,129.16
+0df72500-0fda-47ff-bfb8-55e3b12d1783,Lemhi,,Silver Moon Gulch,15,143.34
+5e7e9ad5-d273-4e09-b4f4-9aae2d452e75,Lemhi,,Silver Moon Gulch,15,207.34
+ddf46c9b-d667-45d3-8737-01cb75365124,Lemhi,,Spur,15,35.63
+75de6641-5c1c-4ef4-b8c3-4aeefc230641,Lemhi,,Spur,15,99.82
+66c67e5a-8256-4547-9459-ef24dbd18a48,Lemhi,,Spur,15,108.23
+9ca08aa0-8a50-4f4e-a16c-2a0cbaea3cd7,Lemhi,,Spur,15,110.49
+af3b3271-3adc-4f28-9e24-172bbd7f359a,Lemhi,,Spur,15,120.39
+7b6ff973-daa5-4616-8951-c290396d85b8,Lemhi,,Spur,15,180.09
+a75aea73-528a-409e-8d54-58fb2d7cdd58,Lemhi,,Spur,15,224.23
+725eeffe-8669-4efb-bee3-6d296b11f834,Lemhi,,Spur A,15,138.44
+ab289eb8-9212-4bec-b0a5-43a83b7ccb90,Lemhi,,Spur A,15,242.96
+e0dfb418-5e34-422d-be2a-383742264395,Lemhi,60306,Portland Mtn,15,1113.36
+066b3c61-1e74-4ae7-9abb-f4c0a662afa6,Lemhi,,Spur C,15,23.31
+7ac1cfea-e76a-4409-90dc-b04518a8fdd5,Lemhi,,Spur C,15,43.56
+1b4e7585-9328-41c2-9352-c786c7a67028,Lemhi,,Spur C,15,391.0
+89e957ea-5503-4705-b2c3-3048f298ebde,Lemhi,,Spur C,15,407.9
+755f7f92-3437-407d-a8f0-f993e2ac753b,Lemhi,,Spur C,15,559.24
+166d1bcb-b07b-4803-bee1-3d728af23241,Lemhi,,Spur M,15,64.84
+ad463f5e-d03a-4204-938a-32476c497d4c,Lemhi,,Spur M,15,833.81
+c591b529-da5b-404f-ba8d-da229a0d3d1e,Lemhi,,Stroud Creek,15,257.28
+9187f0a6-3b67-4b06-8ac0-92d10aa88c9a,Lemhi,,Stroud Creek,15,2890.26
+357d2634-3d5d-4869-b5ac-80e7c876c048,Lemhi,,Stroud Creek,15,543.93
+9b15d222-70e1-4763-9239-f0e5d49e93ab,Lemhi,,Stroud Creek,15,954.75
+3afbe21b-ec42-4935-82d0-fe7881c2b458,Lemhi,,Stroud Creek,15,1010.77
+11a4afc1-518d-4780-8b46-de7655e8f2bf,Lemhi,,Stroud Creek,15,1460.45
+394e7c5e-3d9c-427a-8011-07ec417f9907,Lemhi,,Tenmile Creek,15,304.45
+146ff527-83ed-49ce-bdc3-aba8283f71f2,Lemhi,,Tenmile Creek,15,355.64
+1fd8bace-c5de-4196-a804-6d7bd5a3fcf5,Lemhi,,Tenmile Creek,15,426.63
+10e1149d-b8c0-431b-bbd9-3ab2f06da31f,Lemhi,,Tenmile Creek,15,698.53
+75a8e178-c67a-4029-9147-b61831a28343,Lemhi,,Tenmile Creek,15,2353.77
+5a88f2a8-63c5-4b0d-a712-7db281131304,Lemhi,,Yearian Creek,15,416.07
+8cae044b-d45f-4556-8280-2a3b0f991592,Clark,10027,Ching Creek,15,289.98
+ef2fbe95-7146-4c16-a348-2cce0d155d41,Lemhi,123,,15,142.53
+72283c96-259f-46ce-88d6-b640608b3a07,Lemhi,123,,15,3509.67
+d001109d-5cfb-4889-b75f-55ef04fe0ec8,Lemhi,135,Mining Claim,15,21.87
+b4a58c1c-309e-43e7-9cf5-bb6cee1dfaf0,Lemhi,135,Mining Claim,15,230.02
+02df95f2-3783-4a30-b6bf-47cdf3a3b10a,Lemhi,135,Mining Claim,15,412.39
+0f2ee098-3e80-4b71-9bf9-694bd6a4b0ee,Lemhi,135,Mining Claim,15,1517.33
+7cde35c5-1f1c-4186-a189-d35f174234d6,Lemhi,138,,15,421.42
+cff4e706-d4fe-4558-9d03-110f7a52618b,Lemhi,151,Kirtley Creek,15,3368.53
+279b0ff2-c384-4bfa-8dde-623db7923623,Lemhi,152,East Fork Kirtley Creek,15,973.69
+d56770cb-07fc-418e-92c5-ed1aa28bf8b7,Lemhi,153,East Fork Kirtley Creek,15,391.0
+d4403fa2-fb8f-4e3b-997b-8a53d2369ffd,Lemhi,153,East Fork Kirtley Creek,15,3408.19
+8c05f888-8e4b-48cd-8352-b84b230a40ac,Lemhi,163,,15,420.82
+36c72771-d01c-4184-abb9-96e39e00ce7e,Lemhi,177,Pratt Spur,15,549.3
+95ded151-767b-45e5-b936-77a7a206b595,Lemhi,190,My Own Private Idaho,15,1261.39
+a610b0ee-8349-429a-a54b-5ae68929b5cd,Shoshone,1904,Norton-Mica Connection,15,3173.73
+a69e86ab-5504-4fba-8f16-7d6792bd5439,Shoshone,1916,Cedar Ridge,15,1409.93
+0f39dc97-3ea4-4bfb-8dff-02c38354e9d8,Lemhi,198,,15,31.51
+77244e26-53d8-466b-90fa-c6973895567b,Lemhi,198,,15,76.96
+29f5be59-a35c-457b-ba7c-c5d35037e86d,Lemhi,198,,15,85.96
+e77f101b-51c5-4b20-9303-95b7e9ebc10e,Fremont,20631E,BPA Access,15,48.17
+8dacaee2-ce84-43df-b008-16972d3db2b0,Bonner,2295,Antelope Mountain,15,654.04
+bcd8f3c9-29e0-4fb2-8880-b28d1195281d,Lemhi,244,,15,118.2
+ec44adb7-b099-48b7-8929-3ff947f558f2,Lemhi,251,,15,309.75
+ffaf1eac-1082-4661-8faa-1161e48ed780,Lemhi,254,Mulkey Creek,15,465.17
+2989db7e-9be3-4943-a1a9-2768d64dda3e,Lemhi,254,Mulkey Creek,15,502.56
+c0d87e35-f94d-40be-9999-028f14d277a5,Lemhi,269,,15,644.62
+633ca383-5dd0-4082-98b3-95842427007f,Lemhi,271,,15,105.83
+ba6cd616-90e5-4dd6-b201-59b9686db6b8,Lemhi,287,Poison Creek,15,5661.66
+fc740c4b-a0b6-4a45-8c34-ae1ff595ea0c,Oneida,29003,Salyer-Huffman,15,416.61
+8c934691-757b-496a-8d45-f803211d8b9e,Latah,3306-C,Little Boulder C,15,267.15
+ebcacb21-ca09-4213-b139-9e08d6e7b348,Latah,3332,Potlatch River,15,224.11
+8b0141c9-a2aa-401a-8408-bc576cb3a63b,Latah,3332,Potlatch River,15,804.03
+693831f7-e48e-48b7-ac2b-5d8649d1e44a,Latah,3332,Potlatch River,15,2981.18
+5e9402fb-d619-4b14-880e-133d6b92235e,Lemhi,336,,15,97.23
+23cd55ec-5809-4a04-bb98-806d16759102,Shoshone,3569,SE Harvey,15,999.87
+8eb2481d-c9c9-41fe-9783-de3e2c339e07,Bonneville,40250,Mike Spencer,15,128.72
+dfc176c6-e8c1-447b-b850-2c09e3a18570,Valley,50375,Thunder Mountain,15,903.09
+c378271b-b115-4d4d-9310-5d0f12f69f31,Clearwater,5167,Thompson Gulch,15,214.0
+927305bd-b187-48f6-8d73-27a808754c90,Cassia,70563,Mill Cr,15,6083.29
+649f0eb1-7e29-4a3c-87b4-85a0b42e120e,Oneida,71227,Picnic Spring,15,64.9
+4b695b07-a69e-40f2-a1e3-3ac963a99fcb,Idaho,75500,Skookum Lake,15,886.01
+137c9d12-cf3c-4ef2-8991-ae0edca2701c,Idaho,75500,Skookum Lake,15,3020.17
+925287ae-dd9d-434a-8896-5c9c2f1913ff,Latah,767-C,N F Palouse River C,15,38.16
+3fbb42b7-f482-4888-a0b6-6f71ea49b823,Latah,767-C,N F Palouse River C,15,1103.26
+4aad81df-44a2-444d-bd8d-a4a30f66702b,Boise,374,Harris Creek Summit,15,522.12
+e5b35a55-e5fb-45b6-8cf7-adc7da856920,Lemhi,,,7,169.81
+28641ea4-ea55-4630-9c50-3519de36cf7a,Lemhi,,,7,262.51
+512d5b35-7f7e-45d6-b3a4-72ecabb8cf72,Lemhi,,,7,746.94
+7fab3bbc-0401-43bc-a0b1-a7addcc29dbd,Lemhi,,Everson Lake Spur B,7,819.23
+c8661bcc-0696-4651-82be-f20490172578,Lemhi,152,North Fork Kirtley Creek,7,527.63
+ca422d51-77d4-4576-a00d-dc7c637bd7ae,Latah,T3306,Little Boulder Creek,7,150.9
+b9c8ac21-589c-4cb8-9447-7f56849c0d4a,Latah,T3800,Sherwin,7,245.65
+1af3906c-d142-44f9-9f35-f4eec90b88b6,Latah,15,Waterhole Creek,8,137.9
+0be881f6-254f-4980-834b-09b3dd1cbcd1,Latah,8245,Palouse OHV-Greenhorn,8,663.26
+9e72d46c-1093-4696-ab14-0ca44b619280,Latah,8245,Palouse OHV-Greenhorn,8,902.71
+0274ffd7-7629-46e8-9135-bd485545ab5e,Idaho,001,Chamberlain,51,634.86
+08a5d247-103c-4319-b3e9-1d760dcfae12,Valley,004,Cougar Basin,0,644.43
+fc8c80ad-7aa8-447d-a635-4742dc32fa88,Idaho,010,Sliver Creek,51,918.52
+d700ec5a-1df7-46b3-bb84-0c7840e21532,Idaho,033,Chamberlain Creek,51,836.66
+c6164785-d3e9-4bf0-be97-7e573fdcba23,Idaho,035,Whimstick Creek,51,28.01
+04b04a26-9b78-4c3b-b98c-e56f8e60cd73,Idaho,035,Whimstick Creek,51,486.15
+a901f6be-9149-4c7d-830e-7759a667b717,Valley,071,S/F Sheep Creek,0,71.89
+52327dff-7fb4-40a2-b7ca-e4864b02e7bf,Valley,071,S/F Sheep Creek,0,1550.87
+cfa72ae1-af22-475c-a01a-02ce1c8d6ced,Valley,071,S/F Sheep Creek,0,1560.27
+6ec649e2-2a6b-4948-b4b8-4e496bf60ac4,Valley,073,Williams Peak,0,217.13
+d2f71cd4-7ec2-41fc-905b-e8f9be18e6fe,Valley,073,Williams Peak,0,217.68
+8fbc6c00-84cf-48ef-9fd8-c06807547ac1,Valley,076,S/F Salmon River East,0,485.6
+e3d34656-0b48-4fdc-8edf-3fd3a8753d6d,Valley,077,S/F Salmon River,0,438.73
+68146784-69f5-4598-8982-09fd994e6075,Valley,077,S/F Salmon River,0,917.54
+88f8c2b4-c795-4733-bf76-f4b26e75ff03,Valley,122,S/F Salmon River,0,161.14
+d9cc576f-7b02-43ce-8029-558a2c01e1d3,Valley,122,S/F Salmon River,0,163.47
+0c6fa808-eab4-48e6-b31b-5973746bcedb,Valley,122,S/F Salmon River,0,450.75
+a6dd3744-8bdd-426f-a9c9-615dcac2ed76,Valley,122,S/F Salmon River,0,452.53
+23a97b7e-1934-4216-ab08-89a8964e17a2,Boise,145-R2R,Redtail,0,64.28
+c29265df-3395-4cce-9b44-a78b398bfb73,Latah,15,Waterhole Creek,0,96.13
+5c689387-265d-4347-8d35-5ff80b24b0f9,Idaho,218,Jay Point Crossover,0,974.11
+4cdd698e-94a3-4719-9507-a00cfcd72106,Idaho,25-E,Lewis and Clark Eastbound,0,159.27
+d4a13a4f-13b4-4439-a3ea-e7a56267e989,Washington,252,Grouse Creek/Grizzly Creek,0,642.79
+350b56e9-9dac-4241-8688-1f6d2d38f98f,Washington,252,Grouse Creek/Grizzly Creek,0,955.85
+145382ea-32f1-4e14-9c1e-5ca72dfa08e5,Latah,264,Hoteling Creek,0,3838.78
+69304d95-d3ff-4644-bbd4-dcde0d058c2e,Washington,270,Benton Creek,0,391.35
+bda1840d-ff29-41a5-92e1-fb8554c66a75,Washington,270,Benton Creek,0,392.53
+fdf718b8-b9dc-44da-a1fe-7f5dbf4c24a0,Adams,323,Bryan Mountain,0,189.51
+7583de99-32ba-4e21-bce2-0b05d3cf7879,Adams,323,Bryan Mountain,0,362.86
+af9eb1b6-a722-4d3c-a48c-dccaa4b64703,Latah,332,Little Sand Single Track,0,1182.76
+fcfe4b7f-2c90-46f9-917f-d8616940f98a,Idaho,50,Colt Killed,0,20801.04
+847a6954-4c53-463e-90c1-899e10d669b5,Shoshone,64,Hoyt Mountain,0,3839.85
+c0e0eb12-1ed7-4ce3-865a-2a1c6e5e62c8,Clearwater,690,Moose Creek,0,310.92
+85796dea-3cf5-4ffa-8a3b-dab3295d7218,Latah,T3813,Dry Meadows,0,1226.98
+21ae733a-7126-4c3b-a677-bf761bec8746,Lemhi,,,15,16.19
+e3528001-54c8-4bd9-a98f-a6550b6cc107,Lemhi,,,15,19.13
+2297ef7c-812b-42fc-8c43-30833cba36cb,Lemhi,,,15,19.84
+77e4fe8a-d278-45dc-85c2-bfffbd0816eb,Lemhi,,,15,20.35
+b189dff8-d36a-4ca1-a4e0-c0233a939e38,Lemhi,,,15,21.67
+15bb5d2f-49d2-434c-bd9b-7cd91c9bbe16,Lemhi,,,15,22.76
+6ca6abd8-d92f-4288-afd7-cbfaee030dd9,Lemhi,,,15,24.54
+ceaf6baf-61a4-459e-9b82-1c838a0890de,Lemhi,,,15,26.24
+35e2f5b9-f068-48ce-9c1f-b7c1c812a230,Lemhi,,,15,30.53
+d0f220c8-4774-4880-a9e7-eec13df5b07c,Lemhi,,,15,40.44
+58f79cdd-608d-42ed-91a9-ea765015ef0c,Lemhi,,,15,48.84
+bfc15dd2-c460-4ea1-87cb-ee1dc87e77ec,Lemhi,,,15,51.62
+78aa3286-e33b-4778-84b2-22f80a691b26,Lemhi,,,15,52.76
+f0ab5c4e-0a14-4ffa-b80e-9bdeaf1b203d,Lemhi,,,15,67.93
+d48a1cd1-c743-43d8-a197-870a04198aae,Lemhi,,,15,74.36
+7aec0ee2-5cb5-4545-8027-fb1bf7352e46,Lemhi,,,15,75.88
+63fce8f1-21b4-4c0f-a405-1124e84e87de,Lemhi,,,15,84.29
+2a14958b-02e3-4392-99e4-f001a8962125,Lemhi,,,15,100.23
+8b2a5e94-ffd3-4e5b-944c-c94f45298992,Lemhi,,,15,101.41
+3803c976-1ec9-4653-903f-fb59d05e1fb9,Lemhi,,,15,102.43
+fc2c5b7e-1c48-411c-b4ea-f5455cb18e6d,Lemhi,,,15,115.29
+7e24c00a-5c53-462e-8176-3edf2f767e8b,Lemhi,,,15,120.65
+b6abe7c4-aff0-4595-b218-b21adbfb6f7e,Lemhi,,,15,127.22
+833dd571-566d-4cee-bf51-e6c6714aac5b,Lemhi,,,15,139.12
+7306dda4-629e-478a-8700-4c61d808f20f,Lemhi,,,15,146.64
+b9821619-a0f1-4ef4-93e4-48ff734c5524,Lemhi,,,15,146.19
+e97fc22f-308c-4537-9aea-2ab23ea7621f,Lemhi,,,15,154.64
+ca906664-16d0-4b5c-b882-6141334beb06,Lemhi,,,15,202.54
+5b80a5fb-5174-4f0d-9565-123ecd8cb29e,Lemhi,,,15,205.72
+8c1fc57b-4f7f-4788-91be-9a1b42589333,Lemhi,,,15,290.6
+0634ae96-4ed4-4836-afb2-aee5320785f3,Lemhi,,,15,315.39
+c36403d4-7a67-490a-96c3-49c7d3012cfb,Lemhi,,,15,330.84
+a7c739d2-64bb-4024-b91e-8ff3905c67a2,Lemhi,,,15,332.96
+9a3cc74a-fc60-4844-88a8-4eddc210fdcc,Lemhi,,,15,369.79
+f072e724-c191-4326-b7e5-448dfaddae54,Lemhi,,,15,377.62
+67a22c65-0c29-4960-8f30-d22aab82df64,Lemhi,,,15,393.0
+08e43046-d2fe-489e-a710-85686004c606,Lemhi,,,15,411.31
+8db3971b-0b70-4ca6-a538-c01d657cd880,Lemhi,,,15,417.33
+7143054b-d51c-482d-8f49-3c7362601413,Lemhi,,,15,417.12
+75d9da38-1bef-41d1-9aec-0a45ec4f1672,Lemhi,,,15,443.61
+d8b8a25b-f060-4438-a777-9abb63dbfabb,Lemhi,,,15,464.74
+c8b4bfa5-4234-4030-893f-793762164755,Lemhi,,,15,472.64
+3c9d92ea-c60d-4888-b157-2db5c18432c0,Lemhi,,,15,503.55
+a012a51d-3d69-4287-823b-40293e88c5fd,Lemhi,,,15,519.65
+08f3726b-a878-4e24-8a9f-18b66f2af4c4,Lemhi,,,15,549.36
+db8bd8dc-d983-4cb4-914c-9f5de03eb5be,Lemhi,,,15,604.31
+47f0d0a9-4d50-413b-a316-8b5369548fbb,Lemhi,,,15,620.87
+76d726fe-3731-4a51-9913-bfb712183fea,Lemhi,,,15,741.98
+8a9feb8a-c70a-4bd8-9683-04a36f5fe376,Lemhi,,,15,747.7
+42eaadb3-3bd7-435d-8fdb-9b7dc1dbe1df,Lemhi,,,15,1093.38
+8fdd0163-ed43-4495-9c3d-5431e4f5f899,Lemhi,,,15,1630.51
+396b9f70-2e58-429c-852a-58405412cc66,Lemhi,,,15,6196.1
+d320ed1b-ac25-4f1b-a8d0-619ff9596a6d,Lemhi,,,15,35.75
+ac873088-98ae-4d94-849d-da46c5864eda,Lemhi,,,15,45.13
+ad37d305-51b6-41ac-b679-832c671e0921,Lemhi,,,15,67.21
+a04ec202-b885-4a56-bc18-af090f89798e,Lemhi,,,15,106.67
+53323d92-4d17-4ce4-a643-0618821e3ddf,Lemhi,,,15,116.37
+bcd1c683-9948-44b1-a21f-8654c48974fd,Lemhi,,,15,116.98
+1801b548-9029-40b4-b35d-bc6f9bb989ab,Lemhi,,,15,168.58
+ba99f93a-9891-47f8-afc3-7bc1fa6fb8ff,Lemhi,,,15,205.31
+3ea6b918-ef1f-4ad1-a3de-f60364624f6b,Lemhi,,,15,227.25
+d8dc9b5c-eb2a-4f94-abd2-3ed6c412ae31,Lemhi,,,15,238.85
+75ef9b2d-c4c2-4f6e-b202-ceb200ffb198,Lemhi,,,15,252.56
+c64b0e23-04d0-4b58-9953-88bbb1162462,Lemhi,,,15,285.52
+c0408e9f-feb1-40fb-aebe-62fe29653df5,Lemhi,,,15,303.13
+13ab5b95-d410-4b89-8412-3197e37490a0,Lemhi,,,15,385.71
+80da2831-a75d-4a31-bd64-12623c258bf3,Lemhi,,,15,822.62
+aea88837-c97d-45c6-a5e2-b661367a32b6,Lemhi,,,15,1423.03
+ce9f45be-959b-43b2-b658-efbe883ae70c,Lemhi,,Clevend Ave.,15,64.44
+3630806f-33c0-43e9-973b-c678711e3cbf,Lemhi,,Cottom Lane,15,20.1
+4dd97129-480f-428d-b89e-3c9600183e3d,Lemhi,,Cottom Lane,15,791.05
+9e683a7b-84e5-4787-b968-b68e25177665,Lemhi,,Divide Creek,15,336.29
+60c67f0d-2e67-4d52-98ae-01ffeddd1901,Lemhi,,Divide Creek,15,386.5
+b0374cfd-7da8-4134-a2e8-7a0263e2430c,Lemhi,,Divide Creek,15,519.82
+80eb3435-8833-4a58-8ea4-e0d7e009b9a0,Lemhi,,Geertson-Kirtley,15,81.38
+ead38cbb-8048-41ad-af37-c3c1f8d656eb,Lemhi,,Geertson-Kirtley,15,97.42
+2fcf3478-8f30-48d7-960a-b58b668ec3b2,Lemhi,,Geertson-Kirtley,15,128.66
+73055ada-2bd5-4b97-bf02-b47ad8b34341,Lemhi,,Geertson-Kirtley,15,191.52
+ecb5b941-effe-4fb6-b24c-eda7a0309ecc,Lemhi,,Geertson-Kirtley,15,227.78
+567b1d9c-1d05-4c37-bb0d-ebb794072fc7,Lemhi,,Geertson-Kirtley,15,327.63
+32ed9b01-bd42-436c-96fe-31b7b06b2baa,Lemhi,,Geertson-Kirtley,15,394.29
+68157c49-cbc7-4033-92ca-2a62a615edad,Lemhi,,Geertson-Kirtley,15,401.66
+5a3d5891-c717-44f9-abef-e18a18d3bac7,Lemhi,,Hot Springs,15,74.93
+502379df-c13d-4efc-9762-7973bfe34915,Lemhi,,Hot Springs,15,88.34
+fe0c1a62-94d8-428b-bf53-8e581445a055,Lemhi,,Hot Springs,15,246.84
+16d1574f-33d8-45c4-b901-3898ef7e3d48,Lemhi,,Hot Springs,15,583.03
+6833a7b4-3252-434a-827f-d451beca383f,Lemhi,,Jensen Lane,15,547.19
+6b853981-f9a1-4af5-9f6e-1f786bbfe401,Lemhi,,Lemhi River,15,16.83
+796977a3-a4ea-4356-89ae-c99c26ed4d00,Lemhi,,Old Leadore Ranger Station Rd,15,95.83
+8448603e-763d-42cf-95cc-d0587ad55228,Lemhi,,Pass Creek,15,233.51
+2ad3307c-c2cb-47b0-8173-7d8876aa698e,Lemhi,,Pass Creek,15,1810.82
+58692b09-9125-47d7-932a-9eeefea1a98f,Lemhi,,Pass Creek,15,1843.52
+4faad77b-7a7a-4e41-a684-25dc4d66245f,Lemhi,,Reese Creek,15,70.38
+ad779f2c-cdda-4a31-8404-b65ae1adbfeb,Lemhi,,Reese Creek,15,115.57
+2cddeca9-7186-4d91-9799-1c46fbd098c6,Lemhi,,Reese Creek,15,470.75
+a36202e6-cc25-4b22-86e6-3be7497c1f3a,Lemhi,,Rocky Canyon,15,126.55
+10395931-d188-4ab6-b990-a98513b728ae,Lemhi,,S Middle Ridge,15,67.1
+e88f055c-8ef8-443c-abc2-9a31fc30db9c,Lemhi,,S Middle Ridge,15,202.26
+db393fe6-0474-4aba-a9ff-713e0dd36df2,Lemhi,,S Middle Ridge,15,1589.56
+092e3a2e-ebdc-4a8b-ba75-138961901330,Lemhi,,Seventeen Mile Rd,15,63.43
+e6ea6c9f-b88d-4cb2-9b70-bd90bef79b06,Lemhi,,Seventeen Mile Rd,15,108.78
+24e20c13-f16a-40a3-bcc1-4ead0486a7ab,Lemhi,,Seventeen Mile Rd,15,188.19
+196c7ccf-0977-4101-a0dd-9e37a1ad7798,Lemhi,,Sunset Hts,15,32.54
+1867f14c-c5b3-4b9b-be4c-be05e8b149f6,Lemhi,,Sunset Hts,15,65.97
+640d491d-a866-431a-8451-813d99bd60a5,Lemhi,,Sunset Hts,15,80.35
+4b8b07e0-2e37-4ec4-b468-c23762ef24b3,Lemhi,,Sunset Hts,15,99.17
+3cdc5ace-3acd-41c6-8a74-6e7944a607bb,Lemhi,,Sunset Hts,15,99.16
+bb7f6134-a98e-4d16-a7b5-3018c1ab1f29,Lemhi,,Sunset Hts,15,109.58
+10100480-be50-4652-ae6f-f084da6c0230,Lemhi,,Sunset Hts,15,138.93
+47236968-6ef6-42ef-a333-adc2b9e3b842,Lemhi,,Sunset Hts,15,185.59
+cc1a740c-2fb7-4397-9fe3-b693754176d9,Lemhi,,Sunset Hts,15,215.54
+9a441f78-9554-4715-ab88-b9de4eb4efb5,Lemhi,,Sunset Hts,15,218.25
+09a72e57-ceed-47f2-9ea4-255e32098650,Lemhi,,Sunset Hts,15,448.83
+467df77b-6777-4f94-bf75-1b4ba6ed99ee,Lemhi,,Texas Creek,15,13.17
+11c06f3c-9b6c-4e05-ab88-a68e3f76e8e2,Lemhi,,W Adams Ranch Rd,15,20.43
+67659ad2-c2fc-426e-b73b-0c7ccf5bba41,Lemhi,,Warm Spring,15,33.36
+546a1c43-a645-4d31-8e88-baee8862d188,Lemhi,,Warm Spring,15,59.74
+a56bacfd-7ec0-409b-88fb-fe2057d1658e,Lemhi,,Warm Spring,15,70.6
+7eff163b-3d86-4498-b9f0-c13892ad668b,Lemhi,,Warm Spring,15,116.19
+9495d0ae-1dec-40e3-a011-09d995f27ceb,Lemhi,,Warm Spring,15,190.36
+0ee661f7-a29d-476d-a385-89357fe17eb9,Lemhi,,Warm Spring,15,347.19
+744cef0d-8444-4732-ba4b-c341f9765693,Lemhi,,Warm Spring,15,1350.86
+617aa3fd-d013-4fba-aada-6976c158892d,Lemhi,,Yearian Creek,15,407.83
+c5cb6d75-6d21-4cd8-ad32-bf492fa1340b,Lemhi,107,,15,397.39
+003c2d18-eb54-4eb1-baab-5a49d96bda65,Franklin,1228,Left Fivemile,15,159.18
+4985b826-2304-4a64-b2d6-e51f8712128d,Lemhi,148,Freeman Creek,15,1371.35
+3624c323-dbc3-4971-a2ce-4698833fa174,Lemhi,148,Freeman Creek,15,2891.66
+81f3fef6-418d-4989-a573-fd433212299c,Lemhi,151,Kirtley Creek,15,192.17
+1bef8d89-9559-49cf-9be0-8533770953d0,Lemhi,151,Kirtley Creek,15,377.9
+696eb720-be6b-47d0-aadb-e1a82c2a2835,Lemhi,151,Kirtley Creek,15,1013.01
+0b4dd009-900a-46e4-933c-8b25194b30f2,Lemhi,151,Kirtley Creek,15,1085.73
+0202978d-53cd-4662-abde-8857b9fe789e,Lemhi,151,Kirtley Creek,15,1254.86
+ed2678b6-bca1-4735-8897-35d886c6ae21,Lemhi,151,Kirtley Creek,15,2094.67
+93962f8f-26cb-4d6c-9249-47491021aaff,Lemhi,151,Kirtley Creek,15,2627.98
+62315c61-ba18-4099-91c5-fd5e679becb0,Lemhi,165,Geertson Creek,15,2398.45
+8a9b265c-d77d-40db-a8fa-f3ddaf364d1f,Lemhi,165,Geertson Creek,15,3432.26
+089f8d8d-06e2-477b-8d1a-1ae0ae14aedd,Lemhi,165,Geertson Creek,15,4982.49
+7c967c63-6d9b-49d1-bb32-44ab4d4242a3,Lemhi,166,Bohannon Creek,15,4430.1
+88f40f82-a472-485f-83bb-aa88ae57a4e4,Lemhi,176,Pratt Creek,15,1126.04
+df31703f-cb94-43fc-a4ee-aa68fdf3b446,Lemhi,176,Pratt Creek,15,4295.08
+d2d9ae46-3011-4843-94e4-375a6dc4e111,Lemhi,181,Sandy Creek,15,6563.08
+5563264d-62c9-4834-865f-c8518e4f0605,Lemhi,195,Mcdevitt Creek,15,37.23
+7d448687-c40a-40d0-a899-5add79c553f6,Lemhi,195,Mcdevitt Creek,15,61.61
+23c22347-48a3-4d09-a820-80be935ecdc3,Lemhi,213,Wimpey Creek,15,220.08
+d57ef295-797c-4599-b465-2742621bf13a,Lemhi,213,Wimpey Creek,15,3174.58
+05268a70-9acb-4ed3-a541-246597c7d1a8,Lemhi,254,Mulkey Creek,15,1709.79
+5e7a36ab-55b0-49ce-b70e-203308738540,Lemhi,258,County Dump,15,849.42
+06193ca9-36d6-4ada-8609-1e8229eb26ee,Lemhi,270,Sevenmile,15,312.6
+c3cb8733-e62e-406d-b5c0-4202c06acdb1,Lemhi,270,Sevenmile,15,540.49
+0ab89570-51e3-45d4-83df-2b5ae8393ca4,Lemhi,270,Sevenmile,15,693.21
+340d7b3a-f9eb-4466-8a11-fe25181ffc12,Lemhi,297,Cabin Creek,15,140.47
+b760f379-db5f-4935-9216-b9556dc22cd0,Caribou,306A,Swab Creek Alt,15,1253.66
+aecf1aab-ac0a-4b28-a4bf-e7df2fad9f4d,Boise,307I,Crumley Gulch,15,2373.85
+9cb329c1-a2f5-472e-8258-37ded4e27e27,Lemhi,332,Morgan Bar Campground,15,98.82
+754d936c-e5f1-4ee8-aaa8-2cd7736f18a7,Clearwater,3811,Burnt Creek,15,2117.43
+bcbe0156-8940-4244-8b53-2fefb412ab2b,Caribou,589,Slug Creek BS2,15,967.46
+58a186bf-5f4a-4701-ab0a-9873ebf92fb7,Boise,374,Harris Creek Summit,15,189.98
+425a7693-9f6e-4542-846a-da1fe06e75b2,Boise,374,Harris Creek Summit,15,1520.11
+ccc5239e-9d8e-4eec-8b1a-36db2a01482c,Caribou,41,Tenmile Cutoff,15,229.74
+4c970a0c-031c-49a8-b041-4c2d68efe945,Idaho,,Adams,15,24.1
+edd7c847-6da7-4b93-9ac2-01bb0ba19ce7,Idaho,,Big Canyon,15,825.67
+2be15a17-6fcf-4ed0-8cef-fc6fe3f5feea,Idaho,,Big Canyon,15,3105.46
+622ea4d7-46e1-45e3-8d6d-72f9862ad105,Idaho,,Billy Creek,15,24.57
+744fa4e2-52ce-465e-81ea-fdc15252886c,Idaho,,Billy Creek,15,48.45
+c1ea96e8-4be7-45c4-bdcd-271383ed031c,Idaho,,Boles,15,52.77
+d8d4e0cb-5860-49e4-89db-c527726299e5,Idaho,,Boles,15,890.11
+3031e64a-8afa-4a04-b374-1c8c5e032846,Idaho,,Boles,15,1451.52
+d8069121-dcf8-4809-9b1a-5ff1d6e51e51,Idaho,,Boles,15,5768.74
+0fd46f88-e25b-43eb-a2c1-b3e297860611,Idaho,,Boles,15,6414.19
+3a8c627e-260e-4c9b-b93a-88d9ace6d017,Idaho,,Brust Creek,15,3067.5
+76bfb0a3-f466-4751-802e-72f6f78a8f37,Idaho,,Buck,15,143.8
+5e5a26e5-a8a0-492e-8ace-78d92f820176,Idaho,,Buck,15,457.34
+3bec5458-320e-43fb-8d4b-2ef016bfe646,Idaho,,Buck,15,504.24
+fba3e49b-34d8-4820-9c4a-e43e3443a301,Idaho,,Buck,15,851.65
+f52c89d8-80cf-4cab-b6be-cb31c314a622,Idaho,,Buckhorn,15,610.2
+f07fb9a3-8540-4613-b46a-6a09cdd97850,Idaho,,Butte,15,63.6
+616e40d2-9fd1-41d1-a868-884c96dfe500,Idaho,,Butte,15,200.56
+5bb8d521-6cbe-4fab-a547-9b23bef58998,Idaho,,Butte,15,409.51
+a7e64df7-da30-470f-b9d2-8e71efa448a8,Idaho,,Camp Howard,15,346.99
+9422d5c0-d2e6-4022-b9b3-e8b4ad1c9183,Idaho,,Camp Howard,15,439.38
+ea98bacb-892b-4311-9b8c-f5499fef34af,Idaho,,Canfield,15,32.17
+89efe54e-172a-4b2c-b5a5-25bab0acb58b,Idaho,,Canfield,15,66.02
+e0959d50-61ac-44b9-ac6f-2510a8f5cbf6,Idaho,,Canfield,15,107.22
+3cb8c801-ca60-4060-b297-d753244f9f9d,Idaho,,Canfield,15,133.91
+f1c0ee0f-553d-4ff9-9f38-5dceee855ddf,Idaho,,Canfield,15,226.35
+55addd13-fa2d-4432-a768-3ba87fcb9a6f,Idaho,,Canfield,15,974.33
+69055693-5ef6-4184-86fe-63f5a96f0839,Idaho,,Canfield,15,1045.39
+c529559e-28ac-4dee-92c6-ffad5714c227,Idaho,,Canfield,15,1331.44
+bdf1c665-8e1e-4853-9134-994b42607ce9,Idaho,,Canfield,15,1492.2
+f9fc8599-c551-4e8f-982c-c80c7fb987b5,Idaho,,Canfield,15,1497.72
+eec47446-b0e2-4485-b815-3c2d54510ac8,Idaho,,Canfield,15,1940.27
+ea17171c-ea46-42ed-ab2b-00e4ba7b99c4,Idaho,,Canfield,15,3565.5
+86105836-5fc3-4766-8fee-641c3a4d6e7c,Idaho,,Canfield,15,3646.54
+9d19e21c-1da5-4861-8430-2d989c65e809,Idaho,,Canyon,15,385.6
+504b3f8d-8332-4256-8558-888b1353880b,Idaho,,Center Creek,15,476.04
+74476b3e-8fc4-408e-b868-0396582054c2,Nez Perce,,Corral Creek,15,134.07
+06b75e9e-9a76-4e7f-bcc8-b268ab3a31bd,Idaho,,Cottonwood Butte,15,94.16
+282d8d59-1e6a-4a25-8258-003690f39ba4,Idaho,,Cottonwood Butte,15,475.04
+cefa102c-472b-464a-aed0-30674723d506,Idaho,,Cottonwood Butte,15,9738.16
+eebaf920-9191-4a3e-a9e2-f5e5752d3695,Idaho,,Deep Creek,15,329.46
+d3b2a69d-6bba-47b8-b124-8f0f4cca2f84,Idaho,,Deer Path,15,1071.19
+8690f8da-68c2-45f8-ac04-051319fd1396,Idaho,,Getta Creek,15,70.54
+a0a4c0ce-1bb1-47c3-8df6-a0647651866a,Idaho,,Getta Creek,15,1424.48
+de423cc7-a246-4931-a038-816abfde59ba,Idaho,,Getta Creek,15,3985.79
+cbbc00e0-ecc1-492e-8896-5e80d49e42d0,Idaho,,Gregory Creek,15,115.46
+714f4674-aa1b-4688-bd59-488c62c4e136,Idaho,,Gregory Creek,15,805.66
+f481dada-99c9-4a4a-96d5-6b31f930d67d,Idaho,,Gregory Creek,15,1165.47
+2a0e3eda-978a-4291-a72d-e0d530502035,Idaho,,Gregory Creek,15,3181.94
+7ca7dbb5-5266-4716-abd9-0808befbdbfe,Idaho,,Icicle Flat,15,2230.84
+1a05197b-e68f-43e3-89d8-8c33aab35605,Idaho,,Icicle Flat,15,4045.79
+2605acc3-a82f-49e4-bd1a-adc74f54feb2,Idaho,,Joseph,15,74.72
+4f115410-8958-43e1-be46-6ff24075551c,Idaho,,Joseph,15,260.25
+453d489f-9d91-4112-9689-fc790aed1aa6,Idaho,,Joseph,15,846.45
+707f8b13-5012-4a0a-a6de-874e029fe86c,Idaho,,Joseph,15,3678.4
+aab7c198-3856-493a-b4c2-8496118a6da4,Idaho,,Joseph Plains,15,4312.36
+9132b2eb-b99d-4541-bcff-06f083dc7ee1,Idaho,,Joseph Plains,15,423.13
+7d247381-b56a-4387-9714-b495f8af792a,Idaho,,Joseph Plains,15,2508.99
+3d6d9bfa-31e0-44bb-8ade-335d810a41da,Idaho,,Joseph Plains,15,7358.02
+972a85e5-07d4-4fcc-9679-a0fecb09747e,Idaho,,Left Fork Divide Creek,15,24.69
+215ff4ec-d29e-4fb6-943a-d841b9e59ead,Idaho,,Main,15,846.05
+43b647c6-5b7c-4730-b155-919ae383dfe8,Idaho,,Meadow Creek,15,185.42
+d2776592-bb41-424d-8e18-7b29c7aef4dc,Idaho,,Old US Hwy 95,15,474.68
+12970924-f265-4270-814c-174f7e1340bc,Idaho,,Orchard View,15,349.78
+b43548a0-390c-44ef-a193-cca690023c80,Idaho,,Pealy,15,579.32
+03fc0e1e-4947-487e-8973-b601138748e2,Idaho,,Pealy,15,940.42
+b4f25cfd-55de-4584-a6fb-aba3876f2f08,Idaho,,Pilgram Ridge,15,1883.69
+f8bbb854-7c46-4f8c-9659-eda8c2e7f95b,Idaho,,Pine Bar,15,24.16
+1d8da0ea-33e8-4a26-943e-88c17c15a8f7,Idaho,,Pine Bar,15,38.02
+3c07af73-58b9-47f0-ae93-27a93585e805,Idaho,,Pine Bar,15,47.84
+49607c07-18e1-4abe-b436-760dacd4cafb,Idaho,,Pine Bar,15,118.84
+8d8aab13-820e-4473-9385-da68d235f9f9,Idaho,,Pine Bar,15,128.61
+66363d01-cdd0-4aec-8c10-d737a4e8de09,Idaho,,Pine Bar,15,607.87
+3045894e-d0b7-4ec6-9e7a-c454a9dd4c10,Idaho,,Pine Ridge,15,1934.88
+a72abc93-d902-46ec-8308-3ee6ca133115,Nez Perce,,Red Bird,15,2746.48
+2e0c2cc9-ad05-41fd-84af-eddf835073f3,Nez Perce,,Red Bird,15,3702.77
+fe15154a-514b-438e-bf3a-c061996cf892,Idaho,,Robinson,15,70.98
+cdae55f5-1e69-4ec5-9f6f-fc9a0ec8af6d,Idaho,,Robinson,15,144.08
+dcdf0e91-15a3-4646-add3-cc9270d9f876,Idaho,,Robinson,15,576.35
+94338437-8a67-47d7-8e18-3e260376eaa3,Idaho,,Robinson,15,743.65
+91604a7f-023d-41ab-a72a-2e720e9e2eee,Idaho,,Robinson,15,824.44
+534dc251-7af8-40cb-b738-2b614a762b3c,Idaho,,Tommy,15,41.44
+660709a9-f073-4088-b7f4-d85ce46a49c5,Idaho,,Tommy,15,425.01
+1336a86c-4804-44c3-9ad9-1a53a74f3d7d,Idaho,,Tommy,15,589.39
+1f48ddbc-3f1f-4b81-bef3-5ce0511a5f44,Idaho,,,15,46.54
+65c935e7-d301-4c28-99e5-ba6b6f1f7943,Idaho,,,15,58.61
+05202b1b-fd23-4f36-a4e9-1edc7c99c359,Idaho,,,15,63.62
+02421740-e9b9-4624-9d3f-99b595c72f0e,Idaho,,,15,157.5
+002a54d3-5638-45da-adfb-dd3bbf88106b,Idaho,,,15,171.74
+651317a2-05fe-47f7-afce-bb777ba6b48a,Idaho,,,15,205.68
+bc19b3ca-4434-478f-b03b-2de2d884792a,Idaho,,,15,208.53
+b45999ff-8de4-4e24-a379-fc54b4d5154d,Idaho,,,15,250.44
+4962c35d-baaa-44f5-8822-6e5a4832963e,Idaho,,,15,288.97
+fbc21019-70fc-4f36-ad21-72608472a628,Idaho,,,15,468.88
+55eeb00e-cbd6-4bb5-bfd3-27c25c6b87cb,Idaho,,,15,559.49
+d53f2139-12c8-453c-89ae-290b094a4176,Clearwater,,,15,624.61
+e23cc624-cf55-4501-a6e5-3d05509955da,Idaho,,,15,630.55
+da5c6953-63a0-41bc-95bd-1f74e1c31dbe,Idaho,,,15,658.92
+2222c41a-797a-4993-88a0-c584d541a357,Idaho,,,15,721.65
+a8144be1-be17-40f3-8d41-46d91a04e9f6,Clearwater,,,15,847.81
+f64e6cd9-005a-4790-9dd1-281f10536cbc,Clearwater,,,15,886.43
+d063f588-cf83-4993-a8f4-1351ad0c7a3c,Idaho,,,15,911.02
+e4718884-d465-45ae-8e0d-85a4fc840167,Idaho,,,15,926.76
+bb5067ac-ccc6-442c-a149-df4aef30e6b0,Idaho,,,15,961.67
+ecf219ef-ffe2-40ec-b8c7-220adf4da57b,Idaho,,,15,1062.25
+6da6505c-51a9-4fdd-a580-fd8c2a6e92e9,Idaho,,,15,1208.74
+20bb9c9f-dffe-4e77-b18b-143a6c50ef0b,Clearwater,,,15,1504.75
+02a07072-45cb-4930-a9d0-d233bf8c480c,Idaho,,,15,1584.43
+95454896-e776-46c5-a537-1c954664af63,Idaho,,,15,1992.33
+8f6eab8d-2fdb-4c64-9754-9530dd0bc2c5,Idaho,,,15,2297.72
+e97b91c4-2d65-44ec-8a02-276e839d58c4,Idaho,,,15,5522.05
+413f18ad-9f1c-4032-95ce-728246c5734e,Nez Perce,,Valley View,15,418.87
+61eceb53-cdef-4d16-9600-ff13a8947a89,Nez Perce,,Waha Glen,15,586.2
+2c7eb9b6-a741-4aa7-b585-0d1604d6f31c,Idaho,,Walker,15,37.28
+d242a282-ead0-49c9-83e4-4842a7adbc4c,Idaho,,Westlake,15,3346.18
+43ef43ac-ea1c-49c7-8b64-793f41d69742,Idaho,,Westlake,15,5029.63
+489a2211-37c0-4139-8c86-5060a55e3507,Franklin,103,Lower Five Mile,15,64.61
+0a6a0103-ac92-4fb8-80f9-a5fa61da30b5,Clearwater,1445-C,Twin Clover,15,544.76
+53811506-692c-4759-8bc7-3e26e41b426a,Clearwater,1446,Round Meadows,15,381.54
+730b957a-c64d-449a-9099-047c15073ec5,Clearwater,1446,Round Meadows,15,2668.59
+72da0bab-98e5-441f-acc4-5de0dce7c983,Clearwater,1447-Z,Butterfield Creek Z,15,251.43
+da58ff11-5f85-4f5c-bf87-49629a3d6c29,Elmore,194C,Spur 194C,15,903.79
+432484f0-9243-4ab7-9ebb-dc837bf3d71e,Elmore,194C,Spur 194C,15,1356.4
+4a749421-ba1f-47ad-bd44-7d160329f53f,Elmore,194C,Spur 194C,15,2318.41
+5fc39ee4-4ac2-40f7-b80e-d71a30179dda,Latah,1962,Helmer Claypit,15,472.09
+0792a1ac-f2bb-4f1d-ad55-849b86891942,Idaho,25001,Wet Gulch,15,252.52
+aabfedc3-d1fc-4c79-a87a-9b5c4e35083c,Idaho,25035,Bear Creek,15,48.89
+93903c80-1e4c-4f35-81d4-b40f95401f88,Idaho,25035,Bear Creek,15,169.69
+04872137-8251-4002-88cd-b00908b01e94,Idaho,25035,Bear Creek,15,587.89
+c7f1bd84-9b24-4598-8b8d-fe4dbe509a68,Idaho,25035,Bear Creek,15,815.68
+de9b9717-3652-4494-885c-811c562ca3f3,Idaho,25035,Bear Creek,15,815.88
+95276ba8-b689-42cd-bb7f-4c2a29530b00,Idaho,25083,Gold Rush,15,199.07
+16b8d113-e21a-43f4-99b2-a63be890524a,Idaho,25141,,15,60.07
+ebe46a02-c392-4709-8ef6-2f244469b2ea,Idaho,25150,,15,129.49
+322f059f-90cf-4f72-8b5b-bce0d8e6fb25,Idaho,25181,,15,658.2
+677ef0f4-ca39-4712-91c5-852208b3aa40,Boise,275K,Spur 275K,15,546.01
+04da91f3-3a29-4196-81a2-a60036b44e00,Boise,275K,Spur 275K,15,3632.84
+c5fa6dc5-2c9a-4c8c-8d98-0cf6c464f8d8,Benewah,3300,W Fk Hangman,15,1811.96
+350cf274-9e7e-4be7-83e7-ff651d5ed5da,Latah,3306,Little Boulder Creek,15,80.38
+f795203c-5348-4d6f-95fc-0a2059ccf9a8,Latah,370-A,Big Creek A,15,1668.86
+f87c7081-d631-4365-815b-bde778521f6d,Clearwater,3929,Oviatt Ridge,15,1974.5
+25a70dea-b935-47c8-91f0-d69ca3b94e05,Clearwater,3929,Oviatt Ridge,15,4857.88
+16a3a4b3-caab-48ad-b3a7-c55ab9ca8794,Benewah,393,S F Hangman Cr,15,3559.81
+229756b7-c953-4afc-a824-d31df5f1e152,Benewah,393,S F Hangman Cr,15,4280.59
+cfc235cf-a6a6-400c-8e17-a06d02b87eda,Clearwater,4732,Jericho Mine,15,7482.59
+27a0f729-5ed0-4c04-b16c-66aef7c897a7,Benewah,4925,,15,1991.38
+53f4767f-4dc0-42dd-b61f-5d9c3501c2ab,Adams,50089,Lost Valley Reservoir Loop,15,210.34
+3e236ecb-2e55-4f6e-9e92-99bffde0fef2,Adams,50454,Snake River,15,35782.83
+1df9caa0-0818-4e05-b3fd-dc22b84051a0,Latah,512,Potlatch Cr East Fork,15,962.63
+be4baff8-16e8-467d-a204-dbe1c574c980,Clearwater,512,Potlatch Cr East Fork,15,2102.39
+86871ba5-74f7-4616-9082-c424730f0b85,Latah,512,Potlatch Cr East Fork,15,2384.33
+fb0313d7-7566-4703-b6b1-23ad3a24a27f,Clearwater,512,Potlatch Cr East Fork,15,7587.85
+a6b9588d-269e-42b3-a408-fdf307b55904,Clearwater,538,French Mountain,15,2198.79
+ddb57eed-66ca-4aeb-86b2-5a7089333b8c,Clearwater,538,French Mountain,15,4997.65
+fe681ab5-8ca6-4b88-a9a8-3ea6bb6da3e8,Blaine,70067,Porcupine,15,1305.59
+bf230aa9-f052-49d2-82f5-b14b40bb406a,Cassia,70072,Land Creek,15,1587.61
+9534b73d-a352-421e-a1b6-989cd750e4fb,Blaine,70131,Fisher Cr,15,681.87
+f0d118a1-5b4c-450a-920c-e82c9221e7ed,Blaine,70138,Mutual Gulch,15,7436.76
+f299c096-ccd6-46e6-9866-f9645a5f3a10,Custer,70457,Champion Cr,15,2104.11
+10444c81-2f96-44b2-9ab6-a82f06ec1b05,Power,70569,Green Canyon,15,4059.46
+d6126f5f-c0e9-4ade-85a8-8e45d6b3d1e3,Cassia,70601,The Swamps,15,1871.39
+5aa04ca8-35cb-4345-af63-af23266e659c,Cassia,70605,Summit Creek,15,1659.17
+a3fae8da-a2bd-4873-9dd9-7edb358afde2,Cassia,70606,North Carson,15,3891.37
+b1b48a74-096b-40e3-8632-fc81d2413a97,Cassia,70709,Poison Hollow,15,1094.8
+5e60164f-4da2-48ce-97b1-8b85ad3f9138,Cassia,70723,Cottonwood,15,1344.81
+5673a6ca-2dfe-4e0f-9a59-6a1ab295b1dc,Cassia,70727,Fish Creek,15,1742.5
+9fd34bbc-5a67-4a21-98ce-c9a3c5b5e006,Elmore,70895,South Fork Ranch,15,235.52
+33085fe2-c1a9-4b6b-8c57-f77c2d8bab1a,Latah,770,Gold Hill,15,1542.07
+51a1e862-e254-458c-92c4-5a8c3395f8d7,Latah,770,Gold Hill,15,2255.83
