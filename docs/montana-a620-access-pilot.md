@@ -13,3 +13,30 @@ Source pages: https://fwp.mt.gov/hunt/access/blockmanagement/guide-maps ; https:
 ### Public road evidence
 
 Montana DOT state-maintained routes and open BLM public motorized roads are blue. The FWP Block Management routes retain their property-specific designations. After rebuilding the base snapshot, run `python scripts/access-public-road-supplement.py montana` to add the verified highway and county sources and update the snapshot hashes. Gray is access unknown and pink is an agency private-road record. Source records can overlap.
+
+### District road review, January 2, 2027
+
+The original national highway import required positive federal through-lane counts. Many Montana local roads have no count in that field even when MDT maps the lanes. The state library's blank ownership fields are unchanged.
+
+For this district the separate review takes 2024 [federal inventory](https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0) two-way roads in functional classes 6 and 7 with no restriction flag, missing federal lane count and [ownership codes](https://www.fhwa.dot.gov/Policyinformation/hpms/fieldmanual/page05.cfm) 2, 4, 68 or 69. Both MDT statewide routes and valid travel mileage must cover the full in-district section within 10 m on the same route ID, using nonseasonal roads with positive lane counts. MDT splits must connect within 5 cm. [Travel mileage alone does not establish a public right](https://mdt.mt.gov/business/fueltax/docs/open-to-public-travel-routes.pdf). Rejections, ineligible lines, private and restricted road overlaps, and FWP closed and retrieval routes screen the results. The review cuts back lines 10 m from FWP closed or access-restricted areas. Weapons-only restrictions remain on the map.
+
+[Fish and Wildlife Service roads](https://services.arcgis.com/QVENGdaPbd4LUkLV/arcgis/rest/services/FWS_HQ_Roads_Public/FeatureServer/59) must explicitly allow public access. Only the [Bowdoin auto tour](https://www.fws.gov/refuge/bowdoin/visit-us/rules-policies) and qualifying Charles M. Russell and UL Bend routes are included. Compare the latter against the [refuge guide](https://www.fws.gov/sites/default/files/documents/2024-03/2024-cmr-guide-map.pdf) using the georeferenced line styles. At least 98% of samples must be within 60 m of a mapped road. Screen for seasonal or private styles separately. This tolerance accounts for the scale of the overview map and never supplies geometry. Eleven records stay gray with warnings for seasonal limits, the [Duval Bridge closure notice](https://www.fws.gov/press-release/2024-08/duval-bridge-closure) or impassable approaches. Check [current rules](https://www.fws.gov/locations/charles-m-russell-national-wildlife-refuge/rules-and-policies) and signs.
+
+[Reviewed sections](mt-a620-road-review.csv) include 428 county or city, 235 BLM, 22 Reclamation and 47 refuge public records. Do not sum overlapping agency lines to report coverage. The [USGS-based audit](roads-mt.csv) matches 876.52 of 2,652.99 sampled miles to public evidence, previously 121.01. It leaves 1,682.84 unknown, 91.48 private-code only, 2.14 signed only and 0.02 in conflict at short overlaps. The connectivity check found 13 same-record breaks and two different-name pairs in or touching the district. No connectors were drawn. No prior photo review points fall inside.
+
+After the base layers, run these commands with the road GIS dependencies, PyMuPDF and a fresh out/mt40 cache. Check the guide hash, agency IDs, preview CSV and plan before applying. The two outputs use the same records for regional tiles and the low-zoom phone overview.
+
+```
+python scripts/fetch_mt_a620.py
+python scripts/mt_a620_roads.py
+python scripts/mt_a620_roads.py --apply
+python scripts/audit_road_miles.py MT
+python scripts/road_coverage.py
+python scripts/audit_road_connectivity.py MT
+npx tsx scripts/select-road-terrain-features.ts
+python scripts/build-road-terrain.py mt
+python scripts/pack_remote_roads.py mt
+python scripts/check_road_shading.py MT
+```
+
+The reviewed SHA-256 for the decisions and tiled features was `8c039a1becbca8e5a78cea28ec405277693e2cc5d69dbbaac9ccebd06304cfa9`. Preserve the snapshot and recheck the decisions if any source changes.

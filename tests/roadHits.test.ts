@@ -55,3 +55,15 @@ test('direct taps win over nearby roads, and Block Management polygons stay with
  assert.deepEqual(tapped(),['line','fill']);
  for(kind of ['bma_closed','bma_restricted'])assert.deepEqual(tapped(),['fill']);
 });
+
+test('refuge warning wins over duplicate gray road inventories while respecting property rules',()=>{
+ const layer={id:'road-confidence-MT-1',type:'line'};
+ const unknown={layer,properties:{kind:'dnrc_road'}};
+ const bridge={layer,properties:{kind:'mt_refuge',caution:'bridge'}};
+ const closed={layer:{id:'mt620-bma-closed',type:'line'},properties:{kind:'bma_route'}};
+ const hits=[unknown,bridge];
+ const map={queryRenderedFeatures:()=>hits} as unknown as RoadMap;
+ assert.deepEqual(roadHits(map,[8,4],[layer.id]),[bridge,unknown]);
+ hits.unshift(closed);
+ assert.deepEqual(roadHits(map,[8,4],[closed.layer.id,layer.id]),[closed,unknown,bridge]);
+});
