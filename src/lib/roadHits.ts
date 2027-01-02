@@ -2,7 +2,7 @@ import type {Map as RoadMap, PointLike} from 'maplibre-gl';
 
 /** After a zoom, MapLibre can retain a symbol whose tile has already been
  * replaced. Retry the tap against underlying geometry, preserving layer order. */
-export function roadHits(map:RoadMap,point:PointLike,layers?:string[]){
+function query(map:RoadMap,point:PointLike|[PointLike,PointLike],layers?:string[]){
  try{
   return map.queryRenderedFeatures(point,layers?{layers}:undefined);
  }catch(error){
@@ -16,6 +16,26 @@ export function roadHits(map:RoadMap,point:PointLike,layers?:string[]){
  }
 }
 
+// Only broaden the target for road lines. Never pull in a nearby gate, point or property.
+const routeLayer=(id:string)=>id.startsWith('road-confidence-')||id==='regional-access-routes'||
+ ['mt620-bma-access','mt620-bma-retrieval','mt620-bma-closed'].includes(id);
+
+function nearbyRoads(map:RoadMap,point:PointLike,layers:string[]){
+ const roads=layers.filter(routeLayer);
+ if(!roads.length)return [];
+ const [x,y]=Array.isArray(point)?point:[point.x,point.y];
+ return query(map,[[x-3,y-3],[x+3,y+3]],roads);
+}
+
+export function roadHits(map:RoadMap,point:PointLike,layers?:string[]){
+ const hits=query(map,point,layers);
+ // A direct tap on a feature wins. Area fills can still supply the property context.
+ if(!layers||hits.some(hit=>hit.layer?.type!=='fill'||
+  hit.properties?.kind==='bma_closed'||hit.properties?.kind==='bma_restricted'))return hits;
+ const nearby=nearbyRoads(map,point,layers);
+ return nearby.length?[...nearby,...hits]:hits;
+}
+
 const accessSources=[
  'id-private-crossings','blm-travel-rules','regional-road-network','id49-access','mt-a620-access','wa-access-roads',
  'king-private-signs','road-facilities','wa-road-barriers',
@@ -24,6 +44,7 @@ const accessSources=[
 
 /** Keep the underlying unit or zone panel from covering the next access tap. */
 export function isRoadTap(map:RoadMap,point:PointLike){
- return accessSources.some(id=>map.getSource(id)) &&
-  roadHits(map,point).some(hit=>accessSources.includes(hit.source));
+ if(!accessSources.some(id=>map.getSource(id)))return false;
+ if(roadHits(map,point).some(hit=>accessSources.includes(hit.source)))return true;
+ return nearbyRoads(map,point,map.getLayersOrder()).length>0;
 }

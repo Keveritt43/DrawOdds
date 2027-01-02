@@ -1,4 +1,6 @@
 'use client';
+import BmaRouteKey from './BmaRouteKey';
+import {bmaRoutePaint,bmaRoutes} from '@/lib/roadStyles';
 import {showBlmRules} from './BlmRoadRules';
 import {facilityPopup} from './RoadFacilities';
 import {roadHits} from '@/lib/roadHits';
@@ -70,7 +72,8 @@ export function Montana620Access({map,open}:{map:MapLibreMap|null;open:boolean})
    add({id:layers[6],type:'line',source,filter:['==',['get','kind'],'blm_road'],paint:{'line-color':'#b7b7b7','line-width':2}});
    add({id:layers[7],type:'fill',source,filter:['in',['get','kind'],['literal',['easement_area','fs_access','mt_trust']]],paint:{'fill-color':'#33dbad','fill-opacity':0.25}});
    add({id:layers[8],type:'line',source,filter:['in',['get','kind'],['literal',['easement_line','easement_area','fs_access','mt_trust']]],paint:{'line-color':'#33dbad','line-width':4,'line-dasharray':[1,1]}});
-   for(const [id,cls,color] of [[layers[9],'Access Road','#33dbad'],[layers[10],'Game Retrieval Road','#ffda5a'],[layers[11],'Closed Road','#b7b7b7']]) add({id,type:'line',source,filter:['all',['==',['get','kind'],'bma_route'],['==',['get','CLASS'],cls]],paint:{'line-color':color,'line-width':4}});
+   bmaRoutes.forEach(({kind,color},i)=>add({id:layers[9+i],type:'line',source,
+    filter:['all',['==',['get','kind'],'bma_route'],['==',['get','CLASS'],kind]],paint:bmaRoutePaint(color)}));
    const canvas=document.createElement('canvas');canvas.width=20;canvas.height=20;const ctx=canvas.getContext('2d');if(!ctx)throw Error('Canvas unavailable');
    const draw=()=>{ctx.beginPath();ctx.moveTo(4,4);ctx.lineTo(16,16);ctx.moveTo(16,4);ctx.lineTo(4,16);ctx.stroke();};
    ctx.lineCap='round';ctx.strokeStyle='#fff';ctx.lineWidth=5;draw();ctx.strokeStyle='#be0018';ctx.lineWidth=3;draw();
@@ -83,15 +86,16 @@ export function Montana620Access({map,open}:{map:MapLibreMap|null;open:boolean})
  },[map,open]);
  useEffect(()=>{if(!map||!ready)return;for(const [id,on] of [[layers[0],bma],[layers[1],bma],[layers[2],bma],[layers[3],bma],[layers[4],false],[layers[5],false],[layers[6],false],[layers[7],easements],[layers[8],easements],[layers[9],bma],[layers[10],bma],[layers[11],bma],[layers[12],bma],[layers[13],false],[layers[14],bma],[layers[15],small]] as [string,boolean][])if(map.getLayer(id))map.setLayoutProperty(id,'visibility',visible(on));},[map,ready,bma,easements,small]);
  if(!open)return null;
- const legend=[...roadClasses.map(({color,label})=>[color,label]),['#33dbad','FWP BMA vehicle access road · property rules apply'],['#ffda5a','FWP game-retrieval road'],['#ff5363','Red X: road marked closed on the 2026 FWP map'],['#ffcc52','Sign-in or parking / sign-in box (point)'],['#5fd1ff','Parking area (point)'],['#dfadff','Map box or ranch headquarters (point)'],['#c391ff','BMA boundary'],['#e7794a','FWP restriction area; tap for type'],['#b7b7b7','Private, restricted or unclassified route (optional)'],['#33dbad','Easement or trust tract (optional)']];
+ const legend=[...roadClasses.map(({color,label})=>[color,label]),['#ffcc52','Sign-in or parking / sign-in box (point)'],['#5fd1ff','Parking area (point)'],['#dfadff','Map box or ranch headquarters (point)'],['#c391ff','BMA boundary'],['#e7794a','FWP restriction area; tap for type'],['#b7b7b7','Private, restricted or unclassified route (optional)'],['#33dbad','Easement or trust tract (optional)']];
  return <section className="card" aria-label="Antelope district 620 roads and access" style={{margin:'12px 0'}}>
   <details className="map-control-group">
    <summary>Roads and Block Management · antelope 620</summary>
    <p className="small muted">Tap a Block Management feature for its property map and rules.</p>
    {control}
-   <RoadConfidence map={map} ready={ready} source={source} state="MT" onPublicChange={setFsRoads}/>
+   <RoadConfidence map={map} ready={ready} source={source} state="MT" beforeLayer={layers[9]} onPublicChange={setFsRoads}/>
    <div style={{display:'flex',flexWrap:'wrap',gap:12}}>
     <label><input type="checkbox" checked={bma} onChange={e=>setBma(e.target.checked)}/> FWP Block Management vehicle routes, closures and access points</label>
+    {bma&&<BmaRouteKey/>}
     <label><input type="checkbox" checked={small} onChange={e=>setSmall(e.target.checked)}/> Smaller BLM motorized routes</label>
     <label><input type="checkbox" checked={easements} onChange={e=>setEasements(e.target.checked)}/> BLM, Forest Service and trust land easements</label>
    </div>
