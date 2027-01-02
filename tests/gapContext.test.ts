@@ -25,6 +25,10 @@ test('map notes never grant travel, every matched route and end pair has a sourc
  const all=[...load('id'),...load('mt')];
  assert.equal(new Set(all.map(p=>p.reviewKey)).size,187);
  assert.equal(all.filter(p=>p.checkOwner).length,1);
+ assert.equal(all.filter(p=>p.streamMissing).length,0);
+ const prior=all.filter(p=>!communityGapKeys.includes(p.reviewKey));
+ assert.equal(prior.filter(p=>p.checkCrossing).length,33);
+ assert.equal(prior.filter(p=>p.endPair).length,100);
  for(const p of all){
   const note=reviewNote(p,'')!.lines.join(' ');
   const links=gapLinks(p);

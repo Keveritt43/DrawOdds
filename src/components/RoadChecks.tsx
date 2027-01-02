@@ -109,7 +109,7 @@ export default function RoadChecks({map,ready,state}:{map:RoadMap|null;ready:boo
   if(!map||!ready)return;
   const active=checks.filter(c=>!c.states||c.states.includes(state));
   for(const {id,color,suffix} of active){
-   map.addSource(id,{type:'geojson',data:(suffix==='observations'||suffix==='crossings')?{type:'FeatureCollection',features:[]}:'/road-facilities/'+state.toLowerCase()+'-'+suffix+'.geojson'+(detailed?'?v=8':'')});
+   map.addSource(id,{type:'geojson',data:(suffix==='observations'||suffix==='crossings')?{type:'FeatureCollection',features:[]}:'/road-facilities/'+state.toLowerCase()+'-'+suffix+'.geojson'+(detailed?'?v=9':'')});
    map.addLayer({id,source:id,type:'circle',minzoom:11,layout:{visibility:'none'},
     paint:{'circle-color':suffix==='crossings'?['match',['get','classification'],'Private','#b52c38',color]:color,'circle-radius':7,'circle-stroke-color':'white','circle-stroke-width':2}});
   }
