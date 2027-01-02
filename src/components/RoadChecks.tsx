@@ -78,7 +78,7 @@ function Coverage({state}:{state:string}){
   if(!open||report)return;
   const controller=new AbortController();
   setFailed(false);
-  fetch('/road-facilities/'+state.toLowerCase()+'-coverage.json?v=2',{signal:controller.signal})
+  fetch('/road-facilities/'+state.toLowerCase()+'-coverage.json?v=3',{signal:controller.signal})
    .then(r=>{if(!r.ok)throw Error();return r.json();})
    .then(data=>{if(data.state!==state)throw Error();setReport(data);})
    .catch(()=>{if(!controller.signal.aborted)setFailed(true);});

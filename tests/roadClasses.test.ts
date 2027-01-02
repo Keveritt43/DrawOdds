@@ -5,6 +5,7 @@ import { test } from 'node:test';
 import { gunzipSync } from 'node:zlib';
 import { adminFilter } from '../src/components/forestAdminRoads';
 import { filterSet, roadClasses } from '../src/components/RoadConfidence';
+import { mtRoadKinds, mtRoadLinks, mtRoadNote } from '../src/lib/mtRoadReview';
 import type { StateCode } from '../src/lib/states';
 
 const requireFromMapLibre = createRequire(require.resolve('maplibre-gl'));
@@ -156,4 +157,47 @@ test('public highway and local inventory share blue and exclude unverified local
   assert.deepEqual(match(road),[1]);
   assert.deepEqual(match({...road,PLAN_ALLOW_MODE_TRNSPRT:'MTC_ONLY'}),[]);
  }
+});
+
+test('Montana antelope 620 phone overview and regional road evidence agree', () => {
+ const match=classify('MT');
+ const load=(path:string)=>JSON.parse(gunzipSync(readFileSync(path)).toString()) as {properties:Record<string,unknown>}[];
+ const records=new Map();
+ const manifest=JSON.parse(readFileSync(root+'/mt/index.json','utf8'));
+ for(const key of manifest.tiles){
+  const [x,y]=key.split('_').map(Number);
+  if(x < -437 || x > -429 || y < 189 || y > 193)continue;
+  for(const r of load(root+'/mt/'+key+'.json.gz')){
+   const p=r.properties;
+   if(!mtRoadKinds.includes(String(p.kind)))continue;
+   const id=p.kind+':'+p.source_id;
+   if(records.has(id))assert.deepEqual(records.get(id),r);
+   records.set(id,r);
+  }
+ }
+ assert.equal(records.size,743);
+ const counts:Record<string,number>={};
+ for(const r of load('public/montana-access/a620-review.json.gz')){
+  const p=r.properties;
+  const id=p.kind+':'+p.source_id;
+  assert.deepEqual(records.get(id),r);
+  records.delete(id);
+  const bucket=String(p.caution??p.kind);
+  counts[bucket]=(counts[bucket]??0)+1;
+  assert.deepEqual(match(p),[p.caution?1:0]);
+  assert.ok(mtRoadNote(p));
+  assert.match(manifest.sources[String(p.kind)],/^https:/);
+  const links=mtRoadLinks(p);
+  if(p.kind==='mt_refuge'){
+   assert.match(links[0].url,/fws\.gov/);
+   if(p.caution==='bridge')assert.match(mtRoadNote(p),/Duval Bridge/);
+   if(p.caution==='seasonal')assert.match(mtRoadNote(p),/seasonal closure/);
+  }else{
+   assert.ok([2,4,68,69].includes(Number(p.agency)));
+   assert.equal(links.length,2);
+   assert.match(mtRoadNote(p),/Montana DOT/);
+  }
+ }
+ assert.equal(records.size,0);
+ assert.deepEqual(counts,{mt_county_hpms:428,mt_blm_hpms:235,mt_bor_hpms:22,mt_refuge:47,bridge:3,seasonal:3,impassable:5});
 });

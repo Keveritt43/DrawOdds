@@ -36,7 +36,7 @@ async function getLocal(url:string):Promise<RoadCollection> {
 function getManifest(root:string) {
  let request=manifestCache.get(root);
  if(!request){
-  request=requireResponse(`${root}/index.json?v=22`)
+  request=requireResponse(`${root}/index.json?v=23`)
    .then(response=>response.json() as Promise<Manifest>)
    .catch(error=>{manifestCache.delete(root);throw error;});
   manifestCache.set(root,request);
@@ -45,7 +45,7 @@ function getManifest(root:string) {
 }
 
 function getTile(root:string,key:string) {
- const url=`${root}/${key}.json.gz?v=22`;
+ const url=`${root}/${key}.json.gz?v=23`;
  let request=tileCache.get(url);
  if(request){tileCache.delete(url);tileCache.set(url,request);return request;}
  request=requireResponse(url).then(async response=>{
@@ -123,8 +123,13 @@ export function useStateRoadTiles(map:MlMap|null,state:State, source:string, ena
     if(!target)return;
     if(nextKey===currentKey)return;
     if(!keys.length){
-     publish(target,localRecords);currentKey=nextKey;
-     setNotice(map.getZoom()<minZoom?'Zoom in to see roads and trails.':'');
+     if(localUrl==='/montana-access/a620.geojson'){
+      const overview=await getTile('/montana-access','a620-review');
+      if(canceled||token!==revision)return;
+      publish(target,{type:'FeatureCollection',features:[...overview,...localRecords.features]});
+     }else publish(target,localRecords);
+     currentKey=nextKey;
+     setNotice(map.getZoom()<minZoom?'Zoom in to see more roads and trails.':'');
      return;
     }
     const shards=await Promise.all(keys.map(key=>getTile(root,key)));

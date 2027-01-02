@@ -1,5 +1,6 @@
 'use client';
 
+import {mtRoadKinds,mtRoadLinks} from '@/lib/mtRoadReview';
 import {roadWidth,verifiedOpacity} from '@/lib/roadStyles';
 import {kittitasQuery,mvumRoadQuery,highwayQuery} from '@/lib/roadReview';
 import IdahoCrossings from './IdahoCrossings';
@@ -23,20 +24,21 @@ export const roadClasses = [
 ];
 
 const stateRoads = ['hpms_state','itd_highway','wsdot_state_1','wsdot_state_2','wsdot_state_3','wsdot_state_4','mdt_0','mdt_1','mdt_2','usgs_highway'];
-const countyEvidence = ['achd_pave','itd_extra','hpms_local','bonner','lincoln_old','lincoln','beaverhead','king','yakima','missoula','flathead','itd_hpms','mt_travel','kittitas_log','bannock_public','bannock_private','ada_private','ada_local','skamania','mt_local'];
+const countyEvidence = ['mt_county_hpms','achd_pave','itd_extra','hpms_local','bonner','lincoln_old','lincoln','beaverhead','king','yakima','missoula','flathead','itd_hpms','mt_travel','kittitas_log','bannock_public','bannock_private','ada_private','ada_local','skamania','mt_local'];
 const forestEvidence = ['wa_dnr_public'];
 const countyPrivate = ['boundary_private','stevens','pend_oreille','columbia_wa','polk_or','jackson_or','gilpin','elbert','yavapai'];
 const localRoads = [...countyPrivate,...countyEvidence,'itd_road','county_road','county_private','county','wsdot','wa_county_public','mt_private','usgs_county'];
-const otherRoads = ['msdi_private','dnrc_private',...forestEvidence,'usgs_road','usgs_private','usgs_interstate','usgs_us_highway','usgs_state_highway','dnr','mt_road','dnrc_road'];
+const otherRoads = ['mt_bor_hpms','mt_refuge','mt_blm_hpms','msdi_private','dnrc_private',...forestEvidence,'usgs_road','usgs_private','usgs_interstate','usgs_us_highway','usgs_state_highway','dnr','mt_road','dnrc_road'];
 
 const roadSources = [
  {label: 'Forest Service', kinds: ['fs_road','fs_trail','fs_basic']},
- {label: 'BLM', kinds: ['blm_public_road','blm_limited_road','blm_road','id_blm_full','id_silver_valley']},
+ {label: 'BLM', kinds: ['blm_public_road','blm_limited_road','blm_road','id_blm_full','id_silver_valley','mt_blm_hpms']},
  {label: 'State highways', kinds: stateRoads},
  {label: 'County and city roads', kinds: localRoads},
- {label: 'Other road inventories', kinds: [...otherRoads,'id_timber_road']},
+ {label: 'Other road inventories', kinds: [...otherRoads.filter(k=>k!=='mt_blm_hpms'&&k!=='mt_refuge'),'id_timber_road']},
 ];
-const supplement = ['in',['get','kind'],['literal',[...countyEvidence,...forestEvidence,'fs_basic']]];
+const refugeSource={label:'Fish and Wildlife Service',kinds:['mt_refuge']};
+const supplement = ['in',['get','kind'],['literal',[...mtRoadKinds,...countyEvidence,...forestEvidence,'fs_basic']]];
 const privateRoad = ['all',['!=',['get','ownershipConflict'],true],['any',
  ['all',supplement,['==',['get','accessClass'],2]],
  ['in',['get','kind'],['literal',[...countyPrivate,'msdi_private','dnrc_private','county_private','mt_private','usgs_private']]],
@@ -95,6 +97,11 @@ export const filterSet = (state: State): FilterSpecification[] => {
 };
 
 export function appendRoadSource(content: HTMLElement, source: string | undefined, sourceId: unknown, road?:Record<string,unknown>, point?:{lng:number,lat:number}) {
+ if(road)for(const {title,url} of mtRoadLinks(road)){
+  const a=document.createElement('a');
+  a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=title;
+  content.append(document.createElement('br'),a);
+ }
  if (!source) return;
  const link = document.createElement('a');
  if(road?.kind==='itd_road'){
@@ -148,7 +155,7 @@ export function appendRoadSource(content: HTMLElement, source: string | undefine
  link.href = recordId ? `${source}/query?${query}` : source;
  link.target = '_blank';
  link.rel = 'noopener noreferrer';
- link.textContent = road?.kind==='msdi_private' ? 'Montana State Library · transportation data' : typeof sourceId === 'string' ? `View agency source · record ${sourceId}` : 'View agency source';
+ link.textContent=road&&mtRoadKinds.includes(String(road.kind))?(road.kind==='mt_refuge'?'FWS road record':'Federal highway record')+' · '+sourceId:road?.kind==='msdi_private' ? 'Montana State Library · transportation data' : typeof sourceId === 'string' ? `View agency source · record ${sourceId}` : 'View agency source';
  content.append(document.createElement('br'), link);
 }
 
@@ -189,8 +196,9 @@ export function RoadConfidence({map,ready,source,state,beforeLayer='units-line',
  onPublicChange?: (on: boolean) => void; onPublicLayerChange?: (on: boolean) => void;
  onAnyChange?: (on: boolean) => void; showInventory?: boolean; officialGreenDot?: boolean;
 }) {
+ const sourceOptions=state==='MT'?[...roadSources,refugeSource]:roadSources;
  const [enabled, setEnabled] = useState(() => roadClasses.map(() => true));
- const [sources, setSources] = useState(() => roadSources.map(() => true));
+ const [sources, setSources] = useState(() => [...roadSources,refugeSource].map(() => true));
  const hasAdmin=state==='MT'||state==='ID';
  const [admin,setAdmin]=useState(true);
  const [greenDot, setGreenDot] = useState(true);
@@ -213,7 +221,7 @@ export function RoadConfidence({map,ready,source,state,beforeLayer='units-line',
 
  useEffect(() => {
   if (map && ready) {
-   const kinds = roadSources.flatMap(({kinds}, i) => sources[i] ? kinds : []);
+   const kinds = sourceOptions.flatMap(({kinds}, i) => sources[i] ? kinds : []);
    const filters = filterSet(state);
    roadConfidenceIds(state).forEach((id, i) => {
     if (!map.getLayer(id)) return;
@@ -246,7 +254,7 @@ export function RoadConfidence({map,ready,source,state,beforeLayer='units-line',
   <details className="small" style={{marginTop:8}}>
    <summary style={{cursor:'pointer',fontWeight:600}}>Filter road sources</summary>
    <div style={{display:'flex',flexWrap:'wrap',gap:12,marginTop:8}}>
-    {roadSources.map(({label},i)=><label key={label}>
+    {sourceOptions.map(({label},i)=><label key={label}>
      <input type="checkbox" checked={sources[i]} onChange={e=>{const checked=e.currentTarget.checked;setSources(old=>old.map((value,j)=>i===j?checked:value));}}/> {label}
     </label>)}
     {state==='WA'&&<label><input type="checkbox" checked={greenDot} onChange={e=>setGreenDot(e.currentTarget.checked)}/> Green Dot map roads (2026)</label>}

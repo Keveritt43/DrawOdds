@@ -27,12 +27,21 @@ function nearbyRoads(map:RoadMap,point:PointLike,layers:string[]){
  return query(map,[[x-3,y-3],[x+3,y+3]],roads);
 }
 
+// Several inventories can draw the same gray road. Prefer explicit refuge
+// warnings within that layer without displacing a gate or property rule.
+function prioritizeWarning(hits:ReturnType<typeof query>){
+ const layer=hits[0]?.layer?.id;
+ if(layer!=='road-confidence-MT-1')return hits;
+ const i=hits.findIndex(hit=>hit.layer.id===layer&&hit.properties.kind==='mt_refuge'&&hit.properties.caution);
+ return i>0?[hits[i],...hits.slice(0,i),...hits.slice(i+1)]:hits;
+}
+
 export function roadHits(map:RoadMap,point:PointLike,layers?:string[]){
- const hits=query(map,point,layers);
+ const hits=prioritizeWarning(query(map,point,layers));
  // A direct tap on a feature wins. Area fills can still supply the property context.
  if(!layers||hits.some(hit=>hit.layer?.type!=='fill'||
   hit.properties?.kind==='bma_closed'||hit.properties?.kind==='bma_restricted'))return hits;
- const nearby=nearbyRoads(map,point,layers);
+ const nearby=prioritizeWarning(nearbyRoads(map,point,layers));
  return nearby.length?[...nearby,...hits]:hits;
 }
 
