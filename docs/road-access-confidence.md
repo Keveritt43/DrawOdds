@@ -576,3 +576,18 @@ Among these 159, the new review finds 100 pairs of separate mapped road ends and
 - Sample the existing Idaho Lands and BLM surface management layers at 25%, 50% and 75% of the straight gap. All three returned private land at 76 Idaho gaps and private or unknown land at 23 Montana gaps. Four Idaho gaps lack at least one sample. These points establish neither continuous land coverage nor road ownership. No road is marked private from these samples.
 
 For a manual refresh, start with the previous route and community builds and clean output folders. Run `scripts/fetch_gap_context.py`, `scripts/gap_county_edges.py`, `scripts/gap_management_samples.py`, `scripts/gap_flowlines.py`, `scripts/review_gap_context.py`, then `scripts/community_gap_index.py`. Verify referenced IDs, agency status and exceptions in the CSV and test the map filters before release.
+
+## Idaho and Montana aerial review
+
+The [photo browser](/road-photos/review.html) covers the 149 near-public-land gaps with no agency or community match in this review. The map offers the same three photo filters and opens each record from the gap popup. Neither the road classifications nor the match criteria use these observations.
+
+| State | Track visible | Apparent separation | Unclear in photo |
+| --- | ---: | ---: | ---: |
+| Idaho | 25 | 29 | 60 |
+| Montana | 3 | 6 | 26 |
+
+A visible track is a lead for checking route alignment. Apparent separation means features such as a field, buildings or water appear between approaches. It cannot prove a dead end. Shadows, trees, resolution, alignment error and changes since capture can obscure connections. No photo establishes ownership, permission, an easement, current conditions or vehicle suitability.
+
+USDA National Agriculture Imagery Program (NAIP) imagery comes from [INSIDE Idaho 2023](https://www.insideidaho.org/arcgis/rest/services/imagery/idaho_2023/ImageServer) for 113 locations, [INSIDE Idaho 2021](https://www.insideidaho.org/arcgis/rest/services/imagery/idaho_2021/ImageServer) for one Kootenai County site where the 2023 export was blank, and [Montana State Library 2025 provisional imagery](https://msl.mt.gov/geoinfo/data/Aerial_Photos/NAIP_2025) for 35 locations. Each north-up image is the original 600 × 600 JPEG export for the square around the two road ends, at least about 130 m wide. Rings mark projected road ends, with no inferred line between them.
+
+Keep the manual notes and reviewed JPEG hashes in `docs/id-mt-gap-photos.csv`. Run `python scripts/gap_photos.py` to reconcile the keys against the gap and community reviews, check hashes and project the endpoints. Use `--fetch-missing` only for absent files. If a server returns different pixels or encoding, inspect the image before updating the record. Run `node node_modules/tsx/dist/cli.mjs scripts/gap-photo-review.ts` to refresh the source links, map notes and standalone offline copy in `out/`. Offline viewing includes photos and observations. Opening external agency records requires internet access. Run `tests/gapPhotos.test.ts` with the road checks after any data change.

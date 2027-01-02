@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Road gap photos · DrawOdds</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;padding:22px 16px;max-width:1110px;background:#f5f6f0;color:#1c332c;font:16px/1.45 system-ui,sans-serif}
+h1,h2,p{margin:0 0 10px}h1{font-size:clamp(1.6rem,5vw,2rem);letter-spacing:-.04em}h2{font-size:1.4rem;line-height:1.2}
+small,.sub{font-size:.88rem;color:#465c52}a{color:#155d4e;text-underline-offset:3px}
+header,nav,.row,.controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:space-between}
+input,select,button{font:inherit;border-radius:7px;border:1px solid #afbeb6;background:white;min-height:43px;min-width:0;color:inherit;padding:6px 10px;max-width:100%}
+button,summary{cursor:pointer;font-weight:600}button:disabled{opacity:.5;cursor:default}
+button:hover:enabled,button:focus-visible{background:#e1eee6}
+#next{background:#184d3c;color:white}
+.controls{margin:18px 0 12px}.controls>*{flex:1 1 auto}.controls #reset{flex-grow:0}
+#jump{width:100%;margin-bottom:12px}nav{border-top:1px solid #bdc9c0;padding:10px 0}
+article{display:grid;grid-template-columns:minmax(0,600px) minmax(290px,1fr);gap:24px;overflow-wrap:anywhere}
+article[hidden]{display:none}
+#frame{position:relative;aspect-ratio:1;background:#dfe3d7;border-radius:10px;overflow:hidden}
+#air{display:block;width:100%;height:100%}
+.mark{position:absolute;transform:translate(-50%,-50%);height:5%;width:5%;border-radius:50%;border:3px solid yellow;box-shadow:0 0 0 2px #000b,inset 0 0 0 1px black}
+#b{border-color:cyan}
+.row{margin:7px 0}.tag{display:inline-block;background:#efe5cb;color:#57411c;padding:5px 10px;border-radius:5px;font-size:.9rem;font-weight:650;margin:5px 0 8px}
+#records{font-size:.92rem;border-top:1px solid #c4d0c7;padding-top:12px}
+#links a{display:block;margin:8px 0}#note{font-size:1.1rem}
+@media(max-width:760px){article{grid-template-columns:1fr;gap:12px}.controls{gap:6px}body{padding:14px 12px}#count{font-size:.87rem}#q{width:55%}}
+</style>
+<header><a href="https://web-production-39e54.up.railway.app/">DrawOdds</a><small>Idaho &amp; Montana · Road access</small></header>
+<h1>Road gaps near public land</h1>
+<p>These road ends still lack a confirmed connection. Photos can’t establish public access, a passable route or a legal crossing. Check current restrictions and get permission where required.</p>
+<div class="controls">
+<select id="state" aria-label="State"><option value="">Both states</option><option value="ID">Idaho</option><option value="MT">Montana</option></select>
+<select id="kind" aria-label="Photo observation"><option value="">All observations</option></select>
+<input type="search" id="q" aria-label="County or road" placeholder="County or road"><button id="reset">Reset</button>
+</div>
+<select id="jump" aria-label="Choose location"></select>
+<nav><button id="prev">Previous</button><strong role="status" id="count">Loading…</strong><button id="next">Next</button></nav>
+<article hidden>
+<div>
+ <div id="frame"><img id="air" alt=""><span class="mark" id="a"></span><span class="mark" id="b"></span></div>
+ <div class="row"><span class="sub">Rings mark mapped road ends · North up</span><button id="toggle" aria-pressed="true">Hide rings</button></div>
+ <a class="sub" id="source" target="_blank" rel="noopener noreferrer"></a>
+</div>
+<div>
+ <p class="sub" id="county"></p><h2 id="name"></h2>
+ <p><a id="map" target="_blank" rel="noopener noreferrer"></a></p>
+ <div id="label" class="tag"></div><p id="note"></p>
+ <div id="records"></div>
+ <details><summary>Agency records and maps</summary><div id="links"></div></details>
+</div>
+</article>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const article=document.querySelector('article');
+const embedded=/* offline */ null;
+async function load(){
+ const {rows,filters}=embedded || await (await fetch('records.json')).json();
+ const labels=new Map(filters.map(f=>[f.kind,f.label]));
+ for(const [value,label] of labels)$('kind').add(new Option(label,value));
+ let list=[],pos=0;
+ const coords=r=>[r.at[1],r.at[0]].map(n=>n.toFixed(6)).join(', ');
+ function show(i){
+  pos=i;
+  $('jump').selectedIndex=i;
+  $('prev').disabled=i<=0;
+  $('next').disabled=i>=list.length-1;
+  $('count').textContent=list.length?(i+1)+' of '+list.length:'No locations';
+  article.hidden=!list.length;
+  const r=list[i];
+  history.replaceState(null,'','#'+(r?r.key:''));
+  if(!r)return;
+  $('air').src=r.image||r.key+'.jpg';
+  $('air').alt=r.year+' aerial photo · '+r.note;
+  r.xy.forEach(([x,y],j)=>{const el=$(j?'b':'a');el.style.left=x+'%';el.style.top=y+'%'});
+  $('source').textContent='USDA NAIP · '+(r.state==='ID'?'INSIDE Idaho '+r.year:'Montana State Library 2025 provisional');
+  $('source').href=r.state==='ID'?'https://www.insideidaho.org/arcgis/rest/services/imagery/idaho_'+r.year+'/ImageServer':'https://msl.mt.gov/geoinfo/data/Aerial_Photos/NAIP_2025';
+  $('county').textContent=r.county+' County, '+r.state+' · About '+r.feet+' ft apart';
+  $('name').textContent=r.name;
+  $('map').textContent='View midpoint · '+coords(r);
+  $('map').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(coords(r));
+  $('label').textContent=labels.get(r.kind);
+  $('note').textContent=r.note;
+  $('records').replaceChildren();
+  for(const line of r.lines){
+   const p=document.createElement('p');p.textContent=line;$('records').append(p);
+  }
+  $('links').replaceChildren();
+  for(const link of r.links){
+   const a=document.createElement('a');a.textContent=link.title;a.href=link.url;
+   a.rel='noopener noreferrer';a.target='_blank';$('links').append(a);
+  }
+ }
+ function filter(key){
+  const query=$('q').value.trim().toLowerCase();
+  list=rows.filter(r=>(!$('state').value||r.state===$('state').value)&&(!$('kind').value||r.kind===$('kind').value)&&
+    (r.county+' '+r.name+' '+coords(r)).toLowerCase().includes(query));
+  $('jump').replaceChildren();
+  for(const r of list)$('jump').add(new Option(r.state+' · '+r.county+' · '+r.name+' · '+coords(r),r.key));
+  show(Math.max(0,list.findIndex(r=>r.key===key)));
+ }
+ $('prev').onclick=()=>show(pos-1);
+ $('next').onclick=()=>show(pos+1);
+ $('jump').onchange=()=>show($('jump').selectedIndex);
+ $('toggle').onclick=()=>{
+  const hide=!$('a').hidden;
+  $('a').hidden=$('b').hidden=hide;
+  $('toggle').textContent=hide?'Show rings':'Hide rings';
+  $('toggle').setAttribute('aria-pressed',String(!hide));
+ };
+ for(const id of ['state','q','kind'])$(id).oninput=()=>filter();
+ $('reset').onclick=()=>{$('state').value=$('kind').value=$('q').value='';filter()};
+ const key=location.hash.slice(1);
+ if(['ID','MT'].includes(key))$('state').value=key;
+ filter(key);
+}
+load().catch(()=>{$('count').textContent='Unable to load photos. Please reopen the review.'});
+</script>
+</html>
