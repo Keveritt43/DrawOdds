@@ -1,4 +1,6 @@
 'use client';
+import BmaRouteKey from './BmaRouteKey';
+import {bmaRoutePaint} from '@/lib/roadStyles';
 import {showBlmRules} from './BlmRoadRules';
 import {facilityPopup} from './RoadFacilities';
 import {roadHits} from '@/lib/roadHits';
@@ -83,7 +85,7 @@ export function RegionalRoads({map,open,state}:{map:MlMap|null;open:boolean;stat
     paint:{'fill-color':['match',['get','kind'],'bma_restricted','#e7794a','bma_closed','#de4343','#ac73f1'],
      'fill-opacity':['match',['get','kind'],'bma_restricted',0.45,'bma_closed',0.45,0.2]},layout:{visibility:'none'}},anchor);
    map.addLayer({id:propertyRoutes,source,type:'line',minzoom:9,filter:['==',['get','kind'],'bma_route'],
-    paint:{'line-width':3,'line-color':['match',['get','CLASS'],'Access Road','#33dbad','Game Retrieval Road','#ffda5a','Closed Road','#b7b7b7','#b7b7b7']},layout:{visibility:'none'}},anchor);
+    paint:bmaRoutePaint(),layout:{visibility:'none'}},anchor);
    map.addLayer({id:propertyPoints,source,type:'circle',minzoom:9,filter:['==',['get','kind'],'bma_point'],
     paint:{'circle-radius':5,'circle-color':['match',['get','CLASS'],['Sign-in Box','Parking Sign-in Box'],'#ffcc52','Parking Area','#5fd1ff','#dfadff'],
      'circle-stroke-color':'#222','circle-stroke-width':1.5},layout:{visibility:'none'}},anchor);
@@ -236,9 +238,10 @@ export function RegionalRoads({map,open,state}:{map:MlMap|null;open:boolean;stat
   <details className="map-control-group">
    <summary>Roads, trails and access</summary>
    {control}
-   <RoadConfidence map={map} ready={ready} source={source} state={state} onPublicChange={setFsRoads}/>
+   <RoadConfidence map={map} ready={ready} source={source} state={state} beforeLayer={state==='MT'?propertyRoutes:undefined} onPublicChange={setFsRoads}/>
    <div style={{display:'grid',gap:6}}>
     {(state==='ID'||state==='MT')&&<label><input type="checkbox" checked={access} onChange={event=>setAccess(event.target.checked)}/> {state==='MT'?'FWP Block Management routes, access points and property rules':'Access Yes! and timber agreements'}</label>}
+    {state==='MT'&&access&&<BmaRouteKey/>}
     <label><input type="checkbox" checked={trails} onChange={event=>setTrails(event.target.checked)}/> Smaller motorized trails · ATV / motorcycle</label>
     <label><input type="checkbox" checked={otherTrails} onChange={event=>setOtherTrails(event.target.checked)}/> Mapped trails · check hiking, bike and motorized rules</label>
     <label><input type="checkbox" checked={easements} onChange={event=>setEasements(event.target.checked)}/> {state==='ID'?'BLM, Forest Service and Forest Legacy areas':state==='MT'?'BLM, Forest Service and trust land easements':'BLM and Forest Service access easements'}</label>

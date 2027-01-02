@@ -22,5 +22,36 @@ test('gates, gaps and Forest Service records take priority over a unit or zone p
   const map={getSource:(id:string)=>id===source,queryRenderedFeatures:()=>[{source:'units'},{source}]} as unknown as RoadMap;
   assert.equal(isRoadTap(map,[20,10]),true);
  }
- assert.equal(isRoadTap({getSource:()=>true,queryRenderedFeatures:()=>[{source:'units'}]} as unknown as RoadMap,[20,10]),false);
+ assert.equal(isRoadTap({getSource:()=>true,getLayersOrder:()=>[],queryRenderedFeatures:()=>[{source:'units'}]} as unknown as RoadMap,[20,10]),false);
+});
+
+test('narrow roads have extra tap room without extending points or unrelated layers',()=>{
+ const calls:unknown[]=[];
+ const roads=['road-confidence-ID-0','road-confidence-ID-1'];
+ const map={
+  getSource:(id:string)=>id==='id49-access',
+  getLayersOrder:()=>['units-line',...roads,'road-check-gaps'],
+  queryRenderedFeatures:(xy:unknown[],opts?:{layers:string[]})=>{
+   if(typeof xy[0]==='number')return [];
+   calls.push([xy,opts?.layers]);
+   return [{source:'id49-access',layer:{type:'line'}}];
+  },
+ } as unknown as RoadMap;
+ assert.equal(roadHits(map,[60,80],[...roads,'road-check-gaps']).length,1);
+ assert.equal(isRoadTap(map,[60,80]),true);
+ assert.deepEqual(calls,Array(2).fill([[[57,77],[63,83]],roads]));
+ assert.deepEqual(roadHits(map,[60,80],['road-check-gaps']),[]);
+});
+
+test('direct taps win over nearby roads, and Block Management polygons stay with the route',()=>{
+ const layers=['mt620-bma-access','mt620-points','mt620-bma-area'];
+ let type='circle',kind='bma_point';
+ const map={queryRenderedFeatures:(xy:unknown[])=>[{properties:{kind},layer:{type:typeof xy[0]==='number'?type:'line'}}]} as unknown as RoadMap;
+ const tapped=()=>roadHits(map,[30,40],layers).map(h=>h.layer.type);
+ assert.deepEqual(tapped(),['circle']);
+ type='line';
+ assert.deepEqual(tapped(),['line']);
+ type='fill';kind='bma_area';
+ assert.deepEqual(tapped(),['line','fill']);
+ for(kind of ['bma_closed','bma_restricted'])assert.deepEqual(tapped(),['fill']);
 });

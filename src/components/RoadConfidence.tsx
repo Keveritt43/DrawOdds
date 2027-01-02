@@ -1,5 +1,6 @@
 'use client';
 
+import {roadWidth,verifiedOpacity} from '@/lib/roadStyles';
 import {kittitasQuery,mvumRoadQuery,highwayQuery} from '@/lib/roadReview';
 import IdahoCrossings from './IdahoCrossings';
 import BlmRoadRules from './BlmRoadRules';
@@ -183,8 +184,8 @@ export function removeRoadConfidence(map: MapLibreMap, state: State) {
  for (const id of roadConfidenceIds(state)) if (map.getLayer(id)) map.removeLayer(id);
 }
 
-export function RoadConfidence({map,ready,source,state,onPublicChange,onPublicLayerChange,onAnyChange,showInventory=true,officialGreenDot=false}:{
- map: MapLibreMap|null; ready: boolean; source: string; state: State;
+export function RoadConfidence({map,ready,source,state,beforeLayer='units-line',onPublicChange,onPublicLayerChange,onAnyChange,showInventory=true,officialGreenDot=false}:{
+ map: MapLibreMap|null; ready: boolean; source: string; state: State; beforeLayer?:string;
  onPublicChange?: (on: boolean) => void; onPublicLayerChange?: (on: boolean) => void;
  onAnyChange?: (on: boolean) => void; showInventory?: boolean; officialGreenDot?: boolean;
 }) {
@@ -197,17 +198,18 @@ export function RoadConfidence({map,ready,source,state,onPublicChange,onPublicLa
   if (!map || !ready || !map.getSource(source)) return;
   const ids = roadConfidenceIds(state);
   const filters = filterSet(state);
-  // Draw verified access over all other inventories.
+  // Property-specific routes and closures must remain visible above the road inventories.
   for (const i of [1,3,2,0]) {
    const id = ids[i];
    if (!map.getLayer(id)) map.addLayer({id,type:'line',source,filter:filters[i],
-    paint:{'line-color':roadClasses[i].color,'line-width':i===0?5:i===1?2.5:3.5},layout:{visibility:'none'}},'units-line');
+    paint:{'line-color':roadClasses[i].color,'line-width':roadWidth(i),'line-opacity':i===0?verifiedOpacity:1},
+    layout:{visibility:'none'}},beforeLayer);
   }
   for (const id of ['idaho-closed-roads','idaho-closed-trails','mt620-closed-x','wa-dnr-closed-road'])
    if (map.getLayer(id)) map.moveLayer(id,'units-line');
   if(hasAdmin)addAdminRoads(map,source,ids[0]);
   return () => removeRoadConfidence(map,state);
- },[map,ready,source,state,hasAdmin]);
+ },[map,ready,source,state,hasAdmin,beforeLayer]);
 
  useEffect(() => {
   if (map && ready) {
@@ -220,7 +222,7 @@ export function RoadConfidence({map,ready,source,state,onPublicChange,onPublicLa
    });
    if(hasAdmin)showAdminRoads(map,admin && sources[0] && showInventory);
    const unknownLayer = roadConfidenceIds(state)[1];
-   if (map.getLayer(unknownLayer)) map.setPaintProperty(unknownLayer,'line-width',officialGreenDot?1.5:2.5);
+   if (map.getLayer(unknownLayer)) map.setPaintProperty(unknownLayer,'line-width',roadWidth(1,officialGreenDot));
   }
   onPublicChange?.(showInventory && enabled[0] && sources[0]);
   onPublicLayerChange?.(enabled[0] && greenDot);
