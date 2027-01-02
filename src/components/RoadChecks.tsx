@@ -7,6 +7,9 @@ import {communityNote} from '@/lib/communityRoads';
 import {roadHits} from '@/lib/roadHits';
 import {reviewNote,gapLinks} from '@/lib/roadChecks';
 
+import {gapPhotoPanel} from './gapPhotoPanel';
+import {photoFilters,photoKeys} from '@/lib/gapPhotos';
+
 const checks=[
  {id:'road-check-gates',label:'Agency gates',color:'#9a4b03',suffix:'gates'},
  {id:'road-check-gaps',label:'Road gaps near public land',color:'#7134a3',suffix:'gaps'},
@@ -35,11 +38,13 @@ export function checkPopup(map:RoadMap,event:MapMouseEvent){
   const heading=document.createElement('strong');
   heading.textContent=note.title;
   content.append(heading);
+  const photo=p.kind==='gap'&&gapPhotoPanel(p.reviewKey);
   for(const text of note.lines){
    if(!text)continue;
    const line=document.createElement('div');
    line.textContent=text;
    content.append(line);
+   if(photo&&!photo.parentNode)content.append(photo);
   }
   if(p.kind==='gap')for(const ref of gapLinks(p,row.geometry.type==='Point'?row.geometry.coordinates:undefined)){
    const link=document.createElement('a');
@@ -120,9 +125,11 @@ export default function RoadChecks({map,ready,state}:{map:RoadMap|null;ready:boo
  },[map,ready,state,detailed]);
  useEffect(()=>{
   if(!map||!ready||!detailed)return;
+  const keys=photoKeys(focus);
   for(const id of ['road-check-gaps','road-check-other-gaps']){
    if(!map.getLayer(id))continue;
-   if(focus==='unresolved')map.setFilter(id,['all',['has','roadReview'],['!=',['get','roadReview'],'match'],
+   if(keys)map.setFilter(id,['in',['get','reviewKey'],['literal',keys]]);
+   else if(focus==='unresolved')map.setFilter(id,['all',['has','roadReview'],['!=',['get','roadReview'],'match'],
     ['!', ['in',['get','reviewKey'],['literal',communityGapKeys]]]]);
    else if(['match','possible','partial','break'].includes(focus))map.setFilter(id,['==',['get','roadReview'],focus]);
    else if(focus==='private')map.setFilter(id,['any',['has','checkPrivate'],['has','crossingCaution'],['==',['get','private'],true],['has','privateSpan'],['has','bendPrivate'],['has','countyPrivate']]);
@@ -138,7 +145,7 @@ export default function RoadChecks({map,ready,state}:{map:RoadMap|null;ready:boo
   }
  },[map,ready,detailed,state,focus]);
  useEffect(()=>{
-  if(!enabled[1]&&['unresolved','match','possible','partial','break','endPair','allPrivateSamples','checkCrossing'].includes(focus))setFocus('');
+  if(!enabled[1]&&[...photoFilters.map(f=>f.value),'unresolved','match','possible','partial','break','endPair','allPrivateSamples','checkCrossing'].includes(focus))setFocus('');
  },[enabled,focus]);
  const crossings=enabled[3];
  useEffect(()=>{
@@ -163,6 +170,9 @@ export default function RoadChecks({map,ready,state}:{map:RoadMap|null;ready:boo
     <span aria-hidden="true" style={{color}}> ● </span>{label}
    </label>)}
   </div>
+  {detailed&&enabled[1]&&<div className="small">
+   <a href={'/road-photos/review.html#'+state} target="_blank" rel="noopener noreferrer">Browse {state} road gap photos</a> · Photos can’t confirm permission to drive.
+  </div>}
   {detailed&&(enabled[1]||enabled[2])&&<label className="small" style={{display:'block',marginTop:6}}>
    Show road gaps
    <select style={{display:'block',maxWidth:'100%',minHeight:42}} value={focus} onChange={e=>setFocus(e.target.value)}>
@@ -178,6 +188,7 @@ export default function RoadChecks({map,ready,state}:{map:RoadMap|null;ready:boo
     <option value="noSpan">No matching agency route</option>
     {enabled[1]&&<optgroup label="Further checks near public land">
      <option value="unresolved">No agency or community match</option>
+     {photoFilters.map(f=><option key={f.value} value={f.value}>Photo · {f.label}</option>)}
      <option value="match">Additional agency matches</option>
      <option value="possible">Possible bends to verify</option>
      <option value="partial">Road nearby, connection unclear</option>
