@@ -85,7 +85,7 @@ function Coverage({state}:{state:string}){
   return ()=>controller.abort();
  },[state,open,report]);
  const row=report&&(area?([...report.county,...report.unit])[Number(area)]:report.total);
- const miles=(n:number)=>n.toLocaleString('en-US',{maximumFractionDigits:1});
+ const miles=(n:number)=>n.toLocaleString('en-US',{maximumFractionDigits:n>0&&n<0.1?2:1});
  return <details className="small" onToggle={e=>setOpen(e.currentTarget.open)}>
   <summary style={{cursor:'pointer'}}>Road coverage · {state}</summary>
   {report&&row?<div>
@@ -101,7 +101,7 @@ function Coverage({state}:{state:string}){
     <div>Conflicting records · {miles(row.conflict)} mi</div>
     <div>National codes only · {miles(row.signed_only)} mi signed highways, {miles(row.county_number_only)} mi numbered county roads, {miles(row.private_code_only)} mi marked private</div>
    </div>:<div>No sampled road miles here.</div>}
-   <p>December 2026 · USGS road miles compared with agency maps within 10 m. Roads found only on agency maps are excluded. A match doesn’t establish a right to drive. Private listings are incomplete. Gray means check before driving.</p>
+   <p>December 2026{state==='MT'&&' · Antelope 620 updated January 2027'} · USGS road miles compared with agency maps within 10 m. Roads found only on agency maps are excluded. A match doesn’t establish a right to drive. Private listings are incomplete. Gray means check before driving.</p>
   </div>:failed?'Coverage unavailable. Reopen to retry.':'Loading coverage…'}
  </details>;
 }
